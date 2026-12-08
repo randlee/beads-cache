@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import json
 from release_python import cmd_python_wheel_matrix, wheel_targets, verify_platforms, explicit_asset_patterns
-
 import re
 import shutil
 import tarfile
@@ -17,12 +16,14 @@ from release_manifest import (
     _assert_python_package_version,
     _assert_workspace_inherited_version,
     _channel_config,
+    _channel_credential_rehearsal,
     _channel_contract,
     _channel_names,
     _channel_preflight_result,
     _homebrew_formulas_for_tag,
     _public_registry_checks,
     _validate_homebrew_formulas,
+    _validate_scoop_binaries,
     _python_distribution_entries,
     _python_distribution_expectations,
     _python_project_name,
@@ -33,6 +34,7 @@ from release_manifest import (
     _require_project,
     load_channel_contracts,
     load_manifest,
+    cmd_list_publish_plan,
     manifest_python_upload_tool,
     manifest_rust_toolchain,
     manifest_workspace_toml,
@@ -64,29 +66,6 @@ def _channel_dispatch_config(manifest: dict, channel_name: str) -> tuple[str, di
         raise SystemExit(f"[channels.{channel_name}].dispatch_inputs must not override tag")
     return workflow, dispatch_inputs
 
-def _channel_credential_rehearsal(
-    manifest: dict, channel_name: str
-) -> tuple[str, dict[str, str]] | None:
-    """Return a safe channel rehearsal for credentials not safely probed in preflight."""
-    channel = _channel_config(manifest, channel_name)
-    rehearsal_inputs = channel.get("credential_rehearsal_inputs")
-    if rehearsal_inputs is None:
-        return None
-    if not isinstance(rehearsal_inputs, dict) or not all(
-        isinstance(key, str) and isinstance(value, str)
-        for key, value in rehearsal_inputs.items()
-    ):
-        raise SystemExit(
-            f"[channels.{channel_name}].credential_rehearsal_inputs "
-            "must be a string-to-string table"
-        )
-    if "tag" in rehearsal_inputs:
-        raise SystemExit(
-            f"[channels.{channel_name}].credential_rehearsal_inputs must not override tag"
-        )
-    workflow, _ = _channel_dispatch_config(manifest, channel_name)
-    return workflow, rehearsal_inputs
-
 def _post_release_channel_preflight(manifest: dict, channel_name: str) -> dict[str, object]:
     """Return the non-secret readiness contract a channel worker must consume."""
     contract = _channel_contract(manifest, channel_name)
@@ -96,6 +75,7 @@ def _post_release_channel_preflight(manifest: dict, channel_name: str) -> dict[s
     rehearsal = _channel_credential_rehearsal(manifest, channel_name)
     rehearsal_plan = None
     if rehearsal is not None:
+        _channel_dispatch_config(manifest, channel_name)
         workflow, inputs = rehearsal
         rehearsal_plan = {"workflow": workflow, "inputs": inputs}
 
@@ -170,6 +150,9 @@ def cmd_channel_preflight_results(args: argparse.Namespace) -> int:
             for channel_name in _channel_names(manifest)
         ],
     ]
+    if "publication_continuity" in manifest:
+        for channel in contracts:
+            channel["publication_continuity"] = True
     tag = args.tag or None
     results = [
         _channel_preflight_result(channel, outcomes, tag) for channel in contracts
@@ -183,7 +166,7 @@ def cmd_public_registry_check_plan(args: argparse.Namespace) -> int:
     manifest = load_manifest(Path(args.manifest), with_channel_contracts=True)
     checks: list[dict[str, str | None]] = []
 
-    for crate in manifest["crates"]:
+    for crate in (entry for entry in manifest["crates"] if entry.get("publish", True)):
         checks.extend(
             _public_registry_checks(
                 manifest["channel_contracts"], "crates_io", crate["package"], args.version
@@ -272,12 +255,13 @@ def _validate_scoop_channel(manifest: dict) -> None:
     channel = _channel_config(manifest, "scoop")
     _require_keys(
         channel,
-        ("bucket_repository", "manifest_path", "manifest_template", "binary"),
+        ("bucket_repository", "manifest_path", "manifest_template"),
         "[channels.scoop]",
     )
-    for key in ("bucket_repository", "manifest_path", "manifest_template", "binary"):
+    for key in ("bucket_repository", "manifest_path", "manifest_template"):
         if not isinstance(channel[key], str) or not channel[key]:
             raise SystemExit(f"[channels.scoop].{key} must be a non-empty string")
+    _validate_scoop_binaries(channel, {binary["name"] for binary in _release_binaries(manifest)})
 
 
 def _channel_asset_patterns(manifest: dict, channel_name: str) -> list[str]:
@@ -402,7 +386,7 @@ def cmd_validate_manifest(args: argparse.Namespace) -> int:
         if not isinstance(distribution["sdist"], bool):
             raise SystemExit(f"[[python_distributions]] #{index}: sdist must be a boolean")
         wheels = distribution["wheels"]
-        wheel_targets(distribution)
+        wheel_targets(distribution, continuity="publication_continuity" in manifest)
         cargo_manifest = distribution.get("cargo_manifest")
         if cargo_manifest and not (Path(cargo_manifest)).is_file():
             raise SystemExit(
@@ -417,13 +401,6 @@ def cmd_validate_manifest(args: argparse.Namespace) -> int:
     # A missing or unsupported distribution build_system is a validation failure.
     _python_distribution_entries(manifest)
     print("manifest validation passed")
-    return 0
-
-
-def cmd_list_publish_plan(args: argparse.Namespace) -> int:
-    manifest = load_manifest(Path(args.manifest))
-    for crate in manifest["crates"]:
-        print(f"{crate['package']}|{crate['wait_after_publish_seconds']}" + (f"|{crate['cargo_toml']}" if args.include_manifest else ""))
     return 0
 
 
@@ -477,6 +454,8 @@ def cmd_release_asset_patterns(args: argparse.Namespace) -> int:
         print(pattern)
     for package in manifest.get("npm_packages", []):
         print("^" + re.escape(package["name"].replace("@", "").replace("/", "-")) + r"-[0-9].*\.tgz$")
+    from go_release import print_asset_patterns
+    print_asset_patterns(manifest)
     return 0
 
 
@@ -533,9 +512,11 @@ def cmd_channel_dispatch_plan(args: argparse.Namespace) -> int:
         rehearsal = preflight["credential_rehearsal"]
         rehearsal_plan = None
         if rehearsal is not None:
+            channel = _channel_config(manifest, channel_name)
+            tag_input = channel.get("credential_rehearsal_tag_input", "tag")
             rehearsal_plan = {
                 "workflow": rehearsal["workflow"],
-                "inputs": {"tag": args.tag, **rehearsal["inputs"]},
+                "inputs": {tag_input: args.tag, **rehearsal["inputs"]},
             }
         channels.append(
             {
@@ -680,7 +661,7 @@ def cmd_verify_python_release_assets(args: argparse.Namespace) -> int:
             f"expected {expected}, found {found}"
         )
     for distribution in _python_distribution_entries(manifest):
-        verify_platforms(distribution, wheel_paths[distribution["name"]])
+        verify_platforms(distribution, wheel_paths[distribution["name"]], continuity="publication_continuity" in manifest)
     print(f"verified Python release assets: {expected}")
     return 0
 
@@ -745,7 +726,7 @@ def cmd_verify_python_version(args: argparse.Namespace) -> int:
     if version != args.version:
         raise SystemExit(f"workspace version mismatch: expected {args.version}, got {version}")
     actual = _python_project_version(Path(args.pyproject))
-    if actual != version:
+    if actual not in ("", version):  # "" is dynamic
         raise SystemExit(f"python package version mismatch: expected {version}, got {actual}")
     print("python version verification passed")
     return 0
@@ -769,7 +750,7 @@ def cmd_sync_python_version(args: argparse.Namespace) -> int:
             continue
         output.append(line)
 
-    if not updated:
+    if not updated and _python_project_version(pyproject):  # "" is dynamic
         raise SystemExit(f"{pyproject}: could not find [project].version to rewrite")
 
     pyproject.write_text("\n".join(output) + "\n", encoding="utf-8")
@@ -869,6 +850,7 @@ def main() -> int:
 
     p = sub.add_parser("list-publish-plan")
     p.add_argument("--include-manifest", action="store_true")
+    p.add_argument("--include-visibility", action="store_true", help="Append the consumer-declared registry visibility check flag")
     p.add_argument("--manifest", required=True)
     p.set_defaults(func=cmd_list_publish_plan)
 

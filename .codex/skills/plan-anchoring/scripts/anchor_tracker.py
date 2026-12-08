@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""Select the anchor tracker (br) for this repository's planning gate.
+"""Select the anchor tracker (bd) for this repository's planning gate.
 
 Selection rules
   1. An explicit ``anchor_tracker`` in the nearest .sc/plan-anchor/settings.yaml
      (the repository's own, else one in a parent folder) wins, but
-     is checked against disk: ``br`` needs a .beads/ that is not Dolt-backed (or
-     no .beads/ yet). A mismatch is an error, never a silent switch.
-  2. With no setting: this install selects ``br``, checked against disk the
-     same way. This install is rendered for br: a Dolt-backed .beads/ is
-     TRACKER.MISMATCH, fixed by rerunning plan-anchor-installer with the other
-     tracker (--tracker), never by a silent switch.
+     is checked against disk: ``bd`` needs .beads/metadata.json with
+     ``"backend": "dolt"``. A mismatch is an error, never a silent switch.
+  2. With no setting: this install selects ``bd``, checked against disk the
+     same way. This install is rendered for bd: a .beads/ that is not
+     Dolt-backed (or no .beads/) is TRACKER.DOLT_REQUIRED, fixed by rerunning
+     plan-anchor-installer with the other tracker (--tracker), never by a
+     silent switch.
   3. The selected CLI must be on PATH.
 
-Provisioning a Dolt-backed .beads/ is outside this skill. ``br init`` is the
-only bootstrap, and only ``write --init`` runs it.
+This tool never runs or recommends bd's init command. bd is supported only
+where a Dolt-backed .beads/ already exists; provisioning Dolt (DoltHub or a
+Dolt server) is outside this skill.
 
 Subcommands
   resolve   read-only: the tracker, its source (setting|detected), the
             settings path, and the evidence it rests on
   write     persist the selection to .sc/plan-anchor/settings.yaml (commit it);
-            --tracker pins a choice, --init runs ``br init`` when there is no
-            .beads/
+            --tracker pins a choice
 
 Output is the JSON envelope {success, data, error}.
 
@@ -60,7 +61,7 @@ from plan_anchor_settings import (  # noqa: E402
     settings_path,
     write_settings_file,
 )
-from result import Err, Ok, Result, ToolError, err, run_main, utf8_stdio  # noqa: E402
+from result import Err, Ok, Result, ToolError, err, run_main  # noqa: E402
 
 Which = Callable[[str], Optional[str]]
 Runner = Callable[..., "subprocess.CompletedProcess[str]"]
@@ -68,9 +69,13 @@ Runner = Callable[..., "subprocess.CompletedProcess[str]"]
 METADATA_RELPATH = ".beads/metadata.json"
 INIT_TIMEOUT_SECONDS = 120
 ERROR_EXIT = 2
+DOLT_OUT_OF_SCOPE = (
+    "bd is supported only where a Dolt-backed .beads/ already exists; "
+    "provisioning Dolt (DoltHub or a Dolt server) is outside this skill."
+)
 OTHER_TRACKER = "rerun plan-anchor-installer with the other tracker (--tracker) to switch this install"
 INSTALL_HINT = {
-    "br": "Install br (beads_rust) and put it on PATH; see references/installation-and-troubleshooting.md.",
+    "bd": "Install bd and put it on PATH; see references/installation-and-troubleshooting.md.",
 }
 
 
@@ -129,7 +134,7 @@ def inspect_beads(root: Path) -> Result[BeadsState, ToolError]:
     metadata = beads / "metadata.json"
     if not metadata.exists():
         return Ok(BeadsState(exists=True, metadata_present=False, backend=None))
-    fix = f"Repair {METADATA_RELPATH} (a JSON object; Dolt-backed workspaces carry \"backend\": \"dolt\")."
+    fix = f"Repair {METADATA_RELPATH} (a JSON object; bd's Dolt workspaces carry \"backend\": \"dolt\")."
     try:
         data: Any = json.loads(metadata.read_text(encoding="utf-8"))
     except (OSError, UnicodeError) as exc:
@@ -145,15 +150,16 @@ def inspect_beads(root: Path) -> Result[BeadsState, ToolError]:
 
 
 def detect(beads: BeadsState) -> str:
-    return "br"  # the tracker this install is rendered for; check_against_disk confirms .beads/ fits it
+    return "bd"  # the tracker this install is rendered for; check_against_disk confirms .beads/ fits it
 
 
 def check_against_disk(tracker: str, beads: BeadsState, origin: str) -> Result[None, ToolError]:
-    if tracker == "br" and beads.dolt:
-        return err("TRACKER.MISMATCH",
-                   f"{origin} selects br, but .beads/ is Dolt-backed; this install is rendered for br",
-                   f"The .beads/ here is Dolt-backed: {OTHER_TRACKER}, or point the repository at a .beads/ "
-                   "that is not Dolt-backed.",
+    if tracker == "bd" and not beads.dolt:
+        found = "no .beads/" if not beads.exists else f".beads/ without a Dolt backend (backend {beads.backend!r})"
+        return err("TRACKER.DOLT_REQUIRED",
+                   f"{origin} selects bd, but the repository has {found}. {DOLT_OUT_OF_SCOPE}",
+                   "This install is rendered for bd: point the repository at an existing Dolt-backed .beads/ "
+                   f"provisioned outside this skill, or {OTHER_TRACKER}.",
                    data={"evidence": beads.to_json()})
     return Ok(None)
 
@@ -182,8 +188,8 @@ def _choose(settings: Optional[Settings], pinned: Optional[str], beads: BeadsSta
         return checked if isinstance(checked, Err) else Ok((configured, "setting"))
     if pinned:
         if pinned not in TRACKERS:
-            return err("VALIDATION.INPUT", f"--tracker {pinned!r}: this install is rendered for br only",
-                       f"Pin br, or {OTHER_TRACKER}.")
+            return err("VALIDATION.INPUT", f"--tracker {pinned!r}: this install is rendered for bd only",
+                       f"Pin bd, or {OTHER_TRACKER}.")
         checked = check_against_disk(pinned, beads, "--tracker")
         return checked if isinstance(checked, Err) else Ok((pinned, "setting"))
     checked = check_against_disk(detect(beads), beads, "this install")
@@ -216,36 +222,6 @@ def resolve(start: Path, *, which: Which = shutil.which, pinned: Optional[str] =
                         beads=beads.value, cli_path=cli.value, settings_file=found.value.path))
 
 
-def init_br(tracker: str, cli_path: str, root: Path, run: Runner) -> Result[BeadsState, ToolError]:
-    """Run ``br init`` with a fixed argv (no shell) and confirm a non-Dolt .beads/ appeared."""
-    if tracker != "br":
-        return err("TRACKER.INIT_REFUSED", f"only br is ever initialized by this skill, not {tracker!r}. "
-                   "Provisioning a Dolt-backed .beads/ is outside this skill.")
-    argv = [cli_path, "init"]
-    try:
-        proc = run(argv, cwd=str(root), capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
-                   stdin=subprocess.DEVNULL, timeout=INIT_TIMEOUT_SECONDS)
-    except subprocess.TimeoutExpired:
-        return err("TRACKER.INIT_FAILED", f"br init did not finish within {INIT_TIMEOUT_SECONDS} s",
-                   "Run 'br init' in the repository root by hand and inspect its output.")
-    except OSError as exc:
-        return err("TRACKER.INIT_FAILED", f"br init could not start: {type(exc).__name__}: {exc}",
-                   INSTALL_HINT["br"])
-    if proc.returncode != 0:
-        stderr = (proc.stderr or "").strip()[-2000:]
-        return err("TRACKER.INIT_FAILED", f"br init exited {proc.returncode}: {stderr or '(no stderr)'}",
-                   "Fix the reported problem, then rerun 'anchor_tracker.py write --init'.",
-                   data={"returncode": proc.returncode, "stderr": stderr})
-    after = inspect_beads(root)
-    if isinstance(after, Err):
-        return after
-    if not after.value.exists or after.value.dolt:
-        return err("TRACKER.INIT_FAILED", "br init exited 0 but did not create a br .beads/ workspace",
-                   "Run 'br init' in the repository root by hand and inspect its output.",
-                   data={"evidence": after.value.to_json()})
-    return after
-
-
 _git_ignored = git_ignored  # shared with plan_anchor_settings.py set
 
 
@@ -257,20 +233,16 @@ def write(start: Path, *, pinned: Optional[str] = None, init: bool = False,
     sel = selected.value
     initialized = False
     beads = sel.beads
-    if init and not beads.exists:
-        after = init_br(sel.tracker, sel.cli_path, sel.root, run)
-        if isinstance(after, Err):
-            return after
-        beads, initialized = after.value, True
     written = False
     # The file in effect when it is the repository's own or a subfolder install's; else a new one at the root.
     own = sel.settings_file is not None and not inherited(sel.settings_file, sel.root)
     path = sel.settings_file if own else settings_path(sel.root)
     shown = commit_path(path, sel.root)
     if sel.settings is None or sel.settings.anchor_tracker is None:
-        kept = sel.settings.allow_remote_judge if sel.settings is not None else None
+        kept = sel.settings if sel.settings is not None else Settings(schema_version=SCHEMA_VERSION, anchor_tracker=None)
         saved = write_settings_file(path, Settings(schema_version=SCHEMA_VERSION, anchor_tracker=sel.tracker,
-                                                   allow_remote_judge=kept))
+                                                   allow_remote_judge=kept.allow_remote_judge, plan_dir=kept.plan_dir,
+                                                   issue_url_template=kept.issue_url_template, reports_dir=kept.reports_dir))
         if isinstance(saved, Err):
             return saved
         written = True
@@ -282,10 +254,6 @@ def write(start: Path, *, pinned: Optional[str] = None, init: bool = False,
     actions = []
     if written:
         actions.append(f"Commit {shown} so every clone selects {sel.tracker}.")
-    if initialized:
-        actions.append("Run 'br sync --flush-only', then commit .beads/ (beads.db stays gitignored by design).")
-    elif not beads.exists:
-        actions.append("No .beads/ yet: rerun with --init to run 'br init' (the only bootstrap this skill performs).")
     if ignored:
         actions.append(f"{shown} is gitignored; un-ignore it so the selection is committed.")
     elif isinstance(checked, Err):
@@ -335,7 +303,6 @@ def _parser() -> argparse.ArgumentParser:
     wr = sub.add_parser("write", help=f"persist the selection to {SETTINGS_RELPATH}")
     wr.add_argument("--repository-root", default=".", help="any path inside the repository (default: .)")
     wr.add_argument("--tracker", choices=TRACKERS, help="pin this tracker instead of detecting (checked against disk)")
-    wr.add_argument("--init", action="store_true", help="run 'br init' when br is selected and there is no .beads/")
     return parser
 
 
@@ -352,7 +319,7 @@ def main(argv: Optional[list] = None, *, which: Which = shutil.which, run: Runne
         if args.command == "resolve":
             outcome: Result[Any, ToolError] = resolve(start, which=which)
         else:
-            outcome = write(start, pinned=args.tracker, init=args.init, which=which, run=run)
+            outcome = write(start, pinned=args.tracker, which=which, run=run)
         envelope, code = _envelope(outcome)
     except Exception as exc:  # a bug, not an expected failure
         envelope = {"success": False, "data": None, "error": ToolError(
