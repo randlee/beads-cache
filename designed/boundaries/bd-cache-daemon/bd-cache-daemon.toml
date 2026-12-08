@@ -1,0 +1,26 @@
+# Initial selected application inventory; consumer-owned after generation.
+boundary_id = "BOUNDARY-bd-cache-daemon"
+owner_package = "bd-cache-daemon"
+owner_crate_path = "daemon"
+name = "bd-cache-daemon"
+[public]
+facade = "daemon::instance_root"
+[implementation]
+type = "marker"
+module = "daemon"
+visibility = "public"
+constructor = "none"
+[composition]
+roots = ["instance_root"]
+[dependencies]
+allowed_dependencies = ["bd-cache-service", "bd-cache-types"]
+allowed_dependents = ["bd-cache-cli"]
+forbidden_edges = []
+[references]
+scope = "outside_owner_crate"
+forbidden = []
+[testing]
+allowed_test_double_paths = []
+forbidden_test_bypasses = []
+[status]
+state = "concrete_landed"
