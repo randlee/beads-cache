@@ -73,6 +73,12 @@ This JSON publishes crates.io and a GitHub Release carrying the `example` binary
 - Each `release_binaries` name must be a Cargo `[[bin]]` name.
 - The GitHub Release needs at least one asset: a binary, a wheel or sdist, or an npm package. A crates-only manifest (`"release_binaries": []` with no Python or npm packages) fails at `release.yml` "Collect archives", because nothing was uploaded and `artifacts/` does not exist. This is a kit gap.
 - Crates publish in `publish_order`. A crate with `"publish": false` takes `"publish_order": 0`.
+- A crate may opt in to `"verify_registry_visibility": true`. After uploading that exact
+  version, both the first-publish and retry workflows confirm its contract-derived
+  registry lookup reports published before continuing to dependent crates. An
+  absent or indeterminate result stops the run; use the existing release/channel
+  retry once visibility is established. Omit the field (or use `false`) to retain
+  the existing behavior. The optional wait interval is not used as visibility proof.
 
 ```json
 {
@@ -161,6 +167,24 @@ One channel covers both. The `testpypi` release target uploads to TestPyPI as a 
 - **Setup:** create environments `pypi` and `testpypi`. Add environment secret `PYPI_API_TOKEN` to `pypi` and `TEST_PYPI_API_TOKEN` to `testpypi`. A new project needs an account-scoped token for its first upload.
 - **Confirm:** `curl -sf https://pypi.org/pypi/example-py/0.1.0/json` succeeds (`test.pypi.org` for the rehearsal); `pip install example-py==0.1.0`.
 
+To rehearse a candidate before it reaches `main`, dispatch `release.yml` on
+the candidate ref with `target=testpypi` and `rehearsal_dispatch_ref=true`.
+The readiness gate validates that ref and the builds use its validated commit;
+production and rehearsals without the opt-in continue to use `origin/main`.
+When `GITHUB_OUTPUT` is set, the readiness gate writes the validated commit
+as `release_sha`, the same value the release workflow uses as `build_ref`.
+TestPyPI does not replace existing files: uploads use `--skip-existing`, so a
+later run of the same version may skip artifacts from the earlier run. A
+skipped upload is not evidence that the newly built artifact was published.
+
+For any channel, `credential_rehearsal_workflow` may name a workflow installed
+by the kit; omitted, it uses the channel's production workflow.
+`credential_rehearsal_tag_input` selects the workflow input receiving the
+unchanged `vX.Y.Z` tag; omitted, it is `tag`. For a candidate-ref rehearsal,
+set these to `release.yml` and `version`, and include `target=testpypi` and
+`rehearsal_dispatch_ref=true` in `credential_rehearsal_inputs`. Production
+dispatch remains unchanged.
+
 ### Homebrew
 
 **JSON:** `release_targets` must include both macOS targets and the Linux target. `assets` maps exactly `macos_arm`, `macos_intel` and `linux`. `renderer_target` must be an `ubuntu-latest` `tar.gz` target. `test_output` must appear in the output of `<test_binary> <test_command>`.
@@ -224,6 +248,7 @@ One channel covers both. The `testpypi` release target uploads to TestPyPI as a 
 }
 ```
 
+- **Several binaries:** to put more than one binary on `PATH`, replace `"binary"` with `"binaries": ["example", "example-helper"]`. Each name must be in `release_binaries`, and each gets a Scoop shim at `bin/<name>.exe`. Set `binary` or `binaries`, not both.
 - **Templates:** `release/scoop/manifest.json.j2` is a shipped starter and works unedited. To customize, use a copy at a new path, as for Homebrew.
 - **Setup:** create the bucket repository `example/scoop-bucket` with at least one commit. Add repository secret `SCOOP_BUCKET_TOKEN`: a token with contents write access to the bucket.
 - **Confirm:** the bucket's `bucket/example.json` shows the new version; `scoop bucket add example https://github.com/example/scoop-bucket`, then `scoop install example/example`.
@@ -253,6 +278,7 @@ One channel covers both. The `testpypi` release target uploads to TestPyPI as a 
 - **Setup:**
   - Fork `microsoft/winget-pkgs` into the account that owns this repository.
   - Submit the first version by hand, for example with `wingetcreate new`, and wait for it to merge. The workflow only updates an existing package.
+  - In the hand-submitted first version, set `NestedInstallerType: portable` and give `NestedInstallerFiles` one entry per binary to put on PATH, each with a `PortableCommandAlias`. Later updates keep exactly that list, so adding a binary later takes a manual edit to winget-pkgs.
   - Add repository secret `WINGET_GITHUB_TOKEN`: a classic token with `public_repo` scope from the fork owner.
 - **Confirm:** a pull request for `Example.Example 0.1.0` opens on `microsoft/winget-pkgs`. After it merges, `winget install Example.Example`.
 
