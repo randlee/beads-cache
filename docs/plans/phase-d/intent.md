@@ -1,5 +1,27 @@
 # Phase D intent
 
+## Binding owner instruction
+
+This instruction binds every sprint. Copy the current design where possible, then change only what must adapt. Reference the existing code by path. Do not redesign a crate whose seam did not move.
+
+Copy from these sources:
+
+- `crates/bd-cache-store`: `src/schema.rs` (`V3_SCHEMA` and the extension tables), the store behavior, and `tests/` including `format_golden.rs` and `tests/fixtures/`
+- `crates/bd-cache-cli`: the `bdc` contract implementation and `tests/`
+- `crates/bd-cache-sync`: `run_builtin` (`src/run.rs`), `TickLease` (`src/lease.rs`), and `tests/`
+- `crates/bd-cache`, `crates/bd-cache-model`, `crates/bd-cache-api`, `crates/bd-cache-py`, `crates/sc-beads`, `crates/sc-bd-cli`: public API and tests; copy as-is unless a seam forces an edit
+
+Adaptations that are allowed, and only these:
+
+- SQLite open moves to the scaffold `SharedDb` (`sc-runtime-db-sqlite`). Cron storage becomes the scaffold `sc_cron_schedules` and registry `sc-cron` 0.5.0. Same-file migration from `sc_cron_schedule`.
+- The CLI stops opening the database and talks to the daemon.
+- d-1 still imports `designed/` from scratch `a488b21` as `app/`, removes the widget example, and quarantines the pairing test.
+- d-3 folds the result into `crates/` under the existing public crate names and deletes `app/` and local `crates/sc-cron`.
+
+All existing tests are copied over. A test changes only to follow a seam that moved. Public interfaces stay the same. The BD-CACHE schema stays byte for byte. `user_version` stays 3. Cron and sync work in this phase is Rust. If a later change must call something other than Rust, use Monty rather than Python; that is later, not a deliverable.
+
+Still three sprints, width 1. Critical path d-1 → d-2 → d-3. Do not add a sprint.
+
 Phase D builds the beads-cache application from the sc-runtime `v0.5.0` scaffold, then puts the cache schema and the `bdc` contract on that scaffold. Phase C is not the source. Epic `bdc-aqd` is closed. This plan does not continue `docs/plans/phase-c`, `integrate/phase-c`, `db=none`, or `bd-cache-store` as the database.
 
 The generate pin is sc-runtime tag `v0.5.0`, commit `7fbfe33789d476da2d121e41aee1a25824085273`. `51e7fb42a71c78c50bccd66e5184925403656402` (`origin/integrate/phase-h`) is only the phase-h ancestor, 39 commits before that tag. Read the tag. The sc-runtime working tree may be on another branch.

@@ -61,6 +61,14 @@ paths_to_delete:
 
 # Sprint d-3 — beads-cache CLI on the scaffold CLI
 
+## Binding owner instruction
+
+This instruction binds every sprint. Copy the current design where possible, then change only what must adapt. Reference the existing code by path. Do not redesign a crate whose seam did not move.
+
+This sprint copies `crates/bd-cache-cli` (the `bdc` contract implementation and `tests/`) and changes only the transport: the CLI stops opening the database and talks to the daemon. Copy `crates/bd-cache`, `crates/bd-cache-model`, `crates/bd-cache-api`, `crates/bd-cache-py`, `crates/sc-beads`, and `crates/sc-bd-cli` as-is unless a seam forces an edit. Then fold every public crate into `crates/` under its existing name and delete `app/` and local `crates/sc-cron`.
+
+Still three sprints, width 1. Critical path d-1 → d-2 → d-3. Do not add a sprint.
+
 ## Outcome
 
 `bd-cache` and `bdc` stay the current binaries and the current `docs/bd-cache-cli/contract.md` (contract version 0.2.0). No renamed command, no new envelope, no removed public type. The seam is transport: every cache operation is an HTTP call to the daemon that d-2's store serves. The CLI does not open SQLite. Cron stays the scaffold's `sc_cron_schedules` on registry `sc-cron` 0.5.0. After the current CLI tests pass against that daemon, this sprint folds the finished public crates into `crates/` under their existing names, adds `crates/bd-cache-daemon`, deletes local `crates/sc-cron` and `app/`, and leaves one root workspace.
@@ -71,12 +79,14 @@ Path-linked crates (`bd-cache`, `bd-cache-model`, `bd-cache-api`, `sc-beads`, `s
 
 ## Deliverables
 
-1. Binaries `bd-cache` and `bdc` (`REQ-BDC-0805`). Argv becomes one JSON request, decoded by `bd-cache-api` (`REQ-BDC-0807`), then sent to the daemon. One sc-command envelope on stdout for success, failure, and usage (`REQ-BDC-0801`). `--help` stays text on a TTY. Default format is `json`. Logs go to stderr.
+This sprint copies `crates/bd-cache-cli` (the `bdc` contract implementation and `tests/`). It then folds every public crate into `crates/` under its existing name (`bd-cache`, `bd-cache-api`, `bd-cache-cli`, `bd-cache-model`, `bd-cache-store`, `bd-cache-sync`, `bd-cache-py`, `sc-beads`, `sc-bd-cli`, and `bd-cache-daemon`).
+
+1. Copy `crates/bd-cache-cli` (the `bdc` contract implementation and `tests/`) and change only the transport. Binaries `bd-cache` and `bdc` (`REQ-BDC-0805`). Argv becomes one JSON request, decoded by `bd-cache-api` (`REQ-BDC-0807`), then sent to the daemon. One sc-command envelope on stdout for success, failure, and usage (`REQ-BDC-0801`). `--help` stays text on a TTY. Default format is `json`. Logs go to stderr.
 2. Group (a) beads and group (b) cache, as contract §1 (`REQ-BDC-0801`, `ADR-BDC-0009`, `ADR-BDC-0015`). That includes `cache cron run`, `cache tick`, `cache schedule`, `cache sync`, and `cache scopes`. `cron run` and `tick` ask the daemon to run the d-2 Rust sync job. They do not open the file and do not construct `SqliteStore`. The current command names stay, including `sync use-python`. This sprint does not add Monty hook behavior or `PythonInvoker` work, and it does not implement the Python wheel.
 3. Exits are the contract's 0, 2, and 3 (`REQ-BDC-0802`). When the daemon is down, the envelope carries `DAEMON.NOT_RUNNING` and a contract failure exit. Do not use the scaffold example's exit 1, text default, or widget HTTP commands. Do not auto-start the daemon (`ADR-RUN-0204`).
 4. Flags, `BD_CACHE__*` env, and `.beads/bd-cache.toml` follow contract §2 (`REQ-BDC-0810`). The CLI sends the resolved repository settings to the daemon. The daemon still reads the toml and `metadata.json` with the d-2 `FileSource` layers. The CLI does not call `sc_config::load` for those files (`load` cannot take an explicit path, and the contract forbids that call). The CLI does not treat `config/default.json` as `bd-cache.toml`. A missing `bd-cache.toml` is valid. A `bd` key is still ignored.
 5. Daemon routes in `app/crates/daemon/src/bdc.rs` execute the decoded command on the `SharedDb` d-2 opened (`ADR-RUN-0201`). No route opens a second connection. Widget routes stay unregistered.
-6. After the contract checks pass, replace the original bodies in place. The finished package names and paths are `bd-cache`, `bd-cache-api`, `bd-cache-cli`, `bd-cache-model`, `bd-cache-store`, `bd-cache-sync`, `bd-cache-py`, `sc-beads`, and `sc-bd-cli`, each under `crates/<name>`. The generated store role becomes `bd-cache-store`. The daemon becomes `crates/bd-cache-daemon`. Schema and service code lands inside those crates. Do not add a package name outside that list plus `bd-cache-daemon`. Delete `app/` and local `crates/sc-cron`. The root workspace then depends on crates.io `sc-cron` 0.5.0 and members one copy of each public crate. Do not edit `crates/bd-cache-sync/**`; d-2 already landed that crate.
+6. After the contract checks pass, fold every public crate into `crates/` under its existing name, then replace the original bodies in place. The finished package names and paths are `bd-cache`, `bd-cache-api`, `bd-cache-cli`, `bd-cache-model`, `bd-cache-store`, `bd-cache-sync`, `bd-cache-py`, `sc-beads`, and `sc-bd-cli`, each under `crates/<name>`. The generated store role becomes `bd-cache-store`. The daemon becomes `crates/bd-cache-daemon`. Schema and service code lands inside those crates. Do not add a package name outside that list plus `bd-cache-daemon`. Delete `app/` and local `crates/sc-cron`. The root workspace then depends on crates.io `sc-cron` 0.5.0 and members one copy of each public crate. Do not edit `crates/bd-cache-sync/**`; d-2 already landed that crate.
 7. Create `docs/bd-cache-daemon/requirements.md` and `docs/bd-cache-daemon/architecture.md`, and add the crate-layout row plus the per-crate index link in `docs/architecture.md`. No new `REQ-BDC` id. The row records that the daemon is the only opener (`ADR-RUN-0201`) and that `bd-cache-store` is now the `SharedDb` store.
 
 ## Acceptance criteria

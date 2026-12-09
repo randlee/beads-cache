@@ -74,6 +74,14 @@ paths_to_delete:
 
 # Sprint d-1 — scaffold sqlite, cron, config, and the CLI
 
+## Binding owner instruction
+
+This instruction binds every sprint. Copy the current design where possible, then change only what must adapt. Reference the existing code by path. Do not redesign a crate whose seam did not move.
+
+This sprint copies the scaffold only (`designed/` from scratch `a488b21` as `app/`), not the product crates. Remove the widget example and quarantine the pairing test. d-2 copies `crates/bd-cache-store` and `crates/bd-cache-sync`. d-3 copies `crates/bd-cache-cli` and then folds every public crate into `crates/` under its existing name.
+
+Still three sprints, width 1. Critical path d-1 → d-2 → d-3. Do not add a sprint.
+
 ## Outcome
 
 `app/` is the `just new --release` application from sc-runtime tag `v0.5.0` (`7fbfe33789d476da2d121e41aee1a25824085273`). `51e7fb42` is only the phase-h ancestor. The daemon opens one SQLite file, creates `sc_cron_schedules` on it, and loads scaffold config with `sc-config`. The CLI does not open that file. The BD-CACHE tables are not created. The widgets table, widget CLI, and `widgets.db` are removed. Phase C is not the source.
@@ -86,7 +94,9 @@ d-1 copies `designed/` to `app/` and then edits `app/crates/schema/**` and `app/
 
 ## Deliverables
 
-1. Import `designed/` from scratch commit `a488b21` (`scratch/phase-d-scaffold`) as `app/`. That tree is `just new <empty-dest> --var-file answers.json --release` from tag `v0.5.0` (`7fbfe337`) with `project_name` `bd-cache`, `db` `sqlite`, `cron` `true`, `mcp` `false`, `licence` `MIT`. Do not cherry-pick `a488b21`: it also adds `scaffold/` and `ASSESSMENT.md`. Do not import `scaffold/`. Record the tag in `app/PIN`. Re-running `just new` inside this repo is not required. That command exits 1 in `just test` until the pairing test below is gone. `cargo check` of `designed/` already passed. Serves binding decision 6.
+This sprint copies the scaffold only: `designed/` from scratch commit `a488b21` (`scratch/phase-d-scaffold`) as `app/`. It does not copy `crates/bd-cache-store`, `crates/bd-cache-cli`, `crates/bd-cache-sync`, `crates/bd-cache`, `crates/bd-cache-model`, `crates/bd-cache-api`, `crates/bd-cache-py`, `crates/sc-beads`, or `crates/sc-bd-cli`.
+
+1. Copy `designed/` from scratch commit `a488b21` (`scratch/phase-d-scaffold`) as `app/`. That tree is `just new <empty-dest> --var-file answers.json --release` from tag `v0.5.0` (`7fbfe337`) with `project_name` `bd-cache`, `db` `sqlite`, `cron` `true`, `mcp` `false`, `licence` `MIT`. Do not cherry-pick `a488b21`: it also adds `scaffold/` and `ASSESSMENT.md`. Do not import `scaffold/`. Record the tag in `app/PIN`. Re-running `just new` inside this repo is not required. That command exits 1 in `just test` until the pairing test below is gone. `cargo check` of `designed/` already passed. Serves binding decision 6.
 2. Delete or quarantine `app/crates/schema/tests/pairing.rs` `architecture_lists_adr_run_0305_once` so it does not read the host `docs/architecture.md`. The same relative path from `app/crates/schema` is this repo's architecture doc, which has no `## ADR-RUN-0305:` heading. The upstream generator bug is filed against sc-runtime separately and is not a bead under `bdc-vqt`. `cargo check` can pass while the test still fails. `cargo test` of `app/` is a gate only after the quarantine. Serves binding decision 4.
 3. Depend on crates.io `0.5.0`. Do not add `[patch.crates-io]`. Do not add `app/` to the root workspace, and do not put root `sc-cron` 0.2.0 into the app workspace. The root still has path `sc-cron` 0.2.0 and rusqlite 0.41. The scaffold resolves registry `sc-cron` 0.5.0 and rusqlite 0.43.0. Serves binding decision 6.
 4. Daemon open uses one `SharedDb`. Cron startup runs the statement that creates `sc_cron_schedules` on that handle (`designed/crates/daemon/src/cron.rs`). No second file. The generated `cron.rs` already registers `MontyInvoker`. Leave that registration. Do not build product behavior on it, and do not add the sync job here. Serves `ADR-RUN-0201`.

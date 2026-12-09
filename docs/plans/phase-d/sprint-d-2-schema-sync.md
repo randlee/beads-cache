@@ -57,6 +57,14 @@ paths_to_delete: []
 
 # Sprint d-2 — BD-CACHE schema and the sync cron job
 
+## Binding owner instruction
+
+This instruction binds every sprint. Copy the current design where possible, then change only what must adapt. Reference the existing code by path. Do not redesign a crate whose seam did not move.
+
+This sprint copies `crates/bd-cache-store` (`src/schema.rs` (`V3_SCHEMA` and the extension tables), the store behavior, and `tests/` including `format_golden.rs` and `tests/fixtures/`) and `crates/bd-cache-sync` (`run_builtin` (`src/run.rs`), `TickLease` (`src/lease.rs`), and `tests/`). Change only the SQLite open (scaffold `SharedDb`) and cron storage (`sc_cron_schedules`, registry `sc-cron` 0.5.0, same-file migration from `sc_cron_schedule`). Do not copy `crates/bd-cache-cli` here.
+
+Still three sprints, width 1. Critical path d-1 → d-2 → d-3. Do not add a sprint.
+
 ## Outcome
 
 The daemon's one `SharedDb` holds the current BD-CACHE file. V3 DDL and the extension tables stay byte for byte. `user_version` stays 3. Cron is the scaffold's: registry `sc-cron` 0.5.0 and `sc_cron_schedules`. Do not keep the local `sc-cron` 0.2.0 table shape or a second scheduler. An explicit migration moves existing `sc_cron_schedule` rows onto `sc_cron_schedules` in the same file. That is not a new cache schema. The built-in sync run is Rust: `bd_cache_sync::run_builtin` through `sc-beads` and `sc-bd-cli`. Do not add Monty conversion, `PythonInvoker` work, or a Monty-over-Python hook redesign. Leave the scaffold `MontyInvoker` registration, and do not build product behavior on it. Current Python-hook tests stay with the ported code. The current `bd-cache-store` body and every current store test move onto this open. `bd-cache-store` as the old `SqliteStore` opener is not what the daemon links. Repository config and `metadata.json` are read with sc-config `FileSource` layers.
@@ -94,7 +102,9 @@ let meta_layers = Layers::new().push(FileSource::new(beads_dir.join("metadata.js
 
 ## Deliverables
 
-1. Port the current `bd-cache-store` body onto the scaffold store role (`REQ-BDC-0107`, `ADR-STORE-0001`, `ADR-STORE-0006`). `store-sqlite` applies the existing SQL with `SharedDb::apply_schema` on the writer thread. There is no second connection and no `ensure_column` helper. Do not put the `widgets` table back. Do not rewrite the v3 DDL or the extension tables. Bring every current test under `crates/bd-cache-store/tests/` with that body, including `format_golden.rs` and `tests/fixtures/v3-schema.sql`. Edit a test only so it follows who opens the file. The assertions stay. Do not add a replacement golden.
+This sprint copies `crates/bd-cache-store` (`src/schema.rs` (`V3_SCHEMA` and the extension tables), the store behavior, and `tests/` including `format_golden.rs` and `tests/fixtures/`) and `crates/bd-cache-sync` (`run_builtin` (`src/run.rs`), `TickLease` (`src/lease.rs`), and `tests/`). It does not copy `crates/bd-cache-cli`.
+
+1. Copy `crates/bd-cache-store` (`src/schema.rs` (`V3_SCHEMA` and the extension tables), the store behavior, and `tests/` including `format_golden.rs` and `tests/fixtures/`) onto the scaffold store role (`REQ-BDC-0107`, `ADR-STORE-0001`, `ADR-STORE-0006`). `store-sqlite` applies the existing SQL with `SharedDb::apply_schema` on the writer thread. There is no second connection and no `ensure_column` helper. Do not put the `widgets` table back. Do not rewrite the v3 DDL or the extension tables. Bring every current test under `crates/bd-cache-store/tests/` with that body, including `format_golden.rs` and `tests/fixtures/v3-schema.sql`. Edit a test only so it follows who opens the file. The assertions stay. Do not add a replacement golden.
 2. The cache SQL on a new file is the current text:
    - v3 DDL, byte for byte from `V3_SCHEMA` in `crates/bd-cache-store/src/schema.rs`.
    - Extension tables `scope`, `scope_member`, `ready_base`, `ready_base_blocked`, `tick_lease`, `hook_state`, `sync_run`, and the nullable columns already listed in that file (`ADR-STORE-0001`, `ADR-STORE-0006`).
@@ -115,7 +125,7 @@ let meta_layers = Layers::new().push(FileSource::new(beads_dir.join("metadata.js
    - Stop serving `sc_cron_schedule` in the same transaction (drop it, or leave it and never read it). Do not keep two live schedule stores.
    - Do not create another file.
    - Ordinary open does not run this migration. A file that still has `sc_cron_schedule` as its schedule store fails typed until the command runs (`REQ-BDC-0103`).
-5. Edit `crates/bd-cache-sync` before the daemon path-depends on it. Today `run_builtin` and `TickLease` are behind feature `testing`, and the crate depends on `bd-cache-store` and path `sc-cron` 0.2.0. `compose` opens `SqliteStore` and is not the daemon entry. The edit makes `run_builtin` callable on the default features and removes `bd-cache-store` and root `sc-cron` from the dependency set the daemon links. Keep `compose` out of that graph. Registry `sc-cron` is 0.5.0 and scaffold rusqlite is 0.43. Do not put root `sc-cron` 0.2.0 into the app workspace, and do not add it as a path dependency of the daemon.
+5. Copy `crates/bd-cache-sync` (`run_builtin` (`src/run.rs`), `TickLease` (`src/lease.rs`), and `tests/`) before the daemon path-depends on it, and change only the daemon-graph seam. Today `run_builtin` and `TickLease` are behind feature `testing`, and the crate depends on `bd-cache-store` and path `sc-cron` 0.2.0. `compose` opens `SqliteStore` and is not the daemon entry. The edit makes `run_builtin` callable on the default features and removes `bd-cache-store` and root `sc-cron` from the dependency set the daemon links. Keep `compose` out of that graph. Registry `sc-cron` is 0.5.0 and scaffold rusqlite is 0.43. Do not put root `sc-cron` 0.2.0 into the app workspace, and do not add it as a path dependency of the daemon.
 6. After that edit, `app/crates/daemon/src/sync_job.rs` registers the Rust built-in run on the daemon's `Cron<SharedDb>` (`REQ-BDC-0720`, `REQ-BDC-0722`, `REQ-BDC-0727`, `REQ-BDC-0006`). The built-in row calls `bd_cache_sync::run_builtin`: `TickLease`, drain, every scope, the current post-sync hook behavior that already ships, then the reply. Leave the scaffold `MontyInvoker` registration in `cron.rs`. Do not build product behavior on it. Do not add `PythonInvoker` work. Do not delete a current Python-hook test. Backend calls go through `sc-bd-cli` (`REQ-BDC-0006`). The daemon path-depends on `bd-cache`, `bd-cache-model`, `bd-cache-sync`, `sc-beads`, and `sc-bd-cli`. It does not depend on `bd-cache-store` or the root `sc-cron`. Wire that registration from `cron.rs` and `lib.rs`. Those two files, and `app/crates/daemon/Cargo.toml`, are the d-1 paths this sprint also edits.
 7. The store operations the sync needs implement `CacheStore` and `DrainLock` over this `SharedDb`. WAL and the 5 s busy timeout still apply (`REQ-BDC-0103`). One `SharedDb` is the one connection (`NFR-BDC-0007`).
 

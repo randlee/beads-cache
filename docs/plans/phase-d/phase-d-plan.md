@@ -6,6 +6,14 @@ Plan branch: `plan/phase-d`, cut from `develop` at `4855f43`. Integration branch
 
 Parent epic: `bdc-vqt` (open). Child tasks: `bdc-vqt.1` (d-1), `bdc-vqt.2` (d-2, blocked by d-1), `bdc-vqt.3` (d-3, blocked by d-2). Do not close `bdc-vqt` in this pass.
 
+## Binding owner instruction
+
+This instruction binds every sprint. Copy the current design where possible, then change only what must adapt. Reference the existing code by path. Do not redesign a crate whose seam did not move.
+
+d-1 copies the scaffold only (`designed/` from scratch `a488b21` as `app/`), not the product crates. d-2 copies `crates/bd-cache-store` (`src/schema.rs`, the store behavior, and `tests/` including `format_golden.rs` and `tests/fixtures/`) and `crates/bd-cache-sync` (`run_builtin` in `src/run.rs`, `TickLease` in `src/lease.rs`, and `tests/`). d-3 copies `crates/bd-cache-cli` (the `bdc` contract implementation and `tests/`) and then folds every public crate into `crates/` under its existing name. Copy `crates/bd-cache`, `crates/bd-cache-model`, `crates/bd-cache-api`, `crates/bd-cache-py`, `crates/sc-beads`, and `crates/sc-bd-cli` as-is unless a seam forces an edit.
+
+Adapt only the scaffold `SharedDb` open, cron storage on `sc_cron_schedules` and registry `sc-cron` 0.5.0 (same-file migration from `sc_cron_schedule`), the CLI talking to the daemon, and the d-3 fold that deletes `app/` and local `crates/sc-cron`. All existing tests are copied over. A test changes only to follow a seam that moved. Public interfaces stay the same. The BD-CACHE schema stays byte for byte. `user_version` stays 3. Still three sprints, width 1. Critical path d-1 → d-2 → d-3. Do not add a sprint.
+
 ## Pin
 
 | Item | Value |
