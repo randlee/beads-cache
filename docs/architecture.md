@@ -1192,7 +1192,7 @@ this planning PR itself.
 
 ## ADR-BDC-0017: The daemon opens SharedDb; clients use the Unix socket
 
-**Status:** Approved (owner, 2026-12-08). Supersedes Proposed ADR-BDC-0016. Amends ADR-BDC-0006, ADR-BDC-0014, ADR-BDC-0015, ADR-STORE-0003, ADR-STORE-0006, ADR-CLI-0004, ADR-PY-0001, ADR-PY-0006, ADR-SYNC-0008, ADR-CRON-0006, ADR-CRON-0008, and ADR-CRON-0009.
+**Status:** Approved (owner, 2026-12-08). Supersedes Proposed ADR-BDC-0016. Amends ADR-BDC-0006, ADR-BDC-0014, ADR-BDC-0015, ADR-STORE-0003, ADR-STORE-0005, ADR-STORE-0006, ADR-CLI-0001, ADR-CLI-0004, ADR-PY-0001, ADR-PY-0003, ADR-PY-0006, ADR-SYNC-0006, ADR-SYNC-0008, ADR-CRON-0006, ADR-CRON-0008, and ADR-CRON-0009. ADR-API-0001 and ADR-SYNC-0002 stay as written below.
 
 Provenance only, stated once: sc-runtime tag `v0.5.0` (`7fbfe33789d476da2d121e41aee1a25824085273`), `docs/architecture.md` in that tag (`## ADR-RUN-0201`, `## ADR-RUN-0204`). This citation is that tag. Those headings are not beads-cache ADRs and are not sprint `adrs`. `ADR-RUN-0201` (Active) is the upstream opener this decision follows. `ADR-RUN-0204` stays Deferred for a daemon that starts itself with no client.
 
@@ -1210,15 +1210,21 @@ What the amended ADRs keep, and what changes:
 
 - **ADR-BDC-0006.** The local `sc-cron` prototype and its own schedule file are not the Phase D scheduler. Registry `sc-cron` 0.5.0 and `sc_cron_schedules` on the daemon's `SharedDb` are.
 - **ADR-BDC-0014.** `CacheScheduleStore` over one mutex-guarded connection, and `sc_cron_schedule` as the live table, are replaced by `Cron<SharedDb>` and `NewSchedule` on `sc_cron_schedules`. `user_version` stays 3.
-- **ADR-BDC-0015.** The CLI and Python do not run the verbs in process. They send the decoded request over the UDS.
+- **ADR-BDC-0015.** The CLI and Python do not run the verbs in process. The socket carries the original request JSON. The CLI may decode locally for `USAGE`. The daemon calls `decode`. The daemon does not receive an already-decoded `Request`.
 - **ADR-STORE-0003.** One `SqliteStore` connection per process is replaced by the daemon's one writer connection plus the `SharedDb` reader pool. WAL stays.
 - **ADR-STORE-0006.** The live schedule extension is `sc_cron_schedules`, not `sc_cron_schedule` served by `CacheScheduleStore`.
 - **ADR-CLI-0004.** The CLI does not open the merged configuration through `compose_with_config`. It sends the resolved settings to the daemon over the UDS.
-- **ADR-PY-0001.** The handle is not `Cache<SqliteStore, FlockDrainLock, BdCli>` opened with `load_repo_config`. It is the UDS client.
+- **ADR-PY-0001.** The handle is not `Cache<SqliteStore, FlockDrainLock, BdCli>` opened with `load_repo_config`. It is the UDS client. The daemon holds the database connection. A second `Cache()` in one process is still `STORE_IN_USE` until close. `tick` and the sync methods go over the UDS and do not open the file.
 - **ADR-PY-0006.** `tick`, `schedule_*`, and `sync_use_*` do not call `bd-cache-sync` or `CacheScheduleStore` in process. They call the daemon over the UDS. Python `Cache` starts that daemon on first use.
 - **ADR-SYNC-0008.** The two named rows, at most one enabled, and hook isolation stay. They run on `Cron<SharedDb>` through the daemon's Rust spawn, not through local `sc-cron` 0.2.0 `process::supervise`.
 - **ADR-CRON-0006.** The live store is registry `sc-cron` 0.5.0 `Cron<SharedDb>` and `NewSchedule`, not the local crate's `SqliteScheduleStore` on its own file.
 - **ADR-CRON-0008.** Registry `sc-cron` 0.5.0 does not export `process::supervise`. The daemon's hook runner is the Rust spawn (tree kill, capped pipes). Hook isolation stays.
 - **ADR-CRON-0009.** One enabled row stays. The row is `NewSchedule` on `sc_cron_schedules`. The Python arm is the Rust spawn, not `PythonHook` and not `PythonInvoker`.
+- **ADR-CLI-0001.** The fold uses crates.io `sc-command` 0.5.0, not a git dependency on sc-runtime tag `v0.1.0`. d-3 applies this amendment.
+- **ADR-API-0001.** Unchanged. `decode` is the only constructor. The socket carries the original request JSON. The CLI may decode locally for `USAGE`. The daemon calls `decode`. The daemon does not receive an already-decoded `Request`.
+- **ADR-STORE-0005.** `SharedDb` / `sc-runtime-db-sqlite` replaces the `SqliteStore` dependency list. `CacheScheduleStore`'s `sc-cron` edge is dropped.
+- **ADR-SYNC-0006.** The d-2-only Cargo feature `sc-cron-0-2` keeps local `sc-cron` 0.2.0 out of the daemon graph. d-3 deletes that feature and declares registry `sc-cron` 0.5.0 on `crates/bd-cache-sync`.
+- **ADR-SYNC-0002.** The reader pool does not change the `Arc<Mutex<Cache>>` / `spawn_blocking` decision. The copied decision stays.
+- **ADR-PY-0003.** The UDS handle replaces `Cache<SqliteStore, FlockDrainLock, BdCli>`. One handle remains, and verbs on that handle still run one at a time.
 
-Consequences: d-1 imports the scaffold and removes the widget example under the in-place amendment of REQ-BDC-1001. d-2 puts the v3 schema and the sync job on that `SharedDb` and amends the schedule, open, writer, and hook requirements in place. d-3 puts the contract CLI and the Python handle on the UDS, folds the public crates under their existing names, and records this crate-level decision in `docs/bd-cache-daemon/architecture.md`. This ADR does not add a contract §4 row and does not create `docs/bd-cache-daemon/requirements.md`.
+Consequences: d-1 imports the scaffold and removes the widget example under the in-place amendment of REQ-BDC-1001. d-2 puts the v3 schema and the sync job on that `SharedDb` and amends the schedule, open, writer, and hook requirements in place. d-3 puts the contract CLI and the Python handle on the UDS, folds the public crates under their existing names, and records this crate-level decision in `docs/bd-cache-daemon/architecture.md`. This ADR does not add a contract §4 row and does not create `docs/bd-cache-daemon/requirements.md`. The daemon crate's requirement trace is the existing repo ids named in this ADR, and that is the exception to the quality-policy per-crate requirements file. No new `REQ-BDC` id.

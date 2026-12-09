@@ -41,9 +41,32 @@ requirements:
     - REQ-STORE-0002
     - REQ-STORE-0003
     - REQ-STORE-0005
+    - REQ-CRON-0013
+    - REQ-CRON-0014
     - REQ-CRON-0015
     - REQ-CRON-0017
     - REQ-CRON-0018
+    - REQ-BDC-0102
+    - REQ-BDC-0725
+    - REQ-BDC-0729
+    - REQ-BDC-0730
+    - NFR-BDC-0001
+    - NFR-BDC-0004
+    - REQ-STORE-0004
+    - REQ-STORE-0006
+    - REQ-STORE-0007
+    - REQ-STORE-0008
+    - REQ-MODEL-0001
+    - REQ-MODEL-0002
+    - REQ-MODEL-0003
+    - REQ-MODEL-0004
+    - REQ-MODEL-0005
+    - REQ-SYNC-0001
+    - REQ-SYNC-0004
+    - REQ-SYNC-0005
+    - REQ-SYNC-0010
+    - REQ-SYNC-0012
+    - REQ-SYNC-0013
 adrs:
   - ADR-STORE-0001
   - ADR-STORE-0003
@@ -52,6 +75,8 @@ adrs:
   - ADR-BDC-0011
   - ADR-BDC-0014
   - ADR-BDC-0017
+  - ADR-SYNC-0002
+  - ADR-SYNC-0006
   - ADR-SYNC-0008
   - ADR-CRON-0006
   - ADR-CRON-0008
@@ -74,9 +99,11 @@ owned_paths:
   - "app/crates/daemon/tests/**"
   - "docs/architecture.md"
   - "docs/bd-cache-store/architecture.md"
+  - "docs/bd-cache-sync/architecture.md"
   - "docs/requirements.md"
   - "docs/bd-cache-store/requirements.md"
   - "docs/sc-cron/requirements.md"
+  - "docs/bd-cache-sync/requirements.md"
   - "crates/bd-cache-sync/**"
   - "crates/bd-cache-model/**"
 paths_to_delete: []
@@ -92,7 +119,7 @@ Binding owner instruction: [intent.md](intent.md). Copy sources for this sprint 
 
 The daemon's one `SharedDb` holds the current BD-CACHE file. V3 DDL and the extension tables stay byte for byte. `user_version` stays 3. Cron is the scaffold's: registry `sc-cron` 0.5.0 `Cron<SharedDb>` and `NewSchedule` on `sc_cron_schedules`. The cron-parser seam is registry `sc-cron` 0.5.0 `CronExpr::parse`. Five-field input is rejected. Do not normalize a five-field expression by prepending a field. The 0.5.0-facing copies of the sync modules are built only inside `app/crates/daemon/src/sync/` during this sprint. Root `crates/bd-cache-sync/Cargo.toml` keeps its path dependency on local `sc-cron` 0.2.0 and does not declare registry `sc-cron` 0.5.0. Do not keep the local `sc-cron` 0.2.0 table shape or a second scheduler. An explicit migration moves existing `sc_cron_schedule` rows onto `sc_cron_schedules` in the same file. When migration sees a five-field expr it fails `BD_CACHE.SCHEDULE_INVALID`, kind `invalid_input`, and changes nothing (`user_version` stays, `sc_cron_schedule` stays). That is not `BD_CACHE.SCHEMA_VERSION`: `user_version` is already 3. Ordinary open of a file that still has `sc_cron_schedule` fails with the same code, for the same reason. Recovery is acceptance criterion 12: `schedule set` replaces the stored expression, then migration is re-run, and ordinary reads stay failed until migration succeeds. `schedule set` on that file replaces the expression in `sc_cron_schedule` with a six- or seven-field expression, and the user re-runs migration. Do not silently rewrite five fields to six. That is not a new cache schema. The built-in sync run is Rust: the daemon-linked `run_builtin` inside `app/crates/daemon/src/sync/`, copied from `bd_cache_sync::run_builtin` and adapted with `hook`, through `sc-beads` and `sc-bd-cli`. That copy is not claimed to be free of the 0.2.0 process API until the adaptation lands. Do not add Monty conversion, `PythonInvoker` work, or a Monty-over-Python hook redesign. Leave the scaffold `MontyInvoker` registration, and do not build product behavior on it. Current Python-hook tests stay with the ported code. The current store body and every current store test move onto this open. `SqliteStore` is not what the daemon links. Repository config and `metadata.json` are read with sc-config `FileSource` layers. Copy sources are named in Deliverables.
 
-`docs/architecture.md` means the `ADR-BDC-0014` section and the crate-layout rows that name the database owner. Record that the live schedule table is now the scaffold `sc_cron_schedules` on `SharedDb`, and that `user_version` stays 3. Cite ADR-BDC-0017 for the opener, WAL, the reader pool, the macOS Unix socket, who starts the daemon, and `DAEMON.NOT_RUNNING`. Do not restate that ADR's provenance, and do not rewrite unrelated ADRs. d-3 later adds the `bd-cache-daemon` row to the same file and names the crate-level decision in `docs/bd-cache-daemon/architecture.md`. `docs/bd-cache-store/architecture.md` gets the same migration note. `format_golden.rs` and `tests/fixtures/v3-schema.sql` move with the store tests. `format_golden.rs` is the schema seam for the REQ-STORE-0003 amendment: golden assertions that the live schedule table is `sc_cron_schedule` change to `sc_cron_schedules` and are not required to stay unchanged. The unmigrated schedule fixture is not that golden: it is a v2 `sc_cron_schedule` file produced by `crates/bd-cache-store/src/schedule.rs` and `tests/schedule_store.rs`.
+`docs/architecture.md` means the `ADR-BDC-0014` section and the crate-layout rows that name the database owner. Record that the live schedule table is now the scaffold `sc_cron_schedules` on `SharedDb`, and that `user_version` stays 3. Cite ADR-BDC-0017 for the opener, WAL, the reader pool, the macOS Unix socket, who starts the daemon, and `DAEMON.NOT_RUNNING`. Do not restate that ADR's provenance, and do not rewrite unrelated ADRs. The related ADR edits are the ADR-SYNC-0002 stay sentence and the ADR-SYNC-0006 feature sentence in Planned amendments. d-3 later adds the `bd-cache-daemon` row to the same file and names the crate-level decision in `docs/bd-cache-daemon/architecture.md`. `docs/bd-cache-store/architecture.md` gets the same migration note. `format_golden.rs` and `tests/fixtures/v3-schema.sql` move with the store tests. `format_golden.rs` is the schema seam for the REQ-STORE-0003 amendment: golden assertions that the live schedule table is `sc_cron_schedule` change to `sc_cron_schedules` and are not required to stay unchanged. The unmigrated schedule fixture is not that golden: it is a v2 `sc_cron_schedule` file produced by `crates/bd-cache-store/src/schedule.rs` and `tests/schedule_store.rs`.
 
 `Cargo.toml`, `Cargo.lock`, `crates/bd-cache-cli/Cargo.toml`, `crates/bd-cache-py/Cargo.toml`, `app/Cargo.toml`, and `app/Cargo.lock` are manifest-only edits in this sprint: feature lines and dependency lines. No product Rust in those six files. `crates/bd-cache-model/**` is edited here only when `SchemaPackageRef` must accept sc-config's JSON value.
 
@@ -134,7 +161,7 @@ Copy sources are named on the items below. This sprint does not copy `crates/bd-
    - `sc_cron_schedules` as the statement above.
    - No `widgets` table and no `sc_cron_schedule` table.
    - `PRAGMA user_version` is set to 3 only when the file's version is 0. Version 3 is opened. Any other nonzero version fails `BD_CACHE.SCHEMA_VERSION` and is left unchanged (`REQ-BDC-0103`). A file already at `user_version` 3 that still has `sc_cron_schedule` is criterion 4 (`BD_CACHE.SCHEDULE_INVALID`), not `SCHEMA_VERSION`.
-3. Identity and repository settings move to sc-config (`REQ-BDC-0101`, `REQ-STORE-0001`, `REQ-BDC-0104`, `REQ-BDC-0810`). Copy source: `crates/bd-cache-store/src/location.rs` and `crates/bd-cache-store/tests/location.rs`. The beads `FileSource` loader lives in `app/crates/daemon/src/beads_files.rs`. Do not keep `load_repo_config` as the reader, and do not add a config crate. `beads_dir` stays as the name of the path rule. This is the daemon `FileSource` root of REQ-BDC-0810. The CLI precedence root of that id is d-3.
+3. Identity and repository settings move to sc-config (`REQ-BDC-0101`, `REQ-STORE-0001`, `REQ-BDC-0104`, `REQ-BDC-0810`). Copy source: `crates/bd-cache-store/src/location.rs` and `crates/bd-cache-store/tests/location.rs`. The beads `FileSource` loader lives in `app/crates/daemon/src/beads_files.rs`. Do not keep `load_repo_config` as the reader, and do not add a config crate. `beads_dir` stays as the name of the path rule. This is the daemon `FileSource` root of REQ-BDC-0810. d-3 criterion 6 is constrained_by evidence for that id, not a second root.
    - `sc_config::load` cannot do this. At `v0.5.0` it takes an `AppName` and reads only `./config` (`default.json` required, `local.json` optional, then the env prefix). `Loader` is `pub(crate)`. The contract still says bdc does not call `sc_config::load` for the beads file. That sentence stays true.
    - Enable sc-config feature `toml` (it is not a default feature). Load `<repo>/.beads/bd-cache.toml` with the `Layers` and `FileSource` sample above. A missing file contributes nothing and the defaults apply.
    - Load `metadata.json` with the second sample. The directory is `$BEADS_DIR` when that is set, otherwise `<repo>/.beads/`. The file supplies `dolt_database` and `project_id`. Extra JSON keys from bd are ignored by the identity type.
@@ -159,7 +186,7 @@ Copy sources are named on the items below. This sprint does not copy `crates/bd-
 
    | Module | Source | 0.2.0 symbols | End state | Owner |
    |---|---|---|---|---|
-   | compose | `src/compose.rs` | `CacheScheduleStore` opened through `compose`, `compose_with`, `compose_with_config`, `compose_with_config_and_backend`, `compose_tuned` | After d-3, `bd_cache_sync::compose*` is removed. It is not kept as the client. The CLI sends the decoded request itself over the UDS. `bd-cache-py`'s `compose.rs`, `handle.rs`, and `phase_b.rs` call the daemon over that socket and do not call `compose_tuned`. The root file stays behind `sc-cron-0-2` until that removal. Not in the daemon graph. | d-3 |
+   | compose | `src/compose.rs` | `CacheScheduleStore` opened through `compose`, `compose_with`, `compose_with_config`, `compose_with_config_and_backend`, `compose_tuned` | After d-3, `bd_cache_sync::compose*` is removed. It is not kept as the client. The CLI sends the original request JSON over the UDS. The daemon calls `decode`. The CLI does not POST an already-decoded `Request`. `bd-cache-py`'s `compose.rs`, `handle.rs`, and `phase_b.rs` call the daemon over that socket and do not call `compose_tuned`. The root file stays behind `sc-cron-0-2` until that removal. Not in the daemon graph. | d-3 |
    | schedule | `src/schedule.rs` | `ScheduleStore`, `Schedule`, `Scheduler`, `CronError`, `Clock`, `JitterSource`, `MissedTickPolicy`, `RunOutcome`, `ScheduleSpec`, `ScheduleName`, `Timestamp`, `ScheduleId`, `Generation` | Copy-then-adapt `set\|show\|enable\|disable\|clear` and `use-python\|use-builtin` onto `NewSchedule` and `sc_cron_schedules` through `Cron<SharedDb>` inside `app/crates/daemon/src/sync/`. The cron-parser seam is registry `sc-cron` 0.5.0 `CronExpr::parse`. `schedule set` and `sync use-python --cron` reject a five-field expression as `BD_CACHE.SCHEDULE_INVALID` on field `cron`. Six-field, seven-field, and `@macro` expressions follow that parse. Do not normalize a five-field input by prepending a field. The help string and the five-field test-file edits are d-3 deliverable 1. d-2 does not edit those files. The root `ScheduleStore` callers stay behind `sc-cron-0-2` until d-3 deletes that copy. | d-2 |
    | cron | `src/cron.rs` | `ScheduleStore`, `Clock`, `JitterSource`, `RunOutcome` | Copy-then-adapt `cron_run_once` and `cron_run_hurried` onto `Cron<SharedDb>` inside `app/`. The root 0.2.0 worker path stays behind `sc-cron-0-2` until d-3 deletes that copy. | d-2 |
    | job | `src/job.rs` | `Job`, `TargetResolver`, `HookTarget`, `Clock`, `CronError`, `RunOutcome`, `StopDecision`, `Schedule` | Copy-then-adapt `BuiltinSyncJob` and the resolver arm that builds the Python row's job onto `sc_invoke::Job` (`kind`, `spec`, `timeout`) stored in `NewSchedule.job` and run by `Cron<SharedDb>`. The Python arm uses the adapted `python_job` Rust spawn. The root `TargetResolver` stays behind `sc-cron-0-2` until d-3 deletes that copy. | d-2 |
@@ -195,6 +222,26 @@ This sprint applies these in-place amendments. No new ids. This planning pass do
 
 **REQ-BDC-0103, REQ-STORE-0002, and REQ-BDC-0001.** A file whose `user_version` is already 3 and that still has `sc_cron_schedule` fails ordinary open with `BD_CACHE.SCHEDULE_INVALID`, kind `invalid_input`. That is not `BD_CACHE.SCHEMA_VERSION`, because `user_version` is already 3. `schedule set` can replace the stored expression. Ordinary reads stay failed until migration succeeds. A file whose `user_version` is another nonzero value is still `BD_CACHE.SCHEMA_VERSION` and is left unchanged. Version 0 is initialized to 3. Criteria 4 and 12 keep that order: ordinary reads do not succeed before migration.
 
+One `SharedDb` open is one writer connection plus the reader pool. A second store open of that file is still refused, including through a symlink that resolves to it. Acceptance evidence replaces `one_connection_per_process` and `one_connection_per_process_through_a_symlink` with evidence that a second open is refused and that reads use the pool. A refused file is left unchanged: the version, identity, and journal-mode checks run before WAL is set.
+
+**REQ-STORE-0004.** The refused one-connection claim is that second store open. One `SharedDb` open still has the writer connection and the reader pool. The `CacheStore` rules otherwise stay.
+
+**REQ-STORE-0007.** `load_repo_config` is not the reader. The daemon reads `.beads/bd-cache.toml` and `metadata.json` with `FileSource` layers. d-3's dependents stop calling `load_repo_config`.
+
+**REQ-CRON-0014.** `enabled` lives on the schedule body / `NewSchedule`, not as a SQL column on `sc_cron_schedules`. `set_enabled` still flips that flag.
+
+**REQ-CRON-0013.** The Python sync row's runner is the daemon's Rust spawn. Events, stdin JSON, the stop answer, and tree kill stay. There is no `PythonHook` type on the 0.5.0 payload.
+
+**REQ-BDC-0725.** The Python sync row still replaces the built-in sync. Its runner is that same daemon Rust spawn. The events, the stdin JSON, and the stop answer stay. The harness does not open the cache file. No `PythonHook` type on the 0.5.0 payload.
+
+**REQ-BDC-0729.** `BD_CACHE.SCHEDULE_INVALID` stays kind `invalid_input`, exit 3. Raised by `schedule set|enable`, `sync use-python`, ordinary open of a `user_version` 3 file that still has `sc_cron_schedule`, and the migration command. The same code, the same kind, and the same exit. `details.field` and `details.reason` stay. This is not a new contract §4 row. The existing §4 row's raised-by cell names those callers.
+
+**REQ-SYNC-0001.** The built-in run stays the library `run_builtin` adaptation. The daemon's `Cron<SharedDb>` calls that copy. Local `sc-cron` 0.2.0 `SyncJob` is not the driver.
+
+**REQ-SYNC-0005.** The binding sentence stays. The reader pool does not replace `Arc<Mutex<Cache>>` or `spawn_blocking`.
+
+**REQ-SYNC-0010.** The end-to-end flow still runs the built-in drain through the real cache and `BdCli` (fake `bd` in CI). The opener is the daemon's `SharedDb`, not `SqliteStore`. The scheduler is `Cron<SharedDb>`. After d-3, `compose*` is not the client.
+
 **REQ-BDC-0720.** The sync rows are `NewSchedule` values on `sc_cron_schedules`, read and written through `Cron<SharedDb>`. At most one built-in row and one Python row, and at most one of them enabled. The stored names stay `bd-cache.sync.builtin` and `bd-cache.sync.python`. The built-in run is the Rust `run_builtin` adaptation.
 
 **REQ-BDC-0723.** Hook isolation stays: private cwd, cleared environment except the allowlist, capped pipes, tree kill, and the trust check before launch. The runner is the daemon's Rust spawn. Registry `sc-cron` 0.5.0 does not export `process::supervise`.
@@ -202,6 +249,10 @@ This sprint applies these in-place amendments. No new ids. This planning pass do
 **REQ-BDC-0724.** `sync use-python` still writes one Python row and leaves at most one row enabled, through `NewSchedule` on `Cron<SharedDb>`. The Python arm is the Rust spawn adapted from `python_job`. No `PythonInvoker`. The row is not retargeted at `MontyInvoker`.
 
 **NFR-BDC-0007.** One writer connection. The wording is the req-author amendment approved by judge-jev: the daemon's `SharedDb` has one writer connection; reads come from that `SharedDb`'s reader pool and do not wait behind writes or sync ticks; the file runs in WAL; schedule rows live on that same `SharedDb`, not on a second database file.
+
+**ADR-SYNC-0002.** The reader pool does not change the `Arc<Mutex<Cache>>` / `spawn_blocking` decision. The copied decision stays.
+
+**ADR-SYNC-0006.** Cargo feature `sc-cron-0-2` is d-2-only. It keeps local `sc-cron` 0.2.0 out of the daemon graph. d-3 deletes that feature and declares registry `sc-cron` 0.5.0 on `crates/bd-cache-sync`.
 
 **REQ-CRON-0017.** One enabled row is still one transaction. The live API is `Cron<SharedDb>` and `NewSchedule`. At most one of the two sync rows is enabled, and a write that would enable both does not.
 
@@ -219,10 +270,11 @@ This sprint applies these in-place amendments. No new ids. This planning pass do
 | 6 | ADR-BDC-0014 | Migrate a file whose schedule rows include a five-field `expr` | the error is `BD_CACHE.SCHEDULE_INVALID`, kind `invalid_input`, and it names each offending row and its expression. This is not `BD_CACHE.SCHEMA_VERSION`: `user_version` is already 3. The command changes nothing (`user_version` stays, `sc_cron_schedule` stays). Five fields are not rewritten to six and not normalized by prepending a field. Ordinary reads stay failed. Recovery is criterion 12 | the file changes, `user_version` changes, a five-field expr is rewritten to six, the error is `BD_CACHE.SCHEMA_VERSION`, ordinary reads succeed before migration, or the old table stays live as a fallback parser |
 | 7 | REQ-BDC-0720 | The current built-in-run tests, against fake `bd` (`NFR-BDC-0005`) | one Rust run takes `tick_lease`, drains, visits each scope, and keeps the current hook assertions. Current Python-hook tests still run | a second `bd` implementation, a second SQLite file, a deleted Python-hook test, or new Monty hook behavior |
 | 8 | ADR-BDC-0017 | `cargo tree` of the app daemon | no `bd-cache-store`, no root `crates/sc-cron` (0.2.0), and no path dependency on root `bd-cache-sync`. Registry `sc-cron` 0.5.0 may appear | `bd-cache-store` appears, the root `sc-cron` 0.2.0 member is in the app graph, or the daemon path-depends on root `bd-cache-sync` |
-| 9 | REQ-BDC-0810 | Missing `.beads/bd-cache.toml`, with `metadata.json` present | the daemon `FileSource` root: open uses defaults and records `dolt_database` and `project_id` from the metadata `FileSource`. The CLI precedence root of this id is d-3 | open requires the toml, or reads either beads file with `sc_config::load` or `load_repo_config` |
+| 9 | REQ-BDC-0810 | Missing `.beads/bd-cache.toml`, with `metadata.json` present | the daemon `FileSource` root: open uses defaults and records `dolt_database` and `project_id` from the metadata `FileSource`. d-3 criterion 6 is constrained_by evidence for this id, not a second root | open requires the toml, or reads either beads file with `sc_config::load` or `load_repo_config` |
 | 10 | REQ-CRON-0015 | `cache schedule set\|show\|enable\|disable\|clear` and `sync use-python\|use-builtin` through the daemon | each verb reads and writes `sc_cron_schedules` via `Cron<SharedDb>` and `NewSchedule` (`REQ-BDC-0720`). The cron-parser seam is registry `sc-cron` 0.5.0 `CronExpr::parse`. `schedule set` and `sync use-python --cron` reject a five-field expression as `BD_CACHE.SCHEDULE_INVALID`, kind `invalid_input`, on field `cron`. Six-field, seven-field, and `@macro` expressions follow that parse. Do not normalize a five-field input by prepending a field. The help string and the five-field test-file edits are d-3 deliverable 1. d-2 does not edit those files. A not-yet-migrated file is criterion 12. Names stay `bd-cache.sync.builtin` and `bd-cache.sync.python` | a five-field expression is accepted or normalized by prepending a field, a migrated file's verb opens `sc_cron_schedule`, the verb uses the 0.2.0 scheduler, or the verb skips the daemon |
 | 11 | the root package graph | From the repository root, `cargo metadata --locked` and `cargo build --workspace` | both succeed, and root `Cargo.lock` contains only local `sc-cron` 0.2.0 | either command fails, or root `Cargo.lock` contains registry `sc-cron` 0.5.0 |
 | 12 | ADR-BDC-0014 | On the not-yet-migrated file from criterion 6, `schedule set` replaces the five-field expression, then migration is run again | `schedule set` updates that expression in `sc_cron_schedule` to a six- or seven-field expression and does not migrate the file; ordinary cache reads still fail until migration succeeds; the re-run then migrates the repaired rows onto `sc_cron_schedules` | `schedule set` cannot replace the stored expression, migration silently rewrites five fields to six, or ordinary cache reads succeed before migration succeeds |
+| 13 | NFR-BDC-0007 | The daemon's `SharedDb` while a write or a sync tick holds the writer | one writer connection, the reader pool, a read does not wait behind a write or a sync tick, WAL, and schedule rows on that same file | a second writer connection, a second database file, or a read that blocks on the writer |
 
 The moved `crates/bd-cache-store/tests/` suite, including `format_golden.rs`, is this sprint's proof. The same is true of every current test under `crates/bd-cache-sync/tests/`. This table does not retire any of them. Do not add `app/crates/daemon/tests/cache_schema.rs` as a replacement. New daemon tests belong under `app/crates/daemon/tests/**` and do not stand in for that suite.
 

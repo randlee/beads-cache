@@ -113,9 +113,12 @@ These globs intersect across waves. They do not intersect inside a wave. Splitti
 | `Cargo.toml`, `Cargo.lock`, `crates/bd-cache-cli/Cargo.toml`, `crates/bd-cache-py/Cargo.toml` | d-2, manifest-only: enable `sc-cron-0-2` on the root CLI and `bd-cache-py`. Do not add registry `sc-cron` 0.5.0 to `crates/bd-cache-sync/Cargo.toml`. | d-3 declares registry `sc-cron` 0.5.0 on that crate when local `sc-cron` is deleted, and updates the lockfile | — |
 | `app/Cargo.toml`, `app/Cargo.lock` | d-1 creates the app workspace. d-2's further edit is manifest-only: path dependencies for the in-app sync modules (`bd-cache`, `bd-cache-model`, `sc-beads`, `sc-bd-cli`). No local `sc-cron`. | d-3 deletes `app/` | — |
 | `crates/bd-cache-model/**` | d-2 only if `SchemaPackageRef` must accept sc-config's JSON value | d-3 owns the path so the fold keeps the package name | — |
-| `docs/architecture.md` | d-2 amends `ADR-BDC-0014` and the database-owner rows so the live schedule table is `sc_cron_schedules` on `SharedDb`, citing ADR-BDC-0017 | d-3 adds the `bd-cache-daemon` crate-layout row and the per-crate index link | — |
-| `docs/requirements.md` | d-1 amends REQ-BDC-1001 in place | d-2 amends REQ-BDC-0001, REQ-BDC-0103, REQ-BDC-0720, REQ-BDC-0723, REQ-BDC-0724, and NFR-BDC-0007 in place | d-3 amends REQ-BDC-0910 in place |
-| `docs/bd-cache-store/requirements.md` | d-2 amends REQ-STORE-0002 and REQ-STORE-0003 in place | d-3 amends REQ-STORE-0007 in place | — |
+| `docs/architecture.md` | d-2 amends `ADR-BDC-0014` and the database-owner rows so the live schedule table is `sc_cron_schedules` on `SharedDb`, citing ADR-BDC-0017, and applies the ADR-SYNC-0002 stay sentence and the ADR-SYNC-0006 feature sentence | d-3 adds the `bd-cache-daemon` crate-layout row and the per-crate index link, and applies the ADR-CLI-0001, ADR-STORE-0005, ADR-SYNC-0006, and ADR-PY-0003 sentences | — |
+| `docs/sc-cron/requirements.md` | d-2 amends REQ-CRON-0013 and REQ-CRON-0014 in place | d-3 records that registry `sc-cron` 0.5.0 keeps REQ-CRON-0015, REQ-CRON-0017, and REQ-CRON-0018 as amended, and marks the local-crate ids the registry scheduler does not keep as superseded | — |
+| `docs/bd-cache-store/architecture.md` | d-2 records the migration note | d-3 amends ADR-STORE-0005 | — |
+| `docs/bd-cache-sync/architecture.md` | d-2 records that ADR-SYNC-0002's copied decision stays and names feature `sc-cron-0-2` on ADR-SYNC-0006 | d-3 deletes that feature in ADR-SYNC-0006 and names registry `sc-cron` 0.5.0 | — |
+| `docs/requirements.md` | d-1 amends REQ-BDC-1001 in place | d-2 amends REQ-BDC-0001, REQ-BDC-0103, REQ-BDC-0720, REQ-BDC-0723, REQ-BDC-0724, REQ-BDC-0725, REQ-BDC-0729, and NFR-BDC-0007 in place | d-3 amends REQ-BDC-0910 in place |
+| `docs/bd-cache-store/requirements.md` | d-2 amends REQ-STORE-0002, REQ-STORE-0003, REQ-STORE-0004, and REQ-STORE-0007 in place | d-3 restates the REQ-STORE-0007 reader change for the fold | — |
 
 ## Requirement ownership
 
@@ -144,7 +147,7 @@ d-3 is finished when the fold in [sprint d-3](sprint-d-3-cli.md) has run. The sc
 
 These stay obligations. This phase must not claim they already passed on the new file.
 
-- A daemon-speaking Python wheel: 0.1 verbs, 0.2 methods (`REQ-BDC-0812`), `CacheError`, and one connection per process (`STORE_IN_USE`). `Cache.tick()` must eventually run the same built-in sync. The crate stays `crates/bd-cache-py`. This phase does not publish the replacement wheel, and that wheel must not open the daemon's file. If a later change must call something other than Rust, use Monty rather than Python.
+- A daemon-speaking Python wheel: 0.1 verbs, 0.2 methods (`REQ-BDC-0812`), and `CacheError`. d-3 keeps `STORE_IN_USE` on a second `Cache()` in one process, and `tick`, `schedule_*`, and `sync_use_*` go over the UDS. The crate stays `crates/bd-cache-py`. This phase does not publish the replacement wheel, and that wheel must not open the daemon's file. If a later change must call something other than Rust, use Monty rather than Python.
 - Release channels (`REQ-BDC-0813`).
 - Daemon extras: MCP, and the Phase C readiness design. Widget routes are not deferred product behavior. d-1 removes them with the widget table and `widgets.db`. Who starts the daemon is d-3: `bdc` and Python `Cache` on first use.
 
