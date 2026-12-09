@@ -163,6 +163,7 @@ owned_paths:
   - "docs/requirements.md"
   - "docs/bd-cache-store/requirements.md"
   - "docs/bd-cache-cli/requirements.md"
+  - "docs/bd-cache-cli/contract.md"
   - "docs/bd-cache-py/requirements.md"
   - "docs/bd-cache-py/architecture.md"
   - "docs/bd-cache-cli/architecture.md"
@@ -316,6 +317,8 @@ This sprint applies these in-place amendments. No new ids. This planning pass do
 **REQ-PY-0001.** The handle is the UDS client. The daemon holds the database connection. A second `Cache()` in one process is still `STORE_IN_USE` until close. `tick` and the sync methods go over the UDS and do not open the file. `Cache(...)` starts the daemon on first use and calls it over that socket for `tick`, `schedule_*`, and `sync_use_*`. It does not open `Cache<SqliteStore, FlockDrainLock, BdCli>`, and it does not call `load_repo_config`, `compose_tuned`, or `SqliteStore`. Contract §10 D4 carries the same sentence.
 
 **REQ-BDC-0910.** Python calls the daemon over the UDS. `Cache(...)`, `tick`, `schedule_*`, and `sync_use_*` reach the daemon over that socket and do not open the cache file. It is not an in-process opener of the cache file and it does not need a local sc-runtime checkout. The public verb names stay. This phase does not publish the wheel.
+
+**REQ-CLI-0001.** `sc-command` is crates.io 0.5.0. That replaces the git dependency at sc-runtime tag `v0.1.0`. The three-OS build and the one-line version envelope stay.
 
 **ADR-CLI-0001.** The fold uses crates.io `sc-command` 0.5.0, not a git dependency on sc-runtime tag `v0.1.0`.
 

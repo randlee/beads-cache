@@ -754,9 +754,9 @@ is configured. `details.known` lists the served scopes.
 | Crate | Holds | May depend on |
 |---|---|---|
 | `bd-cache-api` (new) | Request and data models; the decoder (validation, `UNSUPPORTED` / `BAD_ARGS`); the operation layer (filters, paging, order, `/v0` mapping); the error table; schemars schemas (published with the MCP server, §12a) | `bd-cache`, `bd-cache-model`, `sc-beads`, serde, serde_json, schemars. **No** sc-command and no clap: errors are its own `ApiError {kind, code, message, details, suggested_action}`. |
-| `bd-cache-cli` (new; binaries `bd-cache`, `bdc`) | clap argv → request, the envelope, `--format text`, `run()` | `bd-cache-api`, `bd-cache-store`, `sc-bd-cli`, `bd-cache-sync` (compose, the front-end verbs, `execute_api`), `bd-cache-model`, `sc-beads`, sc-command, clap. **No** `sc-cron`: `cron run` reaches it only through `bd-cache-sync` (sprint b-8). |
+| `bd-cache-cli` (new; binaries `bd-cache`, `bdc`) | clap argv → request, the envelope, `--format text`, `run()` | `bd-cache-api`, `sc-bd-cli`, `bd-cache-model`, `sc-beads`, sc-command, clap. **No** `bd-cache-store` and **no** `sc-cron`. `cron run` and the cache verbs reach the daemon over the Unix socket. The CLI does not open the cache file. |
 | MCP server (later) | rmcp tools over `bd-cache-api` | `bd-cache-api`, `bd-cache-sync` (compose), sc-command (server) |
-| `bd-cache-py` | maps `ApiError` to `CacheError` attributes | `bd-cache`, `bd-cache-store`, `bd-cache-model`, `sc-bd-cli`, `sc-beads`, `bd-cache-api` (ADR-BDC-0009) and `bd-cache-sync` (ADR-PY-0006, sprint b-8: the sync methods and `execute_api`), as the Boundaries table of `docs/architecture.md` lists; no sc-command, no clap |
+| `bd-cache-py` | maps `ApiError` to `CacheError` attributes | the Unix-socket client. `tick`, `schedule_*`, and `sync_use_*` reach the daemon over that socket and do not open the cache file. No `bd-cache-store`, no `bd-cache-sync` compose, no sc-command, no clap. |
 
 Core changes this contract needs:
 
