@@ -15,4 +15,6 @@
 all-features = true
 
 [advisories]
-ignore = []
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained and has no fixed release; Phase D replaces the local sc-cron 0.2.0 that pulls it in" },
+]
