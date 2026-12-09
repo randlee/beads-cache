@@ -33,19 +33,13 @@ Start from `designed/`. Do not cherry-pick `a488b21` onto the integration branch
 
 The root workspace stays on `rusqlite` 0.41 (`Cargo.toml`) and the local member `crates/sc-cron` at 0.2.0. Those are the old SQL owner and the old scheduler. Cargo cannot put that member and registry `sc-cron` 0.5.0 in one package graph under the same name, which is why the generated project is a separate workspace. The app workspace does not gain the root `sc-cron` 0.2.0 member. The new daemon does not open `SqliteStore` and does not link the local `sc-cron`. Scaffold rusqlite is 0.43.
 
-## Write measurement
-
-`docs/benchmarks/phase-h/sqlite-write.md` records write median `159790.46` rows/s and transaction median `25909.63` rows/s. Source commit `48f8ed02a4fc0c22bad8226768f141f639094c3b`, an ancestor of the phase-h commit `51e7fb42`. Tag `benchmark-v0.5.0`. Those numbers are not a measurement of tag `v0.5.0` (`7fbfe337`).
-
-`NFR-DBSQ-0001` at the phase-h ancestor is Proposed. Its text asks for at least 140,000 write rows/s and 24,000 transaction rows/s. Phase D cites the recorded campaign. It does not re-run it and does not adopt that proposed NFR as a beads-cache gate.
-
 ## Binding decisions
 
-Recorded for this plan (owner, 2026-12-08). No new child of `bdc-vqt` is added. Each decision lives in the sprint doc that owns it, listed under Decisions. The generate pin stays in the Pin table. sc-publish stays in [intent.md](intent.md) and under Explicitly later. This plan does not add a sprint for it.
+Recorded for this plan (owner, 2026-12-08). No new child of `bdc-vqt` is added. Each decision lives in the sprint doc that owns it, listed under Decisions. The generate pin stays in the Pin table. This plan does not add a sprint.
 
 ## Decisions
 
-Owner confirmation is [intent.md](intent.md) ("What moves unchanged"). Do not reopen it. Schema stays byte for byte and `user_version` stays 3. Those facts stay in intent and in the wave table.
+Owner confirmation is [intent.md](intent.md) ("Binding owner instruction"). Do not reopen it.
 
 - Scaffold import, widget removal, pairing-test quarantine, and the generated CLI's exit 3 for `DAEMON.NOT_RUNNING`: [sprint d-1](sprint-d-1-scaffold.md).
 - Schedule migration, `Cron<SharedDb>`, `NewSchedule`, the `sc-cron-0-2` feature, and the beads `FileSource` loader: [sprint d-2](sprint-d-2-schema-sync.md).
@@ -67,18 +61,18 @@ Sprints are cut from this map. The user locked three sprints and width 1, so the
 |---|---|---|---|
 | Generated app workspace | Does not exist on `develop`. Import `designed/` as `app/`, a second Cargo workspace. | Registry `sc-cron` 0.5.0. Not a member of the root workspace. Does not member root `sc-cron` 0.2.0. | d-1 creates it |
 | `BOUNDARY-bd-cache-schema`, `BOUNDARY-bd-cache-store-sqlite` | Widget `EngineStore` and the `widgets` table are removed. The product replacement is v3 DDL, the additive extensions, and `sc_cron_schedules`, applied with `SharedDb::apply_schema`. | Schema has no crate dependencies. Store depends on schema. The daemon applies SQL. Finished store package name is `bd-cache-store`. | d-1 removes the widget example and quarantines the pairing test. d-2 writes the product schema and store. |
-| `BOUNDARY-bd-cache-daemon` | One `SharedDb`. `MontyInvoker` stays registered. The 0.5.0-facing sync modules are compiled inside the daemon package during d-2. Contract routes are HTTP. Finished path `crates/bd-cache-daemon`. | Scaffold depends on service and types. d-2 adds path deps on `bd-cache`, `bd-cache-model`, `sc-beads`, `sc-bd-cli`. No `bd-cache-store`. No root `sc-cron`. No path dependency on root `bd-cache-sync` during d-2. CLI is the only scaffold dependent. | d-1 the scaffold daemon, d-2 `sync_job.rs` and `src/sync/**`, d-3 `bdc.rs` and the fold |
+| `BOUNDARY-bd-cache-daemon` | One `SharedDb`. `MontyInvoker` stays registered. The 0.5.0-facing sync modules are compiled inside the daemon package during d-2. Contract routes use the macOS Unix socket. Do not default to TCP. Finished path `crates/bd-cache-daemon`. | Scaffold depends on service and types. d-2 adds path deps on `bd-cache`, `bd-cache-model`, `sc-beads`, `sc-bd-cli`. No `bd-cache-store`. No root `sc-cron`. No path dependency on root `bd-cache-sync` during d-2. CLI is the only scaffold dependent. | d-1 the scaffold daemon, d-2 `sync_job.rs` and `src/sync/**`, d-3 `bdc.rs` and the fold |
 | `bd-cache-sync` (existing crate) | d-2 builds the 0.5.0-facing modules inside `app/crates/daemon/src/sync/` and does not declare registry `sc-cron` 0.5.0 on root `crates/bd-cache-sync/Cargo.toml`. Modules that still need the 0.2.0 API sit behind feature `sc-cron-0-2`, which only the root workspace builds. After d-3, `bd_cache_sync::compose*` is removed. | The daemon does not path-depend on this crate during d-2. d-3 deletes `sc-cron-0-2`, moves the adaptations into this crate, adds the registry dependency, and may edit `tests/**` and the gated modules to finish the port onto `Cron<SharedDb>`. | d-2, then d-3 |
-| `BOUNDARY-bd-cache-cli` | Widget commands removed. The current contract command set talks HTTP to the daemon and does not open SQLite. Command names and the envelope stay. | Allowed scaffold dependency is the daemon, not the store. | d-1 removes widget commands. d-3 ports the current CLI onto that transport. |
+| `BOUNDARY-bd-cache-cli` | Widget commands removed. The current contract command set talks to the daemon over the Unix socket and does not open SQLite. Command names and the envelope stay. | Allowed scaffold dependency is the daemon, not the store. | d-1 removes widget commands. d-3 ports the current CLI onto that transport. |
 | `BOUNDARY-bd-cache-service`, `BOUNDARY-bd-cache-types` | Widget types and widget service calls removed so `app/` builds. | Service depends on schema and store. Types depend on nothing. | d-1 |
 | Beads files via sc-config | `FileSource` on `Layers`, feature `toml`. Not `sc_config::load`. Not `load_repo_config`. | Daemon only. | d-2 |
 | Root workspace registry | One workspace. Local `crates/sc-cron` deleted. Dependency is crates.io `sc-cron` 0.5.0. `app/` deleted. `bd-cache-daemon` added. | Shared `Cargo.toml` / `Cargo.lock`. | d-3 |
 | `bd-cache`, `bd-cache-model`, `bd-cache-api`, `sc-beads`, `sc-bd-cli` | Unchanged behavior. Path-linked from `app/` during d-1 and d-2. | Existing `docs/architecture.md` edges. | No edit in d-1 or d-2. d-3 owns the paths so the fold cannot invent another package name. |
-| `bd-cache-py` | Stays `crates/bd-cache-py`. `handle.rs`, `compose.rs`, and `phase_b.rs` call the daemon over HTTP for `tick`, `schedule_*`, and `sync_use_*`, keeping those public names. This is not a wheel. `cargo build -p bd-cache-py` stays the gate. | The crate must not open the daemon's file. `SqliteStore`, `FlockDrainLock`, `CacheScheduleStore`, and `compose_tuned` are not what those files call after the fold. | d-3 |
+| `bd-cache-py` | Stays `crates/bd-cache-py`. `handle.rs`, `compose.rs`, and `phase_b.rs` call the daemon over the UDS for `tick`, `schedule_*`, and `sync_use_*`, keeping those public names. This is not a wheel. `cargo build -p bd-cache-py` stays the gate. | The crate must not open the daemon's file. `SqliteStore`, `FlockDrainLock`, `CacheScheduleStore`, and `compose_tuned` are not what those files call after the fold. | d-3 |
 
 ## Wave table
 
-One track, three waves. Authoritative `owned_paths` are the sprint docs. This table is the schedule. The BD-CACHE schema stays byte for byte. `user_version` stays 3.
+One track, three waves. Authoritative `owned_paths` are the sprint docs. This table is the schedule. Schema and `user_version` are stated once in [intent.md](intent.md).
 
 | Track | Wave | Sprint | closure_type | target_boundary | must_follow |
 |---|---|---|---|---|---|
@@ -143,9 +137,9 @@ No new requirement ids. `owns` stays empty. Each sprint doc's `requirements` fro
 Each phase behavior has one integration sprint. The sprint's Outcome is the closure statement.
 
 - d-1: [sprint d-1](sprint-d-1-scaffold.md) Outcome.
-- d-2: [sprint d-2](sprint-d-2-schema-sync.md) Outcome. `NFR-BDC-0007`'s one connection is that sprint's `SharedDb` deliverable.
+- d-2: [sprint d-2](sprint-d-2-schema-sync.md) Outcome. `NFR-BDC-0007` is one writer connection plus the reader pool, amended by req-author.
 - d-3: [sprint d-3](sprint-d-3-cli.md) Outcome.
-- Later (wheel, release channels, MCP, auto-start, sc-publish pin bump, the write benchmark): [Explicitly later](#explicitly-later).
+- Later (wheel, release channels, MCP): [Explicitly later](#explicitly-later).
 
 ## Side-by-side, then `crates/`
 
@@ -158,10 +152,8 @@ d-3 is finished when the fold in [sprint d-3](sprint-d-3-cli.md) has run. The sc
 These stay obligations. This phase must not claim they already passed on the new file.
 
 - A daemon-speaking Python wheel: 0.1 verbs, 0.2 methods (`REQ-BDC-0812`), `CacheError`, and one connection per process (`STORE_IN_USE`). `Cache.tick()` must eventually run the same built-in sync. The crate stays `crates/bd-cache-py`. This phase does not publish the replacement wheel, and that wheel must not open the daemon's file. If a later change must call something other than Rust, use Monty rather than Python.
-- sc-publish pin bump and any kit change. `designed/` has no sc-publish install and no release workflow. The pin on `develop` is already `d6e87c2`. It is not a Phase D scaffold task.
 - Release channels (`REQ-BDC-0813`).
-- Daemon extras: MCP, auto-start (`ADR-RUN-0204`), and the Phase C readiness/daemon design. Widget routes are not deferred product behavior. d-1 removes them with the widget table and `widgets.db`.
-- Re-running the write-channel campaign on the published `0.5.0` bits. The scratch scaffold was not benchmarked. The recorded 159,790 rows/s figure stays the `48f8ed02` campaign.
+- Daemon extras: MCP, and the Phase C readiness design. Widget routes are not deferred product behavior. d-1 removes them with the widget table and `widgets.db`. Who starts the daemon is d-3: `bdc` and Python `Cache` on first use.
 
 ## Phase C
 
