@@ -11,8 +11,9 @@ Phase D starts from `designed/` in scratch commit `a488b21` (`scratch/phase-d-sc
 1. A generated application with one SQLite database, sc-cron in that database, sc-config, and the scaffold CLI. The widgets table, widget CLI, and `widgets.db` are the sc-runtime example, and d-1 removes them.
 2. The BD-CACHE schema and the bd sync cron job on that same database. Hooks and cron jobs prefer Monty. Python remains only where Monty cannot do the job.
 3. The beads-cache CLI contract on the scaffold CLI.
+4. The finished public crates in `crates/`, under the names they have today. `app/` is the side-by-side working copy. d-1 through d-2 may build it next to the original so the original stays a reference. d-3 moves the finished code into `crates/` and removes `app/`. The public names that remain path members are `bd-cache`, `bd-cache-api`, `bd-cache-cli`, `bd-cache-model`, `bd-cache-store`, `bd-cache-sync`, `bd-cache-py`, `sc-beads`, and `sc-bd-cli`. The daemon, which has no crate today, lands at `crates/bd-cache-daemon`. Local `crates/sc-cron` is removed in that same move: the root workspace cannot member a crate named `sc-cron` and also depend on registry `sc-cron` 0.5.0.
 
-`sc-beads` and `sc-bd-cli` stay the backend port, shared with btit. `bd-cache-model`, `bd-cache`, `bd-cache-api`, and `bd-cache-sync` stay the cache behavior. What moves is `bd-cache-store`'s rusqlite ownership: the new application opens the file with `sc-runtime-db-sqlite`'s `SharedDb`. d-2 edits `bd-cache-sync` so the daemon can path-depend it. The daemon does not path-depend `bd-cache-store` or the root `sc-cron` 0.2.0.
+`sc-beads` and `sc-bd-cli` stay the backend port, shared with btit. `bd-cache-model`, `bd-cache`, `bd-cache-api`, and `bd-cache-sync` stay the cache behavior the daemon calls. The application opens the file with `sc-runtime-db-sqlite`'s `SharedDb`. d-2 copies the v3 schema text into `app/` and edits `bd-cache-sync` so the daemon can path-depend it. d-3 then deletes `bd-cache-store` and the local `sc-cron`.
 
 ## Choices where the trees disagree
 
@@ -24,6 +25,6 @@ Configuration moves to sc-config. A second hand-rolled loader is not the long-te
 
 ## What this phase does not deliver
 
-The Python wheel, release channels, MCP, and daemon auto-start are later. `ADR-RUN-0204` is Deferred. The root workspace today is rusqlite 0.41 with a local `crates/sc-cron`; Phase C's sc-runtime `v0.1.1` and rusqlite 0.39 are abandoned and are not the pin. Proposed `ADR-BDC-0016` and `REQ-BDC-1001`..`1005` are not binding.
+A daemon-speaking Python wheel, release channels, MCP, and daemon auto-start are later. `ADR-RUN-0204` is Deferred. `crates/bd-cache-py` keeps that name and that path; d-3 puts the crate back there and the wheel must not open the daemon's file. This phase does not publish the replacement wheel. The root workspace today is rusqlite 0.41 with a local `crates/sc-cron`; Phase C's sc-runtime `v0.1.1` and rusqlite 0.39 are abandoned and are not the pin. Proposed `ADR-BDC-0016` and `REQ-BDC-1001`..`1005` are not binding.
 
 sc-publish is not a Phase D task. sc-runtime `v0.5.0` vendors sc-publish `595e65ce` (PR #261). sc-publish `origin/develop` is `d6e87c2` (PR #263), two commits later: an optional preflight channel input so strict sc-compose does not fail with `ERR_VAL_UNDECLARED_TOKEN`. That fix is already merged. `designed/` does not install sc-publish and has no release workflow. beads-cache's pin `66d11b2e34d638f9e9239c23621744cb971cee3d` (`release/sc-publish-pin.toml`) is an ancestor of `595e65ce`. A later consumer pin bump is optional if strict preflight rendering is required. This plan does not add a sprint for it and does not change the sc-publish repo.

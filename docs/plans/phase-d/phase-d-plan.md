@@ -152,10 +152,11 @@ Width is 1, so later sprints follow earlier ones. d-1 and d-2 both touch `app/cr
 | `docs/bd-cache-store/architecture.md` migration note | d-2 |
 | `app/crates/cli/src/bdc.rs`, `app/crates/cli/tests/contract/**` | d-3 |
 | `app/crates/daemon/src/bdc.rs`, `app/crates/daemon/tests/bdc_routes.rs` | d-3 |
+| `crates/bd-cache-cli/**`, `crates/bd-cache-store/**`, `crates/bd-cache-py/**`, `crates/bd-cache-daemon/**`, `crates/sc-cron/**`, root `Cargo.toml`, `app/**` | d-3 folds the finished public crates into `crates/` under their existing names, adds `crates/bd-cache-daemon`, removes local `sc-cron` and `app/` |
 
 d-1 may add compile stubs at `app/crates/cli/src/bdc.rs` and `app/crates/daemon/src/bdc.rs` so the crates build. Those stubs answer no contract command. d-3 replaces them.
 
-d-2 edits `bd-cache-sync`. It does not edit `bd-cache-store`, root `sc-cron`, `bd-cache-cli`, or `bd-cache-py`. `bd-cache`, `bd-cache-model`, `bd-cache-api`, `sc-beads`, and `sc-bd-cli` are linked from `app/` by path and are not edited. `bd-cache-store` is not a dependency of `app/`. Root `crates/sc-cron` is not a member of the app workspace. The app's `sc-cron` is registry 0.5.0.
+d-2 edits `bd-cache-sync` and copies the v3 schema text and the unmigrated golden into `app/` while the original `crates/bd-cache-store` is still the reference. d-2 does not delete `bd-cache-store`, root `sc-cron`, `bd-cache-cli`, or `bd-cache-py`. `bd-cache`, `bd-cache-model`, `bd-cache-api`, `sc-beads`, and `sc-bd-cli` are linked from `app/` by path and are not edited during d-1 and d-2. `bd-cache-store` is not a dependency of `app/`. Root `crates/sc-cron` is not a member of the app workspace, which is what makes the side-by-side build possible: the app resolves registry `sc-cron` 0.5.0 while the root workspace still members local `sc-cron` 0.2.0. d-3 replaces the bodies in `crates/` with the finished code, under the same crate names, and deletes `app/`.
 
 ## Requirement ownership
 
@@ -165,18 +166,39 @@ No new requirement ids. Each sprint's `constrained_by` list is the register it m
 |---|---|---|
 | d-1 | the scaffold opens one `SharedDb`, creates `sc_cron_schedules`, loads scaffold config, the CLI does not open SQLite, the widget example is gone, and the pairing test no longer reads the host architecture doc | `ADR-RUN-0201`; do not implement `REQ-BDC-0107` or `REQ-BDC-0720` here |
 | d-2 | v3 identity, extensions, migration, one sync run, beads files read through sc-config, and `bd-cache-sync` editable so the daemon graph excludes `bd-cache-store` and root `sc-cron` | `REQ-BDC-0006`, `REQ-BDC-0103`, `REQ-BDC-0104`, `REQ-BDC-0107`, `REQ-BDC-0720`, `REQ-BDC-0722`, `REQ-BDC-0723`, `REQ-BDC-0727`, `NFR-BDC-0005`, `NFR-BDC-0007`; `ADR-STORE-0001`, `ADR-STORE-0006`, `ADR-BDC-0011`, `ADR-BDC-0014` (one file; live table becomes `sc_cron_schedules`), `ADR-SYNC-0008` |
-| d-3 | contract groups, envelope, exits, daemon client | `REQ-BDC-0801`, `REQ-BDC-0802`, `REQ-BDC-0803`, `REQ-BDC-0805`, `REQ-BDC-0810`, `NFR-BDC-0002`; `ADR-BDC-0009`, `ADR-BDC-0015`, `ADR-RUN-0201` |
+| d-3 | contract groups, envelope, exits, daemon client, then the public crates back in `crates/` under their existing names and `app/` gone | `REQ-BDC-0801`, `REQ-BDC-0802`, `REQ-BDC-0803`, `REQ-BDC-0805`, `REQ-BDC-0810`, `NFR-BDC-0002`; `ADR-BDC-0009`, `ADR-BDC-0015`, `ADR-RUN-0201` |
 
 `NFR-BDC-0007` still requires bundled SQLite and one connection to the cache file. The connection owner becomes `SharedDb`. The amendment in `ADR-BDC-0014` that names `CacheScheduleStore` on `bd-cache-store` is the mechanism this phase replaces; d-2 writes that down in the ADR section it owns.
 
+## Side-by-side, then `crates/`
+
+`app/` is a separate workspace so the new daemon can be built while `crates/` still holds the original application as a reference. That split is how registry `sc-cron` 0.5.0 and local `sc-cron` 0.2.0 can both exist during d-1 and d-2.
+
+d-3 is finished only when the public crates are in `crates/` under these names:
+
+| Crate | Finished path |
+|---|---|
+| `bd-cache` | `crates/bd-cache` |
+| `bd-cache-api` | `crates/bd-cache-api` |
+| `bd-cache-cli` | `crates/bd-cache-cli` (bins `bd-cache` and `bdc`) |
+| `bd-cache-model` | `crates/bd-cache-model` |
+| `bd-cache-store` | `crates/bd-cache-store` (the `SharedDb` store; the generated `store-sqlite` role takes this name) |
+| `bd-cache-sync` | `crates/bd-cache-sync` |
+| `bd-cache-py` | `crates/bd-cache-py` |
+| `bd-cache-daemon` | `crates/bd-cache-daemon` (new; the scaffold daemon) |
+| `sc-beads` | `crates/sc-beads` |
+| `sc-bd-cli` | `crates/sc-bd-cli` |
+
+Schema and service code that the scaffold split out lands inside those crates, or in a new `crates/` member whose package name is the beads-cache name it ships as. `app/` is deleted. Local `crates/sc-cron` is deleted in the same step, and the root workspace depends on crates.io `sc-cron` 0.5.0. One workspace, one crate named `sc-cron`, and it is the registry crate.
+
+d-2 copies `V3_SCHEMA` and the unmigrated golden into `app/` while `crates/bd-cache-store` is still the reference.
+
 ## Explicitly later
 
-These stay obligations. This phase must not claim they already passed on the new file, and must not delete the crates that implement them.
+These stay obligations. This phase must not claim they already passed on the new file.
 
-- Python `bd_cache_rs`: 0.1 verbs, 0.2 methods (`REQ-BDC-0812`), `CacheError`, and one connection per process (`STORE_IN_USE`). `Cache.tick()` must eventually run the same built-in sync. The wheel is not re-homed here. It must not be composed into the daemon, and it must not open the daemon's file. Preferring Monty does not close these obligations. Python stays for the hook or consumer script Monty cannot run.
-- sc-publish pin bump and any kit change. `designed/` has no sc-publish install and no release workflow. The optional move from beads-cache pin `66d11b2` toward `d6e87c2` (strict preflight, `ERR_VAL_UNDECLARED_TOKEN`) is later, and only if that rendering is required. It is not a Phase D scaffold task.
-- Root `crates/bd-cache-cli`, which opens `bd-cache-store` today. It is not the Phase D binary. It must not be run against a file the daemon has open. A later sprint removes that direct open.
-- Root `crates/bd-cache-store` and local `crates/sc-cron` as the SQL owner and scheduler. They remain so the old Python and CLI crates still build. They are not the Phase D database.
+- A daemon-speaking Python wheel: 0.1 verbs, 0.2 methods (`REQ-BDC-0812`), `CacheError`, and one connection per process (`STORE_IN_USE`). `Cache.tick()` must eventually run the same built-in sync. The crate stays `crates/bd-cache-py`. This phase does not publish the replacement wheel, and that wheel must not open the daemon's file. A stored Python hook still runs through `PythonInvoker` when Monty cannot do that job.
+- sc-publish pin bump and any kit change. `designed/` has no sc-publish install and no release workflow. The pin on `develop` is already `d6e87c2`. It is not a Phase D scaffold task.
 - Release channels (`REQ-BDC-0813`).
 - Daemon extras: MCP, auto-start (`ADR-RUN-0204`), and the Phase C readiness/daemon design. Widget routes are not deferred product behavior. d-1 removes them with the widget table and `widgets.db`.
 - Re-running the write-channel campaign on the published `0.5.0` bits. The scratch scaffold was not benchmarked. The recorded 159,790 rows/s figure stays the `48f8ed02` campaign.

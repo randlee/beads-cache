@@ -3,7 +3,7 @@ phase: d
 status: planned
 id: d-3
 closure_type: integration
-target_boundary: bd-cache and bdc on the scaffold CLI
+target_boundary: bd-cache and bdc on the scaffold CLI, then public crates folded into crates/
 track: cli
 wave: 3
 branch: sprint/d-3-cli
@@ -30,13 +30,20 @@ owned_paths:
   - "app/crates/cli/tests/contract/**"
   - "app/crates/daemon/src/bdc.rs"
   - "app/crates/daemon/tests/bdc_routes.rs"
+  - "crates/bd-cache-cli/**"
+  - "crates/bd-cache-store/**"
+  - "crates/bd-cache-py/**"
+  - "crates/bd-cache-daemon/**"
+  - "crates/sc-cron/**"
+  - "app/**"
+  - "Cargo.toml"
 ---
 
 # Sprint d-3 — beads-cache CLI on the scaffold CLI
 
 ## Outcome
 
-`bd-cache` and `bdc` are the scaffold CLI speaking `docs/bd-cache-cli/contract.md` (contract version 0.2.0). Every cache operation is an HTTP call to the daemon that d-2's store serves. The CLI does not open SQLite. The command set is the contract's two groups, not the scaffold's widget routes.
+`bd-cache` and `bdc` are the scaffold CLI speaking `docs/bd-cache-cli/contract.md` (contract version 0.2.0). Every cache operation is an HTTP call to the daemon that d-2's store serves. The CLI does not open SQLite. The command set is the contract's two groups, not the scaffold's widget routes. After those checks pass, this sprint moves the finished public crates into `crates/` under their existing names, adds `crates/bd-cache-daemon`, deletes local `crates/sc-cron` and `app/`, and leaves one root workspace.
 
 Replace the d-1 stubs at `app/crates/cli/src/bdc.rs` and `app/crates/daemon/src/bdc.rs`. Do not edit the scaffold `sc_config::load` path, the schema crate, or `sync_job.rs`. Do not put back a hand-rolled reader for `.beads/bd-cache.toml`. The daemon's `FileSource` layers from d-2 stay the beads-file read.
 
@@ -67,6 +74,10 @@ Contract tests live in `app/crates/cli/tests/contract/**` and call the real daem
 
 d-2. The daemon must already apply the schema, migrate, and register the sync invoker.
 
+## Fold into `crates/`
+
+After the contract checks pass, replace the original bodies in place. The finished package names and paths are `bd-cache`, `bd-cache-api`, `bd-cache-cli`, `bd-cache-model`, `bd-cache-store`, `bd-cache-sync`, `bd-cache-py`, `sc-beads`, and `sc-bd-cli`, each under `crates/<name>`. The generated store role becomes `bd-cache-store`. The daemon becomes `crates/bd-cache-daemon`. Delete `app/` and local `crates/sc-cron`. The root workspace then depends on crates.io `sc-cron` 0.5.0 and members one copy of each public crate.
+
 ## Out of this sprint
 
-Python `bd_cache_rs` (0.1 verbs, 0.2 methods, `CacheError`, `STORE_IN_USE`, `Cache.tick()`), the root `crates/bd-cache-cli` binary, release channels, an sc-publish pin bump, MCP, and daemon auto-start. Those clients must not be pointed at the daemon's file. A Monty hook does not close the Python wheel.
+A daemon-speaking Python wheel (0.1 verbs, 0.2 methods, `CacheError`, `STORE_IN_USE`, `Cache.tick()`), release channels, an sc-publish pin bump, MCP, and daemon auto-start. `crates/bd-cache-py` keeps its name and path. The wheel must not open the daemon's file. A Monty hook does not finish that wheel.
