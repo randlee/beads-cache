@@ -405,3 +405,107 @@ async fn a_failed_second_schedule_step_rolls_the_first_back() {
     assert!(!builtin.enabled);
     assert!(python.enabled);
 }
+
+#[tokio::test]
+async fn schedule_rows_reopen_in_name_order() {
+    let root = tempfile::tempdir().unwrap();
+    let path = root.path().join("fresh.sqlite3");
+    let python = interpreter(root.path());
+    daemon::use_python(
+        path.clone(),
+        python,
+        "pkg.sync",
+        None,
+        Vec::new(),
+        Some("@daily".to_owned()),
+    )
+    .await
+    .unwrap();
+    daemon::set_schedule(path.clone(), SIX).await.unwrap();
+    let inserted: Vec<String> = rusqlite::Connection::open(&path)
+        .unwrap()
+        .prepare("SELECT name FROM sc_cron_schedules ORDER BY id")
+        .unwrap()
+        .query_map([], |row| row.get(0))
+        .unwrap()
+        .collect::<Result<Vec<_>, _>>()
+        .unwrap();
+    assert_eq!(
+        inserted,
+        [
+            "bd-cache.sync.python".to_owned(),
+            "bd-cache.sync.builtin".to_owned()
+        ]
+    );
+    let first = daemon::show_schedule(path.clone()).await.unwrap();
+    let again = daemon::show_schedule(path).await.unwrap();
+    assert_eq!(again, first);
+    assert_eq!(
+        again
+            .iter()
+            .map(|row| row.name.as_str())
+            .collect::<Vec<_>>(),
+        ["bd-cache.sync.builtin", "bd-cache.sync.python"]
+    );
+    assert_eq!(again[0].expr, SIX);
+    assert!(again[0].enabled);
+    assert_eq!(again[1].expr, "@daily");
+    assert!(again[1].enabled);
+}
+
+#[tokio::test]
+async fn a_corrupt_schedule_body_is_named_by_get_and_is_not_served() {
+    for body in ["not json", "{}"] {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("fresh.sqlite3");
+        daemon::set_schedule(path.clone(), SIX).await.unwrap();
+        let good_id: i64 = rusqlite::Connection::open(&path)
+            .unwrap()
+            .query_row(
+                "SELECT id FROM sc_cron_schedules WHERE name = 'bd-cache.sync.builtin'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        rusqlite::Connection::open(&path)
+            .unwrap()
+            .execute(
+                "INSERT INTO sc_cron_schedules (name, body) VALUES ('bd-cache.sync.bad', ?1)",
+                [body],
+            )
+            .unwrap();
+        let bad_id: i64 = rusqlite::Connection::open(&path)
+            .unwrap()
+            .query_row(
+                "SELECT id FROM sc_cron_schedules WHERE name = 'bd-cache.sync.bad'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        let db = service::Stores::open(path.clone())
+            .await
+            .unwrap()
+            .sqlite_database();
+        for _ in 0..2 {
+            let err = sc_storage::Reader::<sc_cron::Schedule>::get(
+                &db,
+                &[sc_storage::StorageValue::Integer(bad_id)],
+            )
+            .await
+            .expect_err(body);
+            assert!(err.to_string().contains("CRON.ROW"), "{body}: {err}");
+        }
+        let good = sc_storage::Reader::<sc_cron::Schedule>::get(
+            &db,
+            &[sc_storage::StorageValue::Integer(good_id)],
+        )
+        .await
+        .expect(body)
+        .expect(body);
+        assert_eq!(good.name, "bd-cache.sync.builtin");
+        assert_eq!(good.cron.as_str(), SIX);
+        drop(db);
+        let shown = daemon::show_schedule(path).await.unwrap_err().to_string();
+        assert!(shown.contains("BD_CACHE.STORE_FAILED"), "{body}: {shown}");
+    }
+}
