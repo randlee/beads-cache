@@ -50,11 +50,15 @@ sc-publish is not one of these tasks. sc-runtime `v0.5.0` vendors sc-publish `59
 
 ## Decisions
 
-### One database, phase-h schedule table
+Owner confirmation, binding. Do not reopen it.
 
-The daemon opens one cache file through `SharedDb`. `SharedDb::apply_schema` runs application SQL on the writer thread. The application owns the SQL and the `StorageRow` types. Phase-h has no migration crate and no `ensure_column`.
+SQLite and cron are the sc-runtime scaffold's, as generated: `SharedDb`, registry `sc-cron` 0.5.0, and the scaffold schedule table `sc_cron_schedules`. The cron schema may change from today's `sc_cron_schedule`. Do not keep the local `sc-cron` 0.2.0 table shape or a second scheduler. The BD-CACHE schema does not change: v3 DDL and the extension tables stay byte for byte, and `user_version` stays 3. All current tests are brought over. All public interfaces stay the same. Sprint count stays 3, width stays 1, `app/` stays side-by-side during the port, and d-3 folds the public crates into `crates/` under the same names.
 
-The live cron table is `sc_cron_schedules`:
+### One database, scaffold schedule table
+
+The daemon opens one cache file through `SharedDb`. `SharedDb::apply_schema` runs application SQL on the writer thread. The application owns the SQL and the `StorageRow` types. The scaffold has no migration crate and no `ensure_column`.
+
+The live cron table is the generated `sc_cron_schedules`:
 
 ```sql
 CREATE TABLE IF NOT EXISTS sc_cron_schedules (
@@ -72,9 +76,9 @@ BD-CACHE identity that still holds on that file:
 - v3 tables and indexes stay the text in `crates/bd-cache-store/src/schema.rs`: `meta`, `beads`, `edges`, `journal`, `sync_state`.
 - Extensions stay additive (`ADR-STORE-0001`, `ADR-STORE-0006`): `scope`, `scope_member`, `ready_base`, `ready_base_blocked`, `tick_lease`, `hook_state`, `sync_run`, plus the nullable columns the store already adds.
 - `meta` still records `dolt_database` and `project_id`. A different `project_id` is `BD_CACHE.WRONG_DATABASE` (`REQ-BDC-0104`).
-- The unmigrated file picture remains `crates/bd-cache-store/tests/format_golden.rs` and `tests/fixtures/v3-schema.sql`.
+- `crates/bd-cache-store/tests/format_golden.rs` and `tests/fixtures/v3-schema.sql` move with the store tests. They are not left behind for a new golden to replace.
 
-`sc_cron_schedule` and `sc_cron_schedule_version=2` are the pre-migration schedule. After migration they are not a live store. New files do not create `sc_cron_schedule`.
+`sc_cron_schedule` and `sc_cron_schedule_version=2` are the pre-migration schedule. After migration they are not a live store, and the 0.2.0 column shape is not kept beside `sc_cron_schedules`. New files do not create `sc_cron_schedule`. There is one scheduler, the scaffold's.
 
 Migration is explicit, in the same file, run by the daemon:
 
@@ -125,48 +129,92 @@ Python remains where Monty cannot do the job. That is the isolated interpreter, 
 
 The optional consumer row follows the same preference. Migration keeps a stored `bd-cache.sync.python` row and runs it with `PythonInvoker`. A new consumer script is Monty when it can be Monty. The Python wheel protocol (`bd_cache_rs.sync.main`, `cron.tick`, `ingest_scope`) stays explicitly later. At most one of the built-in row and the consumer row is enabled.
 
-## Sprints and waves
+## Boundary map
 
-| Sprint | Closure | Target | Wave | must_follow |
-|---|---|---|---|---|
-| [d-1](sprint-d-1-scaffold.md) | integration | sqlite, cron, config, scaffold CLI; widget example removed; no BD-CACHE tables | 1 | — |
-| [d-2](sprint-d-2-schema-sync.md) | integration | BD-CACHE schema, one-file schedule migration, sync cron job | 2 | d-1 |
-| [d-3](sprint-d-3-cli.md) | integration | contract CLI on the scaffold CLI, daemon HTTP only | 3 | d-2 |
+No boundary manifest is declared for this repo (`.claude/project/quality-policy.md`). Crate edges today are the table in `docs/architecture.md`. The generate tree adds scaffold manifests under `designed/boundaries/`. d-1 copies those to `app/boundaries/`. They describe the generated application. They are not a new CI gate.
 
-Width is 1. Critical path is d-1 → d-2 → d-3. No parallel sprint.
+Sprints are cut from this map. The user locked three sprints and width 1, so the cut is one track of three waves, not a contract sprint plus parallel layer sprints.
+
+| Boundary | Contract this phase changes | Edges that matter | Who writes it |
+|---|---|---|---|
+| Generated app workspace | Does not exist on `develop`. Import `designed/` as `app/`, a second Cargo workspace. | Registry `sc-cron` 0.5.0. Not a member of the root workspace. Does not member root `sc-cron` 0.2.0. | d-1 creates it |
+| `BOUNDARY-bd-cache-schema`, `BOUNDARY-bd-cache-store-sqlite` | Widget `EngineStore` and the `widgets` table are removed. The product replacement is v3 DDL, the additive extensions, and `sc_cron_schedules`, applied with `SharedDb::apply_schema`. | Schema has no crate dependencies. Store depends on schema. The daemon applies SQL. Finished store package name is `bd-cache-store`. | d-1 removes the widget example and quarantines the pairing test. d-2 writes the product schema and store. |
+| `BOUNDARY-bd-cache-daemon` | One `SharedDb`. `MontyInvoker` stays registered. The sync job is added after `bd-cache-sync` can be path-depended. Contract routes are HTTP. Finished path `crates/bd-cache-daemon`. | Scaffold depends on service and types. d-2 adds path deps on `bd-cache`, `bd-cache-model`, `bd-cache-sync`, `sc-beads`, `sc-bd-cli`. No `bd-cache-store`. No root `sc-cron`. CLI is the only scaffold dependent. | d-1 the scaffold daemon, d-2 `sync_job.rs`, d-3 `bdc.rs` and the fold |
+| `bd-cache-sync` (existing crate) | `run_builtin` callable on default features. The daemon's graph drops `bd-cache-store` and path `sc-cron` 0.2.0. `compose` stays out of that graph. | Daemon path-depends on this crate only after that edit. | d-2 |
+| `BOUNDARY-bd-cache-cli` | Widget commands removed. The current contract command set talks HTTP to the daemon and does not open SQLite. Command names and the envelope stay. | Allowed scaffold dependency is the daemon, not the store. | d-1 removes widget commands. d-3 ports the current CLI onto that transport. |
+| `BOUNDARY-bd-cache-service`, `BOUNDARY-bd-cache-types` | Widget types and widget service calls removed so `app/` builds. | Service depends on schema and store. Types depend on nothing. | d-1 |
+| Beads files via sc-config | `FileSource` on `Layers`, feature `toml`. Not `sc_config::load`. Not `load_repo_config`. | Daemon only. | d-2 |
+| Root workspace registry | One workspace. Local `crates/sc-cron` deleted. Dependency is crates.io `sc-cron` 0.5.0. `app/` deleted. `bd-cache-daemon` added. | Shared `Cargo.toml` / `Cargo.lock`. | d-3 |
+| `bd-cache`, `bd-cache-model`, `bd-cache-api`, `sc-beads`, `sc-bd-cli` | Unchanged behavior. Path-linked from `app/` during d-1 and d-2. | Existing `docs/architecture.md` edges. | No edit in d-1 or d-2. d-3 owns the paths so the fold cannot invent another package name. |
+| `bd-cache-py` | Stays `crates/bd-cache-py`. This phase does not publish a replacement wheel, and the wheel must not open the daemon's file. | Unchanged. | d-3 owns the path. It does not implement the wheel. |
+
+## Wave table
+
+One track. Authoritative `owned_paths` are the sprint docs. This table is the schedule.
+
+| Track | Wave | Sprint | closure_type | target_boundary | must_follow |
+|---|---|---|---|---|---|
+| scaffold | 1 | [d-1](sprint-d-1-scaffold.md) | integration | generated application workspace | — |
+| schema-sync | 2 | [d-2](sprint-d-2-schema-sync.md) | integration | SharedDb v3 schema and the sync job | d-1 |
+| cli | 3 | [d-3](sprint-d-3-cli.md) | integration | contract CLI over the daemon, then the `crates/` fold | d-2 |
+
+**Sprint count: 3. Critical path: 3** (`d-1 → d-2 → d-3`). **Width: 1.** Same-wave `owned_paths` do not intersect, because each wave has one sprint. There is no `parallel_safe` edge.
+
+`must_follow` trigger: the parent branch is pushed (not QA). Merge parent into child before every dev and fix round. The parent PR merges first.
+
+d-2 consumes d-1's imported `app/` workspace: one `SharedDb`, `sc_cron_schedules` created, scaffold `sc_config::load`, the widget example gone, and `architecture_lists_adr_run_0305_once` quarantined. That tree is not a signature that can move to a contract sprint. Adding one would make a fourth sprint.
+
+d-3 consumes d-2's daemon: v3 schema on `SharedDb`, the explicit `sc_cron_schedule` migration, `bd_cache_sync::run_builtin` on default features with no `bd-cache-store` and no root `sc-cron` in the daemon graph, and the beads `FileSource` layers. The CLI acceptance runs that daemon. A contract sprint in front of d-3 would lengthen the path.
+
+## Vertical rationales
+
+These are why the three sprints stay multi-boundary. They are not a reason to add a sprint.
+
+- d-1: the generated application boundary does not exist yet. This sprint creates `app/` and removes the widget example that is threaded through the scaffold crates. Later sprints use that workspace.
+- d-2: the current store body and its tests move onto the scaffold `SharedDb` in one commit, schedule rows move onto the scaffold table `sc_cron_schedules`, and `bd-cache-sync` must drop the old store and the root scheduler from the daemon's graph before the daemon path-depends on it. The v3 DDL does not change.
+- d-3: the contract CLI is the composition root over the daemon. The fold into `crates/` is the same sprint, because the root workspace cannot member a crate named `sc-cron` and also depend on registry `sc-cron` 0.5.0, and `app/` is deleted only after the public crates are in `crates/`.
 
 ## Owned paths
 
-Width is 1, so later sprints follow earlier ones. d-1 and d-2 both touch `app/crates/schema/**` and `app/crates/store-sqlite/**`, in that order. d-1's only edits there are removing the widget example and quarantining `architecture_lists_adr_run_0305_once`. d-2 replaces what remains with the v3 schema and the `SharedDb` store. They are not parallel edits.
+Sprint-doc `owned_paths` are the authoritative globs. Comments are not exclusions. d-1 does not create `app/crates/cli/src/bdc.rs` or `app/crates/daemon/src/bdc.rs`. d-3 creates those files. d-2 creates `app/crates/daemon/src/sync_job.rs`. d-2 does not add a replacement golden. The current store and sync tests move with the port.
 
-| Path | Owner |
-|---|---|
-| `app/Cargo.toml`, `app/Cargo.lock`, `app/config/**` | d-1 |
-| `app/crates/daemon/**` except `src/sync_job.rs`, `src/bdc.rs`, `tests/cache_schema.rs`, `tests/bdc_routes.rs` | d-1 |
-| `app/crates/service/**`, `app/crates/api-types/**` | d-1 |
-| `app/crates/cli/**` except `src/bdc.rs` and `tests/contract/**` | d-1 |
-| `app/crates/schema/**`, `app/crates/store-sqlite/**` | d-1 removes the widget example and quarantines the pairing test; d-2 owns the product schema and store |
-| `app/crates/daemon/src/sync_job.rs`, `app/crates/daemon/tests/cache_schema.rs` | d-2 |
-| `crates/bd-cache-sync/**` | d-2, before the daemon path-depends on it |
-| `docs/architecture.md` section `ADR-BDC-0014` and the crate-layout rows for the new database owner | d-2 |
-| `docs/bd-cache-store/architecture.md` migration note | d-2 |
-| `app/crates/cli/src/bdc.rs`, `app/crates/cli/tests/contract/**` | d-3 |
-| `app/crates/daemon/src/bdc.rs`, `app/crates/daemon/tests/bdc_routes.rs` | d-3 |
-| `crates/bd-cache-cli/**`, `crates/bd-cache-store/**`, `crates/bd-cache-py/**`, `crates/bd-cache-daemon/**`, `crates/sc-cron/**`, root `Cargo.toml`, `app/**` | d-3 folds the finished public crates into `crates/` under their existing names, adds `crates/bd-cache-daemon`, removes local `sc-cron` and `app/` |
+`bd-cache`, `bd-cache-model`, `bd-cache-api`, `sc-beads`, and `sc-bd-cli` are path dependencies of `app/` during d-1 and d-2 and are not edited then. `bd-cache-store` is not a dependency of `app/`. Root `crates/sc-cron` is not a member of the app workspace, so the app resolves registry `sc-cron` 0.5.0 while the root workspace still members local `sc-cron` 0.2.0. d-2 does not delete `bd-cache-store`, root `sc-cron`, `bd-cache-cli`, or `bd-cache-py`. d-3 replaces the `bd-cache-store` body with the generated store role, adds `crates/bd-cache-daemon`, deletes `app/` and local `crates/sc-cron`, and does not edit `crates/bd-cache-sync/**` (d-2 already landed that edit).
 
-d-1 may add compile stubs at `app/crates/cli/src/bdc.rs` and `app/crates/daemon/src/bdc.rs` so the crates build. Those stubs answer no contract command. d-3 replaces them.
+Schema and service code from the scaffold lands inside the named public crates. The fold does not add a package name outside `bd-cache`, `bd-cache-api`, `bd-cache-cli`, `bd-cache-model`, `bd-cache-store`, `bd-cache-sync`, `bd-cache-py`, `bd-cache-daemon`, `sc-beads`, and `sc-bd-cli`.
 
-d-2 edits `bd-cache-sync` and copies the v3 schema text and the unmigrated golden into `app/` while the original `crates/bd-cache-store` is still the reference. d-2 does not delete `bd-cache-store`, root `sc-cron`, `bd-cache-cli`, or `bd-cache-py`. `bd-cache`, `bd-cache-model`, `bd-cache-api`, `sc-beads`, and `sc-bd-cli` are linked from `app/` by path and are not edited during d-1 and d-2. `bd-cache-store` is not a dependency of `app/`. Root `crates/sc-cron` is not a member of the app workspace, which is what makes the side-by-side build possible: the app resolves registry `sc-cron` 0.5.0 while the root workspace still members local `sc-cron` 0.2.0. d-3 replaces the bodies in `crates/` with the finished code, under the same crate names, and deletes `app/`.
+### Paths two sprints both edit
+
+These globs intersect across waves. They do not intersect inside a wave. Splitting them onto one owner would move the widget removal out of d-1, or the v3 schema, the sync registration, or the contract CLI out of the sprint the user assigned. A further sprint for the second edit would lengthen `d-1 → d-2 → d-3`. The `must_follow` artifact above is the consumed workspace or daemon, not "both sprints edit the file."
+
+| Path | First edit | Second edit |
+|---|---|---|
+| `app/crates/schema/**`, `app/crates/store-sqlite/**` | d-1 removes the widget example and quarantines `architecture_lists_adr_run_0305_once` | d-2 ports the current store body and its tests onto `SharedDb` |
+| `app/crates/daemon/Cargo.toml`, `app/crates/daemon/src/lib.rs`, `app/crates/daemon/src/cron.rs` | d-1 removes widget routes and leaves `MontyInvoker` registered | d-2 path-depends on the edited `bd-cache-sync` and registers the sync job |
+| `app/crates/cli/src/lib.rs`, `app/crates/cli/src/main.rs` | d-1 removes widget CLI commands | d-3 ports the current CLI so it talks to the daemon. Command names, envelope, and the contract stay |
+| `docs/architecture.md` | d-2 amends `ADR-BDC-0014` and the database-owner rows | d-3 adds the `bd-cache-daemon` crate-layout row and the per-crate index link |
 
 ## Requirement ownership
 
 No new requirement ids. Each sprint's `constrained_by` list is the register it must not break. Phase D does not implement the Python or release ids.
 
+The sprint doc `requirements` list is authoritative. `owns` stays empty: Phase D re-proves existing ids on the new file and does not take the requirement text from its original sprint. `constrained_by` is that register. ADRs stay in `adrs`, not in `constrained_by`.
+
 | Sprint | What it proves | Constrained by |
 |---|---|---|
-| d-1 | the scaffold opens one `SharedDb`, creates `sc_cron_schedules`, loads scaffold config, the CLI does not open SQLite, the widget example is gone, and the pairing test no longer reads the host architecture doc | `ADR-RUN-0201`; do not implement `REQ-BDC-0107` or `REQ-BDC-0720` here |
-| d-2 | v3 identity, extensions, migration, one sync run, beads files read through sc-config, and `bd-cache-sync` editable so the daemon graph excludes `bd-cache-store` and root `sc-cron` | `REQ-BDC-0006`, `REQ-BDC-0103`, `REQ-BDC-0104`, `REQ-BDC-0107`, `REQ-BDC-0720`, `REQ-BDC-0722`, `REQ-BDC-0723`, `REQ-BDC-0727`, `NFR-BDC-0005`, `NFR-BDC-0007`; `ADR-STORE-0001`, `ADR-STORE-0006`, `ADR-BDC-0011`, `ADR-BDC-0014` (one file; live table becomes `sc_cron_schedules`), `ADR-SYNC-0008` |
-| d-3 | contract groups, envelope, exits, daemon client, then the public crates back in `crates/` under their existing names and `app/` gone | `REQ-BDC-0801`, `REQ-BDC-0802`, `REQ-BDC-0803`, `REQ-BDC-0805`, `REQ-BDC-0810`, `NFR-BDC-0002`; `ADR-BDC-0009`, `ADR-BDC-0015`, `ADR-RUN-0201` |
+| d-1 | the scaffold opens one `SharedDb`, creates `sc_cron_schedules`, loads scaffold config, the CLI does not open SQLite, the widget example is gone, and the pairing test no longer reads the host architecture doc | none. It must not implement `REQ-BDC-0107` or `REQ-BDC-0720`. Governed by `ADR-RUN-0201` and `ADR-RUN-0204`. |
+| d-2 | v3 identity, extensions, migration, one sync run, beads files read through sc-config, and `bd-cache-sync` editable so the daemon graph excludes `bd-cache-store` and root `sc-cron` | `REQ-BDC-0006`, `REQ-BDC-0103`, `REQ-BDC-0104`, `REQ-BDC-0107`, `REQ-BDC-0720`, `REQ-BDC-0722`, `REQ-BDC-0723`, `REQ-BDC-0724`, `REQ-BDC-0727`, `REQ-BDC-0810`, `NFR-BDC-0005`, `NFR-BDC-0007`. ADRs: `ADR-STORE-0001`, `ADR-STORE-0006`, `ADR-BDC-0011`, `ADR-BDC-0014` (one file; live table becomes `sc_cron_schedules`), `ADR-SYNC-0008`, `ADR-RUN-0201` |
+| d-3 | contract groups, envelope, exits, daemon client, then the public crates back in `crates/` under their existing names and `app/` gone | `REQ-BDC-0801`, `REQ-BDC-0802`, `REQ-BDC-0805`, `REQ-BDC-0807`, `REQ-BDC-0810`, `NFR-BDC-0002`, `NFR-BDC-0005`. ADRs: `ADR-BDC-0009`, `ADR-BDC-0015`, `ADR-RUN-0201`, `ADR-RUN-0204` |
+
+## Feature closure
+
+Each phase behavior has one integration sprint. Later items have none.
+
+| Behavior | Sprint |
+|---|---|
+| Scaffold opens one `SharedDb`, creates `sc_cron_schedules`, loads scaffold config, CLI does not open SQLite, widget example is gone, pairing test does not read the host architecture doc | d-1 |
+| v3 file, one-file schedule migration, one built-in sync, beads files through `FileSource`, `bd-cache-sync` editable for the daemon graph | d-2 |
+| Contract CLI against that daemon, then public crates in `crates/`, `app/` and local `sc-cron` gone, root workspace on crates.io `sc-cron` 0.5.0 | d-3 |
+| Daemon-speaking Python wheel, release channels, MCP, auto-start, sc-publish pin bump, re-running the write benchmark | none in this phase |
 
 `NFR-BDC-0007` still requires bundled SQLite and one connection to the cache file. The connection owner becomes `SharedDb`. The amendment in `ADR-BDC-0014` that names `CacheScheduleStore` on `bd-cache-store` is the mechanism this phase replaces; d-2 writes that down in the ADR section it owns.
 
@@ -189,9 +237,9 @@ d-3 is finished only when the public crates are in `crates/` under these names:
 | `sc-beads` | `crates/sc-beads` |
 | `sc-bd-cli` | `crates/sc-bd-cli` |
 
-Schema and service code that the scaffold split out lands inside those crates, or in a new `crates/` member whose package name is the beads-cache name it ships as. `app/` is deleted. Local `crates/sc-cron` is deleted in the same step, and the root workspace depends on crates.io `sc-cron` 0.5.0. One workspace, one crate named `sc-cron`, and it is the registry crate.
+Schema and service code that the scaffold split out lands inside those crates. The fold does not add a package name outside that list. `app/` is deleted. Local `crates/sc-cron` is deleted in the same step, and the root workspace depends on crates.io `sc-cron` 0.5.0. One workspace, one crate named `sc-cron`, and it is the registry crate.
 
-d-2 copies `V3_SCHEMA` and the unmigrated golden into `app/` while `crates/bd-cache-store` is still the reference.
+d-2 ports the current `bd-cache-store` body and its tests onto the scaffold `SharedDb` while `crates/bd-cache-store` is still the reference. The v3 DDL and extension tables stay byte for byte.
 
 ## Explicitly later
 

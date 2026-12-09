@@ -13,11 +13,23 @@ Phase D starts from `designed/` in scratch commit `a488b21` (`scratch/phase-d-sc
 3. The beads-cache CLI contract on the scaffold CLI.
 4. The finished public crates in `crates/`, under the names they have today. `app/` is the side-by-side working copy. d-1 through d-2 may build it next to the original so the original stays a reference. d-3 moves the finished code into `crates/` and removes `app/`. The public names that remain path members are `bd-cache`, `bd-cache-api`, `bd-cache-cli`, `bd-cache-model`, `bd-cache-store`, `bd-cache-sync`, `bd-cache-py`, `sc-beads`, and `sc-bd-cli`. The daemon, which has no crate today, lands at `crates/bd-cache-daemon`. Local `crates/sc-cron` is removed in that same move: the root workspace cannot member a crate named `sc-cron` and also depend on registry `sc-cron` 0.5.0.
 
-`sc-beads` and `sc-bd-cli` stay the backend port, shared with btit. `bd-cache-model`, `bd-cache`, `bd-cache-api`, and `bd-cache-sync` stay the cache behavior the daemon calls. The application opens the file with `sc-runtime-db-sqlite`'s `SharedDb`. d-2 copies the v3 schema text into `app/` and edits `bd-cache-sync` so the daemon can path-depend it. d-3 then deletes `bd-cache-store` and the local `sc-cron`.
+`sc-beads` and `sc-bd-cli` stay the backend port, shared with btit. `bd-cache-model`, `bd-cache`, `bd-cache-api`, and `bd-cache-sync` stay the cache behavior the daemon calls. The application opens the file with `sc-runtime-db-sqlite`'s `SharedDb`. d-2 ports the current `bd-cache-store` body and its tests onto that open, and edits `bd-cache-sync` so the daemon can path-depend it. d-3 ports the current CLI onto the daemon, then folds the public crates back into `crates/` under the same names, deletes `app/` and the local `sc-cron`, and points the root workspace at crates.io `sc-cron` 0.5.0.
+
+## What moves unchanged
+
+Owner confirmation, binding. Do not reopen it.
+
+SQLite and cron are the sc-runtime scaffold's, as generated: `SharedDb`, registry `sc-cron` 0.5.0, and the scaffold schedule table `sc_cron_schedules`. The cron schema may change from today's `sc_cron_schedule`. Do not keep the local `sc-cron` 0.2.0 table shape or a second scheduler.
+
+The BD-CACHE schema does not change. V3 DDL and the extension tables stay byte for byte. `user_version` stays 3. All current tests are brought over. All public interfaces stay the same. Still three sprints, width 1. `app/` is the side-by-side working copy during the port. d-3 folds the public crates into `crates/` under the same names and deletes `app/` and local `sc-cron`.
+
+1. Every existing test in the public crates moves with the port. Do not drop a test because a sprint wrote an acceptance table. Edit a test only to follow a seam that actually moved: who opens the file, or CLI transport to the daemon. The assertions stay.
+2. Public interfaces stay: crate names, the `bd-cache` and `bdc` binaries, the bdc contract, and the library APIs of `bd-cache`, `bd-cache-api`, `bd-cache-model`, `bd-cache-sync`, `bd-cache-store`, `bd-cache-py`, `sc-beads`, and `sc-bd-cli`. No renamed command, no new envelope, no removed public type.
+3. The BD-CACHE schema stays. Do not invent tables. Schedule rows move from `sc_cron_schedule` onto the scaffold table `sc_cron_schedules` in the same file, so registry sc-cron 0.5.0 can read them. That is the cron schema the scaffold generated. It is not a new cache schema.
 
 ## Choices where the trees disagree
 
-The local scheduler table and the phase-h scheduler table are different. The cache file today has `sc_cron_schedule` (version-2 columns) and `meta` key `sc_cron_schedule_version=2` (`ADR-BDC-0014`, `crates/bd-cache-store/src/schema.rs`). Phase-h sc-cron stores `sc_cron_schedules` (`id`, `name`, `body` JSON) on the application's `SharedDb`. Phase D uses the phase-h table as the only live schedule store. Existing v3 files are migrated in that same file. The phase does not keep both tables live and does not open a second database.
+Settled by the confirmation above. The cache file today has `sc_cron_schedule` (version-2 columns) and `meta` key `sc_cron_schedule_version=2` (`ADR-BDC-0014`, `crates/bd-cache-store/src/schema.rs`). The scaffold stores `sc_cron_schedules` (`id`, `name`, `body` JSON) on `SharedDb`. That is the only live schedule store. Existing rows are migrated in that same file. The phase does not keep the 0.2.0 table shape live and does not open a second database.
 
 Today `bdc` and Python `Cache` open the cache file themselves. Phase-h `ADR-RUN-0201` (Active) says the daemon is the only process that opens the local database and clients reach it over HTTP. Phase D follows that. The scaffold CLI does not open SQLite. There is no temporary direct-open exception, because that would put `bd-cache-store` beside the daemon.
 

@@ -32,7 +32,7 @@ Naming follows the Plan Naming section of
 | `a` | Crates with no sc-runtime dependency: model, the shared `sc-beads` traits and `sc-bd-cli` implementation (seeded from btit, published for btit to use), SQLite store, core library, an `sc-cron` prototype and the sync task on it (see Crate Layout in `docs/architecture.md`) | [phase-a-plan](plans/phase-a/phase-a-plan.md) | complete |
 | `b` | The `bdc` CLI contract, `bd-cache-api`, the `bdc` binaries, Python wheel 0.2 and the release channels; then the boundary extension: no consumer concern in beads-cache, the bd sync on sc-cron rows in the cache file with a Python replacement and a post-sync hook, scopes as bd filters, and the lint gate | [phase-b-plan](plans/phase-b/phase-b-plan.md), [phase-b-boundary](plans/phase-b/phase-b-boundary.md) | complete (PR #82 merged into `develop` at `5196acd`, 2026-10-26 Pacific; binaries prerelease remains deferred) |
 | `c` | Adopt sc-runtime templates and the published scheduler, preserve existing CI and qualify an actual consumer and installed candidate artifacts | [phase-c-plan](plans/phase-c/phase-c-plan.md) | abandoned. Not the source for Phase D (`db=none`, `bd-cache-store` as the database, sc-runtime `v0.1.1`) |
-| `d` | Scaffold sqlite, cron, config, and the CLI from sc-runtime phase-h, then layer the BD-CACHE schema and the `bdc` contract onto that one database | [phase-d-plan](plans/phase-d/phase-d-plan.md) | planned (`bdc-vqt`) |
+| `d` | Scaffold sqlite, cron, config, and the CLI from sc-runtime tag `v0.5.0`, then layer the BD-CACHE schema and the `bdc` contract onto that one database | [phase-d-plan](plans/phase-d/phase-d-plan.md) | planned (`bdc-vqt`) |
 
 ## Sprints
 
@@ -71,10 +71,10 @@ Not the implementation path. The draft remains in `docs/plans/phase-c/` as histo
 
 ### Phase D (planned)
 
-[phase-d-plan](plans/phase-d/phase-d-plan.md). Pin: sc-runtime `51e7fb42a71c78c50bccd66e5184925403656402`.
+[phase-d-plan](plans/phase-d/phase-d-plan.md). Generate pin: sc-runtime tag `v0.5.0` = `7fbfe33789d476da2d121e41aee1a25824085273`. `51e7fb42` is only the phase-h ancestor.
 
 | Sprint | Deliverable | Branch | Status |
 |---|---|---|---|
-| [d-1](plans/phase-d/sprint-d-1-scaffold.md) | sqlite, cron, config, scaffold CLI; no BD-CACHE tables | `sprint/d-1-scaffold` | planned |
+| [d-1](plans/phase-d/sprint-d-1-scaffold.md) | sqlite, cron, config, scaffold CLI; widget example removed; no BD-CACHE tables | `sprint/d-1-scaffold` | planned |
 | [d-2](plans/phase-d/sprint-d-2-schema-sync.md) | BD-CACHE schema, one-file schedule migration, sync cron job | `sprint/d-2-schema-sync` | planned |
-| [d-3](plans/phase-d/sprint-d-3-cli.md) | `bdc` contract on the scaffold CLI | `sprint/d-3-cli` | planned |
+| [d-3](plans/phase-d/sprint-d-3-cli.md) | `bdc` contract on the scaffold CLI, then the public crates folded into `crates/` | `sprint/d-3-cli` | planned |
