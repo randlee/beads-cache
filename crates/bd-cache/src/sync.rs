@@ -168,6 +168,10 @@ pub(crate) fn sync_scope<S: CacheStore, L: DrainLock, B: CacheBackend>(
         }
         // The previous base stays, marked stale; an outage is already recorded.
         Err(failure) => {
+            // A deadline cut is a deferral, as on every other cut path.
+            if matches!(failure, CallFailure::Cut) {
+                report.deferred = true;
+            }
             let e = failure.into_error("bd blocked / bd ready: cut by the sync deadline");
             sc_beads::logging::tracing::warn!(
                 scope = %s,

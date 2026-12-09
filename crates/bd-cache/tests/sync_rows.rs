@@ -367,6 +367,26 @@ fn each_sync_stores_the_ready_base_fetched_after_the_rows() {
 }
 
 #[test]
+fn a_cut_list_blocked_or_list_ready_reports_deferred_and_keeps_the_base_marked_stale() {
+    for op in [FakeOp::ListBlocked, FakeOp::ListReady] {
+        let w = World::new();
+        let mut c = synced(&w);
+        let before = store(&c).ready_base(&x()).unwrap().unwrap();
+        w.clock.advance(Duration::from_secs(60));
+        w.bd.inject(op, Injection::Delay(Duration::from_secs(60)));
+        let r = c.sync(&x(), w.after(T30)).unwrap();
+        assert!(r.deferred, "{op:?}: a cut ready-base fetch is a deferral");
+        assert_eq!(r.outage, None, "{op:?}: a cut is not an outage");
+        let after = store(&c).ready_base(&x()).unwrap().unwrap();
+        assert!(after.stale, "{op:?}");
+        assert_eq!(
+            after.fetched_at, before.fetched_at,
+            "{op:?}: the previous base is kept"
+        );
+    }
+}
+
+#[test]
 fn a_failed_list_blocked_or_list_ready_keeps_the_previous_base_marked_stale() {
     for op in [FakeOp::ListBlocked, FakeOp::ListReady] {
         let w = World::new();
@@ -377,6 +397,7 @@ fn a_failed_list_blocked_or_list_ready_keeps_the_previous_base_marked_stale() {
         w.bd.inject(op, Injection::Failed(1));
         let r = c.sync(&x(), w.after(T30)).unwrap();
         assert_eq!(r.blocked, 0, "{op:?}");
+        assert!(!r.deferred, "{op:?}: a failure is no deferral");
         let after = store(&c).ready_base(&x()).unwrap().unwrap();
         assert!(after.stale, "{op:?}");
         assert_eq!(
