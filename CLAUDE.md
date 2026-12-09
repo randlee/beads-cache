@@ -76,4 +76,4 @@ _Add a brief overview of your project architecture_
 
 _Add your project-specific conventions here_
 
-- Every GitHub comment, review, PR description and issue comment an agent posts ends with a signature line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee.
+- Every GitHub comment, review, PR description and issue comment an agent posts ends with a signature line `-- <identity>@<team>` (the agent's own identity and team, e.g. `-- arch-ai@sc-ai`), because all agents post as randlee.
