@@ -168,7 +168,7 @@ Recommended flow:
 2. Render the installed template with required variables.
 3. When rechecking prior findings, include a resolved-findings section for
    items closed since the previous pass.
-4. Post to the PR as a blocking review or status comment.
+4. Post to the PR as a blocking review or status comment. **GitHub signature (required):** every PR comment or review you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. QA reports get it from the profile's report template, which renders it; add it by hand only to a post not rendered from that template.
 
 Suggested commands:
 - blocking review:

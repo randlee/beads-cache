@@ -13,6 +13,8 @@ This project uses **bd** (beads) for issue tracking. Run `bd prime` for full wor
 > source of truth; don't `bd import` during normal operation; don't
 > reach for third-party Dolt hosting before trying the default).
 
+- Every GitHub comment, review, PR description and issue comment an agent posts ends with a signature line `-- <identity>@<team>` (the agent's own identity and team, e.g. `-- arch-ai@sc-ai`), because all agents post as randlee.
+
 ## Quick Reference
 
 ```bash

@@ -481,6 +481,8 @@ Read required variables from
 `.claude/skills/quality-management-gh/findings-report.md.j2` frontmatter and
 supply a flat string JSON map.
 
+**GitHub signature (required):** every PR comment or review you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. QA reports get it from the profile's report template, which renders it; add it by hand only to a post not rendered from that template.
+
 ```bash
 _VARS=$(mktemp)
 # populate generated_at, qa_pass, sprint_id, task_id, branch, commit,

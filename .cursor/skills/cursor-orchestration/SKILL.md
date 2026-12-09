@@ -253,6 +253,8 @@ invalid.
 
 ### Evidence layers
 
+**GitHub signature (required):** every PR comment or review you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. QA reports get it from the profile's report template, which renders it; add it by hand only to a post not rendered from that template.
+
 | Layer | What proves it | Required artifact |
 |-------|----------------|-------------------|
 | **Reviewer spawn** | Sub-agents actually ran | Parent-spawned `reviewer_manifest[].task_id` per required reviewer — ids from Cursor Task tool returns, not invented; `spawn_actor: parent-orchestrator` |
