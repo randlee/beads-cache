@@ -39,7 +39,7 @@ The root workspace stays on `rusqlite` 0.41 (`Cargo.toml`) and the local member 
 
 Recorded for this plan (owner, 2026-12-08). Sprint acceptance below matches them. No new child of `bdc-vqt` is added: none of these is a new sprint or a blocker outside d-1, d-2, and d-3.
 
-1. Prefer Monty scripts over Python wherever a hook or cron job can be Monty. Python remains only where Monty cannot do the job. The generated daemon already registers `MontyInvoker` beside `ProcessInvoker` and `PythonInvoker`.
+1. Phase D cron and sync work is Rust. Calling anything other than Rust is out of scope. Do not make Monty conversion, `PythonInvoker` work, or a Monty-over-Python hook redesign a sprint deliverable. If a later change must call something other than Rust, use Monty rather than Python. Do not implement that here. The scaffold may already register `MontyInvoker`; leave that registration, and do not build product behavior on it. Do not delete a current Python-hook test, and do not add new Monty hook work.
 2. Configuration moves to sc-config. Do not keep `load_repo_config` as the long-term reader, and do not add a config crate. `sc_config::load` cannot read an optional explicit path. The beads files become `FileSource` layers.
 3. The widgets table, widget CLI, and `widgets.db` are the sc-runtime example application. d-1 removes them. They are not product tables.
 4. d-1 deletes or quarantines `app/crates/schema/tests/pairing.rs` `architecture_lists_adr_run_0305_once`. `cargo check` can pass while that test still reads the host `docs/architecture.md`. `cargo test` cannot.
@@ -83,7 +83,7 @@ BD-CACHE identity that still holds on that file:
 Migration is explicit, in the same file, run by the daemon:
 
 - Copy each `sc_cron_schedule` row into `sc_cron_schedules`. Keep the stored names `bd-cache.sync.builtin` and `bd-cache.sync.python`. Map `expr` through phase-h `CronExpr` (six or seven fields, or the `@hourly` / `@daily` / `@weekly` / `@monthly` / `@yearly` aliases). A stored expression phase-h rejects fails the migration with a typed error. It does not leave the old table serving that row.
-- The built-in row's job is an application `Invoker` that runs `bd_cache_sync::run_builtin`. The consumer row prefers Monty. A stored `bd-cache.sync.python` row still migrates under that name, and its job is `PythonInvoker` only because that stored script is Python. A new consumer row is a Monty script on the registered `MontyInvoker` when Monty can run it. At most one of the built-in row and the consumer row is enabled (`REQ-BDC-0720`). Do not add a second consumer row.
+- The built-in row's job is the Rust `bd_cache_sync::run_builtin`. Keep the stored names `bd-cache.sync.builtin` and `bd-cache.sync.python`, and keep at most one of those rows enabled (`REQ-BDC-0720`). Do not add a second consumer row. Do not retarget either row at Monty or add `PythonInvoker` work. Current Python-hook tests move with the port and stay.
 - Drop `sc_cron_schedule` in that same transaction, or leave it unreadable by the scheduler. The scheduler's only table is `sc_cron_schedules`.
 - `user_version` stays 3. The path stays the same file. No sibling database is created.
 
@@ -123,11 +123,7 @@ d-1 does not read the beads files. d-1's scaffold file remains `config/default.j
 
 One built-in run: `TickLease`, drain, every configured scope, post-sync hook protocol `bd-cache.run.v1`, then the reply (`bd_cache_sync::run_builtin`, `REQ-BDC-0720`, `REQ-BDC-0722`, `REQ-BDC-0727`). The backend is only `sc-beads` / `sc-bd-cli` (`REQ-BDC-0006`). Unit tests use a fake `bd` (`NFR-BDC-0005`). `bdc cache cron run`, `bdc cache tick`, and the later Python `Cache.tick()` are entry points to that same run. In this phase the CLI entry points call the daemon, which holds `Cron<SharedDb>`.
 
-Prefer Monty for that hook and for the optional consumer sync row. The generated daemon already registers `MontyInvoker` (`designed/crates/daemon/src/cron.rs`, beside `ProcessInvoker` and `PythonInvoker`). When the post-sync hook can be a Monty script, the daemon runs it through that invoker. sc-cron 0.5.0's `HookTarget::Monty` is in-process source that defines `cron_stop` and `cron_tick` and receives the hook object. It is not the Python child `<absolute interpreter> -I -m bd_cache_rs.run post_sync <module:function>` in `REQ-BDC-0723`.
-
-Python remains where Monty cannot do the job. That is the isolated interpreter, `import bd_cache_rs`, and the process-group kill in `REQ-BDC-0723` and `REQ-BDC-0724`. Registering `MontyInvoker` does not satisfy those obligations, and it does not finish the wheel. The payload of a Monty post-sync hook is still `bd-cache.run.v1` (the results and errors in `REQ-BDC-0727`). The trust check, deadline, and size caps still apply to whichever invoker runs the hook.
-
-The optional consumer row follows the same preference. Migration keeps a stored `bd-cache.sync.python` row and runs it with `PythonInvoker`. A new consumer script is Monty when it can be Monty. The Python wheel protocol (`bd_cache_rs.sync.main`, `cron.tick`, `ingest_scope`) stays explicitly later. At most one of the built-in row and the consumer row is enabled.
+This phase's cron and sync work calls Rust only. The built-in run stays `bd_cache_sync::run_builtin`. Current hook tests, including Python-hook tests, come over with that code. Do not delete them, and do not add Monty hook behavior. The generated daemon already registers `MontyInvoker` in `designed/crates/daemon/src/cron.rs`. Leave that registration. Do not build product behavior on it. If a later change must call something other than Rust, use Monty rather than Python.
 
 ## Boundary map
 
@@ -245,7 +241,7 @@ d-2 ports the current `bd-cache-store` body and its tests onto the scaffold `Sha
 
 These stay obligations. This phase must not claim they already passed on the new file.
 
-- A daemon-speaking Python wheel: 0.1 verbs, 0.2 methods (`REQ-BDC-0812`), `CacheError`, and one connection per process (`STORE_IN_USE`). `Cache.tick()` must eventually run the same built-in sync. The crate stays `crates/bd-cache-py`. This phase does not publish the replacement wheel, and that wheel must not open the daemon's file. A stored Python hook still runs through `PythonInvoker` when Monty cannot do that job.
+- A daemon-speaking Python wheel: 0.1 verbs, 0.2 methods (`REQ-BDC-0812`), `CacheError`, and one connection per process (`STORE_IN_USE`). `Cache.tick()` must eventually run the same built-in sync. The crate stays `crates/bd-cache-py`. This phase does not publish the replacement wheel, and that wheel must not open the daemon's file. If a later change must call something other than Rust, use Monty rather than Python.
 - sc-publish pin bump and any kit change. `designed/` has no sc-publish install and no release workflow. The pin on `develop` is already `d6e87c2`. It is not a Phase D scaffold task.
 - Release channels (`REQ-BDC-0813`).
 - Daemon extras: MCP, auto-start (`ADR-RUN-0204`), and the Phase C readiness/daemon design. Widget routes are not deferred product behavior. d-1 removes them with the widget table and `widgets.db`.

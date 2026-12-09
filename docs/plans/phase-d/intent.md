@@ -9,7 +9,7 @@ Phase D starts from `designed/` in scratch commit `a488b21` (`scratch/phase-d-sc
 ## What this phase delivers
 
 1. A generated application with one SQLite database, sc-cron in that database, sc-config, and the scaffold CLI. The widgets table, widget CLI, and `widgets.db` are the sc-runtime example, and d-1 removes them.
-2. The BD-CACHE schema and the bd sync cron job on that same database. Hooks and cron jobs prefer Monty. Python remains only where Monty cannot do the job.
+2. The BD-CACHE schema and the Rust bd sync cron job on that same database.
 3. The beads-cache CLI contract on the scaffold CLI.
 4. The finished public crates in `crates/`, under the names they have today. `app/` is the side-by-side working copy. d-1 through d-2 may build it next to the original so the original stays a reference. d-3 moves the finished code into `crates/` and removes `app/`. The public names that remain path members are `bd-cache`, `bd-cache-api`, `bd-cache-cli`, `bd-cache-model`, `bd-cache-store`, `bd-cache-sync`, `bd-cache-py`, `sc-beads`, and `sc-bd-cli`. The daemon, which has no crate today, lands at `crates/bd-cache-daemon`. Local `crates/sc-cron` is removed in that same move: the root workspace cannot member a crate named `sc-cron` and also depend on registry `sc-cron` 0.5.0.
 
@@ -26,6 +26,8 @@ The BD-CACHE schema does not change. V3 DDL and the extension tables stay byte f
 1. Every existing test in the public crates moves with the port. Do not drop a test because a sprint wrote an acceptance table. Edit a test only to follow a seam that actually moved: who opens the file, or CLI transport to the daemon. The assertions stay.
 2. Public interfaces stay: crate names, the `bd-cache` and `bdc` binaries, the bdc contract, and the library APIs of `bd-cache`, `bd-cache-api`, `bd-cache-model`, `bd-cache-sync`, `bd-cache-store`, `bd-cache-py`, `sc-beads`, and `sc-bd-cli`. No renamed command, no new envelope, no removed public type.
 3. The BD-CACHE schema stays. Do not invent tables. Schedule rows move from `sc_cron_schedule` onto the scaffold table `sc_cron_schedules` in the same file, so registry sc-cron 0.5.0 can read them. That is the cron schema the scaffold generated. It is not a new cache schema.
+
+Phase D cron and sync work is Rust. Calling anything other than Rust is out of scope. Monty conversion, `PythonInvoker` work, and a Monty-over-Python hook redesign are not sprint deliverables. If a later change must call something other than Rust, use Monty rather than Python. Do not implement that here. Do not delete a current Python-hook test, and do not add new Monty hook work. The scaffold may already register `MontyInvoker`; leave that registration, and do not build product behavior on it in these three sprints.
 
 ## Choices where the trees disagree
 
