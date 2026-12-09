@@ -38,12 +38,12 @@ struct ModuleTarget {
 }
 
 impl ModuleTarget {
-    fn new(interpreter: &Path, module: &str) -> Result<Self, String> {
+    fn new(interpreter: &Path, module: &str) -> Result<Self, ()> {
         if module.is_empty()
             || module.len() > 256
             || !module.split('.').all(super::identifier::is_identifier)
         {
-            return Err(format!("{module:?} is not a dotted module name"));
+            return Err(());
         }
         Ok(Self {
             interpreter: interpreter.to_path_buf(),
@@ -214,11 +214,11 @@ impl TrustedInterpreter {
                 ),
             ));
         }
-        let hook = ModuleTarget::new(path, module).map_err(|e| {
+        let hook = ModuleTarget::new(path, module).map_err(|()| {
             invalid(
                 module_field,
                 ScheduleReason::BadModule,
-                format!("{module:?} is not a dotted module name: {e}"),
+                format!("{module:?} is not a dotted module name"),
             )
         })?;
         Ok(Self { hook })

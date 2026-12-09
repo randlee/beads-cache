@@ -29,18 +29,24 @@ pub async fn run(
     let builder = sc_runtime::Daemon::builder(transport_name, &config.daemon)
         .logger(observability.logger())
         .stores(move || async move {
+            let cache_path = targets.path.clone();
             let stores = crate::open_stores(targets).await?;
             #[cfg(feature = "cron")]
             {
-                let opened = crate::cron::open(&cron_config, stores.sqlite_database(), cron_logger)
-                    .map_err(|error| {
-                        sc_runtime::RuntimeError::stores_failed(
-                            "CRON.STARTUP",
-                            error.to_string(),
-                            "correct cron configuration and restart the daemon",
-                            None,
-                        )
-                    })?;
+                let opened = crate::cron::open(
+                    &cron_config,
+                    stores.sqlite_database(),
+                    cron_logger,
+                    cache_path,
+                )
+                .map_err(|error| {
+                    sc_runtime::RuntimeError::stores_failed(
+                        "CRON.STARTUP",
+                        error.to_string(),
+                        "correct cron configuration and restart the daemon",
+                        None,
+                    )
+                })?;
                 let cancel = opened.cancel.clone();
                 let worker_cron = opened.cron.clone();
                 let worker = tokio::spawn(async move { worker_cron.run(cancel).await });

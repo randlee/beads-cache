@@ -23,7 +23,7 @@ Architecture and crate-local ADRs: [architecture.md](architecture.md).
 ## REQ-CRON-0001: Parse before write
 
 **Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
-(five-field expressions are accepted, REQ-CRON-0015)
+(five-field expressions are rejected, REQ-CRON-0015)
 
 Schedule input is validated before anything is stored, once, by type:
 `ScheduleName` (1 to `MAX_NAME_LEN` = 128 bytes, no surrounding whitespace,
@@ -43,11 +43,11 @@ schedule, and each row is bounded by the limits above.
 ## REQ-CRON-0002: Next-run computation in UTC
 
 **Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
-(five-field expressions, REQ-CRON-0015)
+(five-field expressions are rejected, REQ-CRON-0015)
 
 The grammar is the `cron` crate's in UTC: six or seven fields, seconds
 first, year optional, or `@yearly`, `@monthly`, `@weekly`, `@daily`,
-`@hourly`; and, from b-6, standard five-field crontab (REQ-CRON-0015). A schedule's next run is the first `occurrence + jitter` strictly
+`@hourly`. A five-field expression is rejected (REQ-CRON-0015). A schedule's next run is the first `occurrence + jitter` strictly
 after now, so a restart inside an open jitter window still fires that
 occurrence. The next run is stored after every tick. An expression with no
 further occurrence ends the schedule with reason `no future occurrence`.
@@ -332,9 +332,9 @@ child that sees only the allowlisted variables under `ChildEnv::Only`.
 
 *Amended by sprint d-2:* `enabled` lives on the schedule body / `NewSchedule`, not as a SQL column on `sc_cron_schedules`. `set_enabled` still flips that flag.
 
-Each schedule has an `enabled` boolean, stored in an `enabled` column that
-defaults to 1. `Scheduler::set_enabled(name, enabled)` (and `set_enabled_async`)
-updates only that column of the active schedule with that name, so its id,
+Each schedule has an `enabled` boolean on the schedule body. It is not a
+stored column. `Scheduler::set_enabled(name, enabled)` (and `set_enabled_async`)
+updates only that flag of the active schedule with that name, so its id,
 generation, expression, payload, timeout, jitter and run state are unchanged;
 a name with no active schedule is `CronError::NotFound` (`NOT_FOUND`). A
 disabled schedule never fires: the worker keeps no slot for it, and its stored
@@ -371,17 +371,10 @@ schedule is enabled, and a stop check can disable a schedule (REQ-CRON-0005).
 
 *Amended by sprint d-2:* Five-field input is rejected. Six-field, seven-field, and `@macro` expressions follow registry `sc-cron` 0.5.0 `CronExpr::parse`. Do not normalize a five-field input by prepending a field. d-3 is constrained by this same text.
 
-A standard five-field crontab expression (minute, hour, day of month, month,
-day of week) is accepted, in UTC, and fires at second 0 of each matching
-minute. It is read with crontab's meaning, not the `cron` crate's: the day of
-week counts Sunday as 0 or 7 and Monday as 1 (names `SUN`..`SAT` are accepted,
-and a range or step may be used), where the `cron` crate counts Sunday as 1;
-and when both the day of month and the day of week are restricted (neither
-field starts with `*`), a day matches if either field matches. A day-of-week
-field outside this grammar (for instance `5L` or `1#2`) is
-`CronError::BadExpression`; the six- and seven-field forms keep the `cron`
-crate's grammar and numbering, and the `@` macros are unchanged. Fewer than
-five fields remain `BadExpression`. The expression is stored as given.
+A five-field expression is rejected and is not stored. Six-field, seven-field,
+and `@macro` expressions are the accepted forms, in UTC. Nothing is prepended
+to a five-field input. An expression outside that grammar is rejected. The
+accepted expression is stored as given.
 
 **Refines:** ADR-BDC-0006 (expression parse before write); amends
 REQ-CRON-0001 and REQ-CRON-0002

@@ -914,7 +914,7 @@ SQLite is bundled (`rusqlite` with `bundled`). The daemon's `SharedDb` has one w
 
 *Amended in planning: scoped to the cache file (a-3 QA-1, REQ-QA-002).*
 
-*Amended by ADR-BDC-0014 (Rand, 2026-10-26): sc-cron's schedule store is a seam. Its standalone default (`SqliteScheduleStore`) still uses its own file and connection; beads-cache's sync rows use `bd-cache-store`'s `CacheScheduleStore`, which keeps the schedule table inside the cache file over the cache's one connection, so the process still holds one connection to the cache file and `user_version` stays 3.*
+*Amended by sprint d-2:* the schedule table is on the daemon's one `SharedDb` named above. Reads use that handle's reader pool. `user_version` stays 3.
 
 **Source:** baseline design, Rust shape
 

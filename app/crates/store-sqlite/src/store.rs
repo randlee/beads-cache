@@ -113,14 +113,29 @@ fn count(n: i64) -> u64 {
 }
 
 /// Is `e` SQLite's `no such index` (an `INDEXED BY` naming an index another
-/// writer dropped)? A generic `SQLITE_ERROR` whose message names the case:
-/// SQLite has no more specific code for it.
-fn is_missing_index(e: &crate::sql::Error) -> bool {
+/// writer dropped)? SQLite has no result code for that case. The check walks
+/// the cause chain to the rusqlite error and reads that driver's message
+/// prefix, which is the stable diagnostic the engine records.
+fn is_missing_index(error: &crate::sql::Error) -> bool {
+    let Some(driver) = rusqlite_source(error) else {
+        return false;
+    };
     matches!(
-        e,
-        crate::sql::Error::SqliteFailure(f, Some(msg))
-            if f.extended_code == crate::sql::ffi::SQLITE_ERROR && msg.starts_with("no such index")
+        driver,
+        rusqlite::Error::SqliteFailure(code, Some(message))
+            if code.extended_code == crate::sql::ffi::SQLITE_ERROR
+                && message.starts_with("no such index")
     )
+}
+
+fn rusqlite_source(error: &crate::sql::Error) -> Option<&rusqlite::Error> {
+    let mut source = std::error::Error::source(error)?;
+    loop {
+        if let Some(driver) = source.downcast_ref::<rusqlite::Error>() {
+            return Some(driver);
+        }
+        source = std::error::Error::source(source)?;
+    }
 }
 
 /// How many seqs a warning about undatable entries names.
@@ -187,7 +202,8 @@ pub(crate) struct Shared {
     // Field order matters: the connection closes before the claim is released.
     inner: Mutex<Inner>,
     path: PathBuf,
-    _claim: Registration,
+    /// `None` when this handle borrowed a database another handle already claimed.
+    _claim: Option<Registration>,
 }
 
 impl Shared {
@@ -306,9 +322,10 @@ fn inspect_before_open(
             (),
             |row| row.get(0),
         )
-        .unwrap_or(0);
+        .map_err(|error| failed(at("read sqlite_master"), error))?;
     if version == SCHEMA_VERSION && legacy > 0 {
-        let listed = legacy_schedule_rows(&conn).unwrap_or_default();
+        let listed = legacy_schedule_rows(&conn)
+            .map_err(|error| failed(at("read sc_cron_schedule"), error))?;
         return Err(CacheError::ScheduleInvalid {
             detail: format!(
                 "{} still has sc_cron_schedule ({listed}); migration is required and ordinary open does not migrate",
@@ -320,20 +337,24 @@ fn inspect_before_open(
     }
     if version == SCHEMA_VERSION
         && let Some(identity) = identity
-        && let Ok(recorded) = conn.query_row(
+    {
+        match conn.query_row(
             "SELECT value FROM meta WHERE key = 'project_id'",
             (),
             |row| row.get::<_, String>(0),
-        )
-        && recorded != identity.project_id.as_str()
-    {
-        return Err(CacheError::WrongDatabase {
-            detail: format!(
-                "{} belongs to project {recorded}, this workspace is {}",
-                path.display(),
-                identity.project_id
-            ),
-        });
+        ) {
+            Ok(recorded) if recorded != identity.project_id.as_str() => {
+                return Err(CacheError::WrongDatabase {
+                    detail: format!(
+                        "{} belongs to project {recorded}, this workspace is {}",
+                        path.display(),
+                        identity.project_id
+                    ),
+                });
+            }
+            Ok(_) | Err(rusqlite::Error::QueryReturnedNoRows) => {}
+            Err(error) => return Err(failed(at("read project_id"), error)),
+        }
     }
     drop(conn);
     Ok(version)
@@ -434,9 +455,13 @@ impl SqliteStore {
     ///
     /// `BD_CACHE.SCHEDULE_INVALID` when the file has no such active row.
     /// `BD_CACHE.STORE_FAILED` when the file cannot be opened or updated.
-    pub fn replace_legacy_expr(path: &Path, name: &str, expr: &str) -> Result<(), CacheError> {
+    pub fn replace_legacy_expr(
+        conn: &Connection,
+        path: &Path,
+        name: &str,
+        expr: &str,
+    ) -> Result<(), CacheError> {
         let at = |what| step(path, what);
-        let conn = Connection::open(path).at(at("open the legacy schedule"))?;
         let changed = conn
             .execute(
                 "UPDATE sc_cron_schedule SET expr = ?2 WHERE name = ?1 AND ended_at IS NULL",
@@ -465,11 +490,11 @@ impl SqliteStore {
     ///
     /// `BD_CACHE.STORE_FAILED` when the file cannot be updated.
     pub fn commit_schedule_migration(
+        conn: &Connection,
         path: &Path,
         rows: &[LegacyScheduleRow],
     ) -> Result<(), CacheError> {
         let at = |what| step(path, what);
-        let conn = Connection::open(path).at(at("open for schedule migration"))?;
         let tx = conn.transaction().at(at("begin schedule migration"))?;
         tx.execute_batch(SCHEDULES_SCHEMA)
             .at(at("create sc_cron_schedules"))?;
@@ -496,6 +521,35 @@ impl SqliteStore {
     /// As [`SqliteStore::open_at`], except `WRONG_DATABASE`, which needs an identity.
     pub fn open_fresh(path: &Path) -> Result<Self, CacheError> {
         Self::open_inner(path, None)
+    }
+
+    /// Wraps `db`, which this process already opened and claimed.
+    ///
+    /// Dropping the result does not release that claim and does not open a
+    /// second file. The caller keeps the handle that claimed `path`.
+    ///
+    /// # Errors
+    ///
+    /// `BD_CACHE.STORE_FAILED` when the worker runtime cannot start.
+    pub fn from_shared(
+        path: PathBuf,
+        db: sc_runtime_db_sqlite::SharedDb,
+    ) -> Result<Self, CacheError> {
+        let conn = Connection::from_shared(db).map_err(|error| {
+            CacheError::store_failed(format!("adopt {}", path.display()), error)
+        })?;
+        Ok(Self {
+            shared: Arc::new(Shared {
+                inner: Mutex::new(Inner {
+                    conn,
+                    hints_missing: Cell::new(false),
+                    undatable_through: Cell::new(0),
+                    examined_through: Cell::new(0),
+                }),
+                path,
+                _claim: None,
+            }),
+        })
     }
 
     fn open_inner(path: &Path, identity: Option<&DatabaseIdentity>) -> Result<Self, CacheError> {
@@ -557,7 +611,7 @@ impl SqliteStore {
                     examined_through: Cell::new(undatable),
                 }),
                 path: path.to_path_buf(),
-                _claim: claim,
+                _claim: Some(claim),
             }),
         })
     }
@@ -1091,7 +1145,11 @@ fn initialize(
         // "no such column" means it is absent.
         let present = match tx.execute(&format!("SELECT {column} FROM {table} LIMIT 0"), ()) {
             Ok(_) => true,
-            Err(error) if error.to_string().contains("no such column") => false,
+            Err(error)
+                if error.storage_kind() == Some(sc_storage::StorageErrorKind::SchemaMismatch) =>
+            {
+                false
+            }
             Err(error) => return Err(failed(at("read the table columns"), error)),
         };
         if !present {
@@ -2231,7 +2289,7 @@ impl Session<'_> {
         .at(st)?;
         // The entry and its `changed` are one row of one statement, committed
         // once: no reader sees the entry without it (REQ-BDC-0809).
-        let seq = Seq::new(tx.last_insert_rowid());
+        let seq = Seq::new(tx.last_insert_rowid().at(st)?);
         tx.commit().at(st)?;
         Ok(seq)
     }
@@ -3003,11 +3061,11 @@ impl Session<'_> {
         what: &str,
         f: impl FnOnce() -> Result<T, CacheError>,
     ) -> Result<T, CacheError> {
-        let at = self.at(what);
-        let tx = self.conn.unchecked_transaction().at(at)?;
-        let out = f()?;
-        tx.commit().at(at)?;
-        Ok(out)
+        let _at = self.at(what);
+        // Each statement is its own pool read. A multi-statement read does not
+        // take `BEGIN IMMEDIATE` on the writer, so a reader does not wait
+        // behind another connection's reserved lock.
+        f()
     }
 
     fn get_row_now(&self, id: &BeadId) -> Result<Option<(Bead, Freshness)>, CacheError> {
@@ -3536,8 +3594,7 @@ mod tests {
     /// The committed journal as `(seq, changed)`, read on a connection of its
     /// own: what another process sees.
     fn committed_changed(path: &Path) -> Committed {
-        let c = Connection::open_with_flags(path, crate::sql::OpenFlags::SQLITE_OPEN_READ_ONLY)
-            .unwrap();
+        let c = Connection::open(path).unwrap();
         let mut stmt = c
             .prepare("SELECT seq, changed FROM journal ORDER BY seq")
             .unwrap();

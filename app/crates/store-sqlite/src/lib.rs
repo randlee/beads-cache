@@ -51,6 +51,7 @@ pub use location::{
     REPO_CONFIG_FILE, beads_dir, load_repo_config, load_repo_config_with, read_bounded,
 };
 pub use lock::FlockDrainLock;
+pub use sql::Connection;
 pub use store::{BUSY_TIMEOUT, LegacyScheduleRow, READ_DATING_THRESHOLD, SqliteStore};
 
 use sc_runtime_db_sqlite::{
@@ -81,7 +82,9 @@ pub async fn probe(store: &Store) -> Result<(), StoreError> {
     let db = store.database();
     tokio::task::spawn_blocking(move || db.apply_schema("SELECT 1"))
         .await
-        .map_err(|error| StoreError::new(StoreCode::Connection, error.to_string()))?
+        .map_err(|error| {
+            StoreError::new(StoreCode::Connection, error.to_string()).with_source(error)
+        })?
         .map_err(StoreError::from)
 }
 
@@ -130,6 +133,12 @@ impl Store {
         self.cache.database()
     }
 
+    /// The installed cache store. Cloning it does not open another file.
+    #[must_use]
+    pub fn cache(&self) -> SqliteStore {
+        self.cache.clone()
+    }
+
     async fn connect(config: &OpenConfig) -> Result<Self, StoreError> {
         let StoreTarget::SqlitePath(path) = &config.target else {
             return Err(StoreError::new(
@@ -138,22 +147,31 @@ impl Store {
             ));
         };
         let database_path = path.clone();
+        let _clear_primed = ClearPrimed(database_path.clone());
         let parent_is_file = database_path
             .parent()
             .is_some_and(|dir| !dir.as_os_str().is_empty() && dir.exists() && !dir.is_dir());
         if parent_is_file {
             // A path whose parent is not a directory fails in SharedDb, and
             // that classification is the scaffold's open error.
-            let opened = tokio::task::spawn_blocking(move || {
-                SharedDb::new(
-                    database_path,
-                    Arc::new(LogSqlite),
-                    SharedReadPoolConfig::default(),
-                )
+            let opened = tokio::task::spawn_blocking({
+                let database_path = database_path.clone();
+                move || {
+                    SharedDb::new(
+                        database_path,
+                        Arc::new(LogSqlite),
+                        SharedReadPoolConfig::default(),
+                    )
+                }
             })
             .await
-            .map_err(|error| StoreError::new(StoreCode::Connection, error.to_string()))?
-            .map_err(StoreError::from)?;
+            .map_err(|error| {
+                StoreError::new(StoreCode::Connection, error.to_string()).with_source(error)
+            })?
+            .map_err(|error| {
+                let mapped = StoreError::from(error.clone());
+                mapped.with_source(error)
+            })?;
             let _ = opened;
             return Err(StoreError::new(
                 StoreCode::Connection,
@@ -166,8 +184,10 @@ impl Store {
             None => SqliteStore::open_fresh(&database_path),
         })
         .await
-        .map_err(|error| StoreError::new(StoreCode::Connection, error.to_string()))?
-        .map_err(|error| StoreError::new(StoreCode::Query, error.to_string()))?;
+        .map_err(|error| {
+            StoreError::new(StoreCode::Connection, error.to_string()).with_source(error)
+        })?
+        .map_err(cache_store_error)?;
         Ok(Self { cache })
     }
 
@@ -183,6 +203,30 @@ impl Store {
         .await
         .map_err(|error| StoreError::new(StoreCode::Connection, error.to_string()))?
     }
+}
+
+/// Removes a primed identity when `connect` returns, including the early path
+/// that used to leave the entry in the process-global map.
+struct ClearPrimed(PathBuf);
+
+impl Drop for ClearPrimed {
+    fn drop(&mut self) {
+        let _ = take_primed(&self.0);
+    }
+}
+
+fn cache_store_error(error: bd_cache_model::CacheError) -> StoreError {
+    use bd_cache_model::CacheError;
+    let code = match &error {
+        CacheError::SchemaVersion { .. } => StoreCode::SchemaVersion,
+        CacheError::WrongDatabase { .. } => StoreCode::WrongDatabase,
+        CacheError::StoreInUse { .. } => StoreCode::StoreInUse,
+        CacheError::ScheduleInvalid { .. } => StoreCode::ScheduleInvalid,
+        CacheError::NotFound { .. } => StoreCode::NotFound,
+        CacheError::StoreFailed { .. } => StoreCode::Query,
+        _ => StoreCode::Unclassified,
+    };
+    StoreError::new(code, error.to_string()).with_source(error)
 }
 
 fn unknown_table(table: &TableName) -> StoreError {

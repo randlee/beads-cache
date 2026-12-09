@@ -33,6 +33,7 @@ sc-beads = { path = "../../../crates/sc-beads" }
 sc-bd-cli = { path = "../../../crates/sc-bd-cli" }
 
 sc-runtime-db-sqlite.workspace = true
+sc-storage.workspace = true
 cron = ">=0.17"
 chrono = { version = ">=0.4", features = ["serde"] }
 rusqlite = { version = "0.43", features = ["bundled"] }

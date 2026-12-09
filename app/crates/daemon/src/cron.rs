@@ -171,6 +171,7 @@ pub(crate) fn open(
     value: &Value,
     database: SharedDb,
     logger: sc_command::observability::SharedCanonicalLog,
+    cache_path: std::path::PathBuf,
 ) -> Result<OpenedCron, CronOpenError> {
     let config = if value.is_null() {
         Config::default()
@@ -193,7 +194,9 @@ pub(crate) fn open(
         Box::new(sc_invoke::PythonInvoker),
         Box::new(monty_invoke::MontyInvoker::new(limits)),
     ];
-    invoker_list.extend(crate::sync_job::jobs());
+    let store = store_sqlite::SqliteStore::from_shared(cache_path.clone(), database.clone())
+        .map_err(|error| CronOpenError::new(error.to_string()))?;
+    invoker_list.extend(crate::sync_job::jobs(store, cache_path));
     for invoker in invoker_list {
         invokers
             .register(Box::new(SchedulerInvoker {
@@ -706,9 +709,14 @@ mod tests {
         let logger: SharedCanonicalLog = Arc::new(EventLog::new());
         let database = SharedDb::open_in_memory_with_observability(Arc::new(NullSqliteLog))
             .expect("in-memory application database opens");
-        open(&config, database, logger)
-            .expect("configured cron opens")
-            .cron
+        open(
+            &config,
+            database,
+            logger,
+            std::path::PathBuf::from("cache.sqlite3"),
+        )
+        .expect("configured cron opens")
+        .cron
     }
 
     fn default_cron_config() -> Value {
@@ -793,7 +801,12 @@ mod tests {
             let logger: SharedCanonicalLog = Arc::new(EventLog::new());
             let database = SharedDb::open_in_memory_with_observability(Arc::new(NullSqliteLog))
                 .expect("in-memory application database opens");
-            let Err(error) = open(&config, database, logger) else {
+            let Err(error) = open(
+                &config,
+                database,
+                logger,
+                std::path::PathBuf::from("cache.sqlite3"),
+            ) else {
                 panic!("invalid cap was accepted");
             };
             assert!(
@@ -849,7 +862,13 @@ mod tests {
         let logger: SharedCanonicalLog = Arc::new(EventLog::new());
         let database = SharedDb::open_in_memory_with_observability(Arc::new(NullSqliteLog))
             .expect("in-memory application database opens");
-        let opened = open(&json!({"max_schedule_rows": 10}), database, logger).expect("cron opens");
+        let opened = open(
+            &json!({"max_schedule_rows": 10}),
+            database,
+            logger,
+            std::path::PathBuf::from("cache.sqlite3"),
+        )
+        .expect("cron opens");
         let added = invoke(
             &opened.cron,
             super::CronVerb::Add,
@@ -888,9 +907,14 @@ mod tests {
         let shared_logger: SharedCanonicalLog = logger.clone();
         let database = SharedDb::open_in_memory_with_observability(Arc::new(NullSqliteLog))
             .expect("in-memory application database opens");
-        let cron = open(&default_cron_config(), database, shared_logger)
-            .expect("default cron opens")
-            .cron;
+        let cron = open(
+            &default_cron_config(),
+            database,
+            shared_logger,
+            std::path::PathBuf::from("cache.sqlite3"),
+        )
+        .expect("default cron opens")
+        .cron;
         let process = run_job(
             &cron,
             "process",

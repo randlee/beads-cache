@@ -112,13 +112,14 @@ fn kill_tree(pid: u32) {
     }
 }
 
-fn read_capped(mut pipe: impl Read, cap: usize) -> Capped {
+fn read_capped(mut pipe: impl Read, cap: usize) -> io::Result<Capped> {
     let mut bytes = Vec::new();
     let mut buf = [0_u8; 8192];
     let mut truncated = false;
     loop {
         match pipe.read(&mut buf) {
-            Ok(0) | Err(_) => break,
+            Ok(0) => break,
+            Err(error) => return Err(error),
             Ok(n) => {
                 let room = cap.saturating_sub(bytes.len());
                 let take = n.min(room);
@@ -127,7 +128,7 @@ fn read_capped(mut pipe: impl Read, cap: usize) -> Capped {
             }
         }
     }
-    Capped { bytes, truncated }
+    Ok(Capped { bytes, truncated })
 }
 
 fn spawn_child(spec: &ChildSpec<'_>) -> io::Result<Child> {
@@ -172,33 +173,34 @@ pub async fn supervise(
     let stdout = child.stdout.take();
     let stderr = child.stderr.take();
     let input = spec.input.to_vec();
-    let io_task = tokio::task::spawn_blocking(move || {
+    let io_task = tokio::task::spawn_blocking(move || -> io::Result<_> {
         if let Some(mut stdin) = stdin.take() {
             let _ = stdin.write_all(&input);
         }
-        let stdout = stdout
-            .map(|pipe| read_capped(pipe, cap))
-            .unwrap_or_default();
-        let stderr = stderr
-            .map(|pipe| read_capped(pipe, cap))
-            .unwrap_or_default();
-        let status = child.wait().ok();
-        (status, stdout, stderr)
+        let stdout = match stdout {
+            Some(pipe) => read_capped(pipe, cap)?,
+            None => Capped::default(),
+        };
+        let stderr = match stderr {
+            Some(pipe) => read_capped(pipe, cap)?,
+            None => Capped::default(),
+        };
+        let status = child.wait()?;
+        Ok((status, stdout, stderr))
     });
     tokio::pin!(expiry);
     tokio::pin!(io_task);
     let (status, stdout, stderr) = tokio::select! {
         joined = &mut io_task => {
             guard.armed = false;
-            joined.map_err(|error| io::Error::other(error.to_string()))?
+            let (status, stdout, stderr) = joined.map_err(io::Error::other)??;
+            (Some(status), stdout, stderr)
         }
         () = &mut expiry => {
             kill_tree(pid);
             guard.armed = false;
-            match io_task.await {
-                Ok((_status, stdout, stderr)) => (None, stdout, stderr),
-                Err(_) => (None, Capped::default(), Capped::default()),
-            }
+            let (_status, stdout, stderr) = io_task.await.map_err(io::Error::other)??;
+            (None, stdout, stderr)
         }
     };
     Ok(Captured {

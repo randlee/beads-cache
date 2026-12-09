@@ -4,6 +4,9 @@
 //! copies behind `sc-cron-0-2` until d-3.
 
 pub mod control;
+pub mod cron;
+pub mod front_end;
+pub mod health;
 pub mod history;
 pub mod hook;
 pub mod identifier;
@@ -12,6 +15,7 @@ pub mod lease;
 pub mod mode_lock;
 pub mod payload;
 pub mod process;
+pub mod python_job;
 pub mod run;
 pub mod schedules;
 pub mod text;

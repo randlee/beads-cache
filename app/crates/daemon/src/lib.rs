@@ -49,128 +49,207 @@ pub fn map_store_open(err: service::StoreOpenError) -> sc_runtime::RuntimeError 
     sc_runtime::RuntimeError::stores_failed(err.code, err.cause, err.recovery, Some(err.detail))
 }
 
+/// A daemon failure that keeps [`bd_cache_model::CacheError`] and its code.
+#[derive(Debug)]
+pub enum DaemonError {
+    /// The cache store refused the call.
+    Cache(bd_cache_model::CacheError),
+    /// Startup text that already names a `BD_CACHE.*` or cron code.
+    Message(String),
+}
+
+impl std::fmt::Display for DaemonError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Cache(error) => write!(formatter, "{error}"),
+            Self::Message(text) => formatter.write_str(text),
+        }
+    }
+}
+
+impl std::error::Error for DaemonError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Cache(error) => Some(error),
+            Self::Message(_) => None,
+        }
+    }
+}
+
+impl From<bd_cache_model::CacheError> for DaemonError {
+    fn from(error: bd_cache_model::CacheError) -> Self {
+        Self::Cache(error)
+    }
+}
+
 /// Loads the beads files and opens that workspace's cache on one `SharedDb`.
 ///
 /// # Errors
 ///
-/// Returns the beads-file or store-open message.
+/// Returns the beads-file or store-open failure.
 #[cfg(feature = "cron")]
-pub async fn open_workspace(repo: PathBuf) -> Result<(), String> {
-    let loaded = beads_files::load(&repo).map_err(|error| error.to_string())?;
+pub async fn open_workspace(repo: PathBuf) -> Result<(), DaemonError> {
+    let loaded =
+        beads_files::load(&repo).map_err(|error| DaemonError::Message(error.to_string()))?;
     store_sqlite::prime_identity(&loaded.cache_path, loaded.identity);
     open_application_database(loaded.cache_path).await
 }
 
 /// Opens one SQLite file and creates the cache schema on that handle.
 ///
-/// The daemon startup path opens [`service::Stores`] and then applies the
-/// scaffold cron schema to that same database. No second database file is
-/// created.
-///
 /// # Errors
 ///
-/// Returns the store-open or cron-startup message.
+/// Returns the store-open or cron-startup failure.
 #[cfg(feature = "cron")]
-pub async fn open_application_database(path: PathBuf) -> Result<(), String> {
-    let stores = service::Stores::open(path)
-        .await
-        .map_err(|error| error.to_string())?;
-    let logger = std::sync::Arc::new(
-        sc_command::observability::NoopCanonicalLog::named_or_default(APP_NAME),
-    );
-    cron::open(&serde_json::Value::Null, stores.sqlite_database(), logger)
-        .map(|_| ())
-        .map_err(|error| error.to_string())
+pub async fn open_application_database(path: PathBuf) -> Result<(), DaemonError> {
+    let _handle = opened_handle(path).await?;
+    Ok(())
 }
 
-/// `schedule set` on the daemon's `Cron<SharedDb>`.
+/// `schedule set` on the daemon's one open database.
+///
+/// A file that still has `sc_cron_schedule` is updated in that table and is
+/// not migrated.
 ///
 /// # Errors
 ///
-/// The store-open error, or `BD_CACHE.SCHEDULE_INVALID` for a rejected expression.
+/// `BD_CACHE.SCHEDULE_INVALID` for a rejected expression, before any file is created.
 #[cfg(feature = "cron")]
-pub async fn set_schedule(path: PathBuf, expr: &str) -> Result<(), String> {
-    let cron = opened_cron(path).await?;
-    sync::schedules::set(&cron.cron, expr)
-        .await
-        .map_err(|error| error.to_string())
+pub async fn set_schedule(path: PathBuf, expr: &str) -> Result<(), DaemonError> {
+    if sc_cron::CronExpr::parse(expr).is_err() {
+        return Err(bd_cache_model::CacheError::ScheduleInvalid {
+            detail: format!(
+                "{expr} is rejected; the accepted form is six fields, seven fields, or @hourly, @daily, @weekly, @monthly, or @yearly"
+            ),
+            field: "cron",
+            reason: bd_cache_model::ScheduleReason::OutOfRange,
+        }
+        .into());
+    }
+    if migrate::legacy_schedule_present(&path)? {
+        let conn = store_sqlite::Connection::open(&path).map_err(|error| {
+            bd_cache_model::CacheError::store_failed("open the unmigrated cache", error)
+        })?;
+        migrate::repair_schedule_expr(&conn, &path, "bd-cache.sync.builtin", expr)?;
+        return Ok(());
+    }
+    let handle = opened_handle(path).await?;
+    sync::schedules::set(
+        &handle.stores.sqlite_database(),
+        &sync::schedules::ScheduleSet {
+            expr: expr.to_owned(),
+            budget_ms: None,
+            hook_reserve_ms: None,
+            post_sync: None,
+            python: None,
+            env: Vec::new(),
+        },
+    )
+    .await?;
+    Ok(())
 }
 
 /// `schedule enable` (`true`) or `schedule disable` (`false`).
 ///
 /// # Errors
 ///
-/// The store-open error, or `BD_CACHE.SCHEDULE_INVALID`.
+/// `BD_CACHE.SCHEDULE_INVALID` when the built-in row is absent or both rows
+/// would be enabled.
 #[cfg(feature = "cron")]
-pub async fn set_schedule_enabled(path: PathBuf, enabled: bool) -> Result<(), String> {
-    let cron = opened_cron(path).await?;
-    sync::schedules::set_enabled(&cron.cron, enabled)
-        .await
-        .map_err(|error| error.to_string())
+pub async fn set_schedule_enabled(path: PathBuf, enabled: bool) -> Result<(), DaemonError> {
+    let handle = opened_handle(path).await?;
+    sync::schedules::set_enabled(&handle.stores.sqlite_database(), enabled).await?;
+    Ok(())
 }
 
 /// `schedule clear`.
 ///
 /// # Errors
 ///
-/// The store-open error.
+/// The store-open failure.
 #[cfg(feature = "cron")]
-pub async fn clear_schedule(path: PathBuf) -> Result<bool, String> {
-    let cron = opened_cron(path).await?;
-    sync::schedules::clear(&cron.cron)
-        .await
-        .map_err(|error| error.to_string())
+pub async fn clear_schedule(path: PathBuf) -> Result<bool, DaemonError> {
+    let handle = opened_handle(path).await?;
+    Ok(sync::schedules::clear(&handle.stores.sqlite_database()).await?)
 }
 
-/// `schedule show` as name, expression, enabled.
+/// `schedule show`.
 ///
 /// # Errors
 ///
-/// The store-open error.
+/// The store-open failure.
 #[cfg(feature = "cron")]
-pub async fn show_schedule(path: PathBuf) -> Result<Vec<(String, String, bool)>, String> {
-    let cron = opened_cron(path).await?;
-    sync::schedules::show(&cron.cron)
-        .await
-        .map_err(|error| error.to_string())
+pub async fn show_schedule(
+    path: PathBuf,
+) -> Result<Vec<sync::schedules::ScheduleView>, DaemonError> {
+    let handle = opened_handle(path).await?;
+    Ok(sync::schedules::show(&handle.cron.cron).await?)
 }
 
-/// `sync use-python` with an explicit expression.
+/// `sync use-python`.
 ///
 /// # Errors
 ///
-/// The store-open error, or `BD_CACHE.SCHEDULE_INVALID` for a rejected expression.
+/// `BD_CACHE.SCHEDULE_INVALID` for a rejected expression or interpreter.
 #[cfg(feature = "cron")]
-pub async fn use_python(path: PathBuf, expr: &str) -> Result<(), String> {
-    let cron = opened_cron(path).await?;
-    sync::schedules::use_python(&cron.cron, expr)
-        .await
-        .map_err(|error| error.to_string())
+pub async fn use_python(
+    path: PathBuf,
+    interpreter: PathBuf,
+    module: impl Into<String>,
+    timeout: Option<std::time::Duration>,
+    env: Vec<String>,
+    cron: Option<String>,
+) -> Result<(), DaemonError> {
+    let handle = opened_handle(path.clone()).await?;
+    sync::schedules::use_python(
+        &handle.stores.sqlite_database(),
+        &path,
+        &sync::schedules::UsePython {
+            interpreter,
+            module: module.into(),
+            timeout,
+            env,
+            cron,
+        },
+    )
+    .await?;
+    Ok(())
 }
 
-/// `sync use-builtin` with an explicit expression.
+/// `sync use-builtin`. This only enables the built-in row.
 ///
 /// # Errors
 ///
-/// The store-open error, or `BD_CACHE.SCHEDULE_INVALID`.
+/// `BD_CACHE.SCHEDULE_INVALID` when the built-in row is absent.
 #[cfg(feature = "cron")]
-pub async fn use_builtin(path: PathBuf, expr: &str) -> Result<(), String> {
-    let cron = opened_cron(path).await?;
-    sync::schedules::use_builtin(&cron.cron, expr)
-        .await
-        .map_err(|error| error.to_string())
+pub async fn use_builtin(path: PathBuf) -> Result<(), DaemonError> {
+    let handle = opened_handle(path).await?;
+    sync::schedules::use_builtin(&handle.stores.sqlite_database()).await?;
+    Ok(())
 }
 
 #[cfg(feature = "cron")]
-async fn opened_cron(path: PathBuf) -> Result<cron::OpenedCron, String> {
-    let stores = service::Stores::open(path)
+struct OpenedHandle {
+    stores: service::Stores,
+    cron: cron::OpenedCron,
+}
+
+#[cfg(feature = "cron")]
+async fn opened_handle(path: PathBuf) -> Result<OpenedHandle, DaemonError> {
+    let stores = service::Stores::open(path.clone())
         .await
-        .map_err(|error| error.to_string())?;
+        .map_err(|error| DaemonError::Message(error.to_string()))?;
     let logger = std::sync::Arc::new(
         sc_command::observability::NoopCanonicalLog::named_or_default(APP_NAME),
     );
-    cron::open(&serde_json::Value::Null, stores.sqlite_database(), logger)
-        .map_err(|error| error.to_string())
+    let cron = cron::open(
+        &serde_json::Value::Null,
+        stores.sqlite_database(),
+        logger,
+        path,
+    )
+    .map_err(|error| DaemonError::Message(error.to_string()))?;
+    Ok(OpenedHandle { stores, cron })
 }
 
 include!("open/sqlite/sqlite.rs");

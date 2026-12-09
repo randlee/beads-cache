@@ -66,10 +66,7 @@ fn membership_rejects_a_shared_table_listed_as_one_sided() {
 
 #[test]
 fn store_error_display_includes_the_code_and_has_no_source() {
-    let err = StoreError {
-        code: StoreCode::Query,
-        message: "missing column".to_owned(),
-    };
+    let err = StoreError::new(StoreCode::Query, "missing column");
     assert_eq!(err.to_string(), "STORE.QUERY: missing column");
     assert_ne!(err.code.to_string(), format!("{:?}", err.code));
     assert!(std::error::Error::source(&err).is_none());

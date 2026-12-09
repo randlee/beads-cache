@@ -5,7 +5,7 @@
 
 use std::path::{Path, PathBuf};
 
-use bd_cache_model::{CacheError, ConfigError, RepoConfig, StoreCause};
+use bd_cache_model::{CacheError, RepoConfig, StoreCause};
 use sc_config::{FileSource, Layers};
 use store_sqlite::{
     BeadsDirError, BeadsDirOverride, CacheLocation, ConfigLoadError, DatabaseIdentity,
@@ -34,6 +34,14 @@ pub enum BeadsLoadError {
     Config(ConfigLoadError),
     /// `metadata.json` did not supply the identity.
     Identity(CacheError),
+    /// `bd-cache.toml` was present and refused. Display names the file; the
+    /// loader error is [`Error::source`](std::error::Error::source) only.
+    Toml {
+        /// The file.
+        path: PathBuf,
+        /// The loader or decode error.
+        source: Box<dyn std::error::Error + Send + Sync>,
+    },
 }
 
 impl std::fmt::Display for BeadsLoadError {
@@ -42,6 +50,9 @@ impl std::fmt::Display for BeadsLoadError {
             Self::BeadsDir(error) => write!(formatter, "{error}"),
             Self::Config(error) => write!(formatter, "{error}"),
             Self::Identity(error) => write!(formatter, "{error}"),
+            Self::Toml { path, .. } => {
+                write!(formatter, "invalid {}", path.display())
+            }
         }
     }
 }
@@ -52,6 +63,7 @@ impl std::error::Error for BeadsLoadError {
             Self::BeadsDir(error) => Some(error),
             Self::Config(error) => Some(error),
             Self::Identity(error) => Some(error),
+            Self::Toml { source, .. } => Some(source.as_ref()),
         }
     }
 }
@@ -71,23 +83,16 @@ pub fn load(repo: &Path) -> Result<LoadedBeads, BeadsLoadError> {
     let loaded = Layers::new()
         .push(FileSource::new(&toml_path).optional())
         .load::<serde_json::Value>()
-        .map_err(|error| {
-            BeadsLoadError::Config(ConfigLoadError::Parse {
-                path: toml_path,
-                source: ConfigError {
-                    detail: error.to_string(),
-                },
-            })
+        .map_err(|error| BeadsLoadError::Toml {
+            path: toml_path,
+            source: Box::new(error),
         })?;
     let (value, bd_key_stripped) = strip_bd(loaded);
-    let config: RepoConfig = serde_json::from_value(value).map_err(|error| {
-        BeadsLoadError::Config(ConfigLoadError::Parse {
+    let config: RepoConfig =
+        serde_json::from_value(value).map_err(|error| BeadsLoadError::Toml {
             path: beads.join("bd-cache.toml"),
-            source: ConfigError {
-                detail: error.to_string(),
-            },
-        })
-    })?;
+            source: Box::new(error),
+        })?;
     if let Err(error) = config.configured_scopes() {
         return Err(BeadsLoadError::Config(ConfigLoadError::Scope {
             path: beads.join("bd-cache.toml"),
@@ -126,10 +131,10 @@ fn read_identity(path: &Path) -> Result<DatabaseIdentity, BeadsLoadError> {
         .map_err(|error| {
             BeadsLoadError::Identity(CacheError::NoDatabase {
                 detail: format!(
-                    "cannot read dolt_database/project_id from {}: {error}",
+                    "cannot read dolt_database/project_id from {}",
                     path.display()
                 ),
-                source: Some(StoreCause::new(std::io::Error::other(error.to_string()))),
+                source: Some(StoreCause::new(error)),
             })
         })?;
     let dolt_database = DoltDatabase::new(file.dolt_database).map_err(|error| {

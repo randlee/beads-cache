@@ -181,7 +181,7 @@ where
     L: bd_cache_model::DrainLock + 'static,
     B: sc_beads::CacheBackend + 'static,
 {
-    let run_id = daemon::sync::lease::new_run_id(1_761_213_600_000).unwrap();
+    let run_id = daemon::sync::lease::new_run_id(1_761_213_600_000);
     daemon::sync::run_builtin(cache, payload, ctx, run_id).await
 }
 

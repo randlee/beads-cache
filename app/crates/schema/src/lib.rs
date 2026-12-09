@@ -195,6 +195,14 @@ pub enum StoreCode {
     InvalidName,
     /// The storage producer returned a kind this mapping does not treat as a query.
     Unclassified,
+    /// `BD_CACHE.SCHEMA_VERSION`. This is not a query failure.
+    SchemaVersion,
+    /// `BD_CACHE.WRONG_DATABASE`. This is not a query failure.
+    WrongDatabase,
+    /// `BD_CACHE.STORE_IN_USE`. This is not a query failure.
+    StoreInUse,
+    /// `BD_CACHE.SCHEDULE_INVALID`. This is not a query failure.
+    ScheduleInvalid,
 }
 
 impl StoreCode {
@@ -229,6 +237,16 @@ impl StoreCode {
             Self::Unclassified => {
                 "read the storage error and retry only when that error says the call is safe to repeat"
             }
+            Self::SchemaVersion => "open the file with the code that wrote this schema version",
+            Self::WrongDatabase => {
+                "open the cache file that belongs to this workspace's project id"
+            }
+            Self::StoreInUse => {
+                "close the other handle this process already has on the cache file, or reuse it"
+            }
+            Self::ScheduleInvalid => {
+                "fix the schedule expression or row named in the error; do not retry the same write"
+            }
         }
     }
 
@@ -245,6 +263,10 @@ impl StoreCode {
             Self::Membership => "STORE.MEMBERSHIP",
             Self::InvalidName => "STORE.INVALID_NAME",
             Self::Unclassified => "STORE.UNCLASSIFIED",
+            Self::SchemaVersion => "BD_CACHE.SCHEMA_VERSION",
+            Self::WrongDatabase => "BD_CACHE.WRONG_DATABASE",
+            Self::StoreInUse => "BD_CACHE.STORE_IN_USE",
+            Self::ScheduleInvalid => "BD_CACHE.SCHEDULE_INVALID",
         }
     }
 
@@ -273,12 +295,12 @@ impl StoreCode {
 /// assert!(!err.code.remediation().is_empty());
 /// assert!(std::error::Error::source(&err).is_none());
 /// ```
-#[derive(Debug, PartialEq, Eq)]
 pub struct StoreError {
     /// Kind of failure.
     pub code: StoreCode,
     /// Engine message, with the driver error already rendered into text.
     pub message: String,
+    source: Option<std::sync::Arc<dyn std::error::Error + Send + Sync>>,
 }
 
 impl StoreError {
@@ -288,9 +310,35 @@ impl StoreError {
         Self {
             code,
             message: message.into(),
+            source: None,
         }
     }
+
+    /// Keeps `source` as [`std::error::Error::source`]. `message` stays the short text.
+    #[must_use]
+    pub fn with_source(mut self, source: impl std::error::Error + Send + Sync + 'static) -> Self {
+        self.source = Some(std::sync::Arc::new(source));
+        self
+    }
 }
+
+impl std::fmt::Debug for StoreError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("StoreError")
+            .field("code", &self.code)
+            .field("message", &self.message)
+            .finish_non_exhaustive()
+    }
+}
+
+impl PartialEq for StoreError {
+    fn eq(&self, other: &Self) -> bool {
+        self.code == other.code && self.message == other.message
+    }
+}
+
+impl Eq for StoreError {}
 
 impl From<sc_storage::StorageError> for StoreError {
     fn from(error: sc_storage::StorageError) -> Self {
@@ -326,7 +374,13 @@ impl std::fmt::Display for StoreError {
     }
 }
 
-impl std::error::Error for StoreError {}
+impl std::error::Error for StoreError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        self.source
+            .as_deref()
+            .map(|error| error as &(dyn std::error::Error + 'static))
+    }
+}
 
 /// Identity of one store table.
 ///

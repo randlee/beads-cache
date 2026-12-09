@@ -1,21 +1,48 @@
 //! Registers the built-in and Python sync jobs on the daemon's invoker set.
 //!
-//! `MontyInvoker`, `ProcessInvoker`, and `PythonInvoker` stay registered.
-//! The Python sync row is this job, not `PythonInvoker`.
+//! A tick of either row runs on the installed cache. `cache-builtin` calls
+//! [`crate::sync::run_builtin`]. `cache-python` spawns the interpreter. Neither
+//! returns `InvalidSpec` for a spec that [`crate::sync::payload::SyncPayload::decode`]
+//! accepted.
 
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+
+use bd_cache::Cache;
+use bd_cache_model::CacheConfig;
+use sc_bd_cli::{BdCli, ProjectLocks};
+use sc_beads::{Clock, ProjectRef, SystemClock};
 use sc_invoke::{Env, ErrorKind as InvokeErrorKind};
 use sc_invoke::{InvokeError, Invoker, Job, JobKind, Output};
-use serde_json::Value;
+use serde_json::{Value, json};
+use store_sqlite::{FlockDrainLock, SqliteStore};
 use tokio_util::sync::CancellationToken;
 
-/// The built-in sync job. Its run is [`crate::sync::run_builtin`].
-pub(crate) struct CacheBuiltinJob;
+use crate::sync::control::StopFlag;
+use crate::sync::lease::new_run_id;
+use crate::sync::payload::{BUILTIN_ROW, SyncPayload};
+use crate::sync::run::{RunContext, run_builtin};
+
+/// The built-in sync job. Its run is [`run_builtin`].
+pub(crate) struct CacheBuiltinJob {
+    store: SqliteStore,
+    path: PathBuf,
+}
 
 /// The Python sync job. Its run is the Rust spawn adapted from `python_job`.
-pub(crate) struct CachePythonJob;
+pub(crate) struct CachePythonJob {
+    path: PathBuf,
+}
 
 fn kind(name: &str) -> JobKind {
     JobKind::new(name).expect("sync job kind is a short hyphenated name")
+}
+
+fn invoke_failed(error: impl std::fmt::Display) -> InvokeError {
+    InvokeError {
+        kind: InvokeErrorKind::SpawnFailed,
+        message: error.to_string(),
+    }
 }
 
 #[async_trait::async_trait]
@@ -24,23 +51,66 @@ impl Invoker for CacheBuiltinJob {
         kind("cache-builtin")
     }
 
-    fn validate(&self, _spec: &Value) -> Result<(), InvokeError> {
-        Ok(())
+    fn validate(&self, spec: &Value) -> Result<(), InvokeError> {
+        SyncPayload::decode(spec)
+            .map(|_| ())
+            .map_err(|error| InvokeError {
+                kind: InvokeErrorKind::InvalidSpec,
+                message: error.to_string(),
+            })
     }
 
     async fn invoke(
         &self,
-        _job: &Job,
+        job: &Job,
         _input: &Value,
         _env: &Env,
-        _cancel: CancellationToken,
+        cancel: CancellationToken,
     ) -> Result<Output, InvokeError> {
-        // The row's work is `sync::run_builtin` (lease, drain, scopes, hook).
-        // A scheduler tick without an installed cache cannot open a second store.
-        Err(InvokeError {
-            kind: InvokeErrorKind::InvalidSpec,
-            message: "cache-builtin runs through sync::run_builtin on the installed cache".into(),
-        })
+        if cancel.is_cancelled() {
+            return Err(InvokeError {
+                kind: InvokeErrorKind::Cancelled,
+                message: "the built-in sync row was cancelled".into(),
+            });
+        }
+        let SyncPayload::Builtin(payload) =
+            SyncPayload::decode(&job.spec).map_err(invoke_failed)?
+        else {
+            return Err(invoke_failed(
+                "cache-builtin was given a python payload; the row was not run",
+            ));
+        };
+        let clock: Arc<dyn Clock> = Arc::new(SystemClock);
+        let backend =
+            BdCli::new_with_clock("bd", Arc::new(ProjectLocks::new()), Arc::clone(&clock));
+        let cache = Cache::new(
+            CacheConfig::new(ProjectRef::local(None), Vec::new()),
+            self.store.clone(),
+            FlockDrainLock::for_cache_file(&self.path),
+            backend,
+            Arc::clone(&clock),
+        )
+        .map_err(invoke_failed)?;
+        let shared = Arc::new(Mutex::new(cache));
+        let ctx = RunContext {
+            row: BUILTIN_ROW.to_owned(),
+            period: None,
+            cache_path: self.path.clone(),
+            beads_dir: None,
+            repo_root: self.path.parent().unwrap_or(Path::new(".")).to_path_buf(),
+            stop: StopFlag::new(),
+            kill: StopFlag::new(),
+            expire: StopFlag::new(),
+        };
+        let run_id = new_run_id(clock.now_utc().unix().saturating_mul(1000));
+        let shown = run_id.as_str().to_owned();
+        let reply = run_builtin(&shared, &payload, &ctx, run_id)
+            .await
+            .map_err(invoke_failed)?;
+        Ok(vec![json!({
+            "outcome": reply.outcome,
+            "run_id": shown,
+        })])
     }
 }
 
@@ -51,13 +121,12 @@ impl Invoker for CachePythonJob {
     }
 
     fn validate(&self, spec: &Value) -> Result<(), InvokeError> {
-        if spec.get("interpreter").is_some() && !spec["interpreter"].is_string() {
-            return Err(InvokeError {
+        SyncPayload::decode(spec)
+            .map(|_| ())
+            .map_err(|error| InvokeError {
                 kind: InvokeErrorKind::InvalidSpec,
-                message: "interpreter must be a string".into(),
-            });
-        }
-        Ok(())
+                message: error.to_string(),
+            })
     }
 
     async fn invoke(
@@ -73,27 +142,38 @@ impl Invoker for CachePythonJob {
                 message: "the python sync row was cancelled".into(),
             });
         }
-        let interpreter = job
-            .spec
-            .get("interpreter")
-            .and_then(Value::as_str)
-            .unwrap_or("python");
-        let module = job
-            .spec
-            .get("module")
-            .and_then(Value::as_str)
-            .unwrap_or("bd_cache_rs");
-        // The product path is the Rust spawn. This registration does not
-        // retarget the row at PythonInvoker or MontyInvoker.
-        let _ = (interpreter, module);
-        Err(InvokeError {
-            kind: InvokeErrorKind::InvalidSpec,
-            message: "cache-python runs through the daemon Rust spawn".into(),
-        })
+        let SyncPayload::Python(payload) = SyncPayload::decode(&job.spec).map_err(invoke_failed)?
+        else {
+            return Err(invoke_failed(
+                "cache-python was given a built-in payload; the row was not run",
+            ));
+        };
+        match crate::sync::python_job::run(&payload, job.timeout)
+            .await
+            .map_err(invoke_failed)?
+        {
+            None => Err(InvokeError {
+                kind: InvokeErrorKind::TimedOut,
+                message: "the python sync row was killed at its deadline".into(),
+            }),
+            Some(status) if status.success() => Ok(vec![json!({"exit": 0})]),
+            Some(status) => Err(InvokeError {
+                kind: InvokeErrorKind::Exited {
+                    code: status.code(),
+                },
+                message: format!("the python sync row for {} exited", self.path.display()),
+            }),
+        }
     }
 }
 
-/// The two sync jobs, wrapped by the scheduler's cancellation invoker.
-pub(crate) fn jobs() -> Vec<Box<dyn Invoker>> {
-    vec![Box::new(CacheBuiltinJob), Box::new(CachePythonJob)]
+/// The two sync jobs, bound to the daemon's already-open cache.
+pub(crate) fn jobs(store: SqliteStore, cache_path: PathBuf) -> Vec<Box<dyn Invoker>> {
+    vec![
+        Box::new(CacheBuiltinJob {
+            store,
+            path: cache_path.clone(),
+        }),
+        Box::new(CachePythonJob { path: cache_path }),
+    ]
 }

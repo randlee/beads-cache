@@ -71,25 +71,22 @@ const HOLD_RETRY: Duration = Duration::from_millis(5);
 /// reads milliseconds; an on-demand run's on the cache's clock, which reads
 /// whole seconds (its milliseconds are then `000`).
 ///
-/// # Errors
-///
-/// Never in practice: the text is never blank, which is all `RunId` refuses;
-/// the refusal is passed on rather than replaced.
-pub fn new_run_id(unix_ms: i64) -> Result<RunId, CacheError> {
+#[must_use]
+pub fn new_run_id(unix_ms: i64) -> RunId {
     static COUNTER: AtomicU64 = AtomicU64::new(1);
     let n = COUNTER.fetch_add(1, Ordering::Relaxed);
-    RunId::new(format!("{unix_ms}-{}-{n}", std::process::id())).map_err(|e| CacheError::BadArgs {
-        detail: format!("run id: {e}"),
-    })
+    RunId::mint(unix_ms, std::process::id(), n)
 }
 
 /// A run id on the cache's clock (an on-demand run).
-pub(crate) fn run_id_now(clock: &dyn Clock) -> Result<RunId, CacheError> {
+#[must_use]
+pub(crate) fn run_id_now(clock: &dyn Clock) -> RunId {
     new_run_id(clock.now_utc().unix().saturating_mul(1000))
 }
 
 /// A run id on sc-cron's clock (a scheduled run, minted by the resolver).
-pub(crate) fn run_id_on(unix_ms: i64) -> Result<RunId, CacheError> {
+#[must_use]
+pub(crate) fn run_id_on(unix_ms: i64) -> RunId {
     new_run_id(unix_ms)
 }
 
@@ -324,8 +321,8 @@ mod tests {
 
     #[test]
     fn a_run_id_is_unix_ms_pid_and_a_counter() {
-        let a = new_run_id(1_761_472_800_123).unwrap();
-        let b = new_run_id(1_761_472_800_123).unwrap();
+        let a = new_run_id(1_761_472_800_123);
+        let b = new_run_id(1_761_472_800_123);
         let pid = std::process::id().to_string();
         let parts: Vec<&str> = a.as_str().split('-').collect();
         assert_eq!(parts.first(), Some(&"1761472800123"));

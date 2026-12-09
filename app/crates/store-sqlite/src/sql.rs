@@ -8,6 +8,11 @@
     dead_code,
     reason = "rusqlite-compatible surface kept for the copied store statements"
 )]
+#![allow(
+    private_bounds,
+    private_interfaces,
+    reason = "the SQL traits stay crate-private; public methods take concrete callers"
+)]
 
 use std::cell::{Cell, RefCell};
 use std::fmt;
@@ -16,7 +21,7 @@ use std::pin::Pin;
 use std::sync::{Arc, Mutex};
 
 use sc_runtime_db_sqlite::{SharedDb, SqlReader, SqlWriter};
-use sc_storage::{StorageError, StorageValue, Transactional};
+use sc_storage::{StorageError, StorageErrorKind, StorageValue, Transactional};
 use tokio::runtime::Runtime;
 use tokio::sync::{mpsc, oneshot};
 
@@ -26,47 +31,6 @@ pub mod ffi {
     pub const SQLITE_ERROR: i32 = 1;
     /// The primary result code for a locked database.
     pub const SQLITE_BUSY: i32 = 5;
-}
-
-/// Flags accepted by the scalar-function stub. The shared database does not
-/// install SQL functions; callers learn that from the error.
-pub mod functions {
-    /// Placeholder flag. No function is registered.
-    #[derive(Debug, Clone, Copy)]
-    pub struct FunctionFlags;
-
-    impl FunctionFlags {
-        /// The UTF-8 flag the old store passed when it registered a probe.
-        pub const SQLITE_UTF8: Self = Self;
-    }
-}
-
-/// Trace types the old connection tests named. The shared database does not
-/// emit statement traces.
-pub mod trace {
-    /// A statement event the store no longer receives.
-    #[derive(Debug)]
-    pub enum TraceEvent<'a> {
-        /// A statement and its expanded SQL.
-        Stmt((), &'a str),
-    }
-
-    /// Trace mask. Empty means tracing is off.
-    #[derive(Debug, Clone, Copy)]
-    pub struct TraceEventCodes;
-
-    impl TraceEventCodes {
-        /// Statement traces.
-        pub const SQLITE_TRACE_STMT: Self = Self;
-        /// No traces.
-        pub const EMPTY: Self = Self;
-
-        /// No traces.
-        #[must_use]
-        pub const fn empty() -> Self {
-            Self::EMPTY
-        }
-    }
 }
 
 /// How [`Connection::transaction_with_behavior`] is asked to begin.
@@ -91,7 +55,21 @@ pub struct Failure {
 #[derive(Debug)]
 pub enum Error {
     /// SQLite refused the statement. The string is its message.
-    SqliteFailure(Failure, Option<String>),
+    ///
+    /// `kind` and `code` come from the storage error. `source` is that error,
+    /// or the rusqlite error when the pool read failed before it was wrapped.
+    SqliteFailure {
+        /// The SQLite primary code this store still matches for a missing index.
+        code: Failure,
+        /// Short driver text. The cause is [`std::error::Error::source`].
+        message: Option<String>,
+        /// Storage classification, when the failure came from the shared database.
+        kind: Option<StorageErrorKind>,
+        /// Stable storage code, when the failure came from the shared database.
+        storage_code: Option<&'static str>,
+        /// The original error.
+        source: Option<Arc<dyn std::error::Error + Send + Sync>>,
+    },
     /// `query_row` found nothing.
     QueryReturnedNoRows,
     /// A column could not become the requested type.
@@ -107,8 +85,11 @@ pub enum Error {
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::SqliteFailure(_, Some(message)) => f.write_str(message),
-            Self::SqliteFailure(code, None) => write!(f, "sqlite error {}", code.extended_code),
+            Self::SqliteFailure {
+                message: Some(message),
+                ..
+            } => f.write_str(message),
+            Self::SqliteFailure { code, .. } => write!(f, "sqlite error {}", code.extended_code),
             Self::QueryReturnedNoRows => f.write_str("query returned no rows"),
             Self::FromSqlConversionFailure(index, message) => {
                 write!(f, "column {index}: {message}")
@@ -124,25 +105,79 @@ impl fmt::Display for Error {
     }
 }
 
-impl std::error::Error for Error {}
+impl std::error::Error for Error {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::SqliteFailure { source, .. } => source
+                .as_deref()
+                .map(|error| error as &(dyn std::error::Error + 'static)),
+            _ => None,
+        }
+    }
+}
+
+impl Error {
+    /// Storage kind, when this failure was classified from one.
+    #[must_use]
+    pub fn storage_kind(&self) -> Option<StorageErrorKind> {
+        match self {
+            Self::SqliteFailure { kind, .. } => *kind,
+            _ => None,
+        }
+    }
+}
 
 /// A statement result.
 pub type Result<T> = std::result::Result<T, Error>;
 
 fn storage_error(error: StorageError) -> Error {
-    let message = error.to_string();
-    let detail = sqlite_phrase(&message);
-    let code = if detail.contains("database is locked") || message.contains("SQLITE_BUSY") {
-        ffi::SQLITE_BUSY
-    } else {
-        ffi::SQLITE_ERROR
+    let code = match error.kind() {
+        StorageErrorKind::Timeout | StorageErrorKind::Conflict | StorageErrorKind::Unavailable => {
+            ffi::SQLITE_BUSY
+        }
+        _ => ffi::SQLITE_ERROR,
     };
-    Error::SqliteFailure(
-        Failure {
+    let kind = error.kind();
+    let storage_code = error.code();
+    let detail = sqlite_phrase(&error.to_string());
+    Error::SqliteFailure {
+        code: Failure {
             extended_code: code,
         },
-        Some(detail),
+        message: Some(detail),
+        kind: Some(kind),
+        storage_code: Some(storage_code),
+        source: Some(Arc::new(error)),
+    }
+}
+
+fn sqlite_storage(error: rusqlite::Error) -> StorageError {
+    let kind = match &error {
+        rusqlite::Error::SqliteFailure(code, Some(message))
+            if code.extended_code & 0xff == rusqlite::ffi::SQLITE_ERROR
+                && (message.starts_with("no such table")
+                    || message.starts_with("no such column")
+                    || message.contains(" has no column named ")) =>
+        {
+            StorageErrorKind::SchemaMismatch
+        }
+        rusqlite::Error::SqliteFailure(code, _) => match code.code {
+            rusqlite::ErrorCode::DatabaseBusy | rusqlite::ErrorCode::DatabaseLocked => {
+                StorageErrorKind::Timeout
+            }
+            rusqlite::ErrorCode::ConstraintViolation => StorageErrorKind::Constraint,
+            _ => StorageErrorKind::Other,
+        },
+        _ => StorageErrorKind::Other,
+    };
+    StorageError::new(
+        kind,
+        "DBSQ.SQLITE",
+        error.to_string(),
+        kind == StorageErrorKind::Timeout,
+        "Inspect the SQLite error.",
     )
+    .with_source(error)
 }
 
 fn sqlite_phrase(message: &str) -> String {
@@ -158,20 +193,7 @@ fn sqlite_phrase(message: &str) -> String {
 }
 
 fn from_rusqlite(error: rusqlite::Error) -> Error {
-    match error {
-        rusqlite::Error::SqliteFailure(code, message) => Error::SqliteFailure(
-            Failure {
-                extended_code: code.extended_code,
-            },
-            message,
-        ),
-        other => Error::SqliteFailure(
-            Failure {
-                extended_code: ffi::SQLITE_ERROR,
-            },
-            Some(other.to_string()),
-        ),
-    }
+    storage_error(sqlite_storage(error))
 }
 
 fn to_sql_value(value: &StorageValue) -> Result<rusqlite::types::Value> {
@@ -199,36 +221,76 @@ fn from_sql_value(value: rusqlite::types::Value) -> StorageValue {
     }
 }
 
-fn read_on(
-    reader: &Mutex<rusqlite::Connection>,
+/// Runs `fut` on `runtime`.
+///
+/// A caller that is already on a Tokio worker cannot build or `block_on` a
+/// runtime. The drive hops to a thread that has no worker context.
+fn drive<T: Send>(
+    runtime: &tokio::runtime::Runtime,
+    fut: impl std::future::Future<Output = T> + Send,
+) -> T {
+    if tokio::runtime::Handle::try_current().is_err() {
+        return runtime.block_on(fut);
+    }
+    std::thread::scope(|scope| {
+        scope
+            .spawn(|| runtime.block_on(fut))
+            .join()
+            .unwrap_or_else(|error| std::panic::resume_unwind(error))
+    })
+}
+
+fn read_on_pool(
+    db: &SharedDb,
+    runtime: &Runtime,
     sql: &str,
     params: &[StorageValue],
 ) -> Result<ExecOut> {
-    let connection = reader.lock().unwrap_or_else(|error| error.into_inner());
-    let mut statement = connection.prepare(sql).map_err(from_rusqlite)?;
-    let bound: Vec<rusqlite::types::Value> =
-        params.iter().map(to_sql_value).collect::<Result<_>>()?;
-    let mut rows = statement
-        .query(rusqlite::params_from_iter(bound.iter()))
-        .map_err(from_rusqlite)?;
-    let mut out = Vec::new();
-    while let Some(row) = rows.next().map_err(from_rusqlite)? {
-        let width = row.as_ref().column_count();
-        let mut values = Vec::with_capacity(width);
-        for index in 0..width {
-            values.push(from_sql_value(row.get(index).map_err(from_rusqlite)?));
-        }
-        out.push(values);
-    }
+    let db = db.clone();
+    let sql = sql.to_owned();
+    let params = params.to_vec();
+    let rows = drive(runtime, async move {
+        db.read_with_deadline_async(std::time::Duration::from_secs(5), move |connection| {
+            query_pool(connection, &sql, &params)
+        })
+        .await
+    })
+    .map_err(storage_error)?;
     Ok(ExecOut {
         changes: 0,
-        rows: out,
+        rows,
         rowid: 0,
     })
 }
 
+fn query_pool(
+    connection: &rusqlite::Connection,
+    sql: &str,
+    params: &[StorageValue],
+) -> std::result::Result<Vec<Vec<StorageValue>>, StorageError> {
+    let mut statement = connection.prepare(sql).map_err(sqlite_storage)?;
+    let bound = params
+        .iter()
+        .map(to_sql_value)
+        .collect::<Result<Vec<_>>>()
+        .map_err(|error| StorageError::invalid(error.to_string()).with_source(error))?;
+    let mut rows = statement
+        .query(rusqlite::params_from_iter(bound.iter()))
+        .map_err(sqlite_storage)?;
+    let mut out = Vec::new();
+    while let Some(row) = rows.next().map_err(sqlite_storage)? {
+        let width = row.as_ref().column_count();
+        let mut values = Vec::with_capacity(width);
+        for index in 0..width {
+            values.push(from_sql_value(row.get(index).map_err(sqlite_storage)?));
+        }
+        out.push(values);
+    }
+    Ok(out)
+}
+
 /// A value a statement parameter can become.
-pub trait ToSql {
+pub(crate) trait ToSql {
     /// The storage value bound for this parameter.
     fn to_sql(&self) -> StorageValue;
 }
@@ -303,7 +365,7 @@ impl<T: ToSql> ToSql for Option<T> {
 }
 
 /// Parameters of one statement.
-pub trait Params {
+pub(crate) trait Params {
     /// Bound values, in order.
     fn to_values(&self) -> Vec<StorageValue>;
 }
@@ -348,7 +410,7 @@ macro_rules! params {
 pub use crate::params;
 
 /// A column position. Integer literals are `i32`; named code uses `usize`.
-pub trait ColumnIndex {
+pub(crate) trait ColumnIndex {
     /// The zero-based column.
     ///
     /// # Errors
@@ -372,7 +434,7 @@ impl ColumnIndex for i32 {
 }
 
 /// A column value read back into a Rust type.
-pub trait FromSql: Sized {
+pub(crate) trait FromSql: Sized {
     /// Converts `value`.
     ///
     /// # Errors
@@ -512,7 +574,7 @@ impl<T> Iterator for MappedRows<T> {
 }
 
 /// `optional()` turns "no rows" into `Ok(None)`.
-pub trait OptionalExtension<T> {
+pub(crate) trait OptionalExtension<T> {
     /// `Ok(None)` when the statement returned no rows.
     ///
     /// # Errors
@@ -557,10 +619,6 @@ struct Session {
 pub struct Connection {
     db: SharedDb,
     runtime: Option<Runtime>,
-    /// Committed reads. `SharedDb`'s raw reader is crate-private, so a
-    /// query-only connection reads WAL snapshots without taking the writer
-    /// lock. Writes stay on `db`.
-    reader: Option<Mutex<rusqlite::Connection>>,
     active: RefCell<Option<Session>>,
     user_version: Cell<i32>,
     busy_timeout_ms: Cell<i64>,
@@ -590,18 +648,7 @@ impl Connection {
             sc_runtime_db_sqlite::SharedReadPoolConfig::default(),
         )
         .map_err(storage_error)?;
-        let mut connection = Self::from_shared(db)?;
-        let reader = rusqlite::Connection::open_with_flags(
-            path.as_ref(),
-            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
-        )
-        .map_err(from_rusqlite)?;
-        reader
-            .busy_timeout(std::time::Duration::from_millis(0))
-            .map_err(from_rusqlite)?;
-        let _ = reader.pragma_update(None, "query_only", "ON");
-        connection.reader = Some(Mutex::new(reader));
-        Ok(connection)
+        Self::from_shared(db)
     }
 
     /// Opens a private in-memory database.
@@ -621,20 +668,39 @@ impl Connection {
     ///
     /// Returns an error when the worker runtime cannot start.
     pub fn from_shared(db: SharedDb) -> Result<Self> {
-        let runtime = tokio::runtime::Builder::new_multi_thread()
-            .worker_threads(2)
-            .enable_all()
-            .build()
-            .map_err(|error| Error::Unsupported(error.to_string()))?;
-        Ok(Self {
+        let runtime = std::thread::scope(|scope| {
+            scope
+                .spawn(|| {
+                    tokio::runtime::Builder::new_multi_thread()
+                        .worker_threads(2)
+                        .enable_all()
+                        .build()
+                })
+                .join()
+                .unwrap_or_else(|error| std::panic::resume_unwind(error))
+        })
+        .map_err(|error| Error::Unsupported(error.to_string()))?;
+        let connection = Self {
             db,
             runtime: Some(runtime),
-            reader: None,
             active: RefCell::new(None),
             user_version: Cell::new(0),
             busy_timeout_ms: Cell::new(5_000),
             pending_user_version: Cell::new(None),
-        })
+        };
+        connection.ensure_readers_are_query_only()?;
+        Ok(connection)
+    }
+
+    /// The pool's connections are query-only. A failed set is an open error.
+    fn ensure_readers_are_query_only(&self) -> Result<()> {
+        let out = read_on_pool(&self.db, self.runtime(), "PRAGMA query_only", &[])?;
+        match out.rows.first().and_then(|row| row.first()) {
+            Some(StorageValue::Integer(1)) => Ok(()),
+            other => Err(Error::Unsupported(format!(
+                "reader pool query_only is {other:?}; the pool did not stay query-only"
+            ))),
+        }
     }
 
     fn runtime(&self) -> &Runtime {
@@ -666,16 +732,6 @@ impl Connection {
     /// Remembers a `user_version` read before this connection existed.
     pub fn set_known_user_version(&self, version: i32) {
         self.user_version.set(version);
-    }
-
-    /// Opens flags are accepted so the old call sites compile. The shared
-    /// database is always the writer plus its reader pool.
-    ///
-    /// # Errors
-    ///
-    /// As [`Connection::open`].
-    pub fn open_with_flags(path: impl AsRef<std::path::Path>, _flags: OpenFlags) -> Result<Self> {
-        Self::open(path)
     }
 
     /// Sets the writer busy timeout and remembers it for later reads.
@@ -834,48 +890,13 @@ impl Connection {
         })
     }
 
-    /// The rowid of the last insert on the open transaction, else on a fresh read.
+    /// The rowid of the last insert on the open writer transaction.
     ///
     /// # Errors
     ///
-    /// Returns the statement error.
-    pub fn last_insert_rowid(&self) -> i64 {
+    /// Returns the statement error. A missing row is an error, not rowid 0.
+    pub fn last_insert_rowid(&self) -> Result<i64> {
         self.query_row("SELECT last_insert_rowid()", (), |row| row.get(0))
-            .unwrap_or(0)
-    }
-
-    /// Scalar functions are not installed on the shared database.
-    ///
-    /// # Errors
-    ///
-    /// Always returns [`Error::Unsupported`].
-    pub fn create_scalar_function<F, T>(
-        &self,
-        _name: &str,
-        _args: i32,
-        _flags: functions::FunctionFlags,
-        _function: F,
-    ) -> Result<()>
-    where
-        F: FnMut(&FunctionContext) -> Result<T>,
-    {
-        Err(Error::Unsupported(
-            "the shared database does not install SQL functions".to_owned(),
-        ))
-    }
-
-    /// Statement traces are not available on the shared database.
-    ///
-    /// # Errors
-    ///
-    /// Always returns [`Error::Unsupported`].
-    pub fn trace_v2<F>(&self, _mask: trace::TraceEventCodes, _hook: Option<F>) -> Result<()>
-    where
-        F: FnMut(trace::TraceEvent<'_>),
-    {
-        Err(Error::Unsupported(
-            "the shared database does not emit statement traces".to_owned(),
-        ))
     }
 
     fn pragma_row(&self, name: &str) -> Result<Row> {
@@ -887,7 +908,16 @@ impl Connection {
                     .unwrap_or_else(|| self.user_version.get()),
             )),
             "busy_timeout" => StorageValue::Integer(self.busy_timeout_ms.get()),
-            "journal_mode" => StorageValue::Text("wal".to_owned()),
+            "journal_mode" => {
+                let out = read_on_pool(&self.db, self.runtime(), "PRAGMA journal_mode", &[])?;
+                out.rows
+                    .first()
+                    .and_then(|row| row.first())
+                    .cloned()
+                    .ok_or_else(|| {
+                        Error::Unsupported("PRAGMA journal_mode returned no row".to_owned())
+                    })?
+            }
             other => {
                 return Err(Error::Unsupported(format!(
                     "pragma {other} is not read through the shared database"
@@ -917,10 +947,10 @@ impl Connection {
                 Ok(())
             }
             "busy_timeout" => {
-                let ms = value.parse::<i64>().unwrap_or(0);
-                self.busy_timeout(std::time::Duration::from_millis(
-                    u64::try_from(ms).unwrap_or(0),
-                ))
+                let ms = value.parse::<u64>().map_err(|_| {
+                    Error::Unsupported(format!("busy_timeout {value} is not a millisecond count"))
+                })?;
+                self.busy_timeout(std::time::Duration::from_millis(ms))
             }
             "journal_mode" => {
                 if self.active.borrow().is_some() {
@@ -941,8 +971,13 @@ impl Connection {
         if let Some(pragma) = pragma_statement(sql) {
             return self.dispatch_pragma(&pragma);
         }
-        if let Some(session) = self.active.borrow().as_ref() {
-            return session.call(sql, params);
+        let sender = self
+            .active
+            .borrow()
+            .as_ref()
+            .map(|session| session.cmd.clone());
+        if let Some(cmd) = sender {
+            return Session { cmd }.call(sql, params);
         }
         if is_ddl(sql) {
             self.db.apply_schema(sql).map_err(storage_error)?;
@@ -978,16 +1013,14 @@ impl Connection {
     }
 
     fn autocommit(&self, sql: &str, params: Vec<StorageValue>) -> Result<ExecOut> {
-        if is_read(sql)
-            && let Some(reader) = &self.reader
-        {
-            return read_on(reader, sql, &params);
+        if is_read(sql) {
+            return read_on_pool(&self.db, self.runtime(), sql, &params);
         }
         let db = self.db.clone();
         let sql = sql.to_owned();
         let stored = Arc::new(Mutex::new(None));
         let stored_in = Arc::clone(&stored);
-        self.runtime().block_on(async move {
+        drive(self.runtime(), async move {
             db.transaction(move |tx| {
                 let stored_in = Arc::clone(&stored_in);
                 let sql = sql.clone();
@@ -1076,7 +1109,7 @@ impl Connection {
                 let _ = finished_tx.send(result);
             }
         });
-        self.runtime().block_on(async {
+        drive(self.runtime(), async {
             let mut started = std::pin::pin!(ready_rx);
             let mut finished = std::pin::pin!(finished_rx);
             tokio::select! {
@@ -1113,7 +1146,7 @@ impl Connection {
                 done: done_tx,
             })
             .map_err(|_| Error::Unsupported("the transaction task is gone".to_owned()))?;
-        self.runtime().block_on(done_rx).map_err(|_| {
+        drive(self.runtime(), done_rx).map_err(|_| {
             Error::Unsupported("the transaction task dropped the result".to_owned())
         })??;
         if commit && let Some(version) = self.pending_user_version.take() {
@@ -1179,7 +1212,12 @@ async fn run_statement(
     let rowid_rows = SqlReader::query(tx, "SELECT last_insert_rowid()", &[]).await?;
     let rowid = match rowid_rows.first().and_then(|row| row.first()) {
         Some(StorageValue::Integer(id)) => *id,
-        _ => 0,
+        Some(_) => {
+            return Err(StorageError::invalid(
+                "last_insert_rowid was not an integer",
+            ));
+        }
+        None => return Err(StorageError::invalid("last_insert_rowid returned no row")),
     };
     Ok(ExecOut {
         changes,
@@ -1268,31 +1306,6 @@ impl Statement<'_> {
     pub fn exists<P: Params>(&mut self, params: P) -> Result<bool> {
         Ok(self.query_row(params, |_| Ok(())).optional()?.is_some())
     }
-
-    /// The shared database does not expose statement counters.
-    #[must_use]
-    pub fn get_status(&self, _status: StatementStatus) -> i32 {
-        0
-    }
-}
-
-/// Statement counters. The shared database does not report them.
-#[derive(Debug, Clone, Copy)]
-pub enum StatementStatus {
-    /// Virtual-machine steps.
-    VmStep,
-}
-
-/// Open flags. Accepted and ignored: the shared database chooses the mode.
-#[derive(Debug, Clone, Copy)]
-pub struct OpenFlags {
-    _private: (),
-}
-
-impl OpenFlags {
-    /// Read-only is not a second connection. [`Connection::open_with_flags`]
-    /// still uses the shared database.
-    pub const SQLITE_OPEN_READ_ONLY: Self = Self { _private: () };
 }
 
 /// A transaction on the one writer.
@@ -1314,8 +1327,11 @@ impl Transaction<'_> {
     }
 
     /// The rowid of the last insert in this transaction.
-    #[must_use]
-    pub fn last_insert_rowid(&self) -> i64 {
+    ///
+    /// # Errors
+    ///
+    /// Returns the statement error. A missing row is an error, not rowid 0.
+    pub fn last_insert_rowid(&self) -> Result<i64> {
         self.conn.last_insert_rowid()
     }
 }
@@ -1336,45 +1352,8 @@ impl std::ops::Deref for Transaction<'_> {
     }
 }
 
-/// Context passed to a scalar function. No function is ever called.
-pub struct FunctionContext;
-
-impl FunctionContext {
-    /// Always fails. No connection is exposed to SQL functions.
-    ///
-    /// # Errors
-    ///
-    /// Always returns [`Error::Unsupported`].
-    pub fn get_connection(&self) -> Result<ConnectionRef> {
-        Err(Error::Unsupported(
-            "SQL functions are not installed".to_owned(),
-        ))
-    }
-}
-
-/// A connection a scalar function would borrow. None is constructed.
-pub struct ConnectionRef;
-
-impl ConnectionRef {
-    /// No row is read. This type is not constructed.
-    ///
-    /// # Errors
-    ///
-    /// Always returns [`Error::Unsupported`].
-    pub fn query_row<T>(
-        &self,
-        _sql: &str,
-        _params: (),
-        _map: impl FnOnce(&Row) -> Result<T>,
-    ) -> Result<T> {
-        Err(Error::Unsupported(
-            "SQL functions are not installed".to_owned(),
-        ))
-    }
-}
-
 /// A value that can be written into a pragma assignment.
-pub trait PragmaValue {
+pub(crate) trait PragmaValue {
     /// The literal placed after `=`.
     fn pragma_text(&self) -> String;
 }
@@ -1412,9 +1391,8 @@ impl FollowUp {
 }
 
 fn split_returning(sql: &str) -> Option<(&str, &str)> {
-    let upper = sql.to_ascii_uppercase();
     let marker = " RETURNING ";
-    let at = upper.find(marker)?;
+    let at = find_ignore_ascii(sql, marker)?;
     let statement = sql[..at].trim();
     let columns = sql[at + marker.len()..].trim().trim_end_matches(';').trim();
     if statement.is_empty() || columns.is_empty() {
@@ -1425,10 +1403,8 @@ fn split_returning(sql: &str) -> Option<(&str, &str)> {
 }
 
 fn returning_select(statement: &str, columns: &str) -> FollowUp {
-    let upper = statement.to_ascii_uppercase();
     let table = statement.split_whitespace().nth(1).unwrap_or("journal");
-    let predicate = upper
-        .find(" WHERE ")
+    let predicate = find_ignore_ascii(statement, " WHERE ")
         .map(|at| statement[at + 1..].trim())
         .unwrap_or("");
     let (predicate, indexes) = positional_placeholders(predicate);
@@ -1468,8 +1444,7 @@ fn positional_placeholders(sql: &str) -> (String, Vec<usize>) {
 }
 
 fn is_read(sql: &str) -> bool {
-    let word = first_word(sql);
-    matches!(word.as_str(), "SELECT" | "EXPLAIN" | "VALUES")
+    first_word_is(sql, "SELECT") || first_word_is(sql, "EXPLAIN") || first_word_is(sql, "VALUES")
 }
 
 fn is_query(sql: &str) -> bool {
@@ -1480,28 +1455,42 @@ fn is_query(sql: &str) -> bool {
 }
 
 fn is_ddl(sql: &str) -> bool {
-    let word = first_word(sql);
-    matches!(
-        word.as_str(),
-        "CREATE" | "ALTER" | "DROP" | "ANALYZE" | "VACUUM"
-    )
+    first_word_is(sql, "CREATE")
+        || first_word_is(sql, "ALTER")
+        || first_word_is(sql, "DROP")
+        || first_word_is(sql, "ANALYZE")
+        || first_word_is(sql, "VACUUM")
 }
 
 fn pragma_statement(sql: &str) -> Option<String> {
     let trimmed = sql.trim();
-    if first_word(trimmed) == "PRAGMA" {
+    if first_word_is(trimmed, "PRAGMA") {
         Some(trimmed.to_owned())
     } else {
         None
     }
 }
 
-fn first_word(sql: &str) -> String {
+fn first_word_is(sql: &str, word: &str) -> bool {
     sql.split_whitespace()
         .next()
         .unwrap_or("")
         .trim_end_matches(';')
-        .to_ascii_uppercase()
+        .eq_ignore_ascii_case(word)
+}
+
+fn find_ignore_ascii(haystack: &str, needle: &str) -> Option<usize> {
+    let bytes = haystack.as_bytes();
+    let needle = needle.as_bytes();
+    if needle.is_empty() || bytes.len() < needle.len() {
+        return None;
+    }
+    bytes.windows(needle.len()).position(|window| {
+        window
+            .iter()
+            .zip(needle)
+            .all(|(left, right)| left.eq_ignore_ascii_case(right))
+    })
 }
 
 fn split_sql(sql: &str) -> Vec<String> {
