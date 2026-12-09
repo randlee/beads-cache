@@ -142,7 +142,7 @@ TODO-specific rule:
 
 ## Workflow
 
-**GitHub signature (required):** every PR comment or review body you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. Append it to the rendered body before piping to `gh`, e.g. `{ atm compose ...; printf '\n-- %s@%s\n' "$ATM_IDENTITY" "$ATM_TEAM"; } | gh pr comment <PR> --body-file -`.
+**Reports and GitHub signature (required):** every quality-mgr report (findings and quality reports, every QA round) is rendered from the active ATM profile's installed report template (`~/.atm/templates/quality-management-gh/findings-report.md.j2` or `quality-report.md.j2`) with `atm compose`. Never hand-write a report and never use a repo-local copy of the template. The template renders the signature line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`) itself, because all agents post as randlee; do not append it by hand. Any other PR comment or review you post must also end with that signature line.
 
 1. Start immediately with `atm task start <task-id> "<one line>"` and
    `bd update <task-id> --claim` when `task_ready` arrives, per

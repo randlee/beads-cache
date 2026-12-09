@@ -253,7 +253,7 @@ invalid.
 
 ### Evidence layers
 
-**GitHub signature (required):** every PR comment or review body you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. Append it to the rendered body before piping to `gh`, e.g. `{ atm compose ...; printf '\n-- %s@%s\n' "$ATM_IDENTITY" "$ATM_TEAM"; } | gh pr comment <PR> --body-file -`.
+**GitHub signature (required):** every PR comment or review you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. QA reports get it from the profile's report template, which renders it; add it by hand only to a post not rendered from that template.
 
 | Layer | What proves it | Required artifact |
 |-------|----------------|-------------------|
