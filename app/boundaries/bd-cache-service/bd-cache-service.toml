@@ -1,0 +1,26 @@
+# Initial selected application inventory; consumer-owned after generation.
+boundary_id = "BOUNDARY-bd-cache-service"
+owner_package = "bd-cache-service"
+owner_crate_path = "service"
+name = "bd-cache-service"
+[public]
+facade = "service::Stores"
+[implementation]
+type = "marker"
+module = "service"
+visibility = "public"
+constructor = "none"
+[composition]
+roots = ["Stores"]
+[dependencies]
+allowed_dependencies = ["bd-cache-schema", "bd-cache-store-sqlite", "bd-cache-types"]
+allowed_dependents = ["bd-cache-cli", "bd-cache-daemon"]
+forbidden_edges = []
+[references]
+scope = "outside_owner_crate"
+forbidden = []
+[testing]
+allowed_test_double_paths = []
+forbidden_test_bypasses = []
+[status]
+state = "concrete_landed"

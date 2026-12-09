@@ -927,17 +927,11 @@ acceptance are in docs/plans/phase-c/phase-c-plan.md and its sprint docs.
 
 ## REQ-BDC-1001: An operational sc-runtime template application
 
-**Status:** Proposed (phase C, 2026-11-02)
+**Status:** Approved (owner, 2026-12-08)
 
-beads-cache must adopt the pinned sc-runtime application scaffold as its runtime
-assembly. The generated application must host real cache-file synchronization and
-cache readiness, while the existing bdc and Python interfaces retain local
-execution, their output/exception contracts and their current latency bounds.
-The foreground daemon is optional; cached reads do not require it to run.
+d-1 imports `designed/` from scratch commit `a488b21` (`scratch/phase-d-scaffold`) as `app/`. That tree is the sc-runtime tag `v0.5.0` scaffold (`project_name=bd-cache`, `db=sqlite`, `cron=true`, `mcp=false`, `licence=MIT`). The daemon opens one `SharedDb`. Cron in that scaffold is registry `sc-cron` 0.5.0, and startup creates `sc_cron_schedules` on that handle. The widget example is removed: widget HTTP routes, widget CLI commands, the `widgets` table and widget types, `widgets.db`, and the tests that open it. The proposed Phase C body of this id (tag `v0.1.1`, `db=none`, an optional daemon, local execution) is replaced by this text.
 
-**Source:** user's framework-drift concern during phase-C planning; daemon and
-layout details are a planning proposal, not a separately approved directive.
-**Acceptance owner:** c-2, generated application and actual consumer procedure.
+Acceptance-criterion root: criterion 1. Criteria 2 to 5 root at ADR-BDC-0017. Criterion 7 checks the widget-removal sentence.
 
 ## REQ-BDC-1002: Published scheduler ownership and compatible SQLite
 
