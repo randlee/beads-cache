@@ -448,9 +448,104 @@ async fn schedule_rows_reopen_in_name_order() {
         ["bd-cache.sync.builtin", "bd-cache.sync.python"]
     );
     assert_eq!(again[0].expr, SIX);
-    assert!(again[0].enabled);
+    assert!(!again[0].enabled, "a new built-in row stays disabled");
     assert_eq!(again[1].expr, "@daily");
-    assert!(!again[1].enabled);
+    assert!(again[1].enabled, "the Python row stays enabled");
+}
+
+#[tokio::test]
+async fn a_new_builtin_row_is_disabled_while_python_stays_enabled() {
+    let root = tempfile::tempdir().unwrap();
+    let path = root.path().join("fresh.sqlite3");
+    let python = interpreter(root.path());
+    daemon::use_python(
+        path.clone(),
+        python,
+        "pkg.sync",
+        None,
+        Vec::new(),
+        Some("@daily".to_owned()),
+    )
+    .await
+    .unwrap();
+    daemon::set_schedule(path.clone(), SIX).await.unwrap();
+    let shown = daemon::show_schedule(path).await.unwrap();
+    let builtin = shown
+        .iter()
+        .find(|row| row.name == "bd-cache.sync.builtin")
+        .unwrap();
+    let python = shown
+        .iter()
+        .find(|row| row.name == "bd-cache.sync.python")
+        .unwrap();
+    assert!(!builtin.enabled);
+    assert!(python.enabled);
+
+    let fresh = tempfile::tempdir().unwrap();
+    let path = fresh.path().join("fresh.sqlite3");
+    daemon::set_schedule(path.clone(), SIX).await.unwrap();
+    let shown = daemon::show_schedule(path.clone()).await.unwrap();
+    assert!(
+        shown
+            .iter()
+            .any(|row| row.name == "bd-cache.sync.builtin" && row.enabled)
+    );
+
+    let python = interpreter(fresh.path());
+    daemon::set_schedule_enabled(path.clone(), false)
+        .await
+        .unwrap();
+    daemon::use_python(
+        path.clone(),
+        python,
+        "pkg.sync",
+        None,
+        Vec::new(),
+        Some("@daily".to_owned()),
+    )
+    .await
+    .unwrap();
+    daemon::set_schedule(path.clone(), SIX).await.unwrap();
+    let shown = daemon::show_schedule(path.clone()).await.unwrap();
+    let builtin = shown
+        .iter()
+        .find(|row| row.name == "bd-cache.sync.builtin")
+        .unwrap();
+    let python = shown
+        .iter()
+        .find(|row| row.name == "bd-cache.sync.python")
+        .unwrap();
+    assert!(!builtin.enabled, "an existing built-in row keeps its flag");
+    assert!(python.enabled);
+
+    let updated = rusqlite::Connection::open(&path)
+        .unwrap()
+        .execute(
+            "UPDATE sc_cron_schedules
+             SET body = json_set(body, '$.enabled', json('true'))
+             WHERE name = 'bd-cache.sync.builtin'",
+            [],
+        )
+        .unwrap();
+    assert_eq!(updated, 1);
+    daemon::set_schedule(path.clone(), "0 30 * * * *")
+        .await
+        .unwrap();
+    let shown = daemon::show_schedule(path).await.unwrap();
+    let builtin = shown
+        .iter()
+        .find(|row| row.name == "bd-cache.sync.builtin")
+        .unwrap();
+    let python = shown
+        .iter()
+        .find(|row| row.name == "bd-cache.sync.python")
+        .unwrap();
+    assert!(builtin.enabled);
+    assert_eq!(builtin.expr, "0 30 * * * *");
+    assert!(
+        !python.enabled,
+        "a built-in row written enabled disables Python in the same transaction"
+    );
 }
 
 fn enabled_flags(path: &Path) -> Vec<(String, i64)> {

@@ -70,6 +70,7 @@ bd-cache-api = { path = "../../../crates/bd-cache-api" }
 bd-cache = { path = "../../../crates/bd-cache" }
 bd-cache-model = { path = "../../../crates/bd-cache-model", features = ["testing"] }
 sc-beads = { path = "../../../crates/sc-beads", features = ["testing"] }
+sc-bd-cli = { path = "../../../crates/sc-bd-cli", features = ["test-support"] }
 sc-storage.workspace = true
 sc-runtime = { workspace = true, features = ["test-util"] }
 rusqlite = "0.43"

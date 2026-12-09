@@ -10,7 +10,9 @@ use std::sync::{Arc, Mutex};
 
 use bd_cache::Cache;
 use bd_cache_model::CacheConfig;
-use sc_bd_cli::{BdCli, ProjectLocks};
+use sc_bd_cli::BdCli;
+#[cfg(not(test))]
+use sc_bd_cli::ProjectLocks;
 use sc_beads::{Clock, ProjectRef, SystemClock};
 use sc_invoke::{Env, ErrorKind as InvokeErrorKind};
 use sc_invoke::{InvokeError, Invoker, Job, JobKind, Output};
@@ -40,6 +42,19 @@ fn invoke_failed(error: impl std::fmt::Display) -> InvokeError {
     InvokeError {
         kind: InvokeErrorKind::SpawnFailed,
         message: error.to_string(),
+    }
+}
+
+fn cache_backend(clock: Arc<dyn Clock>) -> BdCli {
+    #[cfg(test)]
+    {
+        let _ = clock;
+        let manual = Arc::new(sc_beads::testing::ManualClock::new("2026-10-23T10:00:00Z"));
+        BdCli::with_invoker(Box::new(sc_bd_cli::testing::FakeBd::new(manual)))
+    }
+    #[cfg(not(test))]
+    {
+        BdCli::new_with_clock("bd", Arc::new(ProjectLocks::new()), clock)
     }
 }
 
@@ -79,8 +94,7 @@ impl Invoker for CacheBuiltinJob {
             ));
         };
         let clock: Arc<dyn Clock> = Arc::new(SystemClock);
-        let backend =
-            BdCli::new_with_clock("bd", Arc::new(ProjectLocks::new()), Arc::clone(&clock));
+        let backend = cache_backend(Arc::clone(&clock));
         let cache = Cache::new(
             CacheConfig::new(ProjectRef::local(None), Vec::new()),
             self.store.clone(),

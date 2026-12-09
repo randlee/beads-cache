@@ -360,6 +360,10 @@ mod fixture {
     fn the_daemon_unmigrated_fixture_is_the_v2_writer() {
         let fixture =
             include_str!("../../../app/crates/daemon/tests/fixtures/sc_cron_schedule.sql");
-        assert_eq!(fixture, super::sc_cron_schedule_table());
+        let normalize = |text: &str| text.replace("\r\n", "\n");
+        assert_eq!(
+            normalize(fixture),
+            normalize(&super::sc_cron_schedule_table())
+        );
     }
 }

@@ -962,34 +962,37 @@ mod tests {
 
     #[test]
     fn a_cron_tick_runs_builtin_and_the_python_spawn() {
+        if std::env::var_os("BD_CACHE_CRON_TICK_CHILD").is_some() {
+            #[cfg(unix)]
+            python_protocol();
+            return;
+        }
+        builtin_tick_records_a_lease_or_outcome();
+        #[cfg(unix)]
+        {
+            let output = std::process::Command::new(
+                std::env::current_exe().expect("test executable path is available"),
+            )
+            .arg("--exact")
+            .arg("cron::tests::a_cron_tick_runs_builtin_and_the_python_spawn")
+            .env("BD_CACHE_CRON_TICK_CHILD", "1")
+            .env("CAPTURE", "cron-tick-capture")
+            .env("OUTSIDE", "leak")
+            .output()
+            .expect("python protocol child");
+            assert!(
+                output.status.success(),
+                "python protocol: {}{}",
+                String::from_utf8_lossy(&output.stdout),
+                String::from_utf8_lossy(&output.stderr)
+            );
+        }
+    }
+
+    fn builtin_tick_records_a_lease_or_outcome() {
         let root = tempfile::tempdir().expect("temp dir");
         let path = root.path().join("cache.sqlite3");
         let store = store_sqlite::SqliteStore::open_fresh(&path).expect("cache file");
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
-        }
-        let capture = root.path().join("python-capture");
-        let script = root.path().join("python-stub");
-        let capture_text = capture.display().to_string();
-        std::fs::write(
-            &script,
-            format!(
-                "#!/bin/sh\ninput=$(cat)\nprintf '%s\\n' \"$input\" >> '{capture}'\nif [ -n \"$OUTSIDE\" ]; then printf 'LEAK\\n' >> '{capture}'; fi\nif printf '%s' \"$input\" | grep -q cron.tick; then\npython3 -c 'import os,sqlite3; c=sqlite3.connect(os.environ[\"BD_CACHE_PATH\"]); n=c.execute(\"select count(*) from tick_lease\").fetchone()[0]; open(\"{capture}.lease\",\"w\").write(str(n))'\nfi\nprintf '%s\\n' '{{\"action\":\"continue\"}}'\n",
-                capture = capture_text,
-            ),
-        )
-        .unwrap();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
-        }
-        unsafe {
-            std::env::set_var("CAPTURE", &capture);
-            std::env::set_var("OUTSIDE", "leak");
-        }
         let runtime = tokio::runtime::Builder::new_current_thread()
             .enable_all()
             .build()
@@ -1021,13 +1024,65 @@ mod tests {
                 })
                 .await
                 .expect("builtin row");
-            let builtin_ran = cron.trigger(&builtin).await;
-            let builtin_text = match &builtin_ran {
-                Ok(output) => serde_json::to_string(output).unwrap(),
-                Err(error) => format!("{error:?}"),
-            };
-            assert!(!builtin_text.contains("python payload"), "{builtin_text}");
-            assert!(!builtin_text.contains("Unregistered"), "{builtin_text}");
+            let output = cron.trigger(&builtin).await.expect("builtin tick");
+            let recorded = serde_json::to_string(&output).expect("builtin outcome");
+            let listed = cron.list().await.expect("schedules after the tick");
+            let stored = listed
+                .iter()
+                .find(|row| row.id == builtin)
+                .expect("builtin row");
+            let lease_rows: i64 = rusqlite::Connection::open(&path)
+                .and_then(|connection| {
+                    connection.query_row("SELECT COUNT(*) FROM tick_lease", [], |row| row.get(0))
+                })
+                .unwrap_or(0);
+            assert!(
+                recorded.contains("\"outcome\"") || stored.last_run_at.is_some() || lease_rows > 0,
+                "the tick records a lease or a run outcome: {recorded} lease_rows={lease_rows}"
+            );
+            assert!(!recorded.contains("python payload"), "{recorded}");
+            assert!(!recorded.contains("Unregistered"), "{recorded}");
+        });
+    }
+
+    #[cfg(unix)]
+    fn python_protocol() {
+        let root = tempfile::tempdir().expect("temp dir");
+        let path = root.path().join("cache.sqlite3");
+        let store = store_sqlite::SqliteStore::open_fresh(&path).expect("cache file");
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
+        }
+        let capture = root.path().join("python-capture");
+        let script = root.path().join("python-stub");
+        let capture_text = capture.display().to_string();
+        std::fs::write(
+            &script,
+            format!(
+                "#!/bin/sh\ninput=$(cat)\nprintf '%s\\n' \"$input\" >> '{capture}'\nif [ -n \"$OUTSIDE\" ]; then printf 'LEAK\\n' >> '{capture}'; fi\nif printf '%s' \"$input\" | grep -q cron.tick; then\npython3 -c 'import os,sqlite3; c=sqlite3.connect(os.environ[\"BD_CACHE_PATH\"]); n=c.execute(\"select count(*) from tick_lease\").fetchone()[0]; open(\"{capture}.lease\",\"w\").write(str(n))'\nfi\nprintf '%s\\n' '{{\"action\":\"continue\"}}'\n",
+                capture = capture_text,
+            ),
+        )
+        .unwrap();
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .expect("runtime");
+        runtime.block_on(async {
+            let logger: SharedCanonicalLog = Arc::new(EventLog::new());
+            let cron = open(
+                &default_cron_config(),
+                store.database(),
+                logger,
+                path.clone(),
+            )
+            .expect("cron")
+            .cron;
             let python = cron
                 .add(sc_cron::NewSchedule {
                     name: "bd-cache.sync.python".into(),

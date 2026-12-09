@@ -200,6 +200,10 @@ fn builtin_payload(set: &ScheduleSet) -> Result<Value, CacheError> {
 
 /// `schedule set` for the built-in row.
 ///
+/// A new built-in row is enabled when the Python row is not. An existing
+/// built-in row keeps its flag. A row written enabled disables the Python
+/// row in the same transaction.
+///
 /// # Errors
 ///
 /// `BD_CACHE.SCHEDULE_INVALID` for a five-field expression, before any write.
@@ -209,10 +213,13 @@ pub async fn set(db: &SharedDb, set: &ScheduleSet) -> Result<(), CacheError> {
     let expr = set.expr.clone();
     let timeout = Duration::from_millis(set.budget_ms.unwrap_or(25_000).saturating_add(10_000));
     write_rows(db, "set the built-in schedule", move |rows| {
+        let python_enabled = rows
+            .iter()
+            .any(|row| row.name == SyncRow::Python.as_str() && row.enabled);
         let enabled = rows
             .iter()
             .find(|row| row.name == SyncRow::Builtin.as_str())
-            .is_none_or(|row| row.enabled);
+            .map_or(!python_enabled, |row| row.enabled);
         if let Some(row) = rows
             .iter_mut()
             .find(|row| row.name == SyncRow::Builtin.as_str())
