@@ -30,6 +30,15 @@ pub(crate) fn schedule_name(row: SyncRow) -> &'static str {
     row.as_str()
 }
 
+/// The sc-cron job kind for `row`. One constructor owns both names.
+pub(crate) fn job_kind(row: SyncRow) -> sc_invoke::JobKind {
+    let name = match row {
+        SyncRow::Builtin => "cache-builtin",
+        SyncRow::Python => "cache-python",
+    };
+    sc_invoke::JobKind::new(name).expect("sync job kind")
+}
+
 /// Interpreter plus dotted module. This is not a `PythonHook` type.
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct ModuleTarget {

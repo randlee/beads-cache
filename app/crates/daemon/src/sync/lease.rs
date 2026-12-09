@@ -140,14 +140,23 @@ pub(crate) fn hold_within<S: CacheStore, L: DrainLock, B: CacheBackend>(
     }
 }
 
-fn poisoned(e: &dyn std::fmt::Display) -> CacheError {
-    CacheError::StoreFailed {
-        detail: format!(
-            "the cache mutex was poisoned by a panic in an earlier run ({e}); restart the process"
-        ),
-        source: None,
+fn poisoned(error: impl std::fmt::Display) -> CacheError {
+    CacheError::store_failed(
+        "the cache mutex was poisoned by a panic in an earlier run; restart the process",
+        PoisonedMutex(error.to_string()),
+    )
+}
+
+#[derive(Debug)]
+struct PoisonedMutex(String);
+
+impl std::fmt::Display for PoisonedMutex {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(&self.0)
     }
 }
+
+impl std::error::Error for PoisonedMutex {}
 
 /// What taking the lease gave.
 #[derive(Debug)]

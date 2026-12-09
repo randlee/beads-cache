@@ -29,7 +29,7 @@ const MONTY_TURN_DEADLINE: Duration = Duration::from_secs(1);
 
 /// Cron configuration could not be loaded.
 #[derive(Debug)]
-pub(crate) struct CronOpenError {
+pub struct CronOpenError {
     cause: String,
 }
 
@@ -958,5 +958,104 @@ mod tests {
                 .all(|row| row["input"] == json!({"source": "generated-daemon"}))
         );
         assert!(rows.iter().all(|row| row.get("output").is_none()));
+    }
+
+    #[test]
+    fn a_cron_tick_runs_builtin_and_the_python_spawn() {
+        let root = tempfile::tempdir().expect("temp dir");
+        let path = root.path().join("cache.sqlite3");
+        let store = store_sqlite::SqliteStore::open_fresh(&path).expect("cache file");
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
+        }
+        let capture = root.path().join("python-capture");
+        let script = root.path().join("python-stub");
+        let capture_text = capture.display().to_string();
+        std::fs::write(
+            &script,
+            format!(
+                "#!/bin/sh\ninput=$(cat)\nprintf '%s\\n' \"$input\" >> '{capture}'\nif [ -n \"$OUTSIDE\" ]; then printf 'LEAK\\n' >> '{capture}'; fi\nif printf '%s' \"$input\" | grep -q cron.tick; then\npython3 -c 'import os,sqlite3; c=sqlite3.connect(os.environ[\"BD_CACHE_PATH\"]); n=c.execute(\"select count(*) from tick_lease\").fetchone()[0]; open(\"{capture}.lease\",\"w\").write(str(n))'\nfi\nprintf '%s\\n' '{{\"action\":\"continue\"}}'\n",
+                capture = capture_text,
+            ),
+        )
+        .unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        unsafe {
+            std::env::set_var("CAPTURE", &capture);
+            std::env::set_var("OUTSIDE", "leak");
+        }
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .expect("runtime");
+        runtime.block_on(async {
+            let logger: SharedCanonicalLog = Arc::new(EventLog::new());
+            let cron = open(
+                &default_cron_config(),
+                store.database(),
+                logger,
+                path.clone(),
+            )
+            .expect("cron")
+            .cron;
+            let builtin = cron
+                .add(sc_cron::NewSchedule {
+                    name: "bd-cache.sync.builtin".into(),
+                    cron: "0 * * * * *".into(),
+                    job: sc_invoke::Job {
+                        kind: sc_invoke::JobKind::new("cache-builtin").unwrap(),
+                        spec: json!({
+                            "target": "builtin",
+                            "budget_ms": 25000,
+                            "hook_reserve_ms": 5000
+                        }),
+                        timeout: std::time::Duration::from_secs(30),
+                    },
+                    input: json!({}),
+                })
+                .await
+                .expect("builtin row");
+            let builtin_ran = cron.trigger(&builtin).await;
+            let builtin_text = match &builtin_ran {
+                Ok(output) => serde_json::to_string(output).unwrap(),
+                Err(error) => format!("{error:?}"),
+            };
+            assert!(!builtin_text.contains("python payload"), "{builtin_text}");
+            assert!(!builtin_text.contains("Unregistered"), "{builtin_text}");
+            let python = cron
+                .add(sc_cron::NewSchedule {
+                    name: "bd-cache.sync.python".into(),
+                    cron: "0 * * * * *".into(),
+                    job: sc_invoke::Job {
+                        kind: sc_invoke::JobKind::new("cache-python").unwrap(),
+                        spec: json!({
+                            "target": "python",
+                            "interpreter": script,
+                            "module": "pkg.sync",
+                            "cache_path": path,
+                            "env": ["CAPTURE"],
+                            "timeout_ms": 60_000
+                        }),
+                        timeout: std::time::Duration::from_secs(30),
+                    },
+                    input: json!({}),
+                })
+                .await
+                .expect("python row");
+            cron.trigger(&python).await.expect("python tick");
+            let seen = std::fs::read_to_string(&capture).expect("python capture");
+            assert!(seen.contains("sc-cron.hook.v1"), "{seen}");
+            assert!(seen.contains("cron.stop"), "{seen}");
+            assert!(seen.contains("cron.tick"), "{seen}");
+            assert!(!seen.contains("LEAK"), "{seen}");
+            let leased = std::fs::read_to_string(format!("{capture_text}.lease")).expect("lease");
+            assert_eq!(leased.trim(), "1");
+        });
     }
 }

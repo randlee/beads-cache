@@ -72,12 +72,29 @@ impl ModeLock {
     }
 }
 
-fn failed(path: &Path, what: &str, e: impl std::fmt::Display) -> CacheError {
-    CacheError::StoreFailed {
-        detail: format!("the sync mode lock {}: {what}: {e}", path.display()),
-        source: None,
+fn failed(
+    path: &Path,
+    what: &str,
+    error: impl std::error::Error + Send + Sync + 'static,
+) -> CacheError {
+    CacheError::store_failed(
+        format!("the sync mode lock {}: {what}", path.display()),
+        error,
+    )
+}
+
+#[derive(Debug)]
+struct LockStillHeld {
+    seconds: u64,
+}
+
+impl std::fmt::Display for LockStillHeld {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "still held after {}s", self.seconds)
     }
 }
+
+impl std::error::Error for LockStillHeld {}
 
 fn hold_within(path: &Path, wait: Duration) -> Result<ModeGuard, CacheError> {
     let file = OpenOptions::new()
@@ -101,7 +118,9 @@ fn hold_within(path: &Path, wait: Duration) -> Result<ModeGuard, CacheError> {
             return Err(failed(
                 path,
                 "another command holds it",
-                format!("still held after {} s", wait.as_secs()),
+                LockStillHeld {
+                    seconds: wait.as_secs(),
+                },
             ));
         }
         std::thread::sleep((until - now).min(RETRY));

@@ -24,12 +24,12 @@ use crate::cache_schema::in_scope;
 use crate::cache_schema::{
     APPLIED_SINCE_SQL, APPLIED_SINCE_UNHINTED_SQL, BACKFILL_APPLIED_EPOCH,
     BACKFILL_APPLIED_EPOCH_UNHINTED, EXTENSION_COLUMNS, EXTENSION_INDEXES, EXTENSION_TABLES,
-    FIRST_DATEABLE_ABOVE_SQL, FIRST_DATEABLE_ABOVE_UNHINTED_SQL, HAS_ENTRIES_SINCE_SQL,
-    HAS_ENTRIES_SINCE_UNHINTED_SQL, LAST_UNDATED_SQL, LAST_UNDATED_UNHINTED_SQL,
-    NEWEST_APPLIED_EPOCH_SQL, NEWEST_APPLIED_EPOCH_UNHINTED_SQL, NEWEST_UNDATED_APPLIED_SQL,
-    NEWEST_UNDATED_APPLIED_UNHINTED_SQL, RECONCILE_MEMBERSHIP, SCHEDULES_SCHEMA, SCHEMA_VERSION,
-    UNDATABLE_BETWEEN_SQL, UNDATABLE_BETWEEN_UNHINTED_SQL, UNDATED_ABOVE_SQL,
-    UNDATED_ABOVE_UNHINTED_SQL, UNDATED_SEQS, V3_SCHEMA,
+    ExtensionColumn, FIRST_DATEABLE_ABOVE_SQL, FIRST_DATEABLE_ABOVE_UNHINTED_SQL,
+    HAS_ENTRIES_SINCE_SQL, HAS_ENTRIES_SINCE_UNHINTED_SQL, LAST_UNDATED_SQL,
+    LAST_UNDATED_UNHINTED_SQL, NEWEST_APPLIED_EPOCH_SQL, NEWEST_APPLIED_EPOCH_UNHINTED_SQL,
+    NEWEST_UNDATED_APPLIED_SQL, NEWEST_UNDATED_APPLIED_UNHINTED_SQL, RECONCILE_MEMBERSHIP,
+    SCHEDULES_SCHEMA, SCHEMA_VERSION, UNDATABLE_BETWEEN_SQL, UNDATABLE_BETWEEN_UNHINTED_SQL,
+    UNDATED_ABOVE_SQL, UNDATED_ABOVE_UNHINTED_SQL, UNDATED_SEQS, V3_SCHEMA,
 };
 use crate::codec::{
     JOURNAL_COLUMNS, JournalRow, KIND_PHASE, bead_id, decode_edge, decode_ready, decode_row,
@@ -262,18 +262,55 @@ struct Session<'a> {
     examined_through: &'a Cell<i64>,
 }
 
-/// The stored columns an upsert decides on: `updated_at`, `status`,
-/// `membership_known`, `phase`.
-type Existing = (Option<String>, Option<String>, Option<i64>, Option<String>);
+/// The stored columns an upsert decides on.
+struct ExistingRow {
+    updated_at: Option<String>,
+    status: Option<String>,
+    membership_known: Option<i64>,
+    phase: Option<String>,
+}
+
+/// One connection plus the process claim that opened it.
+pub struct ClaimedConnection {
+    /// The only shared database for this claim.
+    pub conn: Connection,
+    _claim: Registration,
+}
 
 /// The `sync_state` columns a read decodes.
-type SyncColumns = (
-    Option<String>,
-    Option<String>,
-    Option<String>,
-    Option<String>,
-    Option<String>,
-);
+struct SyncColumns {
+    started: Option<String>,
+    ok: Option<String>,
+    last_error: Option<String>,
+    failing: Option<String>,
+    notified: Option<String>,
+}
+
+/// The lease columns a read decodes.
+struct LeaseColumns {
+    run_id: Option<String>,
+    pid: Option<i64>,
+    host: Option<String>,
+    expires_at: Option<String>,
+}
+
+/// The hook backoff columns a read decodes.
+struct HookColumns {
+    failures: i64,
+    first: Option<String>,
+    last_error: Option<String>,
+    next: Option<String>,
+}
+
+/// One sync row's run columns.
+struct SyncRunColumns {
+    run_id: String,
+    started: String,
+    finished: Option<String>,
+    end: Option<String>,
+    failures: i64,
+    first: Option<String>,
+}
 
 /// What [`Session::store_row`] did with one row.
 enum Stored {
@@ -444,6 +481,31 @@ impl SqliteStore {
     ///   (NFR-BDC-0007; PE-RBP-F008), through a handle it must close or reuse.
     pub fn open_at(path: &Path, identity: &DatabaseIdentity) -> Result<Self, CacheError> {
         Self::open_inner(path, Some(identity))
+    }
+
+    /// Opens `path` after claiming it.
+    ///
+    /// The claim is held until the returned value drops. A second open of the
+    /// same file in this process is `BD_CACHE.STORE_IN_USE`. This is the one
+    /// `SharedDb` for a repair or migration; the read-only probe that decided
+    /// the file still has `sc_cron_schedule` has already been closed.
+    ///
+    /// # Errors
+    ///
+    /// `BD_CACHE.STORE_IN_USE` when this process already holds the file.
+    /// `BD_CACHE.STORE_FAILED` when the file cannot be resolved or opened.
+    pub fn open_claimed(path: &Path) -> Result<ClaimedConnection, CacheError> {
+        let at = |what| step(path, what);
+        let canonical = path
+            .canonicalize()
+            .map_err(|error| failed(at("resolve the cache file"), error))?;
+        let claim = claim_path(&canonical, at("claim"))?;
+        let conn = Connection::open(path)
+            .map_err(|error| CacheError::store_failed(format!("open {}", path.display()), error))?;
+        Ok(ClaimedConnection {
+            conn,
+            _claim: claim,
+        })
     }
 
     /// Replaces one expression in `sc_cron_schedule` and does not migrate.
@@ -704,7 +766,7 @@ impl Session<'_> {
         let waiting: crate::sql::Result<i64> =
             self.hinted(UNDATED_ABOVE_SQL, UNDATED_ABOVE_UNHINTED_SQL, |sql| {
                 self.conn
-                    .prepare_cached(sql)?
+                    .prepare_cached(sql)
                     .query_row([floor, limit], |r| r.get(0))
             });
         let dated = match waiting {
@@ -739,7 +801,7 @@ impl Session<'_> {
         let dated = self.hinted(
             BACKFILL_APPLIED_EPOCH,
             BACKFILL_APPLIED_EPOCH_UNHINTED,
-            |sql| self.conn.prepare_cached(sql)?.execute(()),
+            |sql| self.conn.prepare_cached(sql).execute(()),
         );
         match dated {
             Ok(n) => {
@@ -763,7 +825,7 @@ impl Session<'_> {
             FIRST_DATEABLE_ABOVE_UNHINTED_SQL,
             |sql| {
                 self.conn
-                    .prepare_cached(sql)?
+                    .prepare_cached(sql)
                     .query_row([floor], |r| r.get(0))
             },
         )?;
@@ -772,7 +834,7 @@ impl Session<'_> {
             None => self
                 .hinted(LAST_UNDATED_SQL, LAST_UNDATED_UNHINTED_SQL, |sql| {
                     self.conn
-                        .prepare_cached(sql)?
+                        .prepare_cached(sql)
                         .query_row((), |r| r.get::<_, Option<i64>>(0))
                 })?
                 .unwrap_or(floor),
@@ -789,7 +851,7 @@ impl Session<'_> {
         let from = self.examined_through.get();
         let last: Option<i64> =
             self.hinted(LAST_UNDATED_SQL, LAST_UNDATED_UNHINTED_SQL, |sql| {
-                self.conn.prepare_cached(sql)?.query_row((), |r| r.get(0))
+                self.conn.prepare_cached(sql).query_row((), |r| r.get(0))
             })?;
         let Some(to) = last.filter(|&to| to > from) else {
             return Ok(None);
@@ -799,7 +861,7 @@ impl Session<'_> {
             UNDATABLE_BETWEEN_UNHINTED_SQL,
             |sql| {
                 self.conn
-                    .prepare_cached(sql)?
+                    .prepare_cached(sql)
                     .query_map([from, to], |r| r.get(0))?
                     .collect()
             },
@@ -861,45 +923,48 @@ impl Session<'_> {
         force: bool,
     ) -> Result<Stored, CacheError> {
         let id = row.id.as_str();
-        let existing: Option<Existing> = tx
+        let existing: Option<ExistingRow> = tx
             .prepare_cached(
                 "SELECT updated_at, status, membership_known, phase FROM beads WHERE id = ?1",
             )
-            .at(at)?
-            .query_row([id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))
+            .query_row([id], |r| {
+                Ok(ExistingRow {
+                    updated_at: r.get(0)?,
+                    status: r.get(1)?,
+                    membership_known: r.get(2)?,
+                    phase: r.get(3)?,
+                })
+            })
             .optional()
             .at(at)?;
-        if let Some((updated_at, ..)) = &existing
+        if let Some(existing) = &existing
             && !force
-            && is_newer(updated_at.as_deref(), &row.updated_at)
+            && is_newer(existing.updated_at.as_deref(), &row.updated_at)
         {
             return Ok(Stored::SkippedNewer);
         }
         let status_changed = existing
             .as_ref()
-            .is_some_and(|(_, status, ..)| *status != row.status);
+            .is_some_and(|existing| existing.status != row.status);
         match &existing {
             // A new row has no membership: drop rows left by a bead deleted elsewhere.
             None => {
                 tx.prepare_cached("DELETE FROM scope_member WHERE bead = ?1")
-                    .at(at)?
                     .execute([id])
                     .at(at)?;
             }
             // Written by another v3 writer: its membership is its v3 phase
             // (ADR-STORE-0002), a phase-a scope's only (ADR-BDC-0013).
-            Some((_, _, None, phase)) => {
+            Some(stored) if stored.membership_known.is_none() => {
                 tx.prepare_cached("DELETE FROM scope_member WHERE bead = ?1")
-                    .at(at)?
                     .execute([id])
                     .at(at)?;
-                if let Some(phase) = phase {
+                if let Some(phase) = &stored.phase {
                     tx.prepare_cached(
                         "INSERT OR IGNORE INTO scope_member(scope, bead) SELECT ?1, ?2 \
                          WHERE NOT EXISTS (SELECT 1 FROM scope s WHERE s.name = ?1 \
                          AND s.filter IS NOT NULL)",
                     )
-                    .at(at)?
                     .execute([phase.as_str(), id])
                     .at(at)?;
                 }
@@ -913,7 +978,6 @@ impl Session<'_> {
             synced_at!(),
             ", 0, 1)"
         ))
-        .at(at)?
         .execute(params![
             id,
             phase.as_ref().map(ScopeId::name),
@@ -923,12 +987,10 @@ impl Session<'_> {
         ])
         .at(at)?;
         tx.prepare_cached("DELETE FROM edges WHERE issue_id = ?1")
-            .at(at)?
             .execute([id])
             .at(at)?;
         for e in &stored.dependencies {
             tx.prepare_cached("INSERT OR IGNORE INTO edges VALUES (?1, ?2, ?3)")
-                .at(at)?
                 .execute([
                     e.issue_id.as_str(),
                     e.depends_on_id.as_str(),
@@ -942,10 +1004,7 @@ impl Session<'_> {
             } else {
                 "DELETE FROM scope_member WHERE scope = ?1 AND bead = ?2"
             };
-            tx.prepare_cached(sql)
-                .at(at)?
-                .execute([s.id.name(), id])
-                .at(at)?;
+            tx.prepare_cached(sql).execute([s.id.name(), id]).at(at)?;
         }
         Ok(Stored::Yes { status_changed })
     }
@@ -961,8 +1020,7 @@ impl Session<'_> {
         let mut bead = decode_row(at, id, row_json)?;
         let mut stmt = self
             .conn
-            .prepare_cached("SELECT issue_id, depends_on_id, type FROM edges WHERE issue_id = ?1")
-            .at(at)?;
+            .prepare_cached("SELECT issue_id, depends_on_id, type FROM edges WHERE issue_id = ?1");
         let rows = stmt
             .query_map([id], |r| {
                 Ok((
@@ -994,13 +1052,10 @@ impl Session<'_> {
         filter: &str,
         args: impl crate::sql::Params,
     ) -> Result<Vec<JournalEntry>, CacheError> {
-        let rows = self
-            .conn
-            .prepare_cached(&format!(
-                "SELECT {JOURNAL_COLUMNS} FROM journal WHERE {filter} ORDER BY seq"
-            ))
-            .and_then(|mut stmt| Self::journal_rows(&mut stmt, args))
-            .at(at)?;
+        let mut stmt = self.conn.prepare_cached(&format!(
+            "SELECT {JOURNAL_COLUMNS} FROM journal WHERE {filter} ORDER BY seq"
+        ));
+        let rows = Self::journal_rows(&mut stmt, args).at(at)?;
         rows.into_iter().map(|r| r.decode(at)).collect()
     }
 
@@ -1011,14 +1066,16 @@ impl Session<'_> {
         filter: &str,
         limit: usize,
     ) -> Result<Vec<JournalEntry>, CacheError> {
-        let limit = i64::try_from(limit).unwrap_or(i64::MAX);
-        let rows = self
-            .conn
-            .prepare_cached(&format!(
-                "SELECT {JOURNAL_COLUMNS} FROM journal WHERE {filter} ORDER BY seq LIMIT ?1"
-            ))
-            .and_then(|mut stmt| Self::journal_rows(&mut stmt, [limit]))
-            .at(at)?;
+        let limit = i64::try_from(limit).map_err(|_| {
+            CacheError::store_failed(
+                "the journal page does not fit in a SQL integer",
+                std::io::Error::other("usize limit does not fit in i64"),
+            )
+        })?;
+        let mut stmt = self.conn.prepare_cached(&format!(
+            "SELECT {JOURNAL_COLUMNS} FROM journal WHERE {filter} ORDER BY seq LIMIT ?1"
+        ));
+        let rows = Self::journal_rows(&mut stmt, [limit]).at(at)?;
         rows.into_iter().map(|r| r.decode(at)).collect()
     }
 
@@ -1033,7 +1090,6 @@ impl Session<'_> {
     fn meta(&self, at: Step<'_>, key: &str) -> Result<Option<String>, CacheError> {
         self.conn
             .prepare_cached("SELECT value FROM meta WHERE key = ?1")
-            .at(at)?
             .query_row([key], |r| r.get(0))
             .optional()
             .at(at)
@@ -1043,7 +1099,6 @@ impl Session<'_> {
         let n: i64 = self
             .conn
             .prepare_cached(concat!("SELECT COUNT(*) FROM beads b WHERE ", in_scope!()))
-            .at(at)?
             .query_row([s.name()], |r| r.get(0))
             .at(at)?;
         Ok(count(n))
@@ -1138,7 +1193,12 @@ fn initialize(
     tx.execute_batch(V3_SCHEMA).at(at("create the v3 tables"))?;
     tx.execute_batch(EXTENSION_TABLES)
         .at(at("create the extension tables"))?;
-    for (table, column, kind) in EXTENSION_COLUMNS {
+    for ExtensionColumn {
+        table,
+        column,
+        kind,
+    } in EXTENSION_COLUMNS
+    {
         // One transaction, not a second connection. `PRAGMA table_info` is
         // denied on the writer, and this SQLite build rejects
         // `ADD COLUMN IF NOT EXISTS`. A zero-row select names the column:
@@ -1231,7 +1291,7 @@ fn warn_undatable(path: &Path, seqs: &[i64]) {
 
 /// The seqs of applied entries still without an epoch, by seq.
 fn undatable_seqs(conn: &Connection) -> crate::sql::Result<Vec<i64>> {
-    conn.prepare(UNDATED_SEQS)?
+    conn.prepare(UNDATED_SEQS)
         .query_map((), |r| r.get(0))?
         .collect()
 }
@@ -1259,9 +1319,8 @@ fn prune_in(tx: &Transaction<'_>, at: Step<'_>, s: &ScopeId) -> Result<PruneRepo
         out_of_scope_swept: 0,
     };
     let held: Vec<String> = {
-        let mut stmt = tx
-            .prepare_cached("SELECT bead FROM scope_member WHERE scope = ?1 ORDER BY bead")
-            .at(at)?;
+        let mut stmt =
+            tx.prepare_cached("SELECT bead FROM scope_member WHERE scope = ?1 ORDER BY bead");
         let rows = stmt.query_map([s.name()], |r| r.get(0)).at(at)?;
         rows.collect::<crate::sql::Result<_>>().at(at)?
     };
@@ -1273,7 +1332,6 @@ fn prune_in(tx: &Transaction<'_>, at: Step<'_>, s: &ScopeId) -> Result<PruneRepo
                 "SELECT EXISTS (SELECT 1 FROM scope_member WHERE bead = ?1) OR ",
                 has_open_entry!()
             ))
-            .at(at)?
             .query_row([id], |r| r.get(0))
             .at(at)?;
         if !keep {
@@ -1290,14 +1348,12 @@ fn prune_in(tx: &Transaction<'_>, at: Step<'_>, s: &ScopeId) -> Result<PruneRepo
         tx.execute(sql, [s.name()]).at(at)?;
     }
     let loose: Vec<String> = {
-        let mut stmt = tx
-            .prepare(
-                "SELECT b.id FROM beads b WHERE NOT EXISTS \
+        let mut stmt = tx.prepare(
+            "SELECT b.id FROM beads b WHERE NOT EXISTS \
                      (SELECT 1 FROM scope_member m WHERE m.bead = b.id) AND NOT \
                      EXISTS (SELECT 1 FROM journal j WHERE j.bead = b.id AND \
                      j.state IN ('pending', 'escalated')) ORDER BY b.id",
-            )
-            .at(at)?;
+        );
         let rows = stmt.query_map((), |r| r.get(0)).at(at)?;
         rows.collect::<crate::sql::Result<_>>().at(at)?
     };
@@ -1322,18 +1378,14 @@ fn write_ready_base(
         "INSERT OR REPLACE INTO ready_base(scope, blocked_json, ready_json, fetched_at, \
          stale, indexed) VALUES (?1, ?2, ?3, ?4, 0, 1)",
     )
-    .at(st)?
     .execute([s.name(), blocked_json, ready_json, at.as_str()])
     .at(st)?;
     tx.prepare_cached("DELETE FROM ready_base_blocked WHERE scope = ?1")
-        .at(st)?
         .execute([s.name()])
         .at(st)?;
-    let mut insert = tx
-        .prepare_cached(
-            "INSERT INTO ready_base_blocked(scope, bead, blocked_by_json) VALUES (?1, ?2, ?3)",
-        )
-        .at(st)?;
+    let mut insert = tx.prepare_cached(
+        "INSERT INTO ready_base_blocked(scope, bead, blocked_by_json) VALUES (?1, ?2, ?3)",
+    );
     for (bead, json) in index {
         insert
             .execute([s.name(), bead.as_str(), json.as_str()])
@@ -1357,7 +1409,6 @@ const SCOPES_OF_SQL: &str = "SELECT s.name, s.kind, s.filter FROM scope_member m
 fn registered(conn: &Connection, at: Step<'_>, s: &ScopeId) -> Result<Option<Scope>, CacheError> {
     let row: Option<(String, Option<String>)> = conn
         .prepare_cached("SELECT kind, filter FROM scope WHERE name = ?1")
-        .at(at)?
         .query_row([s.name()], |r| Ok((r.get(0)?, r.get(1)?)))
         .optional()
         .at(at)?;
@@ -1368,9 +1419,7 @@ fn registered(conn: &Connection, at: Step<'_>, s: &ScopeId) -> Result<Option<Sco
 /// `SCOPE_UNKNOWN` for an unregistered name, listing (some of) the
 /// registered ones ([`CacheError::scope_unknown`]).
 fn unknown_scope(conn: &Connection, at: Step<'_>, s: &ScopeId) -> Result<CacheError, CacheError> {
-    let mut stmt = conn
-        .prepare_cached("SELECT name FROM scope ORDER BY name")
-        .at(at)?;
+    let mut stmt = conn.prepare_cached("SELECT name FROM scope ORDER BY name");
     let rows = stmt.query_map((), |r| r.get::<_, String>(0)).at(at)?;
     let mut known = Vec::new();
     for r in rows {
@@ -1415,7 +1464,6 @@ fn register(
         (None, _) => {
             let n: i64 = tx
                 .prepare_cached("SELECT COUNT(*) FROM scope")
-                .at(at)?
                 .query_row((), |r| r.get(0))
                 .at(at)?;
             if usize::try_from(n).unwrap_or(usize::MAX) >= MAX_REGISTERED_SCOPES {
@@ -1442,7 +1490,6 @@ fn write_scope(
         "INSERT INTO scope(name, kind, filter) VALUES (?1, ?2, ?3) \
          ON CONFLICT(name) DO UPDATE SET filter = excluded.filter",
     )
-    .at(at)?
     .execute(params![s.id.name(), KIND_PHASE, filter])
     .at(at)?;
     if before.is_some_and(|b| b.filter != s.filter) {
@@ -1458,23 +1505,6 @@ fn write_scope(
     Ok(())
 }
 
-/// The `tick_lease` columns a read decodes: `run_id`, `pid`, `host`, `expires_at`.
-type LeaseColumns = (Option<String>, Option<i64>, Option<String>, Option<String>);
-
-/// The `hook_state` columns a read decodes.
-type HookColumns = (i64, Option<String>, Option<String>, Option<String>);
-
-/// The `sync_run` columns a read decodes: `run_id`, `started_at`,
-/// `finished_at`, `run_end`, `consecutive_failures`, `first_failure_at`.
-type SyncRunColumns = (
-    String,
-    String,
-    Option<String>,
-    Option<String>,
-    i64,
-    Option<String>,
-);
-
 /// One sync row's run record (ADR-STORE-0006 as amended by sprint b-8);
 /// `None` before its first run.
 fn read_sync_run(
@@ -1487,20 +1517,27 @@ fn read_sync_run(
             "SELECT run_id, started_at, finished_at, run_end, consecutive_failures, \
              first_failure_at FROM sync_run WHERE row = ?1",
         )
-        .at(at)?
         .query_row([row], |r| {
-            Ok((
-                r.get(0)?,
-                r.get(1)?,
-                r.get(2)?,
-                r.get(3)?,
-                r.get(4)?,
-                r.get(5)?,
-            ))
+            Ok(SyncRunColumns {
+                run_id: r.get(0)?,
+                started: r.get(1)?,
+                finished: r.get(2)?,
+                end: r.get(3)?,
+                failures: r.get(4)?,
+                first: r.get(5)?,
+            })
         })
         .optional()
         .at(at)?;
-    let Some((run_id, started, finished, end, failures, first)) = found else {
+    let Some(SyncRunColumns {
+        run_id,
+        started,
+        finished,
+        end,
+        failures,
+        first,
+    }) = found
+    else {
         return Ok(None);
     };
     let end = end
@@ -1535,7 +1572,6 @@ fn write_sync_run(
          run_end = excluded.run_end, consecutive_failures = excluded.consecutive_failures, \
          first_failure_at = excluded.first_failure_at",
     )
-    .at(at)?
     .execute(params![
         row,
         run.run_id.as_str(),
@@ -1554,11 +1590,23 @@ fn write_sync_run(
 fn read_lease(conn: &Connection, at: Step<'_>) -> Result<Option<LeaseHolder>, CacheError> {
     let row: Option<LeaseColumns> = conn
         .prepare_cached("SELECT run_id, pid, host, expires_at FROM tick_lease WHERE id = 1")
-        .at(at)?
-        .query_row((), |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))
+        .query_row((), |r| {
+            Ok(LeaseColumns {
+                run_id: r.get(0)?,
+                pid: r.get(1)?,
+                host: r.get(2)?,
+                expires_at: r.get(3)?,
+            })
+        })
         .optional()
         .at(at)?;
-    let Some((run_id, pid, host, expires_at)) = row else {
+    let Some(LeaseColumns {
+        run_id,
+        pid,
+        host,
+        expires_at,
+    }) = row
+    else {
         return Ok(None);
     };
     let (Some(run_id), Some(pid), Some(host), Some(expires_at)) = (run_id, pid, host, expires_at)
@@ -1581,13 +1629,25 @@ fn read_sync_state(conn: &Connection, at: Step<'_>, s: &ScopeId) -> Result<SyncS
             "SELECT last_started_at, last_ok_at, last_error, failing_since, notified_since \
              FROM sync_state WHERE phase = ?1",
         )
-        .at(at)?
         .query_row([s.name()], |r| {
-            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
+            Ok(SyncColumns {
+                started: r.get(0)?,
+                ok: r.get(1)?,
+                last_error: r.get(2)?,
+                failing: r.get(3)?,
+                notified: r.get(4)?,
+            })
         })
         .optional()
         .at(at)?;
-    let Some((started, ok, last_error, failing, notified)) = found else {
+    let Some(SyncColumns {
+        started,
+        ok,
+        last_error,
+        failing,
+        notified,
+    }) = found
+    else {
         return Ok(SyncState::new(s.clone()));
     };
     let token = |what: &str, v: Option<String>| {
@@ -1615,7 +1675,6 @@ fn write_sync_state(tx: &Transaction<'_>, at: Step<'_>, st: &SyncState) -> Resul
          last_started_at = excluded.last_started_at, last_ok_at = excluded.last_ok_at, \
          last_error = excluded.last_error, failing_since = excluded.failing_since",
     )
-    .at(at)?
     .execute(params![
         st.scope.name(),
         st.last_started_at.as_ref().map(Timestamp::as_str),
@@ -1634,11 +1693,23 @@ fn read_hook_state(conn: &Connection, at: Step<'_>) -> Result<HookState, CacheEr
             "SELECT consecutive_failures, first_failure_at, last_error, next_attempt_at \
              FROM hook_state WHERE id = 1",
         )
-        .at(at)?
-        .query_row((), |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))
+        .query_row((), |r| {
+            Ok(HookColumns {
+                failures: r.get(0)?,
+                first: r.get(1)?,
+                last_error: r.get(2)?,
+                next: r.get(3)?,
+            })
+        })
         .optional()
         .at(at)?;
-    let Some((failures, first, last_error, next)) = row else {
+    let Some(HookColumns {
+        failures,
+        first,
+        last_error,
+        next,
+    }) = row
+    else {
         return Ok(HookState::default());
     };
     Ok(HookState {
@@ -1657,7 +1728,7 @@ fn delete_bead(tx: &Transaction<'_>, at: Step<'_>, id: &str) -> Result<(), Cache
         "DELETE FROM scope_member WHERE bead = ?1",
         "DELETE FROM beads WHERE id = ?1",
     ] {
-        tx.prepare_cached(sql).at(at)?.execute([id]).at(at)?;
+        tx.prepare_cached(sql).execute([id]).at(at)?;
     }
     Ok(())
 }
@@ -1716,8 +1787,7 @@ impl Session<'_> {
         let at = self.at("read scopes");
         let mut stmt = self
             .conn
-            .prepare_cached("SELECT name, kind, filter FROM scope ORDER BY name")
-            .at(at)?;
+            .prepare_cached("SELECT name, kind, filter FROM scope ORDER BY name");
         let rows = stmt
             .query_map((), |r| {
                 Ok((
@@ -1740,7 +1810,6 @@ impl Session<'_> {
         Ok(self
             .conn
             .prepare_cached("SELECT revision FROM scope WHERE name = ?1")
-            .at(at)?
             .query_row([s.name()], |r| r.get::<_, Option<String>>(0))
             .optional()
             .at(at)?
@@ -1751,8 +1820,7 @@ impl Session<'_> {
         let at = self.at("read a scope's members");
         let mut stmt = self
             .conn
-            .prepare_cached(concat!("SELECT b.id FROM beads b WHERE ", in_scope!()))
-            .at(at)?;
+            .prepare_cached(concat!("SELECT b.id FROM beads b WHERE ", in_scope!()));
         let rows = stmt
             .query_map([s.name()], |r| r.get::<_, String>(0))
             .at(at)?;
@@ -1765,7 +1833,7 @@ impl Session<'_> {
 
     fn scopes_of(&self, id: &BeadId) -> Result<Vec<Scope>, CacheError> {
         let at = self.at("read a bead's scopes");
-        let mut stmt = self.conn.prepare_cached(SCOPES_OF_SQL).at(at)?;
+        let mut stmt = self.conn.prepare_cached(SCOPES_OF_SQL);
         let rows = stmt
             .query_map([id.as_str()], |r| {
                 Ok((
@@ -1833,7 +1901,6 @@ impl Session<'_> {
             (b, r, index_blocked(st, &blocked)?)
         };
         tx.prepare_cached("DELETE FROM scope_member WHERE scope = ?1")
-            .at(st)?
             .execute([s.id.name()])
             .at(st)?;
         let mut report = UpsertReport::default();
@@ -1851,7 +1918,6 @@ impl Session<'_> {
                 tx.prepare_cached(
                     "INSERT OR IGNORE INTO scope_member(scope, bead) VALUES (?1, ?2)",
                 )
-                .at(st)?
                 .execute([s.id.name(), row.id.as_str()])
                 .at(st)?;
             }
@@ -1863,11 +1929,9 @@ impl Session<'_> {
              last_started_at = ?2, last_ok_at = ?2, last_error = NULL, failing_since = NULL, \
              notified_since = NULL",
         )
-        .at(st)?
         .execute([s.id.name(), at.as_str()])
         .at(st)?;
         tx.prepare_cached("UPDATE scope SET revision = ?2 WHERE name = ?1")
-            .at(st)?
             .execute(params![s.id.name(), revision])
             .at(st)?;
         tx.commit().at(st)?;
@@ -1881,7 +1945,6 @@ impl Session<'_> {
                     "UPDATE sync_state SET notified_since = failing_since \
                      WHERE phase = ?1 AND failing_since = ?2",
                 )
-                .at(at)?
                 .execute([s.name(), since.as_str()])
                 .at(at)?;
             if marked == 1 {
@@ -1889,7 +1952,6 @@ impl Session<'_> {
             }
             let current: Option<String> = tx
                 .prepare_cached("SELECT failing_since FROM sync_state WHERE phase = ?1")
-                .at(at)?
                 .query_row([s.name()], |r| r.get(0))
                 .optional()
                 .at(at)?
@@ -1911,7 +1973,6 @@ impl Session<'_> {
             for seq in seqs {
                 let exists = tx
                     .prepare_cached("SELECT 1 FROM journal WHERE seq = ?1")
-                    .at(st)?
                     .exists([seq.get()])
                     .at(st)?;
                 if !exists {
@@ -1921,7 +1982,6 @@ impl Session<'_> {
                     "UPDATE journal SET first_offered_at = ?2 \
                      WHERE seq = ?1 AND first_offered_at IS NULL",
                 )
-                .at(st)?
                 .execute(params![seq.get(), at.as_str()])
                 .at(st)?;
             }
@@ -1957,7 +2017,6 @@ impl Session<'_> {
                 "INSERT OR REPLACE INTO tick_lease(id, run_id, pid, host, expires_at) \
                  VALUES (1, ?1, ?2, ?3, ?4)",
             )
-            .at(at)?
             .execute(params![
                 holder.run_id.as_str(),
                 holder.pid,
@@ -1973,7 +2032,6 @@ impl Session<'_> {
         self.write("release the sync lease", |tx, at| {
             let n = tx
                 .prepare_cached("DELETE FROM tick_lease WHERE id = 1 AND run_id = ?1")
-                .at(at)?
                 .execute([run_id.as_str()])
                 .at(at)?;
             Ok(n == 1)
@@ -2002,7 +2060,6 @@ impl Session<'_> {
                  first_failure_at = COALESCE(first_failure_at, ?1), last_error = ?2, \
                  next_attempt_at = ?3",
             )
-            .at(st)?
             .execute(params![
                 at.as_str(),
                 clip_hook_error(err),
@@ -2016,7 +2073,6 @@ impl Session<'_> {
     fn hook_succeeded(&mut self) -> Result<(), CacheError> {
         self.write("reset the hook state", |tx, at| {
             tx.prepare_cached("DELETE FROM hook_state WHERE id = 1")
-                .at(at)?
                 .execute(())
                 .at(at)?;
             Ok(())
@@ -2087,8 +2143,7 @@ impl Session<'_> {
         let at = self.at("read stale rows");
         let mut stmt = self
             .conn
-            .prepare_cached("SELECT id FROM beads WHERE stale != 0 ORDER BY id")
-            .at(at)?;
+            .prepare_cached("SELECT id FROM beads WHERE stale != 0 ORDER BY id");
         let rows = stmt.query_map((), |r| r.get::<_, String>(0)).at(at)?;
         let mut out = Vec::new();
         for r in rows {
@@ -2100,12 +2155,9 @@ impl Session<'_> {
     fn dependents_of(&self, id: &BeadId) -> Result<Vec<Edge>, CacheError> {
         let at = self.at("read dependents");
         // `edges_target` (depends_on_id, type) answers this without a scan (REQ-BDC-0109).
-        let mut stmt = self
-            .conn
-            .prepare_cached(
-                "SELECT issue_id, depends_on_id, type FROM edges WHERE depends_on_id = ?1",
-            )
-            .at(at)?;
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT issue_id, depends_on_id, type FROM edges WHERE depends_on_id = ?1",
+        );
         let rows = stmt
             .query_map([id.as_str()], |r| {
                 Ok((
@@ -2140,8 +2192,8 @@ impl Session<'_> {
     }
 
     fn base_entry(&self, s: &ScopeId, id: &BeadId) -> Result<Option<BaseEntry>, CacheError> {
-        // One read transaction: the head and the bead's row are one snapshot,
-        // also while another process replaces the base (ADR-STORE-0004).
+        // The head and the bead's row are separate statements. Published
+        // 0.5.0 cannot hold one pooled reader across both.
         self.read("read a ready base entry", || {
             let at = self.at("read a ready base entry");
             let head: Option<(String, i64, Option<i64>)> = self
@@ -2149,7 +2201,6 @@ impl Session<'_> {
                 .prepare_cached(
                     "SELECT fetched_at, stale, indexed FROM ready_base WHERE scope = ?1",
                 )
-                .at(at)?
                 .query_row([s.name()], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
                 .optional()
                 .at(at)?;
@@ -2167,7 +2218,6 @@ impl Session<'_> {
                     "SELECT blocked_by_json FROM ready_base_blocked \
                      WHERE scope = ?1 AND bead = ?2",
                 )
-                .at(at)?
                 .query_row([s.name(), id.as_str()], |r| r.get(0))
                 .optional()
                 .at(at)?;
@@ -2197,7 +2247,7 @@ impl Session<'_> {
             HAS_ENTRIES_SINCE_UNHINTED_SQL,
             |sql| {
                 self.conn
-                    .prepare_cached(sql)?
+                    .prepare_cached(sql)
                     .query_row([at.unix()], |r| r.get(0))
             },
         )
@@ -2211,7 +2261,6 @@ impl Session<'_> {
             .prepare_cached(
                 "SELECT blocked_json, ready_json, fetched_at, stale FROM ready_base WHERE scope = ?1",
             )
-            .at(at)?
             .query_row([s.name()], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))
             .optional()
             .at(at)?;
@@ -2231,7 +2280,6 @@ impl Session<'_> {
     fn mark_ready_base_stale(&mut self, s: &ScopeId) -> Result<(), CacheError> {
         self.write("mark a ready base stale", |tx, at| {
             tx.prepare_cached("UPDATE ready_base SET stale = 1 WHERE scope = ?1")
-                .at(at)?
                 .execute([s.name()])
                 .at(at)?;
             Ok(())
@@ -2259,7 +2307,6 @@ impl Session<'_> {
         let tx = begin(self.conn, st)?;
         let held: Option<i64> = tx
             .prepare_cached("SELECT seq FROM journal WHERE idem_key = ?1")
-            .at(st)?
             .query_row([e.idem_key.as_str()], |r| r.get(0))
             .optional()
             .at(st)?;
@@ -2274,7 +2321,6 @@ impl Session<'_> {
              state, created_at, updated_at, changed) \
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'pending', ?8, ?8, ?9)",
         )
-        .at(st)?
         .execute(params![
             e.idem_key.as_str(),
             e.scope.as_ref().map(ScopeId::name),
@@ -2303,7 +2349,6 @@ impl Session<'_> {
         let n: i64 = self
             .conn
             .prepare_cached("SELECT COUNT(*) FROM journal WHERE state = 'pending'")
-            .at(at)?
             .query_row((), |r| r.get(0))
             .at(at)?;
         // The oldest by seq: entries are journaled in time order.
@@ -2332,7 +2377,7 @@ impl Session<'_> {
         let st = self.at("read applied entries");
         let rows = self
             .hinted(APPLIED_SINCE_SQL, APPLIED_SINCE_UNHINTED_SQL, |sql| {
-                let mut statement = self.conn.prepare_cached(sql)?;
+                let mut statement = self.conn.prepare_cached(sql);
                 Self::journal_rows(&mut statement, [at.unix()])
             })
             .at(st)?;
@@ -2345,8 +2390,8 @@ impl Session<'_> {
     }
 
     fn last_applied_at(&self) -> Result<Option<Timestamp>, CacheError> {
-        // One read snapshot (ADR-STORE-0002): a drainer in another process
-        // that commits between the two reads cannot mix two points in time.
+        // Two index reads. Published 0.5.0 cannot put them in one pooled
+        // snapshot; a concurrent commit can land between them.
         self.read("read the newest applied time", || {
             self.last_applied_at_now()
         })
@@ -2364,7 +2409,7 @@ impl Session<'_> {
                 NEWEST_APPLIED_EPOCH_UNHINTED_SQL,
                 |sql| {
                     self.conn
-                        .prepare_cached(sql)?
+                        .prepare_cached(sql)
                         .query_row((), |r| r.get(0))
                         .optional()
                 },
@@ -2374,7 +2419,7 @@ impl Session<'_> {
             .hinted(
                 NEWEST_UNDATED_APPLIED_SQL,
                 NEWEST_UNDATED_APPLIED_UNHINTED_SQL,
-                |sql| self.conn.prepare_cached(sql)?.query_row((), |r| r.get(0)),
+                |sql| self.conn.prepare_cached(sql).query_row((), |r| r.get(0)),
             )
             .at(at)?;
         dated
@@ -2401,7 +2446,6 @@ impl Session<'_> {
         let tx = begin(self.conn, st)?;
         let bead: String = tx
             .prepare_cached("SELECT bead FROM journal WHERE seq = ?1")
-            .at(st)?
             .query_row([seq.get()], |r| r.get(0))
             .optional()
             .at(st)?
@@ -2423,7 +2467,6 @@ impl Session<'_> {
             }
             None => {
                 tx.prepare_cached("UPDATE beads SET stale = 1 WHERE id = ?1")
-                    .at(st)?
                     .execute([&bead])
                     .at(st)?;
             }
@@ -2432,7 +2475,6 @@ impl Session<'_> {
             "UPDATE journal SET state = 'applied', last_error = ?2, last_error_code = ?5, \
              applied_at = ?3, applied_epoch = ?4, updated_at = ?3 WHERE seq = ?1",
         )
-        .at(st)?
         .execute(params![
             seq.get(),
             err,
@@ -2451,7 +2493,6 @@ impl Session<'_> {
                     "UPDATE journal SET attempts = attempts + 1, last_error = ?2, \
                      last_error_code = ?4, updated_at = ?3 WHERE seq = ?1 RETURNING attempts",
                 )
-                .at(st)?
                 .query_row(
                     params![seq.get(), err, at.as_str(), error_code_prefix(err)],
                     |r| r.get(0),
@@ -2472,7 +2513,6 @@ impl Session<'_> {
                     "UPDATE journal SET state = 'escalated', last_error = ?2, \
                      last_error_code = ?4, updated_at = ?3 WHERE seq = ?1",
                 )
-                .at(st)?
                 .execute(params![
                     seq.get(),
                     reason,
@@ -2498,7 +2538,6 @@ impl Session<'_> {
         let tx = begin(self.conn, st)?;
         let state: Option<String> = tx
             .prepare_cached("SELECT state FROM journal WHERE seq = ?1")
-            .at(st)?
             .query_row([seq.get()], |r| r.get(0))
             .optional()
             .at(st)?;
@@ -2515,7 +2554,6 @@ impl Session<'_> {
         tx.prepare_cached(
             "UPDATE journal SET state = 'resolved', note = ?2, updated_at = ?3 WHERE seq = ?1",
         )
-        .at(st)?
         .execute(params![seq.get(), resolve_note(actor, note), at.as_str()])
         .at(st)?;
         tx.commit().at(st)
@@ -2535,7 +2573,6 @@ impl Session<'_> {
         let n: i64 = self
             .conn
             .prepare_cached(&format!("SELECT COUNT(*) FROM journal WHERE {filter}"))
-            .at(at)?
             .query_row((), |r| r.get(0))
             .at(at)?;
         Ok(EscalationPage {
@@ -2557,7 +2594,6 @@ impl Session<'_> {
         self.write_within(wait, "mark announced", |tx, st| {
             let n = tx
                 .prepare_cached("UPDATE journal SET announced_at = ?2 WHERE seq = ?1")
-                .at(st)?
                 .execute(params![seq.get(), at.as_str()])
                 .at(st)?;
             if n == 0 {
@@ -2572,7 +2608,6 @@ impl Session<'_> {
         let tx = begin(self.conn, st)?;
         let recorded: Option<String> = tx
             .prepare_cached("SELECT value FROM meta WHERE key = ?1")
-            .at(st)?
             .query_row([META_SHA], |r| r.get(0))
             .optional()
             .at(st)?;
@@ -2643,7 +2678,6 @@ impl Session<'_> {
             // never writes it.
             if st.notified_since.is_none() {
                 tx.prepare_cached("UPDATE sync_state SET notified_since = NULL WHERE phase = ?1")
-                    .at(at)?
                     .execute([s.name()])
                     .at(at)?;
             }
@@ -2670,11 +2704,9 @@ impl Session<'_> {
             match cause {
                 Some(c) => tx
                     .prepare_cached("INSERT OR REPLACE INTO meta VALUES (?1, ?2)")
-                    .at(at)?
                     .execute([key.as_str(), c]),
                 None => tx
                     .prepare_cached("DELETE FROM meta WHERE key = ?1")
-                    .at(at)?
                     .execute([key.as_str()]),
             }
             .at(at)?;
@@ -2684,20 +2716,22 @@ impl Session<'_> {
 
     fn outage(&self) -> Result<Option<Outage>, CacheError> {
         let at = self.at("read the outage");
-        // One statement, so both keys come from one snapshot: a concurrent
-        // set or clear (one transaction in either implementation) is seen
-        // whole or not at all.
-        let (since, last_error): (Option<String>, Option<String>) = self
+        // One reader-pool select, so both keys come from one snapshot: a
+        // concurrent set or clear (one transaction in either implementation)
+        // is seen whole or not at all. The published pool has no raw-SQL
+        // checkout; `Reader::select` is the public one-statement read.
+        let pairs = self
             .conn
-            .prepare_cached(
-                "SELECT (SELECT value FROM meta WHERE key = ?1), \
-                 (SELECT value FROM meta WHERE key = ?2)",
-            )
-            .at(at)?
-            .query_row([META_OUTAGE_SINCE, META_OUTAGE_ERROR], |r| {
-                Ok((r.get(0)?, r.get(1)?))
-            })
+            .meta_values(&[META_OUTAGE_SINCE, META_OUTAGE_ERROR])
             .at(at)?;
+        let since = pairs
+            .iter()
+            .find(|(key, _)| key == META_OUTAGE_SINCE)
+            .map(|(_, value)| value.clone());
+        let last_error = pairs
+            .iter()
+            .find(|(key, _)| key == META_OUTAGE_ERROR)
+            .map(|(_, value)| value.clone());
         let Some(since) = since else {
             return Ok(None);
         };
@@ -2745,7 +2779,6 @@ impl Session<'_> {
                 "SELECT COALESCE(SUM(state = 'pending'), 0), \
                  COALESCE(SUM(state = 'escalated' AND announced_at IS NULL), 0) FROM journal",
             )
-            .at(at)?
             .query_row((), |r| Ok((r.get(0)?, r.get(1)?)))
             .at(at)?;
         Ok(OpenWork {
@@ -2769,7 +2802,7 @@ impl Session<'_> {
     fn journal_counts(&self) -> Result<JournalCounts, CacheError> {
         let at = self.at("count the journal");
         // One grouped statement: one snapshot, no read transaction needed.
-        let mut stmt = self.conn.prepare_cached(JOURNAL_COUNTS_SQL).at(at)?;
+        let mut stmt = self.conn.prepare_cached(JOURNAL_COUNTS_SQL);
         let rows = stmt
             .query_map((), |r| {
                 Ok((
@@ -3052,19 +3085,22 @@ impl CacheStore for SqliteStore {
 /// `CacheStore::journal_counts`: the journal grouped by phase and state.
 const JOURNAL_COUNTS_SQL: &str = "SELECT phase, state, COUNT(*) FROM journal GROUP BY phase, state";
 
-/// Reads that span several statements, each run on one snapshot.
+/// Reads that span several statements.
 impl Session<'_> {
-    /// Runs `f` in one read transaction, so every statement in it sees one
-    /// snapshot of the file (a concurrent writer commits before or after it).
+    /// Runs `f`. Each statement is its own read.
+    ///
+    /// Published `sc-runtime-db-sqlite` 0.5.0 does not expose a pooled
+    /// deferred transaction. `read_with_deadline_async` and `ReaderPool::submit`
+    /// are `pub(crate)`, and `Transactional` begins `BEGIN IMMEDIATE` on the
+    /// writer. A multi-statement read therefore cannot share one pooled
+    /// snapshot without that private checkout, and this method does not take
+    /// the writer for the read.
     fn read<T>(
         &self,
         what: &str,
         f: impl FnOnce() -> Result<T, CacheError>,
     ) -> Result<T, CacheError> {
         let _at = self.at(what);
-        // Each statement is its own pool read. A multi-statement read does not
-        // take `BEGIN IMMEDIATE` on the writer, so a reader does not wait
-        // behind another connection's reserved lock.
         f()
     }
 
@@ -3073,7 +3109,6 @@ impl Session<'_> {
         let found: Option<(String, i64)> = self
             .conn
             .prepare_cached("SELECT row_json, stale FROM beads WHERE id = ?1")
-            .at(at)?
             .query_row([id.as_str()], |r| Ok((r.get(0)?, r.get(1)?)))
             .optional()
             .at(at)?;
@@ -3084,14 +3119,11 @@ impl Session<'_> {
 
     fn rows_in_scope_now(&self, s: &ScopeId) -> Result<Vec<(Bead, Freshness)>, CacheError> {
         let at = self.at("read a scope's rows");
-        let mut stmt = self
-            .conn
-            .prepare_cached(concat!(
-                "SELECT b.id, b.row_json, b.stale FROM beads b WHERE ",
-                in_scope!(),
-                " ORDER BY b.id"
-            ))
-            .at(at)?;
+        let mut stmt = self.conn.prepare_cached(concat!(
+            "SELECT b.id, b.row_json, b.stale FROM beads b WHERE ",
+            in_scope!(),
+            " ORDER BY b.id"
+        ));
         let rows = stmt
             .query_map([s.name()], |r| {
                 Ok((
@@ -3113,10 +3145,7 @@ impl Session<'_> {
         let at = self.at("read status");
         let mut meta = BTreeMap::new();
         {
-            let mut stmt = self
-                .conn
-                .prepare_cached("SELECT key, value FROM meta")
-                .at(at)?;
+            let mut stmt = self.conn.prepare_cached("SELECT key, value FROM meta");
             let rows = stmt
                 .query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))
                 .at(at)?;
@@ -3129,8 +3158,7 @@ impl Session<'_> {
         {
             let mut stmt = self
                 .conn
-                .prepare_cached("SELECT phase, state, COUNT(*) FROM journal GROUP BY phase, state")
-                .at(at)?;
+                .prepare_cached("SELECT phase, state, COUNT(*) FROM journal GROUP BY phase, state");
             let rows = stmt
                 .query_map((), |r| {
                     Ok((
@@ -3154,10 +3182,7 @@ impl Session<'_> {
             .collect();
         let mut names: BTreeSet<ScopeId> = registry.keys().cloned().collect();
         {
-            let mut stmt = self
-                .conn
-                .prepare_cached("SELECT phase FROM sync_state")
-                .at(at)?;
+            let mut stmt = self.conn.prepare_cached("SELECT phase FROM sync_state");
             let rows = stmt.query_map((), |r| r.get::<_, String>(0)).at(at)?;
             for r in rows {
                 names.insert(scope(at, &r.at(at)?)?);
@@ -3595,9 +3620,7 @@ mod tests {
     /// own: what another process sees.
     fn committed_changed(path: &Path) -> Committed {
         let c = Connection::open(path).unwrap();
-        let mut stmt = c
-            .prepare("SELECT seq, changed FROM journal ORDER BY seq")
-            .unwrap();
+        let mut stmt = c.prepare("SELECT seq, changed FROM journal ORDER BY seq");
         stmt.query_map((), |r| Ok((r.get(0)?, r.get(1)?)))
             .unwrap()
             .collect::<Result<_, _>>()
@@ -3710,18 +3733,15 @@ mod tests {
         assert_eq!(counts.total.sum(), 12, "every entry counted once");
     }
 
-    /// ADR-STORE-0002, B9Q1-005: `last_applied_at`'s two index reads run
-    /// inside one read transaction, so a drainer committing between them
-    /// cannot make the answer mix two points in time.
+    /// On an idle file the two index reads agree with each other. Published
+    /// 0.5.0 cannot hold them in one pooled snapshot.
     #[test]
-    fn last_applied_at_reads_one_snapshot() {
+    fn last_applied_at_is_stable_on_an_idle_file() {
         let TempStore {
             store,
             path: _path,
             _dir,
         } = temp_store();
-        // Both index reads run inside one transaction. On an idle file the
-        // answer is stable across two calls.
         assert_eq!(store.last_applied_at().unwrap(), None);
         assert_eq!(
             store.last_applied_at().unwrap(),
@@ -3750,8 +3770,7 @@ mod tests {
                      actor, state, attempts, created_at, updated_at, applied_at, applied_epoch) \
                      VALUES (?1, 'x', 'b1', 'close', '{}', '{}', 'san', 'applied', 0, \
                      '2026-10-01T00:00:00Z', '2026-10-01T00:00:00Z', '2026-10-01T00:00:00Z', 1790812800)",
-                )
-                .unwrap();
+                );
             for i in 0..5_000 {
                 ins.execute([format!("old-{i}")]).unwrap();
             }
@@ -3760,7 +3779,6 @@ mod tests {
         for sql in [NEWEST_APPLIED_EPOCH_SQL, NEWEST_UNDATED_APPLIED_SQL] {
             let plan: Vec<String> = c
                 .prepare(&format!("EXPLAIN QUERY PLAN {sql}"))
-                .unwrap()
                 .query_map((), |r| r.get::<_, String>(3))
                 .unwrap()
                 .collect::<Result<_, _>>()
@@ -3773,7 +3791,6 @@ mod tests {
             );
             let _ = c
                 .prepare(sql)
-                .unwrap()
                 .query_row((), |row| row.get::<_, Option<i64>>(0))
                 .optional();
         }
@@ -3782,7 +3799,6 @@ mod tests {
             NEWEST_UNDATED_APPLIED_UNHINTED_SQL,
         ] {
             c.prepare(sql)
-                .unwrap()
                 .query_row((), |row| row.get::<_, Option<i64>>(0))
                 .optional()
                 .unwrap();

@@ -1,32 +1,161 @@
 //! The Python sync row's spawn, adapted onto the daemon's process supervisor.
 //!
 //! `cache-python` calls [`run`]. The interpreter and module come from the
-//! payload [`super::payload::SyncPayload::decode`] already accepted.
+//! payload [`super::payload::SyncPayload::decode`] already accepted. The child
+//! gets `cron.stop` and then `cron.tick` on stdin, an allowlisted environment,
+//! and the tick lease between those two events.
 
 use std::ffi::OsString;
+use std::path::Path;
 use std::process::ExitStatus;
 use std::time::Duration;
 
-use bd_cache_model::CacheError;
+use bd_cache::Cache;
+use bd_cache_model::{CacheError, SyncRow};
+use sc_bd_cli::{BdCli, ProjectLocks};
+use sc_beads::{Clock, Deadline, ProjectRef, SystemClock};
+use serde_json::{Value, json};
+use store_sqlite::{FlockDrainLock, SqliteStore};
 
+use super::lease::{LeaseTaken, TickLease, new_run_id};
 use super::payload::PythonPayload;
-use super::process::{ChildEnv, ChildSpec, TempCwd, supervise};
+use super::process::{ChildSpec, TempCwd, supervise};
+use super::trust::TrustedCacheFile;
 
-/// Spawns `interpreter -m module` and waits up to `timeout`.
+const HOOK_PROTOCOL: &str = "sc-cron.hook.v1";
+
+/// Spawns `interpreter -m module` for `cron.stop`, takes the tick lease, then
+/// spawns `cron.tick`.
 ///
 /// `Ok(None)` is an actual kill at the deadline. A wait or read failure is
 /// `BD_CACHE.STORE_FAILED` and keeps the source.
 ///
 /// # Errors
 ///
-/// `BD_CACHE.STORE_FAILED` when the child cannot be spawned, read, or waited.
+/// `BD_CACHE.STORE_FAILED` when the child cannot be spawned, read, or waited,
+/// the cache file is untrusted, or the stop reply does not continue.
 pub async fn run(
+    store: &SqliteStore,
+    cache_path: &Path,
     payload: &PythonPayload,
+    timeout: Duration,
+) -> Result<Option<ExitStatus>, CacheError> {
+    let clock = SystemClock;
+    let run_id = new_run_id(clock.now_utc().unix().saturating_mul(1000));
+    let repo_root = cache_path.parent().unwrap_or(Path::new("."));
+    let tick_payload = payload.run_payload(&run_id, cache_path, repo_root);
+    let deadline = clock
+        .now_utc()
+        .unix()
+        .saturating_add(i64::try_from(timeout.as_secs()).unwrap_or(0));
+    let deadline_text = sc_beads::Timestamp::from_unix(deadline)
+        .unwrap_or_else(|_| clock.now_utc())
+        .as_str()
+        .to_owned();
+    TrustedCacheFile::check(cache_path).map_err(|error| {
+        CacheError::store_failed("trust the cache file before cron.stop", error)
+    })?;
+    let stop = spawn_event(
+        payload,
+        cache_path,
+        "cron.stop",
+        &Value::Null,
+        &deadline_text,
+        timeout,
+    )
+    .await?;
+    let Some(stop) = stop else {
+        return Ok(None);
+    };
+    if !stop.success() {
+        return Ok(Some(stop));
+    }
+    let backend = BdCli::new_with_clock("bd", std::sync::Arc::new(ProjectLocks::new()), {
+        let clock: std::sync::Arc<dyn Clock> = std::sync::Arc::new(SystemClock);
+        clock
+    });
+    let clock: std::sync::Arc<dyn Clock> = std::sync::Arc::new(SystemClock);
+    let cache = Cache::new(
+        bd_cache_model::CacheConfig::new(ProjectRef::local(None), Vec::new()),
+        store.clone(),
+        FlockDrainLock::for_cache_file(cache_path),
+        backend,
+        std::sync::Arc::clone(&clock),
+    )
+    .map_err(|error| CacheError::store_failed("open the cache for the python tick lease", error))?;
+    let shared = std::sync::Arc::new(std::sync::Mutex::new(cache));
+    let shared_for_take = std::sync::Arc::clone(&shared);
+    let run_for_take = run_id.clone();
+    let lease = tokio::task::spawn_blocking(move || {
+        let clock = SystemClock;
+        let mut guard = shared_for_take.lock().map_err(|error| {
+            CacheError::store_failed(
+                "the cache mutex was poisoned by a panic in an earlier run; restart the process",
+                PoisonedMutex(error.to_string()),
+            )
+        })?;
+        match TickLease::take(
+            &shared_for_take,
+            &mut guard,
+            run_for_take,
+            Deadline::after(&clock, timeout),
+        )? {
+            LeaseTaken::Taken(lease) => Ok(lease),
+            LeaseTaken::Held(_) => Err(CacheError::store_failed(
+                format!(
+                    "the python sync row {} is already running",
+                    SyncRow::Python.as_str()
+                ),
+                std::io::Error::other("a live tick lease is held"),
+            )),
+        }
+    })
+    .await
+    .map_err(|error| CacheError::store_failed("take the python tick lease", error))??;
+    TrustedCacheFile::check(cache_path).map_err(|error| {
+        CacheError::store_failed("trust the cache file before cron.tick", error)
+    })?;
+    let tick = spawn_event(
+        payload,
+        cache_path,
+        "cron.tick",
+        &tick_payload,
+        &deadline_text,
+        timeout,
+    )
+    .await;
+    tokio::task::spawn_blocking(move || drop(lease))
+        .await
+        .map_err(|error| CacheError::store_failed("release the python tick lease", error))?;
+    tick
+}
+
+async fn spawn_event(
+    payload: &PythonPayload,
+    cache_path: &Path,
+    event: &str,
+    body: &Value,
+    deadline: &str,
     timeout: Duration,
 ) -> Result<Option<ExitStatus>, CacheError> {
     let cwd = TempCwd::new().map_err(|error| {
         CacheError::store_failed("create the python sync working directory", error)
     })?;
+    let input = serde_json::to_vec(&json!({
+        "protocol": HOOK_PROTOCOL,
+        "event": event,
+        "schedule": SyncRow::Python.as_str(),
+        "payload": body,
+        "deadline": deadline,
+    }))
+    .map_err(|error| CacheError::store_failed("encode the python hook event", error))?;
+    let mut set = vec![(
+        OsString::from("BD_CACHE_PATH"),
+        cache_path.as_os_str().to_owned(),
+    )];
+    if let Some(dir) = payload.beads_dir() {
+        set.push((OsString::from("BEADS_DIR"), dir.as_os_str().to_owned()));
+    }
     let spec = ChildSpec {
         program: payload.interpreter().path(),
         args: vec![
@@ -34,11 +163,42 @@ pub async fn run(
             OsString::from(payload.interpreter().module()),
         ],
         cwd: cwd.path(),
-        input: b"{}",
-        env: ChildEnv::Inherit,
+        input: &input,
+        env: payload.env().child_env(set),
     };
     let captured = supervise(&spec, 8 * 1024, tokio::time::sleep(timeout))
         .await
         .map_err(|error| CacheError::store_failed("run the python sync row", error))?;
+    if event == "cron.stop" && captured.status.is_some_and(|status| status.success()) {
+        continue_reply(&captured.stdout.bytes)?;
+    }
     Ok(captured.status)
 }
+
+fn continue_reply(stdout: &[u8]) -> Result<(), CacheError> {
+    let reply: HookReply = serde_json::from_slice(stdout)
+        .map_err(|error| CacheError::store_failed("read the python cron.stop reply", error))?;
+    if reply.action == "continue" {
+        return Ok(());
+    }
+    Err(CacheError::store_failed(
+        "the python cron.stop reply did not continue",
+        std::io::Error::other(reply.action),
+    ))
+}
+
+#[derive(serde::Deserialize)]
+struct HookReply {
+    action: String,
+}
+
+#[derive(Debug)]
+struct PoisonedMutex(String);
+
+impl std::fmt::Display for PoisonedMutex {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(&self.0)
+    }
+}
+
+impl std::error::Error for PoisonedMutex {}

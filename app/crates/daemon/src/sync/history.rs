@@ -142,7 +142,7 @@ mod tests {
             name: "s".to_owned(),
             cron: sc_cron::CronExpr::parse("*/30 * * * * *").unwrap(),
             job: sc_invoke::Job {
-                kind: sc_invoke::JobKind::new("cache-builtin").unwrap(),
+                kind: crate::sync::payload::job_kind(bd_cache_model::SyncRow::Builtin),
                 spec: serde_json::json!({}),
                 timeout: Duration::from_secs(5),
             },

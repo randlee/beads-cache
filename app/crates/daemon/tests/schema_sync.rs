@@ -450,7 +450,83 @@ async fn schedule_rows_reopen_in_name_order() {
     assert_eq!(again[0].expr, SIX);
     assert!(again[0].enabled);
     assert_eq!(again[1].expr, "@daily");
-    assert!(again[1].enabled);
+    assert!(!again[1].enabled);
+}
+
+fn enabled_flags(path: &Path) -> Vec<(String, i64)> {
+    let conn = rusqlite::Connection::open(path).unwrap();
+    let mut statement = conn
+        .prepare(
+            "SELECT name, json_extract(body, '$.enabled') FROM sc_cron_schedules ORDER BY name",
+        )
+        .unwrap();
+    statement
+        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))
+        .unwrap()
+        .collect::<Result<Vec<_>, _>>()
+        .unwrap()
+}
+
+#[test]
+fn a_python_enabled_source_stays_python_enabled() {
+    let root = tempfile::tempdir().unwrap();
+    let path = root.path().join("legacy.sqlite3");
+    let python = interpreter(root.path());
+    let builtin_payload = r#"{"target":"builtin","budget_ms":25000,"hook_reserve_ms":5000}"#;
+    let python_payload = serde_json::json!({
+        "target": "python",
+        "interpreter": python,
+        "module": "pkg.sync",
+        "cache_path": &path,
+        "timeout_ms": 60_000,
+    })
+    .to_string();
+    legacy(
+        &path,
+        &[
+            ("bd-cache.sync.builtin", SIX, 0, builtin_payload),
+            ("bd-cache.sync.python", SIX, 1, &python_payload),
+        ],
+    );
+    daemon::migrate::migrate_schedules(&path).unwrap();
+    assert_eq!(
+        enabled_flags(&path),
+        vec![
+            ("bd-cache.sync.builtin".to_owned(), 0),
+            ("bd-cache.sync.python".to_owned(), 1),
+        ]
+    );
+}
+
+#[test]
+fn a_zero_enabled_source_stays_disabled() {
+    let root = tempfile::tempdir().unwrap();
+    let path = root.path().join("legacy.sqlite3");
+    let python = interpreter(root.path());
+    let builtin_payload = r#"{"target":"builtin","budget_ms":25000,"hook_reserve_ms":5000}"#;
+    let python_payload = serde_json::json!({
+        "target": "python",
+        "interpreter": python,
+        "module": "pkg.sync",
+        "cache_path": &path,
+        "timeout_ms": 60_000,
+    })
+    .to_string();
+    legacy(
+        &path,
+        &[
+            ("bd-cache.sync.builtin", SIX, 0, builtin_payload),
+            ("bd-cache.sync.python", SIX, 0, &python_payload),
+        ],
+    );
+    daemon::migrate::migrate_schedules(&path).unwrap();
+    assert_eq!(
+        enabled_flags(&path),
+        vec![
+            ("bd-cache.sync.builtin".to_owned(), 0),
+            ("bd-cache.sync.python".to_owned(), 0),
+        ]
+    );
 }
 
 #[tokio::test]

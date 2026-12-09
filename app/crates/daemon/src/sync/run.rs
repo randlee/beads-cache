@@ -47,8 +47,9 @@ use super::hook::{
     ScopeError, ScopeOutcome, ScopeResult, build_request, hook_failed, next_attempt, run_hook,
 };
 use super::lease::{LeaseTaken, TickLease, hold, hold_within};
-use super::payload::{BUILTIN_ROW, BuiltinPayload, PostSyncHook};
+use super::payload::{BuiltinPayload, PostSyncHook};
 use super::trust::TrustedCacheFile;
+use bd_cache_model::SyncRow;
 
 /// A cache shared by a run's blocking parts, its lease guard and its host.
 pub type SharedCache<S, L, B> = Arc<Mutex<Cache<S, L, B>>>;
@@ -57,7 +58,7 @@ pub type SharedCache<S, L, B> = Arc<Mutex<Cache<S, L, B>>>;
 #[derive(Debug, Clone)]
 pub struct RunContext {
     /// The row that runs, for the logs and the reply.
-    pub row: String,
+    pub row: SyncRow,
     /// One period of the row at this run (REQ-BDC-0727), for the hook's backoff.
     pub period: Option<Duration>,
     /// The cache file the run opened (the hook's `BD_CACHE_PATH`, and the
@@ -89,7 +90,7 @@ impl RunContext {
     #[must_use]
     pub fn on_demand(files: &super::job::SyncFiles, stop: StopFlag) -> Self {
         Self {
-            row: BUILTIN_ROW.to_owned(),
+            row: SyncRow::Builtin,
             period: None,
             cache_path: files.cache_path.clone(),
             beads_dir: files.beads_dir.clone(),
@@ -195,7 +196,7 @@ pub struct BuiltinReply {
     /// The run's id; also in the lease row and the hook request.
     pub run_id: RunId,
     /// The row that ran.
-    pub row: String,
+    pub row: SyncRow,
     /// How it ended.
     pub outcome: RunStatus,
     /// `in_flight` when another run held the lease.
@@ -222,16 +223,19 @@ pub(crate) fn error_object(e: &CacheError) -> Value {
 pub(crate) async fn blocking<T: Send + 'static>(
     f: impl FnOnce() -> Result<T, CacheError> + Send + 'static,
 ) -> Result<T, CacheError> {
-    tokio::task::spawn_blocking(f)
-        .await
-        .map_err(|e| CacheError::StoreFailed {
-            detail: format!("a blocking step of the run panicked or was cancelled: {e}"),
-            source: None,
-        })?
+    tokio::task::spawn_blocking(f).await.map_err(|error| {
+        CacheError::store_failed(
+            "a blocking step of the run panicked or was cancelled",
+            error,
+        )
+    })?
 }
 
 /// A hook request's body and the escalations it offers.
-type Request = (Vec<u8>, Vec<Seq>);
+struct HookRequest {
+    body: Vec<u8>,
+    escalations: Vec<Seq>,
+}
 
 /// Everything the blocking first half hands the hook step.
 struct Prepared {
@@ -239,7 +243,7 @@ struct Prepared {
     reply: BuiltinReply,
     clock: Arc<dyn Clock>,
     budget: Budget,
-    request: Option<Request>,
+    request: Option<HookRequest>,
 }
 
 /// Runs the built-in row once as run `run_id` (module docs).
@@ -271,8 +275,16 @@ where
         Err(skipped) => return Ok(*skipped),
     };
     let outcome = match (&payload.hook, prepared.request.take()) {
-        (Some(hook), Some((body, offered))) if !ctx.stop.is_stopped() => {
-            call_hook(cache, hook, &prepared, ctx, &body, offered).await
+        (Some(hook), Some(request)) if !ctx.stop.is_stopped() => {
+            call_hook(
+                cache,
+                hook,
+                &prepared,
+                ctx,
+                &request.body,
+                request.escalations,
+            )
+            .await
         }
         _ => None,
     };
@@ -283,8 +295,8 @@ where
     }
     let shared = Arc::clone(cache);
     let period = ctx.period;
-    let row = ctx.row.clone();
-    blocking(move || finish(&shared, prepared, outcome, period, &row)).await
+    let row = ctx.row;
+    blocking(move || finish(&shared, prepared, outcome, period, row)).await
 }
 
 /// The trust check, the offered marks, then the hook, killed at the hook
@@ -366,7 +378,7 @@ where
     let module = payload.hook.as_ref().map(PostSyncHook::target);
     let mut reply = BuiltinReply {
         run_id: run_id.clone(),
-        row: ctx.row.clone(),
+        row: ctx.row,
         outcome: RunStatus::Ok,
         skipped: None,
         holder: None,
@@ -376,7 +388,7 @@ where
         hook: HookReport::none(module, HookStep::None),
     };
     let skip = |mut reply: BuiltinReply, holder: Option<&LeaseHolder>| {
-        step(&reply.row, &reply.run_id, "lease", "in_flight");
+        step(reply.row, &reply.run_id, RunStep::Lease, "in_flight");
         reply.outcome = RunStatus::Skipped;
         reply.skipped = Some("in_flight");
         reply.holder = holder.map(HolderView::from);
@@ -397,9 +409,9 @@ where
     };
     reply.took_over = lease.took_over().map(HolderView::from);
     step(
-        &ctx.row,
+        ctx.row,
         lease.run_id(),
-        "lease",
+        RunStep::Lease,
         if reply.took_over.is_some() {
             "took_over"
         } else {
@@ -425,7 +437,7 @@ where
 fn drain_step<S: CacheStore, L: DrainLock, B: CacheBackend>(
     cache: &mut Cache<S, L, B>,
     lease: &TickLease,
-    row: &str,
+    row: SyncRow,
     sync: Deadline,
     reply: &mut BuiltinReply,
 ) -> DrainSummary {
@@ -443,13 +455,13 @@ fn drain_step<S: CacheStore, L: DrainLock, B: CacheBackend>(
             step(
                 row,
                 lease.run_id(),
-                "drain",
+                RunStep::Drain,
                 if report.busy { "busy" } else { "ok" },
             );
             reply.drain = Some(report);
         }
         Err(e) => {
-            step(row, lease.run_id(), "drain", e.code());
+            step(row, lease.run_id(), RunStep::Drain, e.code());
             drain.error = Some(ScopeError::of(&e));
         }
     }
@@ -464,14 +476,14 @@ fn steps<S: CacheStore, L: DrainLock, B: CacheBackend>(
     ctx: &RunContext,
     budget: &Budget,
     reply: &mut BuiltinReply,
-) -> Result<Option<Request>, CacheError> {
+) -> Result<Option<HookRequest>, CacheError> {
     let clock = cache.clock();
     let sync = budget.sync_deadline();
     let drain = if ctx.stop.is_stopped() {
         reply.outcome = RunStatus::Stopped;
         DrainSummary::default()
     } else {
-        drain_step(cache, lease, &ctx.row, sync, reply)
+        drain_step(cache, lease, ctx.row, sync, reply)
     };
     for scope in cache.scopes()? {
         let result = if ctx.stop.is_stopped() {
@@ -482,7 +494,7 @@ fn steps<S: CacheStore, L: DrainLock, B: CacheBackend>(
         } else {
             sync_one(cache, lease, &scope, sync)?
         };
-        step_scope(&ctx.row, lease.run_id(), &result);
+        step_scope(ctx.row, lease.run_id(), &result);
         reply.scopes.push(result);
     }
     let Some(hook) = &payload.hook else {
@@ -500,7 +512,7 @@ fn steps<S: CacheStore, L: DrainLock, B: CacheBackend>(
         .as_ref()
         .filter(|n| n.unix() > now.unix())
     {
-        step(&ctx.row, lease.run_id(), "hook", "backed_off");
+        step(ctx.row, lease.run_id(), RunStep::Hook, "backed_off");
         reply.hook.status = HookStep::BackedOff;
         reply.hook.next_attempt_at = Some(next.clone());
         return Ok(None);
@@ -532,7 +544,10 @@ fn steps<S: CacheStore, L: DrainLock, B: CacheBackend>(
     reply.hook.module = Some(hook.target());
     reply.hook.offered = request.offered.len();
     reply.hook.escalated_remaining = request.remaining;
-    Ok(Some((request.body, request.offered)))
+    Ok(Some(HookRequest {
+        body: request.body,
+        escalations: request.offered,
+    }))
 }
 
 /// One scope's sync and its result, under `lease` (REQ-BDC-0727, 0729).
@@ -593,7 +608,7 @@ fn finish<S: CacheStore, L: DrainLock, B: CacheBackend>(
     prepared: Prepared,
     outcome: Option<Result<HookSuccess, CacheError>>,
     period: Option<Duration>,
-    row: &str,
+    row: SyncRow,
 ) -> Result<BuiltinReply, CacheError> {
     let Prepared {
         lease, mut reply, ..
@@ -605,7 +620,7 @@ fn finish<S: CacheStore, L: DrainLock, B: CacheBackend>(
     step(
         row,
         &reply.run_id,
-        "reply",
+        RunStep::Reply,
         if released {
             "lease_released"
         } else {
@@ -621,19 +636,19 @@ fn record_hook<S: CacheStore, L: DrainLock, B: CacheBackend>(
     reply: &mut BuiltinReply,
     outcome: Option<Result<HookSuccess, CacheError>>,
     period: Option<Duration>,
-    row: &str,
+    row: SyncRow,
 ) -> Result<(), CacheError> {
     match outcome {
         None => Ok(()),
         Some(Ok(success)) => {
-            step(row, lease.run_id(), "hook", "ok");
+            step(row, lease.run_id(), RunStep::Hook, "ok");
             reply.hook.status = HookStep::Ok;
             reply.hook.result = success.result;
             reply.hook.stderr = Some(success.stderr);
             cache.hook_succeeded()
         }
         Some(Err(e)) => {
-            step(row, lease.run_id(), "hook", "failed");
+            step(row, lease.run_id(), RunStep::Hook, "failed");
             let now = cache.clock().now_utc();
             let failures = cache.hook_state()?.consecutive_failures.saturating_add(1);
             let next = next_attempt(failures, period, &now);
@@ -650,17 +665,36 @@ fn record_hook<S: CacheStore, L: DrainLock, B: CacheBackend>(
     }
 }
 
-/// One structured event per run step (REQ-BDC-0730).
-fn step(row: &str, run_id: &RunId, step: &str, outcome: &str) {
-    tracing::info!(row, run_id = %run_id, step, outcome, "sync run step");
+/// One step of a sync run.
+enum RunStep {
+    Lease,
+    Drain,
+    Hook,
+    Reply,
 }
 
-fn step_scope(row: &str, run_id: &RunId, r: &ScopeResult) {
+impl RunStep {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::Lease => "lease",
+            Self::Drain => "drain",
+            Self::Hook => "hook",
+            Self::Reply => "reply",
+        }
+    }
+}
+
+/// One structured event per run step (REQ-BDC-0730).
+fn step(row: SyncRow, run_id: &RunId, step: RunStep, outcome: &'static str) {
+    tracing::info!(row = row.as_str(), run_id = %run_id, step = step.as_str(), outcome, "sync run step");
+}
+
+fn step_scope(row: SyncRow, run_id: &RunId, r: &ScopeResult) {
     let outcome = match r.result {
         ScopeOutcome::Ok => "ok",
         ScopeOutcome::Failed => "failed",
         ScopeOutcome::Outage => "outage",
         ScopeOutcome::Skipped => "skipped",
     };
-    tracing::info!(row, run_id = %run_id, step = "scope", scope = %r.scope, outcome, "sync run step");
+    tracing::info!(row = row.as_str(), run_id = %run_id, step = "scope", scope = %r.scope, outcome, "sync run step");
 }

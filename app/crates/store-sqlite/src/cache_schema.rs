@@ -65,44 +65,122 @@ pub(crate) const SCHEDULES_SCHEMA: &str = "\
 CREATE TABLE IF NOT EXISTS sc_cron_schedules (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, body TEXT NOT NULL);
 ";
 
-/// Additive nullable columns: `(table, column, type)` (ADR-BDC-0004, ADR-STORE-0001).
-pub(crate) const EXTENSION_COLUMNS: &[(&str, &str, &str)] = &[
+/// One additive nullable column (ADR-BDC-0004, ADR-STORE-0001).
+pub(crate) struct ExtensionColumn {
+    /// The table that gains the column.
+    pub(crate) table: &'static str,
+    /// The column name.
+    pub(crate) column: &'static str,
+    /// The SQL type.
+    pub(crate) kind: &'static str,
+}
+
+/// Additive nullable columns (ADR-BDC-0004, ADR-STORE-0001).
+pub(crate) const EXTENSION_COLUMNS: &[ExtensionColumn] = &[
     // 1 when this store last wrote the row and its scope_member rows are
     // authoritative; NULL when another implementation (the v3 Python writer) replaced
     // the row, whose membership is then its v3 `phase` column.
-    ("beads", "membership_known", "INTEGER"),
+    ExtensionColumn {
+        table: "beads",
+        column: "membership_known",
+        kind: "INTEGER",
+    },
     // 1 when the scope's ready_base_blocked rows were written with the base
     // (they index its blocked rows by bead); NULL for a base stored before.
-    ("ready_base", "indexed", "INTEGER"),
-    ("beads", "revision", "TEXT"),
-    ("journal", "applied_at", "TEXT"),
+    ExtensionColumn {
+        table: "ready_base",
+        column: "indexed",
+        kind: "INTEGER",
+    },
+    ExtensionColumn {
+        table: "beads",
+        column: "revision",
+        kind: "TEXT",
+    },
+    ExtensionColumn {
+        table: "journal",
+        column: "applied_at",
+        kind: "TEXT",
+    },
     // Unix seconds of `applied_at`, filled when this store marks an entry
     // applied (ADR-STORE-0004); NULL for entries the v3 Python writer applied.
-    ("journal", "applied_epoch", "INTEGER"),
+    ExtensionColumn {
+        table: "journal",
+        column: "applied_epoch",
+        kind: "INTEGER",
+    },
     // The `CODE` of `last_error`, written with it by this store; NULL when
     // the v3 Python writer wrote the error (read from the text's `CODE: ` prefix).
-    ("journal", "last_error_code", "TEXT"),
+    ExtensionColumn {
+        table: "journal",
+        column: "last_error_code",
+        kind: "TEXT",
+    },
     // The resolve note, `resolved by <actor>: <note>`, written by this
     // store's resolve; NULL when the v3 Python writer resolved (it appends the note to
     // `last_error`, split out on read).
-    ("journal", "note", "TEXT"),
+    ExtensionColumn {
+        table: "journal",
+        column: "note",
+        kind: "TEXT",
+    },
     // 1 / 0: whether the write changed the view when it was journaled, as a
     // duplicate returns it (lead ruling S62); NULL for the v3 Python writer's entries.
-    ("journal", "changed", "INTEGER"),
-    ("sync_state", "backend_kind", "TEXT"),
-    ("sync_state", "endpoint", "TEXT"),
-    ("sync_state", "replica_id", "TEXT"),
-    ("sync_state", "journal_seq", "INTEGER"),
+    ExtensionColumn {
+        table: "journal",
+        column: "changed",
+        kind: "INTEGER",
+    },
+    ExtensionColumn {
+        table: "sync_state",
+        column: "backend_kind",
+        kind: "TEXT",
+    },
+    ExtensionColumn {
+        table: "sync_state",
+        column: "endpoint",
+        kind: "TEXT",
+    },
+    ExtensionColumn {
+        table: "sync_state",
+        column: "replica_id",
+        kind: "TEXT",
+    },
+    ExtensionColumn {
+        table: "sync_state",
+        column: "journal_seq",
+        kind: "INTEGER",
+    },
     // ADR-STORE-0006: opaque, stored per scope by `ingest_scope`.
-    ("scope", "revision", "TEXT"),
+    ExtensionColumn {
+        table: "scope",
+        column: "revision",
+        kind: "TEXT",
+    },
     // ADR-STORE-0006 / ADR-BDC-0013: NULL = the phase-a label scope;
     // otherwise the scope's filter as JSON.
-    ("scope", "filter", "TEXT"),
+    ExtensionColumn {
+        table: "scope",
+        column: "filter",
+        kind: "TEXT",
+    },
     // ADR-STORE-0006 / REQ-BDC-0728: NULL = not failing.
-    ("sync_state", "failing_since", "TEXT"),
-    ("sync_state", "notified_since", "TEXT"),
+    ExtensionColumn {
+        table: "sync_state",
+        column: "failing_since",
+        kind: "TEXT",
+    },
+    ExtensionColumn {
+        table: "sync_state",
+        column: "notified_since",
+        kind: "TEXT",
+    },
     // ADR-STORE-0006 / REQ-BDC-0727: NULL = never offered to a hook.
-    ("journal", "first_offered_at", "TEXT"),
+    ExtensionColumn {
+        table: "journal",
+        column: "first_offered_at",
+        kind: "TEXT",
+    },
 ];
 
 /// Created after the extension columns exist.

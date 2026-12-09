@@ -52,7 +52,9 @@ pub use location::{
 };
 pub use lock::FlockDrainLock;
 pub use sql::Connection;
-pub use store::{BUSY_TIMEOUT, LegacyScheduleRow, READ_DATING_THRESHOLD, SqliteStore};
+pub use store::{
+    BUSY_TIMEOUT, ClaimedConnection, LegacyScheduleRow, READ_DATING_THRESHOLD, SqliteStore,
+};
 
 use sc_runtime_db_sqlite::{
     SharedDb, SharedReadPoolConfig, SqliteObservability, SqliteObservabilityEvent,

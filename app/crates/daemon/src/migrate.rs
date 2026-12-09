@@ -8,20 +8,23 @@ use std::path::Path;
 use std::str::FromStr;
 use std::time::Duration;
 
-use bd_cache_model::{CacheError, ScheduleReason};
+use std::sync::Arc;
+
+use bd_cache_model::{CacheError, ScheduleReason, SyncRow};
 use rusqlite::{OpenFlags, OptionalExtension};
-use sc_cron::{CronExpr, NewSchedule, Schedule, ScheduleId};
-use sc_invoke::{Job, JobKind};
+use sc_cron::{Cron, CronApp, CronExpr, NewSchedule, Schedule};
+use sc_invoke::{Env, InvokeError, Invoker, Job, Output};
+use sc_runtime_db_sqlite::{SharedDb, SqlReader, SqliteObservability, SqliteObservabilityEvent};
+use sc_storage::{StorageError, StorageValue, Transactional};
 use serde_json::Value;
 use store_sqlite::{
     Connection, LegacyScheduleRow, SC_CRON_SCHEDULE_VERSION_KEY, SCHEMA_VERSION, SqliteStore,
 };
 
-use crate::sync::payload::SyncPayload;
+use crate::sync::payload::{SyncPayload, job_kind};
 
-const BUILTIN_ROW: &str = "bd-cache.sync.builtin";
-const PYTHON_ROW: &str = "bd-cache.sync.python";
 const LEGACY_VERSION: &str = "2";
+const SCHEDULES_SCHEMA: &str = "CREATE TABLE IF NOT EXISTS sc_cron_schedules (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, body TEXT NOT NULL);";
 
 struct LegacyRow {
     name: String,
@@ -54,13 +57,8 @@ pub fn migrate_schedules(path: &Path) -> Result<(), CacheError> {
         return Err(rejected_expression(path, &rejected));
     }
     let bodies = schedule_bodies(&rows)?;
-    let conn = Connection::open(path).map_err(|error| {
-        CacheError::store_failed(
-            format!("open {} for schedule migration", path.display()),
-            error,
-        )
-    })?;
-    SqliteStore::commit_schedule_migration(&conn, path, &bodies)
+    let claimed = SqliteStore::open_claimed(path)?;
+    SqliteStore::commit_schedule_migration(&claimed.conn, path, &bodies)
 }
 
 /// Whether `path` still has the v2 `sc_cron_schedule` table.
@@ -97,16 +95,9 @@ pub fn repair_schedule_expr(
     conn: &Connection,
     path: &Path,
     name: &str,
-    expr: &str,
+    expr: &CronExpr,
 ) -> Result<(), CacheError> {
-    let _parsed = CronExpr::parse(expr).map_err(|_error| CacheError::ScheduleInvalid {
-        detail: format!(
-            "{name}={expr} is rejected; the accepted form is six fields, seven fields, or @hourly, @daily, @weekly, @monthly, or @yearly"
-        ),
-        field: "cron",
-        reason: ScheduleReason::OutOfRange,
-    })?;
-    SqliteStore::replace_legacy_expr(conn, path, name, expr)
+    SqliteStore::replace_legacy_expr(conn, path, name, expr.as_str())
 }
 
 fn read_legacy(path: &Path) -> Result<Vec<LegacyRow>, CacheError> {
@@ -205,8 +196,10 @@ fn rejected_expressions(rows: &[LegacyRow]) -> Vec<RejectedExpr> {
 fn schedule_bodies(rows: &[LegacyRow]) -> Result<Vec<LegacyScheduleRow>, CacheError> {
     let builtin_on = rows
         .iter()
-        .any(|row| row.name == BUILTIN_ROW && row.enabled);
-    let python_on = rows.iter().any(|row| row.name == PYTHON_ROW && row.enabled);
+        .any(|row| row.name == SyncRow::Builtin.as_str() && row.enabled);
+    let python_on = rows
+        .iter()
+        .any(|row| row.name == SyncRow::Python.as_str() && row.enabled);
     let python_enabled = python_on && !builtin_on;
     let mut out = Vec::with_capacity(rows.len());
     for row in rows {
@@ -238,66 +231,174 @@ fn schedule_bodies(rows: &[LegacyRow]) -> Result<Vec<LegacyScheduleRow>, CacheEr
                 }],
             )
         })?;
+        if cron::Schedule::from_str(cron.as_str())
+            .ok()
+            .and_then(|schedule| schedule.after(&chrono::Utc::now()).next())
+            .is_none()
+        {
+            return Err(CacheError::ScheduleInvalid {
+                detail: format!("{} has no next due time", row.name),
+                field: "cron",
+                reason: ScheduleReason::OutOfRange,
+            });
+        }
         let enabled = match row.name.as_str() {
-            BUILTIN_ROW => row.enabled,
-            PYTHON_ROW => python_enabled && row.enabled,
+            name if name == SyncRow::Builtin.as_str() => row.enabled,
+            name if name == SyncRow::Python.as_str() => python_enabled && row.enabled,
             _ => row.enabled,
         };
-        let kind = if row.name == PYTHON_ROW {
-            "cache-python"
+        let sync_row = if row.name == SyncRow::Python.as_str() {
+            SyncRow::Python
         } else {
-            "cache-builtin"
+            SyncRow::Builtin
         };
         let payload: Value = serde_json::from_str(&row.payload).map_err(|error| {
             CacheError::store_failed(format!("decode the stored payload of {}", row.name), error)
         })?;
         SyncPayload::decode(&payload)?;
-        let created = schedule_from_new(
+        let body = body_from_add(
             NewSchedule {
                 name: row.name.clone(),
-                cron: row.expr.clone(),
+                cron: cron.as_str().to_owned(),
                 job: Job {
-                    kind: JobKind::new(kind).expect("job kind"),
+                    kind: job_kind(sync_row),
                     spec: payload.clone(),
                     timeout,
                 },
                 input: payload,
             },
-            cron,
             enabled,
         )?;
         out.push(LegacyScheduleRow {
             name: row.name.clone(),
-            body: serde_json::to_string(&created).map_err(|error| {
-                CacheError::store_failed(format!("encode the migrated row {}", row.name), error)
-            })?,
+            body,
         });
     }
     Ok(out)
 }
 
-/// Builds the stored schedule from `new`. The id in the document is the
-/// generated-key placeholder `Cron::add` writes; the table column is the id.
-fn schedule_from_new(
-    new: NewSchedule,
-    cron: CronExpr,
-    enabled: bool,
-) -> Result<Schedule, CacheError> {
-    let next_due_at = cron::Schedule::from_str(cron.as_str())
-        .ok()
-        .and_then(|schedule| schedule.after(&chrono::Utc::now()).next())
-        .unwrap_or(chrono::DateTime::<chrono::Utc>::MAX_UTC);
-    Ok(Schedule {
-        id: ScheduleId::from(0),
-        name: new.name,
-        cron,
-        job: new.job,
-        input: new.input,
-        enabled,
-        next_due_at,
-        last_run_at: None,
-        last_error: None,
+/// The JSON `Cron::add` writes for `new`, then `set_enabled` when `enabled` is false.
+fn body_from_add(new: NewSchedule, enabled: bool) -> Result<String, CacheError> {
+    drive(body_from_add_at(new, enabled))
+}
+
+async fn body_from_add_at(new: NewSchedule, enabled: bool) -> Result<String, CacheError> {
+    let db = SharedDb::open_in_memory_with_observability(Arc::new(QuietSqlite))
+        .map_err(|error| CacheError::store_failed("open a scratch schedule database", error))?;
+    db.apply_schema(SCHEDULES_SCHEMA)
+        .map_err(|error| CacheError::store_failed("create the scratch schedule table", error))?;
+    let mut invokers = sc_invoke::Invokers::new();
+    invokers
+        .register(Box::new(AcceptKind {
+            kind: new.job.kind.clone(),
+        }))
+        .map_err(|error| CacheError::store_failed("register the migrated job", error))?;
+    let cron = Cron::new(db.clone(), Arc::new(invokers), Arc::new(QuietApp));
+    let name = new.name.clone();
+    let id = cron.add(new).await.map_err(|error| {
+        CacheError::store_failed(
+            format!("add the migrated row {name}"),
+            crate::sync::schedules::cron_failure(error),
+        )
+    })?;
+    if !enabled {
+        cron.set_enabled(&id, false).await.map_err(|error| {
+            CacheError::store_failed(
+                format!("disable the migrated row {name}"),
+                crate::sync::schedules::cron_failure(error),
+            )
+        })?;
+    }
+    let body = db
+        .transaction(move |tx| {
+            let name = name.clone();
+            Box::pin(async move {
+                let rows = SqlReader::query(
+                    tx,
+                    "SELECT body FROM sc_cron_schedules WHERE name = ?",
+                    &[StorageValue::Text(name)],
+                )
+                .await?;
+                match rows.into_iter().next().and_then(|mut row| row.pop()) {
+                    Some(StorageValue::Text(body)) => Ok(body),
+                    _ => Err(StorageError::invalid(
+                        "the migrated schedule body was missing",
+                    )),
+                }
+            })
+        })
+        .await
+        .map_err(|error| CacheError::store_failed("read the migrated schedule body", error))?;
+    Ok(body)
+}
+
+fn drive<T: Send>(future: impl std::future::Future<Output = T> + Send) -> T {
+    if tokio::runtime::Handle::try_current().is_err() {
+        return tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .expect("a current-thread runtime")
+            .block_on(future);
+    }
+    std::thread::scope(|scope| {
+        scope
+            .spawn(|| {
+                tokio::runtime::Builder::new_current_thread()
+                    .enable_all()
+                    .build()
+                    .expect("a current-thread runtime")
+                    .block_on(future)
+            })
+            .join()
+            .unwrap_or_else(|error| std::panic::resume_unwind(error))
     })
+}
+
+struct QuietSqlite;
+
+impl SqliteObservability for QuietSqlite {
+    fn emit(&self, _event: SqliteObservabilityEvent) -> Result<(), StorageError> {
+        Ok(())
+    }
+}
+
+struct QuietApp;
+
+#[async_trait::async_trait]
+impl CronApp for QuietApp {
+    fn env(&self, _schedule: &Schedule) -> Result<Env, InvokeError> {
+        Ok(Env::new())
+    }
+}
+
+struct AcceptKind {
+    kind: sc_invoke::JobKind,
+}
+
+#[async_trait::async_trait]
+impl Invoker for AcceptKind {
+    fn kind(&self) -> sc_invoke::JobKind {
+        self.kind.clone()
+    }
+
+    fn validate(&self, spec: &Value) -> Result<(), InvokeError> {
+        SyncPayload::decode(spec)
+            .map(|_| ())
+            .map_err(|error| InvokeError {
+                kind: sc_invoke::ErrorKind::InvalidSpec,
+                message: error.to_string(),
+            })
+    }
+
+    async fn invoke(
+        &self,
+        _job: &Job,
+        _input: &Value,
+        _env: &Env,
+        _cancel: tokio_util::sync::CancellationToken,
+    ) -> Result<Output, InvokeError> {
+        Ok(Vec::new())
+    }
 }
 
 fn missing_table(path: &Path) -> CacheError {
@@ -319,7 +420,7 @@ fn wrong_version(path: &Path, found: Option<&str>) -> CacheError {
             path.display()
         ),
         field: SC_CRON_SCHEDULE_VERSION_KEY,
-        reason: ScheduleReason::OutOfRange,
+        reason: ScheduleReason::WrongLegacyVersion,
     }
 }
 
@@ -340,5 +441,42 @@ fn rejected_expression(path: &Path, rows: &[RejectedExpr]) -> CacheError {
         ),
         field: "cron",
         reason: ScheduleReason::OutOfRange,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample() -> NewSchedule {
+        NewSchedule {
+            name: SyncRow::Builtin.as_str().to_owned(),
+            cron: "0 0 * * * *".to_owned(),
+            job: Job {
+                kind: job_kind(SyncRow::Builtin),
+                spec: serde_json::json!({
+                    "target": "builtin",
+                    "budget_ms": 25000,
+                    "hook_reserve_ms": 5000
+                }),
+                timeout: Duration::from_secs(35),
+            },
+            input: serde_json::json!({
+                "target": "builtin",
+                "budget_ms": 25000,
+                "hook_reserve_ms": 5000
+            }),
+        }
+    }
+
+    #[tokio::test]
+    async fn the_migrated_body_is_what_add_writes() {
+        let migrated = body_from_add(sample(), false).expect("migrated body");
+        let direct = body_from_add_at(sample(), false).await.expect("direct add");
+        assert_eq!(migrated, direct);
+        assert!(!migrated.contains("262143"), "{migrated}");
+        let value: serde_json::Value = serde_json::from_str(&migrated).unwrap();
+        assert_eq!(value["enabled"], false);
+        assert_eq!(value["name"], SyncRow::Builtin.as_str());
     }
 }

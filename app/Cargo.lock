@@ -2520,6 +2520,8 @@ dependencies = [
 [[package]]
 name = "sc-runtime-db-sqlite"
 version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7a96f34f901ef8ab8503a8498a4f2ef6b284b6e5f809f8019efdbd06eac994ec"
 dependencies = [
  "async-trait",
  "futures",

@@ -54,15 +54,23 @@ pub fn map_store_open(err: service::StoreOpenError) -> sc_runtime::RuntimeError 
 pub enum DaemonError {
     /// The cache store refused the call.
     Cache(bd_cache_model::CacheError),
-    /// Startup text that already names a `BD_CACHE.*` or cron code.
-    Message(String),
+    /// Beads files could not be loaded. The loader error is [`Error::source`].
+    Beads(beads_files::BeadsLoadError),
+    /// The application database could not be opened. The open error is [`Error::source`].
+    StoreOpen(service::StoreOpenError),
+    /// The scheduler could not be opened. The open error is [`Error::source`].
+    #[cfg(feature = "cron")]
+    CronOpen(cron::CronOpenError),
 }
 
 impl std::fmt::Display for DaemonError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Cache(error) => write!(formatter, "{error}"),
-            Self::Message(text) => formatter.write_str(text),
+            Self::Beads(error) => write!(formatter, "{error}"),
+            Self::StoreOpen(error) => write!(formatter, "{error}"),
+            #[cfg(feature = "cron")]
+            Self::CronOpen(error) => write!(formatter, "{error}"),
         }
     }
 }
@@ -71,7 +79,10 @@ impl std::error::Error for DaemonError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Cache(error) => Some(error),
-            Self::Message(_) => None,
+            Self::Beads(error) => Some(error),
+            Self::StoreOpen(error) => Some(error),
+            #[cfg(feature = "cron")]
+            Self::CronOpen(error) => Some(error),
         }
     }
 }
@@ -89,8 +100,7 @@ impl From<bd_cache_model::CacheError> for DaemonError {
 /// Returns the beads-file or store-open failure.
 #[cfg(feature = "cron")]
 pub async fn open_workspace(repo: PathBuf) -> Result<(), DaemonError> {
-    let loaded =
-        beads_files::load(&repo).map_err(|error| DaemonError::Message(error.to_string()))?;
+    let loaded = beads_files::load(&repo).map_err(DaemonError::Beads)?;
     store_sqlite::prime_identity(&loaded.cache_path, loaded.identity);
     open_application_database(loaded.cache_path).await
 }
@@ -116,21 +126,23 @@ pub async fn open_application_database(path: PathBuf) -> Result<(), DaemonError>
 /// `BD_CACHE.SCHEDULE_INVALID` for a rejected expression, before any file is created.
 #[cfg(feature = "cron")]
 pub async fn set_schedule(path: PathBuf, expr: &str) -> Result<(), DaemonError> {
-    if sc_cron::CronExpr::parse(expr).is_err() {
-        return Err(bd_cache_model::CacheError::ScheduleInvalid {
+    let parsed = sc_cron::CronExpr::parse(expr).map_err(|_| {
+        bd_cache_model::CacheError::ScheduleInvalid {
             detail: format!(
                 "{expr} is rejected; the accepted form is six fields, seven fields, or @hourly, @daily, @weekly, @monthly, or @yearly"
             ),
             field: "cron",
             reason: bd_cache_model::ScheduleReason::OutOfRange,
         }
-        .into());
-    }
+    })?;
     if migrate::legacy_schedule_present(&path)? {
-        let conn = store_sqlite::Connection::open(&path).map_err(|error| {
-            bd_cache_model::CacheError::store_failed("open the unmigrated cache", error)
-        })?;
-        migrate::repair_schedule_expr(&conn, &path, "bd-cache.sync.builtin", expr)?;
+        let claimed = store_sqlite::SqliteStore::open_claimed(&path)?;
+        migrate::repair_schedule_expr(
+            &claimed.conn,
+            &path,
+            bd_cache_model::SyncRow::Builtin.as_str(),
+            &parsed,
+        )?;
         return Ok(());
     }
     let handle = opened_handle(path).await?;
@@ -238,7 +250,7 @@ struct OpenedHandle {
 async fn opened_handle(path: PathBuf) -> Result<OpenedHandle, DaemonError> {
     let stores = service::Stores::open(path.clone())
         .await
-        .map_err(|error| DaemonError::Message(error.to_string()))?;
+        .map_err(DaemonError::StoreOpen)?;
     let logger = std::sync::Arc::new(
         sc_command::observability::NoopCanonicalLog::named_or_default(APP_NAME),
     );
@@ -248,7 +260,7 @@ async fn opened_handle(path: PathBuf) -> Result<OpenedHandle, DaemonError> {
         logger,
         path,
     )
-    .map_err(|error| DaemonError::Message(error.to_string()))?;
+    .map_err(DaemonError::CronOpen)?;
     Ok(OpenedHandle { stores, cron })
 }
 

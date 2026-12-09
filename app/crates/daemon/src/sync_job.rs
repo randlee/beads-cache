@@ -20,8 +20,9 @@ use tokio_util::sync::CancellationToken;
 
 use crate::sync::control::StopFlag;
 use crate::sync::lease::new_run_id;
-use crate::sync::payload::{BUILTIN_ROW, SyncPayload};
+use crate::sync::payload::{SyncPayload, job_kind};
 use crate::sync::run::{RunContext, run_builtin};
+use bd_cache_model::SyncRow;
 
 /// The built-in sync job. Its run is [`run_builtin`].
 pub(crate) struct CacheBuiltinJob {
@@ -31,11 +32,8 @@ pub(crate) struct CacheBuiltinJob {
 
 /// The Python sync job. Its run is the Rust spawn adapted from `python_job`.
 pub(crate) struct CachePythonJob {
+    store: SqliteStore,
     path: PathBuf,
-}
-
-fn kind(name: &str) -> JobKind {
-    JobKind::new(name).expect("sync job kind is a short hyphenated name")
 }
 
 fn invoke_failed(error: impl std::fmt::Display) -> InvokeError {
@@ -48,7 +46,7 @@ fn invoke_failed(error: impl std::fmt::Display) -> InvokeError {
 #[async_trait::async_trait]
 impl Invoker for CacheBuiltinJob {
     fn kind(&self) -> JobKind {
-        kind("cache-builtin")
+        job_kind(SyncRow::Builtin)
     }
 
     fn validate(&self, spec: &Value) -> Result<(), InvokeError> {
@@ -93,7 +91,7 @@ impl Invoker for CacheBuiltinJob {
         .map_err(invoke_failed)?;
         let shared = Arc::new(Mutex::new(cache));
         let ctx = RunContext {
-            row: BUILTIN_ROW.to_owned(),
+            row: SyncRow::Builtin,
             period: None,
             cache_path: self.path.clone(),
             beads_dir: None,
@@ -117,7 +115,7 @@ impl Invoker for CacheBuiltinJob {
 #[async_trait::async_trait]
 impl Invoker for CachePythonJob {
     fn kind(&self) -> JobKind {
-        kind("cache-python")
+        job_kind(SyncRow::Python)
     }
 
     fn validate(&self, spec: &Value) -> Result<(), InvokeError> {
@@ -148,7 +146,7 @@ impl Invoker for CachePythonJob {
                 "cache-python was given a built-in payload; the row was not run",
             ));
         };
-        match crate::sync::python_job::run(&payload, job.timeout)
+        match crate::sync::python_job::run(&self.store, &self.path, &payload, job.timeout)
             .await
             .map_err(invoke_failed)?
         {
@@ -171,9 +169,12 @@ impl Invoker for CachePythonJob {
 pub(crate) fn jobs(store: SqliteStore, cache_path: PathBuf) -> Vec<Box<dyn Invoker>> {
     vec![
         Box::new(CacheBuiltinJob {
-            store,
+            store: store.clone(),
             path: cache_path.clone(),
         }),
-        Box::new(CachePythonJob { path: cache_path }),
+        Box::new(CachePythonJob {
+            store,
+            path: cache_path,
+        }),
     ]
 }

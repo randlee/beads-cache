@@ -158,7 +158,7 @@ impl World {
     pub fn ctx(&self) -> RunContext {
         let stop = StopFlag::new();
         RunContext {
-            row: daemon::sync::payload::BUILTIN_ROW.to_owned(),
+            row: bd_cache_model::SyncRow::Builtin,
             period: None,
             cache_path: self.cache_file(),
             beads_dir: Some(self.dir.path().to_path_buf()),
