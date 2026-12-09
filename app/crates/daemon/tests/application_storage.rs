@@ -1,9 +1,9 @@
-//! The daemon opens one SQLite file and creates `sc_cron_schedules` on it.
+//! The daemon opens one SQLite file: v3 tables, extensions, and `sc_cron_schedules`.
 
 use std::path::Path;
 
 #[tokio::test]
-async fn one_file_has_cron_schedules_and_not_the_widget_or_cache_tables() {
+async fn one_file_has_v3_tables_cron_schedules_and_not_widgets() {
     let root = tempfile::tempdir().expect("root");
     let path = root.path().join("application.sqlite3");
     daemon::open_application_database(path.clone())
@@ -11,16 +11,30 @@ async fn one_file_has_cron_schedules_and_not_the_widget_or_cache_tables() {
         .expect("daemon open");
 
     let names = table_names(&path);
-    assert!(
-        names.iter().any(|name| name == "sc_cron_schedules"),
-        "sc_cron_schedules missing from {names:?}"
-    );
-    for forbidden in ["widgets", "meta", "beads", "edges", "journal", "sync_state"] {
+    for required in [
+        "meta",
+        "beads",
+        "edges",
+        "journal",
+        "sync_state",
+        "sc_cron_schedules",
+    ] {
+        assert!(
+            names.iter().any(|name| name == required),
+            "{required} missing from {names:?}"
+        );
+    }
+    for forbidden in ["widgets", "sc_cron_schedule"] {
         assert!(
             !names.iter().any(|name| name == forbidden),
             "{forbidden} exists in {names:?}"
         );
     }
+    let version: i32 = rusqlite::Connection::open(&path)
+        .expect("inspect")
+        .query_row("PRAGMA user_version", [], |row| row.get(0))
+        .expect("user_version");
+    assert_eq!(version, 3);
 
     let siblings: Vec<_> = sqlite3_files(root.path())
         .into_iter()

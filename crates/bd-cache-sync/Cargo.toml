@@ -15,6 +15,9 @@ publish = false
 # with this feature, which the dev-dependency on this crate itself enables. No
 # dependent crate turns it on.
 testing = []
+# d-2 only. Keeps the 0.2.0 sc-cron modules compiling for the root workspace.
+# The daemon does not enable this. d-3 deletes it.
+sc-cron-0-2 = []
 
 [dependencies]
 bd-cache.workspace = true
@@ -42,7 +45,7 @@ tracing.workspace = true
 rustix = { workspace = true, features = ["std", "process"] }
 
 [dev-dependencies]
-bd-cache-sync = { path = ".", features = ["testing"] }
+bd-cache-sync = { path = ".", features = ["testing", "sc-cron-0-2"] }
 # `bd_cache::testing::backend`: the S40 test reaches the composed backend.
 bd-cache = { workspace = true, features = ["testing"] }
 bd-cache-model = { workspace = true, features = ["testing"] }

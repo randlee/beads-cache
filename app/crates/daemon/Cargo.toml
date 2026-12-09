@@ -24,9 +24,20 @@ api-types = { package = "bd-cache-types", path = "../api-types", version = "0.1.
 service = { package = "bd-cache-service", path = "../service", version = "0.1.1" }
 clap.workspace = true
 sc-command = { workspace = true, features = ["server"] }
-sc-config.workspace = true
+sc-config = { workspace = true, features = ["toml"] }
+store-sqlite = { package = "bd-cache-store-sqlite", path = "../store-sqlite" }
+bd-cache-model = { path = "../../../crates/bd-cache-model" }
+bd-cache-api = { path = "../../../crates/bd-cache-api" }
+bd-cache = { path = "../../../crates/bd-cache" }
+sc-beads = { path = "../../../crates/sc-beads" }
+sc-bd-cli = { path = "../../../crates/sc-bd-cli" }
 
 sc-runtime-db-sqlite.workspace = true
+cron = ">=0.17"
+chrono = { version = ">=0.4", features = ["serde"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+tracing = "0.1"
+tempfile = "3"
 
 sc-observability-types.workspace = true
 sc-observability.workspace = true
@@ -46,11 +57,18 @@ tokio.workspace = true
 utoipa.workspace = true
 utoipa-axum = "=0.3.0"
 
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["std", "process"] }
+
 [[bin]]
 name = "bd-cache-daemon"
 path = "src/main.rs"
 
 [dev-dependencies]
+bd-cache-api = { path = "../../../crates/bd-cache-api" }
+bd-cache = { path = "../../../crates/bd-cache" }
+bd-cache-model = { path = "../../../crates/bd-cache-model", features = ["testing"] }
+sc-beads = { path = "../../../crates/sc-beads", features = ["testing"] }
 sc-storage.workspace = true
 sc-runtime = { workspace = true, features = ["test-util"] }
 rusqlite = "0.43"

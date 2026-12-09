@@ -11,6 +11,8 @@ suite keep their Python names.
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24); amended by ADR-SYNC-0008
 
+*Amended by sprint d-2:* The built-in run stays the library `run_builtin` adaptation. The daemon's `Cron<SharedDb>` calls that copy. Local `sc-cron` 0.2.0 `SyncJob` is not the driver.
+
 A run is one sync that must finish by the deadline `T`, on the cache's own clock. Its entry
 point, arguments and reply are those of the amendment below, which supersedes the phase-a
 `tick` signature and its `refused` / `pass-through` reply. It is independent of the
@@ -109,6 +111,8 @@ out, no tick takes longer than 25 s.
 ## REQ-SYNC-0005: Threading of the job
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24)
+
+*Amended by sprint d-2:* The binding sentence stays. The reader pool does not replace `Arc<Mutex<Cache>>` or `spawn_blocking`.
 
 `SyncJob` holds the `Cache` in an `Arc<Mutex<_>>` and runs every tick and
 stop check in `tokio::task::spawn_blocking`, with the run's deadline as `T`.
@@ -222,6 +226,8 @@ the failing-send-command case (a send command that fails is a send error that sa
 ## REQ-SYNC-0010: The end-to-end flow runs through the real composition
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24); amended by ADR-SYNC-0008
+
+*Amended by sprint d-2:* The end-to-end flow still runs the built-in drain through the real cache and `BdCli` (fake `bd` in CI). The opener is the daemon's `SharedDb`, not `SqliteStore`. The scheduler is `Cron<SharedDb>`. After d-3, `compose*` is not the client.
 
 A write journaled through the core lands in `bd` via the drain a scheduler
 runs, verified by read-back, through `SyncJob`, `Cache`, `SqliteStore`,

@@ -1,13 +1,57 @@
 //! SQLite store backed by the application's one shared database.
 //!
-//! Opening the file does not create the widget example table. Application
-//! tables are added by later sprints. Cron creates `sc_cron_schedules` on the
-//! same handle from the daemon.
+//! Opening the file applies the v3 cache schema, the extension tables, and
+//! `sc_cron_schedules` on that `SharedDb`. It does not create `widgets` or
+//! `sc_cron_schedule`.
 
-use std::sync::Arc;
+mod cache_schema;
+mod codec;
+mod error;
+mod location;
+mod lock;
+mod registry;
+mod sql;
+mod store;
 
-#[cfg(test)]
-use std::path::PathBuf;
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, OnceLock};
+
+pub use cache_schema::{
+    APPLIED_SINCE_SQL, APPLIED_SINCE_UNHINTED_SQL, HAS_ENTRIES_SINCE_SQL,
+    HAS_ENTRIES_SINCE_UNHINTED_SQL, SC_CRON_SCHEDULE_VERSION_KEY, SCHEMA_VERSION,
+};
+/// Records `identity` for the next open of `path`.
+///
+/// `service::Stores::open` cannot take the identity itself. The daemon loads
+/// it from the beads files and primes this path immediately before that open.
+pub fn prime_identity(path: &Path, identity: DatabaseIdentity) {
+    primed()
+        .lock()
+        .unwrap_or_else(|error| error.into_inner())
+        .insert(path.to_path_buf(), identity);
+}
+
+fn primed() -> &'static Mutex<HashMap<PathBuf, DatabaseIdentity>> {
+    static PRIMED: OnceLock<Mutex<HashMap<PathBuf, DatabaseIdentity>>> = OnceLock::new();
+    PRIMED.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn take_primed(path: &Path) -> Option<DatabaseIdentity> {
+    primed()
+        .lock()
+        .unwrap_or_else(|error| error.into_inner())
+        .remove(path)
+}
+
+pub use bd_cache_model::{BdKey, CacheStore, DrainLock};
+pub use location::{
+    BEADS_DIR_ENV, BeadsDirError, BeadsDirOverride, CacheLocation, ConfigLoadError,
+    DEFAULT_CACHE_DIR, DatabaseIdentity, DoltDatabase, LoadedConfig, MAX_CONFIG_BYTES, ProjectId,
+    REPO_CONFIG_FILE, beads_dir, load_repo_config, load_repo_config_with, read_bounded,
+};
+pub use lock::FlockDrainLock;
+pub use store::{BUSY_TIMEOUT, LegacyScheduleRow, READ_DATING_THRESHOLD, SqliteStore};
 
 use sc_runtime_db_sqlite::{
     SharedDb, SharedReadPoolConfig, SqliteObservability, SqliteObservabilityEvent,
@@ -34,7 +78,7 @@ pub async fn open(config: &OpenConfig) -> Result<Store, StoreError> {
 ///
 /// Returns [`StoreError`] when the writer connection cannot run the probe.
 pub async fn probe(store: &Store) -> Result<(), StoreError> {
-    let db = store.db.clone();
+    let db = store.database();
     tokio::task::spawn_blocking(move || db.apply_schema("SELECT 1"))
         .await
         .map_err(|error| StoreError::new(StoreCode::Connection, error.to_string()))?
@@ -44,12 +88,10 @@ pub async fn probe(store: &Store) -> Result<(), StoreError> {
 /// Application SQLite database. One process uses one file.
 #[derive(Debug, Clone)]
 pub struct Store {
-    db: SharedDb,
-    #[cfg(test)]
-    path: PathBuf,
+    cache: SqliteStore,
 }
 
-struct LogSqlite;
+pub(crate) struct LogSqlite;
 
 impl SqliteObservability for LogSqlite {
     fn emit(&self, event: SqliteObservabilityEvent) -> Result<(), StorageError> {
@@ -85,7 +127,7 @@ impl Store {
     /// Shares the application database with the scheduler.
     #[must_use]
     pub fn database(&self) -> SharedDb {
-        self.db.clone()
+        self.cache.database()
     }
 
     async fn connect(config: &OpenConfig) -> Result<Self, StoreError> {
@@ -96,26 +138,42 @@ impl Store {
             ));
         };
         let database_path = path.clone();
-        let db = tokio::task::spawn_blocking(move || {
-            SharedDb::new(
-                database_path,
-                Arc::new(LogSqlite),
-                SharedReadPoolConfig::default(),
-            )
+        let parent_is_file = database_path
+            .parent()
+            .is_some_and(|dir| !dir.as_os_str().is_empty() && dir.exists() && !dir.is_dir());
+        if parent_is_file {
+            // A path whose parent is not a directory fails in SharedDb, and
+            // that classification is the scaffold's open error.
+            let opened = tokio::task::spawn_blocking(move || {
+                SharedDb::new(
+                    database_path,
+                    Arc::new(LogSqlite),
+                    SharedReadPoolConfig::default(),
+                )
+            })
+            .await
+            .map_err(|error| StoreError::new(StoreCode::Connection, error.to_string()))?
+            .map_err(StoreError::from)?;
+            let _ = opened;
+            return Err(StoreError::new(
+                StoreCode::Connection,
+                "a blocked parent opened a database",
+            ));
+        }
+        let primed = take_primed(&database_path);
+        let cache = tokio::task::spawn_blocking(move || match primed {
+            Some(identity) => SqliteStore::open_at(&database_path, &identity),
+            None => SqliteStore::open_fresh(&database_path),
         })
         .await
         .map_err(|error| StoreError::new(StoreCode::Connection, error.to_string()))?
-        .map_err(StoreError::from)?;
-        Ok(Self {
-            db,
-            #[cfg(test)]
-            path: path.clone(),
-        })
+        .map_err(|error| StoreError::new(StoreCode::Query, error.to_string()))?;
+        Ok(Self { cache })
     }
 
     #[cfg(test)]
     async fn journal_mode(&self) -> Result<String, StoreError> {
-        let path = self.path.clone();
+        let path = self.cache.path().to_path_buf();
         tokio::task::spawn_blocking(move || {
             let db = rusqlite::Connection::open(&path)
                 .map_err(|error| StoreError::new(StoreCode::Query, error.to_string()))?;

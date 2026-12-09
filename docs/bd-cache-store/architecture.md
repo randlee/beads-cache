@@ -13,6 +13,8 @@ cache file, ADR-BDC-0014), rusqlite (bundled, NFR-BDC-0007), fs4 (the drain lock
 [`../architecture.md`](../architecture.md) lists them; ADR-STORE-0005, amended by
 ADR-BDC-0014, records them with the test-only features.
 
+Sprint d-2, citing ADR-BDC-0017: the live schedule table is `sc_cron_schedules` on the daemon's one `SharedDb`. `user_version` stays 3. Ordinary open of a `user_version` 3 file that still has `sc_cron_schedule` fails `BD_CACHE.SCHEDULE_INVALID` until an explicit migration. The root `CacheScheduleStore` stays until d-3; it is not the daemon opener.
+
 | Module | Contents |
 |---|---|
 | `location` | `DoltDatabase`, `ProjectId`, `DatabaseIdentity` (`.beads/metadata.json`, `$BEADS_DIR` aware), `BeadsDirOverride` and `BeadsDirError` (the one validated `$BEADS_DIR`, S49), `CacheLocation`, `beads_dir`, `load_repo_config` and `ConfigLoadError` |

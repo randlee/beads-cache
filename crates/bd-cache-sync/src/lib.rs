@@ -41,34 +41,51 @@
 //! # Example
 //!
 //! ```
-//! use bd_cache_sync::{BUILTIN_ROW, PYTHON_ROW, SyncPayload};
-//!
-//! assert_eq!(BUILTIN_ROW, "bd-cache.sync.builtin");
-//! assert_eq!(PYTHON_ROW, "bd-cache.sync.python");
-//! let payload = serde_json::json!({"target": "builtin", "budget_ms": 25000, "hook_reserve_ms": 5000});
-//! assert!(matches!(SyncPayload::decode(&payload), Ok(SyncPayload::Builtin(_))));
+//! #[cfg(feature = "sc-cron-0-2")]
+//! fn demo() {
+//!     use bd_cache_sync::{BUILTIN_ROW, PYTHON_ROW, SyncPayload};
+//!     assert_eq!(BUILTIN_ROW, "bd-cache.sync.builtin");
+//!     assert_eq!(PYTHON_ROW, "bd-cache.sync.python");
+//!     let payload = serde_json::json!({"target": "builtin", "budget_ms": 25000, "hook_reserve_ms": 5000});
+//!     assert!(matches!(SyncPayload::decode(&payload), Ok(SyncPayload::Builtin(_))));
+//! }
+//! # #[cfg(not(feature = "sc-cron-0-2"))]
+//! # fn demo() {}
+//! # demo();
 //! ```
 
 #![deny(missing_docs)]
 
+#[cfg(feature = "sc-cron-0-2")]
 mod compose;
 mod control;
+#[cfg(feature = "sc-cron-0-2")]
 mod cron;
+#[cfg(feature = "sc-cron-0-2")]
 mod front_end;
+#[cfg(feature = "sc-cron-0-2")]
 mod health;
+#[cfg(feature = "sc-cron-0-2")]
 mod history;
+#[cfg(feature = "sc-cron-0-2")]
 mod hook;
+#[cfg(feature = "sc-cron-0-2")]
 mod job;
+#[cfg(feature = "sc-cron-0-2")]
 mod lease;
 mod mode_lock;
+#[cfg(feature = "sc-cron-0-2")]
 mod payload;
+#[cfg(feature = "sc-cron-0-2")]
 mod python_job;
+#[cfg(feature = "sc-cron-0-2")]
 mod run;
+#[cfg(feature = "sc-cron-0-2")]
 mod schedule;
 mod text;
 mod trust;
 
-#[cfg(all(test, unix))]
+#[cfg(all(test, unix, feature = "sc-cron-0-2"))]
 mod test_script {
     use std::path::Path;
 
@@ -92,7 +109,8 @@ mod test_script {
     }
 }
 
-// The front ends' surface.
+// The front ends' surface. These modules still call sc-cron 0.2.0.
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use compose::{
     ComposeError, ComposeTuning, Composed, RealCache, ScheduleTable, compose, compose_tuned,
@@ -100,22 +118,31 @@ pub use compose::{
 };
 #[doc(inline)]
 pub use control::StopFlag;
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use cron::{CronOnce, CronStopped, DueRunView};
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use front_end::{FrontEnd, execute};
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use health::{execute_api, sync_facts};
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use history::RowHistory;
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use hook::{ScopeError, ScopeOutcome, ScopeResult};
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use job::SyncFiles;
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use payload::{BUILTIN_ROW, PYTHON_ROW, SyncRow};
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use run::{BuiltinReply, HolderView, HookReport, HookStep, RunStatus, SharedCache};
+#[cfg(feature = "sc-cron-0-2")]
 #[doc(inline)]
 pub use schedule::{
     HookView, PayloadView, RowView, RowsView, ScheduleClearReply, ScheduleEnableReply, ScheduleSet,
@@ -129,35 +156,35 @@ pub use schedule::{
 #[cfg(feature = "testing")]
 #[doc(hidden)]
 pub use control::Budget;
-#[cfg(feature = "testing")]
+#[cfg(all(feature = "testing", feature = "sc-cron-0-2"))]
 #[doc(hidden)]
 pub use hook::{
     DrainSummary, HOOK_BACKOFF_CAP, HOOK_BACKOFF_FROM, HookSuccess, MAX_ESCALATIONS_OFFERED,
     MAX_HOOK_PIPE_BYTES, MAX_HOOK_REQUEST_BYTES, RUN_PROTOCOL, next_attempt,
 };
-#[cfg(feature = "testing")]
+#[cfg(all(feature = "testing", feature = "sc-cron-0-2"))]
 #[doc(hidden)]
 pub use job::{BuiltinSyncJob, SyncContext, join_idle, sync_resolver};
-#[cfg(feature = "testing")]
+#[cfg(all(feature = "testing", feature = "sc-cron-0-2"))]
 #[doc(hidden)]
 pub use lease::{LEASE_MARGIN, LeaseTaken, TickLease, new_run_id};
 #[cfg(feature = "testing")]
 #[doc(hidden)]
 pub use mode_lock::MODE_LOCK_WAIT;
-#[cfg(feature = "testing")]
+#[cfg(all(feature = "testing", feature = "sc-cron-0-2"))]
 #[doc(hidden)]
 pub use payload::{
     BuiltinPayload, DEFAULT_PYTHON_TIMEOUT_MS, EnvNames, IMPORT_CHECK_TIMEOUT, MAX_ENV_NAMES,
     MAX_PYTHON_TIMEOUT_MS, MIN_PYTHON_TIMEOUT_MS, PostSyncHook, PythonPayload, SyncPayload,
     TrustedInterpreter,
 };
-#[cfg(feature = "testing")]
+#[cfg(all(feature = "testing", feature = "sc-cron-0-2"))]
 #[doc(hidden)]
 pub use python_job::{PythonRun, PythonSyncJob};
-#[cfg(feature = "testing")]
+#[cfg(all(feature = "testing", feature = "sc-cron-0-2"))]
 #[doc(hidden)]
 pub use run::{RunContext, run_builtin};
-#[cfg(feature = "testing")]
+#[cfg(all(feature = "testing", feature = "sc-cron-0-2"))]
 #[doc(hidden)]
 pub use schedule::Rows;
 #[cfg(feature = "testing")]

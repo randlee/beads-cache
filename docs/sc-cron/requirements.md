@@ -227,6 +227,8 @@ them on tokio's blocking pool.
 
 **Status:** Approved (Rand's rulings, 2026-10-25)
 
+*Amended by sprint d-2:* The Python sync row's runner is the daemon's Rust spawn. Events, stdin JSON, the stop answer, and tree kill stay. There is no `PythonHook` type on the 0.5.0 payload.
+
 A schedule's worker runs a `HookTarget`: a Rust `Job`, or a Python module
 (`HookTarget::Python(PythonHook)`). A Python target runs as
 `<interpreter> -I -m <module>` from a fresh temporary working directory, once
@@ -282,6 +284,8 @@ target; an unresolvable row recorded `Failed` and still active.
 
 **Status:** Approved (Rand, 2026-10-26); implemented by sprint b-7
 
+*Amended by sprint d-2:* One enabled row is still one transaction. The live API is `Cron<SharedDb>` and `NewSchedule`. At most one of the two sync rows is enabled, and a write that would enable both does not.
+
 `ScheduleStore::set_enabled_many(&[(name, enabled)])` sets the `enabled` flag of every named
 active schedule in one transaction, touching no other column, and changes nothing, returning
 `Ok(false)`, when any name has no active schedule. `Scheduler::set_enabled_many` and
@@ -308,6 +312,8 @@ row changes nothing.
 
 **Status:** Approved (Rand, 2026-10-26); implemented by sprint b-8
 
+*Amended by sprint d-2:* Hook isolation stays. The Phase D runner is the daemon's Rust spawn (tree kill, capped pipes). Registry `sc-cron` 0.5.0 does not export `process::supervise`.
+
 `sc_cron::process` exports `ChildSpec`, `ChildEnv`, `TempCwd`, `Captured` and `supervise`: a
 caller's child runs in its own process group (Unix) or job object (Windows), killed with
 everything it started at the caller's expiry or when the future is dropped, from a working
@@ -323,6 +329,8 @@ child that sees only the allowlisted variables under `ChildEnv::Only`.
 ## REQ-CRON-0014: Enabled flag
 
 **Status:** Approved (Rand's rulings, 2026-10-25)
+
+*Amended by sprint d-2:* `enabled` lives on the schedule body / `NewSchedule`, not as a SQL column on `sc_cron_schedules`. `set_enabled` still flips that flag.
 
 Each schedule has an `enabled` boolean, stored in an `enabled` column that
 defaults to 1. `Scheduler::set_enabled(name, enabled)` (and `set_enabled_async`)
@@ -360,6 +368,8 @@ schedule is enabled, and a stop check can disable a schedule (REQ-CRON-0005).
 ## REQ-CRON-0015: Five-field expressions
 
 **Status:** Approved (Rand's rulings, 2026-10-25)
+
+*Amended by sprint d-2:* Five-field input is rejected. Six-field, seven-field, and `@macro` expressions follow registry `sc-cron` 0.5.0 `CronExpr::parse`. Do not normalize a five-field input by prepending a field. d-3 is constrained by this same text.
 
 A standard five-field crontab expression (minute, hour, day of month, month,
 day of week) is accepted, in UTC, and fires at second 0 of each matching

@@ -64,6 +64,8 @@ task, 08xx CLI, 09xx planning requirements.
 
 **Status:** Approved
 
+*Amended by sprint d-2:* Ordinary reads of a `user_version` 3 file that still has `sc_cron_schedule` stay failed until migration succeeds. A read on the daemon's `SharedDb` uses the reader pool and does not wait behind a write.
+
 A read of a cached bead is answered from the local SQLite file and starts no `bd` process.
 
 **Source:** baseline design, Goals 1, How it works (Read)
@@ -156,6 +158,8 @@ Missing or invalid metadata is `BD_CACHE.NO_DATABASE`.
 ## REQ-BDC-0103: SQLite settings and schema version
 
 **Status:** Approved
+
+*Amended by sprint d-2:* A file whose `user_version` is already 3 and that still has `sc_cron_schedule` fails ordinary open with `BD_CACHE.SCHEDULE_INVALID`, kind `invalid_input`. That is not `BD_CACHE.SCHEMA_VERSION`, because `user_version` is already 3. `schedule set` can replace the stored expression. Ordinary reads stay failed until migration succeeds.
 
 The file uses WAL mode, a 5 s busy timeout and `PRAGMA user_version` 3. A file with another nonzero version is refused (`BD_CACHE.SCHEMA_VERSION`); version 0 is initialized. The Rust store never changes `user_version` without P-2 agreement; any later version change is an explicit migration command, never done on open.
 
@@ -494,6 +498,8 @@ The superseded text is in git history (before the phase-B planning PR).
 
 **Status:** Approved (Rand, 2026-10-26)
 
+*Amended by sprint d-2:* The sync rows are `NewSchedule` values on `sc_cron_schedules`, read and written through `Cron<SharedDb>`. At most one built-in row and one Python row, and at most one of them enabled. The stored names stay `bd-cache.sync.builtin` and `bd-cache.sync.python`. The built-in run is the Rust `run_builtin` adaptation.
+
 beads-cache syncs bd on rows of the sc-cron table inside the cache file (ADR-BDC-0014): at most one built-in sync row per repository (a Rust job) and at most one Python sync row running a consumer's script; at most one of them is enabled at any time. `bdc cache schedule set <cron-expr> [--budget-ms N] [--hook-reserve-ms N] [--post-sync <module:function> --python <interpreter> [--env NAME]...]`, `schedule show`, `schedule enable`, `schedule disable` and `schedule clear` manage the built-in row; `enable` and `disable` flip only its `enabled` flag, and `schedule enable` while the Python row is enabled is `SCHEDULE_INVALID` (`details.reason: "python_sync_enabled"`). `schedule set` writes the row in one store transaction (sc-cron's `replace_and_set_enabled`, REQ-CRON-0017): an existing row keeps its `enabled` flag, a new row is enabled unless the Python row is enabled (then it is written disabled), and a row written enabled disables the Python row in the same transaction, so no connection ever sees both rows enabled. `--budget-ms` defaults to 25000 (1000–600000); `--hook-reserve-ms` defaults to 5000 (0 to budget − 1000, and at least 1000 when a hook is named). The built-in row's sc-cron timeout is `budget_ms + 10000`, so sc-cron never aborts a run before its hook and its lease release. The built-in row's run takes the lease, drains, syncs every configured scope and calls the post-sync hook; `bdc cache cron run`, `cron run --once`, `bdc cache tick` and PyO3 `Cache.tick()` run that same Rust code. While the Python row is enabled, `bdc cache tick` and `Cache.tick()` are refused with `PRECONDITION` (`details.reason: "python_sync_enabled"`) and start no bd process. Scheduled times come only from the rows; an on-demand tick does not change them.
 
 **Source:** S83, S90, A3, A4, A7; Rand, 2026-10-26
@@ -518,6 +524,8 @@ Every sync run, built-in or Python, scheduled, on demand or the immediate run of
 
 **Status:** Approved (Rand, 2026-10-26)
 
+*Amended by sprint d-2:* Hook isolation stays: private cwd, cleared environment except the allowlist, capped pipes, tree kill, and the trust check before launch. The runner is the daemon's Rust spawn. Registry `sc-cron` 0.5.0 does not export `process::supervise`.
+
 bd-cache-sync runs the post-sync hook named in the built-in row's payload as `<absolute interpreter> -I -m bd_cache_rs.run post_sync <module:function>` through sc-cron's exported child-process supervisor (REQ-CRON-0018): from a private temp cwd, with the environment cleared except `PATH`, `HOME`, the locale variables, `BEADS_DIR`, `BD_CACHE_PATH` (the cache file) and the row's `--env` names, stdout and stderr each capped at 1 MiB and stderr kept in the reply truncated to 8 KiB, killed with everything it started at its deadline (NFR-BDC-0004). There is no in-process call. No row's or hook's code runs from a cache file that is not owned by the current user, or that is group- or world-writable (Unix; the Windows ACL check is a documented gap): the check runs before every launch, for the hook and for the Python sync row alike.
 
 **Source:** S89, S90, A7; ADR-SYNC-0008
@@ -526,6 +534,8 @@ bd-cache-sync runs the post-sync hook named in the built-in row's payload as `<a
 
 **Status:** Approved (Rand, 2026-10-26)
 
+*Amended by sprint d-2:* `sync use-python` still writes one Python row and leaves at most one row enabled, through `NewSchedule` on `Cron<SharedDb>`. The Python arm is the Rust spawn adapted from `python_job`. No `PythonInvoker`. The row is not retargeted at `MontyInvoker`.
+
 `bdc cache sync use-python --python <absolute interpreter> --module <module> [--cron <expr>] [--timeout-ms N] [--env NAME]...` checks its inputs, takes the lease, then in one store transaction (sc-cron's `replace_and_set_enabled`, REQ-CRON-0017) writes the one Python sync row enabled, created or replaced in place, and disables the built-in row if there is one, then runs the row at once under that lease with the events of a scheduled run, so the caller sees any error the script emits. A re-run with a new script, module, expression, timeout or `--env` list replaces the one Python row in place (its generation raised, so a run of the old one is fenced); there is never a second Python sync row. The reply carries the run id, the exit status and the script's stderr (truncated to 8 KiB, with the values of the row's `--env` variables redacted). A failed run (non-zero exit, timeout, spawn failure, oversize output, a stop answer other than `continue`, an untrusted cache file, or a signal to the command) makes the command fail with `TICK_RUN_FAILED` after restoring, in one transaction, the state held before the command: the Python row's previous contents and flag (or, if there was none, the new row disabled) and the built-in row's previous flag. So a failure from mode `builtin` returns to `builtin`, a failed re-run from mode `python` returns to `python` with the previous script, and a failure when there is no built-in row leaves both rows disabled (mode `none`). If that restore fails the error says so (`details.restored: false`) and names `bdc cache sync use-builtin` as the recovery. `bdc cache sync use-builtin` makes the built-in row the enabled one in one transaction and always works when a built-in row exists; with none it is `SCHEDULE_INVALID` (`details.reason: "no_builtin_row"`) naming `bdc cache schedule set`. Neither command, nor `schedule set`, leaves both rows enabled at any moment. A relative or missing interpreter, one that is not a regular executable file, one that cannot `import bd_cache_rs` within 5 s, a module that is not a dotted name, or a timeout outside 1000–600000 ms (default 60000) is `SCHEDULE_INVALID`. `--cron` defaults to the built-in row's expression and is required when there is none. `.beads/bd-cache.toml` cannot name code to run (`CONFIG_INVALID`).
 
 **Source:** S89, A7; Rand, 2026-10-26 (ruling 9); ADR-SYNC-0008
@@ -533,6 +543,8 @@ bd-cache-sync runs the post-sync hook named in the built-in row's payload as `<a
 ## REQ-BDC-0725: A consumer's Python sync replaces the built-in one
 
 **Status:** Approved (Rand, 2026-10-26)
+
+*Amended by sprint d-2:* The Python sync row still replaces the built-in sync. Its runner is that same daemon Rust spawn. The events, the stdin JSON, and the stop answer stay. The harness does not open the cache file. No `PythonHook` type on the 0.5.0 payload.
 
 With the Python sync row enabled, the consumer's script is the only sync: no `bd list` runs for the configured scopes, and the script fills the cache through `ingest_scope`. The script is run with sc-cron's Python hook protocol: `cron.stop` before every run (answered `{"action": "continue"}` to go on), then `cron.tick`, each with one JSON object on stdin whose `payload` carries `cache_path`, `beads_dir` and the run's `run_id`; its environment is the allowlist of REQ-BDC-0723. `bd_cache_rs.sync.main(func)` is the harness a script calls: it answers `cron.stop` with `continue` and, on `cron.tick`, opens `Cache` on the payload's cache file and calls `func(cache, payload)`. The row's run is judged by its exit status, as any sc-cron row, and its timeout is the row's `--timeout-ms`.
 
@@ -565,6 +577,8 @@ After the built-in sync, the post-sync hook named in its row's payload gets the 
 ## REQ-BDC-0729: Outage is classified, and the new codes are typed
 
 **Status:** Approved (Rand, 2026-10-26)
+
+*Amended by sprint d-2:* `BD_CACHE.SCHEDULE_INVALID` stays kind `invalid_input`, exit 3. Raised by `schedule set|enable`, `sync use-python`, ordinary open of a `user_version` 3 file that still has `sc_cron_schedule`, and the migration command.
 
 Errors that can come from bd carry `details.outage: bool`, true only when bd could not be reached (spawn failure, timeout, lock, transport); a `BD_LIST_FAILED` from a bd that answered has `outage: false`. The new codes:
 
@@ -896,7 +910,7 @@ Live integration tests run only on the testbed or in the release-triggered bd co
 
 **Status:** Approved
 
-SQLite is bundled (`rusqlite` with `bundled`). The cache file has one connection per process. Other stores in the same process (for example `sc-cron`'s schedule store) use their own database file and their own connection, never a second connection to the cache file.
+SQLite is bundled (`rusqlite` with `bundled`). The daemon's `SharedDb` has one writer connection; reads come from that `SharedDb`'s reader pool and do not wait behind writes or sync ticks; the file runs in WAL; schedule rows live on that same `SharedDb`, not on a second database file. A second store open of that file is still refused.
 
 *Amended in planning: scoped to the cache file (a-3 QA-1, REQ-QA-002).*
 

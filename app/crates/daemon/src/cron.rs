@@ -188,11 +188,13 @@ pub(crate) fn open(
     let limits = monty_types::ResourceLimits::default()
         .max_feed_duration(MONTY_FEED_DEADLINE)
         .max_turn_duration(MONTY_TURN_DEADLINE);
-    for invoker in [
-        Box::new(sc_invoke::ProcessInvoker) as Box<dyn Invoker>,
+    let mut invoker_list: Vec<Box<dyn Invoker>> = vec![
+        Box::new(sc_invoke::ProcessInvoker),
         Box::new(sc_invoke::PythonInvoker),
         Box::new(monty_invoke::MontyInvoker::new(limits)),
-    ] {
+    ];
+    invoker_list.extend(crate::sync_job::jobs());
+    for invoker in invoker_list {
         invokers
             .register(Box::new(SchedulerInvoker {
                 inner: invoker,
