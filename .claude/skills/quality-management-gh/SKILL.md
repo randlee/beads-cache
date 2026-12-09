@@ -168,7 +168,7 @@ Recommended flow:
 2. Render the installed template with required variables.
 3. When rechecking prior findings, include a resolved-findings section for
    items closed since the previous pass.
-4. Post to the PR as a blocking review or status comment.
+4. Post to the PR as a blocking review or status comment. **GitHub signature (required):** every PR comment or review body you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. Append it to the rendered body before piping to `gh`, e.g. `{ atm compose ...; printf '\n-- %s@%s\n' "$ATM_IDENTITY" "$ATM_TEAM"; } | gh pr comment <PR> --body-file -`.
 
 Suggested commands:
 - blocking review:

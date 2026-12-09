@@ -481,6 +481,8 @@ Read required variables from
 `.claude/skills/quality-management-gh/findings-report.md.j2` frontmatter and
 supply a flat string JSON map.
 
+**GitHub signature (required):** every PR comment or review body you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. Append it to the rendered body before piping to `gh`, e.g. `{ atm compose ...; printf '\n-- %s@%s\n' "$ATM_IDENTITY" "$ATM_TEAM"; } | gh pr comment <PR> --body-file -`.
+
 ```bash
 _VARS=$(mktemp)
 # populate generated_at, qa_pass, sprint_id, task_id, branch, commit,

@@ -142,6 +142,8 @@ TODO-specific rule:
 
 ## Workflow
 
+**GitHub signature (required):** every PR comment or review body you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. Append it to the rendered body before piping to `gh`, e.g. `{ atm compose ...; printf '\n-- %s@%s\n' "$ATM_IDENTITY" "$ATM_TEAM"; } | gh pr comment <PR> --body-file -`.
+
 1. Start immediately with `atm task start <task-id> "<one line>"` and
    `bd update <task-id> --claim` when `task_ready` arrives, per
    `docs/team-protocol.md`.

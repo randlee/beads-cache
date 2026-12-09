@@ -253,6 +253,8 @@ invalid.
 
 ### Evidence layers
 
+**GitHub signature (required):** every PR comment or review body you post must end with the line `-- <ATM_IDENTITY>@<ATM_TEAM>` (e.g. `-- arch-ai@sc-ai`), because all agents post as randlee. Append it to the rendered body before piping to `gh`, e.g. `{ atm compose ...; printf '\n-- %s@%s\n' "$ATM_IDENTITY" "$ATM_TEAM"; } | gh pr comment <PR> --body-file -`.
+
 | Layer | What proves it | Required artifact |
 |-------|----------------|-------------------|
 | **Reviewer spawn** | Sub-agents actually ran | Parent-spawned `reviewer_manifest[].task_id` per required reviewer — ids from Cursor Task tool returns, not invented; `spawn_actor: parent-orchestrator` |
