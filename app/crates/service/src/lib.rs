@@ -76,30 +76,22 @@ pub async fn ready(stores: &Stores) -> Result<(), OpError> {
     stores.check_connectivity().await
 }
 
-fn store_code_name(code: schema::StoreCode) -> &'static str {
-    match code {
-        schema::StoreCode::Connection => "STORE.CONNECTION",
-        schema::StoreCode::Query => "STORE.QUERY",
-        schema::StoreCode::Migration => "STORE.MIGRATION",
-        schema::StoreCode::NotFound => "STORE.NOT_FOUND",
-        schema::StoreCode::Conflict => "STORE.CONFLICT",
-        schema::StoreCode::Unavailable => "STORE.UNAVAILABLE",
-        schema::StoreCode::Membership => "STORE.MEMBERSHIP",
-        _ => "STORE.QUERY",
-    }
-}
-
 fn store_kind(code: schema::StoreCode) -> ErrorKind {
     match code {
         schema::StoreCode::NotFound => ErrorKind::NotFound,
         schema::StoreCode::Conflict => ErrorKind::Conflict,
         schema::StoreCode::Unavailable | schema::StoreCode::Connection => ErrorKind::Unavailable,
+        schema::StoreCode::InvalidName | schema::StoreCode::Membership => ErrorKind::InvalidInput,
+        schema::StoreCode::Query
+        | schema::StoreCode::Migration
+        | schema::StoreCode::Unclassified => ErrorKind::Internal,
+        // A store code added later keeps the code from `as_str` and stays internal here.
         _ => ErrorKind::Internal,
     }
 }
 
 fn open_error(err: schema::StoreError) -> StoreOpenError {
-    let code = store_code_name(err.code);
+    let code = err.code.as_str();
     let recovery = err.code.remediation();
     let detail = err.to_string();
     StoreOpenError {
@@ -111,7 +103,7 @@ fn open_error(err: schema::StoreError) -> StoreOpenError {
 }
 
 fn store_query(err: schema::StoreError) -> OpError {
-    let code = store_code_name(err.code);
+    let code = err.code.as_str();
     let kind = store_kind(err.code);
     let retryable = err.code.is_retryable();
     let recovery = err.code.remediation();

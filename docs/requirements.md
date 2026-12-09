@@ -918,13 +918,6 @@ Each crate's requirements live in `docs/<crate>/requirements.md` (see
 - [`bd-cache-sync`](bd-cache-sync/requirements.md) (`REQ-SYNC-*`)
 - [`bd-cache-py`](bd-cache-py/requirements.md) (`REQ-PY-*`)
 
-
-## Proposed Phase C requirements
-
-These requirements are **Proposed**, pending approval of plan/phase-c. They do not
-supersede approved requirements until that approval. Sprint ownership and detailed
-acceptance are in docs/plans/phase-c/phase-c-plan.md and its sprint docs.
-
 ## REQ-BDC-1001: An operational sc-runtime template application
 
 **Status:** Approved (owner, 2026-12-08)
@@ -932,6 +925,12 @@ acceptance are in docs/plans/phase-c/phase-c-plan.md and its sprint docs.
 d-1 imports `designed/` from scratch commit `a488b21` (`scratch/phase-d-scaffold`) as `app/`. That tree is the sc-runtime tag `v0.5.0` scaffold (`project_name=bd-cache`, `db=sqlite`, `cron=true`, `mcp=false`, `licence=MIT`). The daemon opens one `SharedDb`. Cron in that scaffold is registry `sc-cron` 0.5.0, and startup creates `sc_cron_schedules` on that handle. The widget example is removed: widget HTTP routes, widget CLI commands, the `widgets` table and widget types, `widgets.db`, and the tests that open it. The proposed Phase C body of this id (tag `v0.1.1`, `db=none`, an optional daemon, local execution) is replaced by this text.
 
 Acceptance-criterion root: criterion 1. Criteria 2 to 5 root at ADR-BDC-0017. Criterion 7 checks the widget-removal sentence.
+
+## Proposed Phase C requirements
+
+These requirements are **Proposed**, pending approval of plan/phase-c. They do not
+supersede approved requirements until that approval. Sprint ownership and detailed
+acceptance are in docs/plans/phase-c/phase-c-plan.md and its sprint docs.
 
 ## REQ-BDC-1002: Published scheduler ownership and compatible SQLite
 

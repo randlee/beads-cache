@@ -6,14 +6,60 @@ pub fn format_agent_error(code: &str, cause: impl std::fmt::Display, recovery: &
     api_types::agent_line(code, cause, recovery)
 }
 
+/// Process failure with a stable code, cause, and recovery.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DaemonError {
+    code: &'static str,
+    cause: String,
+    recovery: String,
+}
+
+impl DaemonError {
+    /// Builds one agent-facing daemon failure.
+    #[must_use]
+    pub fn new(code: &'static str, cause: impl Into<String>, recovery: impl Into<String>) -> Self {
+        Self {
+            code,
+            cause: cause.into(),
+            recovery: recovery.into(),
+        }
+    }
+
+    /// Stable code.
+    #[must_use]
+    pub fn code(&self) -> &str {
+        self.code
+    }
+
+    /// What failed.
+    #[must_use]
+    pub fn cause(&self) -> &str {
+        &self.cause
+    }
+
+    /// What the caller should do next.
+    #[must_use]
+    pub fn recovery(&self) -> &str {
+        &self.recovery
+    }
+}
+
+impl std::fmt::Display for DaemonError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(&format_agent_error(self.code, &self.cause, &self.recovery))
+    }
+}
+
+impl std::error::Error for DaemonError {}
+
 /// Formats runtime fields once, retaining the library's actionable recovery.
 #[must_use]
-pub fn runtime_error(error: &sc_runtime::RuntimeError) -> String {
+pub fn runtime_error(error: &sc_runtime::RuntimeError) -> DaemonError {
     let cause = match error.cause() {
         Some(cause) => format!("{}: {cause}", error.message()),
         None => error.message().to_owned(),
     };
-    format_agent_error(error.code(), cause, error.remediation())
+    DaemonError::new(error.code(), cause, error.remediation())
 }
 
 /// Formats transport facts without embedding its Display code or recovery.
@@ -35,13 +81,13 @@ pub fn transport_error(error: &sc_transport::TransportError) -> String {
 /// # Errors
 /// Returns the operation failure, or shutdown failure if the operation succeeded.
 pub fn finish(
-    primary: Result<(), String>,
+    primary: Result<(), DaemonError>,
     shutdown: Result<(), crate::observability::ObservabilityShutdown>,
-) -> Result<(), String> {
+) -> Result<(), DaemonError> {
     let shutdown = shutdown.map_err(|cause| {
-        format_agent_error(
+        DaemonError::new(
             "DAEMON.OBSERVABILITY_SHUTDOWN",
-            cause,
+            cause.to_string(),
             "inspect sink health and retry shutdown",
         )
     });
@@ -57,7 +103,7 @@ pub fn finish(
 
 #[cfg(test)]
 mod tests {
-    use super::{finish, format_agent_error};
+    use super::{DaemonError, finish};
     use crate::observability::ObservabilityShutdown;
 
     fn shutdown_failure() -> ObservabilityShutdown {
@@ -73,7 +119,7 @@ mod tests {
             Some("permission denied".to_owned()),
         );
         assert_eq!(
-            super::runtime_error(&error),
+            super::runtime_error(&error).to_string(),
             "STORE.OPEN opening application stores failed: permission denied — repair the database path"
         );
         let error = sc_runtime::RuntimeError::stores_failed(
@@ -83,7 +129,7 @@ mod tests {
             None,
         );
         assert_eq!(
-            super::runtime_error(&error),
+            super::runtime_error(&error).to_string(),
             "STORE.OPEN opening stores failed — repair stores"
         );
         let error = "invalid-endpoint"
@@ -114,21 +160,25 @@ mod tests {
 
     #[test]
     fn operation_remains_primary_and_shutdown_only_fails_success() {
-        let primary = format_agent_error(
+        let primary = DaemonError::new(
             "RUNTIME.BIND_FAILED",
             "endpoint occupied",
             "read the cause and retry",
         );
-        assert_eq!(finish(Err(primary.clone()), Ok(())), Err(primary.clone()));
         assert_eq!(
-            finish(Err(primary.clone()), Err(shutdown_failure())),
-            Err(primary)
+            finish(Err(primary.clone()), Ok(())).expect_err("primary"),
+            primary
+        );
+        assert_eq!(
+            finish(Err(primary.clone()), Err(shutdown_failure())).expect_err("primary"),
+            primary
         );
         let error =
             finish(Ok(()), Err(shutdown_failure())).expect_err("shutdown must fail process");
-        assert!(error.starts_with("DAEMON.OBSERVABILITY_SHUTDOWN "));
-        assert!(error.contains("sink drain failed"));
-        assert!(error.ends_with(" — inspect sink health and retry shutdown"));
+        let text = error.to_string();
+        assert!(text.starts_with("DAEMON.OBSERVABILITY_SHUTDOWN "));
+        assert!(text.contains("sink drain failed"));
+        assert!(text.ends_with(" — inspect sink health and retry shutdown"));
         assert_eq!(finish(Ok(()), Ok(())), Ok(()));
     }
 }

@@ -7,7 +7,9 @@ use std::ffi::OsStr;
 use std::fmt;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use std::sync::atomic::{AtomicU64, Ordering};
+
+/// One CLI process sends one request.
+const REQUEST_ID: &str = "cli-1";
 
 use clap::{Parser, Subcommand};
 use sc_command::{Envelope, ErrorKind, OpError};
@@ -40,14 +42,40 @@ pub enum Command {
         /// `--json` was present.
         json: bool,
     },
-    /// Cron schedule management. Present only when cron was selected at generation.
+    /// A command that sends one request and prints the result.
     #[cfg(feature = "cron")]
+    Report(ReportCommand),
+}
+
+/// One report-only request. `daemon start` is not a variant.
+#[cfg(feature = "cron")]
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReportCommand {
+    json: bool,
+    request: ReportRequest,
+}
+
+/// Cron schedule management. Present only when cron was selected at generation.
+#[cfg(feature = "cron")]
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum ReportRequest {
     Cron {
         path: &'static str,
         body: Value,
         endpoint: Option<String>,
-        json: bool,
     },
+}
+
+/// Text and JSON a command writes. Failures use stderr. Successful data and
+/// `--json` envelopes use stdout.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CommandReport {
+    /// Process status.
+    pub code: ExitCode,
+    /// Successful data, or the JSON envelope when `--json` is set.
+    pub stdout: String,
+    /// `CODE cause — recovery` when the command fails without `--json`.
+    pub stderr: String,
 }
 
 /// Structured parse failure. `--help` carries clap's rendered text.
@@ -247,15 +275,44 @@ pub fn parse(args: &[String]) -> Result<Command, ParseError> {
                     (api_types::CRON_TRIGGER_PATH, serde_json::json!({"id": id}))
                 }
             };
-            Command::Cron {
-                path,
-                body,
-                endpoint,
+            Command::Report(ReportCommand {
                 json,
-            }
+                request: ReportRequest::Cron {
+                    path,
+                    body,
+                    endpoint,
+                },
+            })
         }
     };
     Ok(command)
+}
+
+/// True when argv asked for the JSON envelope, including usage failures that
+/// never become a [`Command`].
+#[must_use]
+pub fn args_request_json(args: &[String]) -> bool {
+    args.iter().any(|arg| arg == "--json")
+}
+
+/// Writes a parse failure. Help stays plain text. Other failures print the
+/// agent line on stderr, and the JSON envelope on stdout when `json` is set.
+pub fn write_parse_error(error: &ParseError, json: bool) -> ExitCode {
+    if let Some(help) = &error.help {
+        print!("{help}");
+        return ExitCode::from(error.exit_code);
+    }
+    eprintln!("{error}");
+    if json {
+        println!("{}", usage_envelope(error));
+    }
+    ExitCode::from(error.exit_code)
+}
+
+fn usage_envelope(error: &ParseError) -> String {
+    let operation = OpError::from_code(ErrorKind::InvalidInput, error.code, error.cause.clone())
+        .with_suggestion(error.recovery);
+    envelope_json(&Envelope::<Value>::failure(operation))
 }
 
 /// Maps one transport failure into the CLI envelope error.
@@ -275,90 +332,160 @@ pub fn map_transport(error: &TransportError) -> OpError {
     OpError::from_transport_strings(code, &endpoint, &cause, action.as_deref())
 }
 
-/// Runs a report-only command. `DaemonStart` is rejected here so the process
-/// image is replaced only by [`exec_daemon`].
+/// Runs a report-only command. `daemon start` is a different type, so this
+/// function cannot receive it.
 ///
 /// # Errors
 ///
-/// The returned status is non-zero when the command fails. The string is the
-/// JSON envelope when `--json` is set.
-pub async fn execute(command: Command) -> (ExitCode, String) {
+/// The returned status is non-zero when the command fails. `--json` puts the
+/// envelope on stdout. Without `--json`, failure text is on stderr and
+/// successful data is on stdout.
+#[cfg(feature = "cron")]
+pub async fn execute(command: ReportCommand) -> CommandReport {
+    let json = command.json;
     execute_inner(command, post_command)
         .await
-        .unwrap_or_else(|error| (ExitCode::from(1), config_error(&error)))
+        .unwrap_or_else(|error| config_report(&error, json))
 }
 
-/// Runs a report-only command, printing configuration failures to stderr.
-pub async fn run(command: Command) -> ExitCode {
-    match execute_inner(command, post_command).await {
-        Ok((code, text)) => {
-            if !text.is_empty() {
-                println!("{text}");
-            }
-            code
-        }
-        Err(error) => {
-            eprintln!("{}", config_error(&error));
-            ExitCode::from(1)
-        }
+/// Runs a report-only command and writes its report to the process streams.
+#[cfg(feature = "cron")]
+pub async fn run(command: ReportCommand) -> ExitCode {
+    write_report(&execute(command).await)
+}
+
+fn write_report(report: &CommandReport) -> ExitCode {
+    if !report.stderr.is_empty() {
+        eprintln!("{}", report.stderr);
+    }
+    if !report.stdout.is_empty() {
+        println!("{}", report.stdout);
+    }
+    report.code
+}
+
+fn config_report(error: &sc_config::ConfigError, json: bool) -> CommandReport {
+    let stderr = api_types::agent_line(error.code(), error.cause(), error.recovery());
+    let stdout = if json {
+        let operation = OpError::from_code(ErrorKind::InvalidInput, error.code(), error.cause())
+            .with_suggestion(error.recovery());
+        envelope_json(&Envelope::<Value>::failure(operation))
+    } else {
+        String::new()
+    };
+    CommandReport {
+        code: ExitCode::from(1),
+        stdout,
+        stderr,
     }
 }
 
-fn config_error(error: &sc_config::ConfigError) -> String {
-    api_types::agent_line(error.code(), error.cause(), error.recovery())
-}
-
+#[cfg(feature = "cron")]
 async fn execute_inner(
-    command: Command,
+    command: ReportCommand,
     post: impl AsyncFnOnce(Option<&str>, &str, &Value, bool) -> Result<Reply, sc_config::ConfigError>,
-) -> Result<(ExitCode, String), sc_config::ConfigError> {
-    let (endpoint_flag, json, path, body) = match command {
-        Command::DaemonStart { .. } => {
-            return Ok((
-                ExitCode::from(1),
-                String::from("daemon start is not a report-only command"),
-            ));
-        }
-        #[cfg(feature = "cron")]
-        Command::Cron {
+) -> Result<CommandReport, sc_config::ConfigError> {
+    let ReportCommand { json, request } = command;
+    let (endpoint_flag, path, body) = match request {
+        ReportRequest::Cron {
             path,
             body,
             endpoint,
-            json,
-        } => (endpoint, json, path, body),
+        } => (endpoint, path, body),
     };
     match post(endpoint_flag.as_deref(), path, &body, json).await? {
-        Reply::Value(value) => {
-            let failed = value.get("ok").and_then(Value::as_bool) != Some(true);
-            let text = if json {
-                serde_json::to_string(&value).unwrap_or_else(|_| "{}".to_owned())
-            } else {
-                String::new()
-            };
-            let code = if failed {
-                ExitCode::from(1)
-            } else {
-                ExitCode::SUCCESS
-            };
-            Ok((code, text))
-        }
-        Reply::Report(code, text) => Ok((code, text)),
+        Reply::Value(value) => Ok(project_value(value, json)),
+        Reply::Report(report) => Ok(report),
     }
 }
 
-fn transport_report(error: &TransportError, json: bool) -> (ExitCode, String) {
-    let text = if json {
-        let envelope: Envelope<Value> = Envelope::failure(map_transport(error));
-        serde_json::to_string(&envelope).unwrap_or_else(|_| "{}".to_owned())
+fn project_value(value: Value, json: bool) -> CommandReport {
+    let failed = value.get("ok").and_then(Value::as_bool) != Some(true);
+    if json {
+        return CommandReport {
+            code: if failed {
+                ExitCode::from(1)
+            } else {
+                ExitCode::SUCCESS
+            },
+            stdout: serde_json::to_string(&value).unwrap_or_else(|_| "{}".to_owned()),
+            stderr: String::new(),
+        };
+    }
+    if failed {
+        CommandReport {
+            code: ExitCode::from(1),
+            stdout: String::new(),
+            stderr: plain_failure(&value),
+        }
     } else {
-        error.to_string()
-    };
+        let stdout = match value.get("data") {
+            Some(data) if !data.is_null() => serde_json::to_string(data).unwrap_or_default(),
+            _ => String::new(),
+        };
+        CommandReport {
+            code: ExitCode::SUCCESS,
+            stdout,
+            stderr: String::new(),
+        }
+    }
+}
+
+fn plain_failure(value: &Value) -> String {
+    let error = value.get("error");
+    let code = error
+        .and_then(|item| item.get("code"))
+        .and_then(Value::as_str)
+        .unwrap_or("CLI.REQUEST");
+    let cause = error
+        .and_then(|item| item.get("message"))
+        .and_then(Value::as_str)
+        .unwrap_or("the command failed");
+    let recovery = error
+        .and_then(|item| item.get("suggested_action"))
+        .and_then(Value::as_str)
+        .unwrap_or("read the daemon error and retry the command");
+    api_types::agent_line(code, cause, recovery)
+}
+
+fn transport_report(error: &TransportError, json: bool) -> CommandReport {
     let status = if error.code() == sc_transport::CODE_DAEMON_NOT_RUNNING {
         ExitCode::from(EXIT_DAEMON_NOT_RUNNING)
     } else {
         ExitCode::from(1)
     };
-    (status, text)
+    if json {
+        let envelope: Envelope<Value> = Envelope::failure(map_transport(error));
+        CommandReport {
+            code: status,
+            stdout: envelope_json(&envelope),
+            stderr: String::new(),
+        }
+    } else {
+        CommandReport {
+            code: status,
+            stdout: String::new(),
+            stderr: transport_line(error),
+        }
+    }
+}
+
+fn transport_line(error: &TransportError) -> String {
+    let recovery = if error.code() == sc_transport::CODE_DAEMON_NOT_RUNNING {
+        format!("run {APP_NAME} daemon start")
+    } else {
+        error.recovery().to_owned()
+    };
+    let cause = if error.subject().is_empty() {
+        error.detail()
+    } else {
+        error.fact_text()
+    };
+    api_types::agent_line(error.code(), cause, &recovery)
+}
+
+fn envelope_json(envelope: &Envelope<Value>) -> String {
+    serde_json::to_string(envelope).unwrap_or_else(|_| "{}".to_owned())
 }
 
 /// Example choice: the daemon binary is `{app}-daemon` beside this executable.
@@ -419,7 +546,7 @@ struct DaemonExecError {
     code: &'static str,
     cause: String,
     recovery: &'static str,
-    path: String,
+    path: Option<PathBuf>,
 }
 
 impl fmt::Display for DaemonExecError {
@@ -438,7 +565,7 @@ impl DaemonExecError {
             code: CODE_DAEMON_EXEC,
             cause: "could not locate this executable or its directory".to_owned(),
             recovery: DAEMON_EXEC_RECOVERY,
-            path: String::new(),
+            path: None,
         }
     }
 
@@ -447,7 +574,7 @@ impl DaemonExecError {
             code: CODE_DAEMON_EXEC,
             cause: format!("daemon binary {} is missing", path.display()),
             recovery: DAEMON_EXEC_RECOVERY,
-            path: path.display().to_string(),
+            path: Some(path.to_path_buf()),
         }
     }
 
@@ -456,7 +583,7 @@ impl DaemonExecError {
             code: CODE_DAEMON_EXEC,
             cause: format!("could not exec {}: {error}", path.display()),
             recovery: DAEMON_EXEC_RECOVERY,
-            path: path.display().to_string(),
+            path: Some(path.to_path_buf()),
         }
     }
 
@@ -466,7 +593,7 @@ impl DaemonExecError {
             code: CODE_DAEMON_EXEC,
             cause: format!("daemon binary {} exited {status}", path.display()),
             recovery: DAEMON_EXEC_RECOVERY,
-            path: path.display().to_string(),
+            path: Some(path.to_path_buf()),
         }
     }
 
@@ -486,8 +613,7 @@ impl DaemonExecError {
 
     fn envelope_json(&self) -> String {
         let operation = exec_operation(self);
-        let envelope: Envelope<Value> = Envelope::failure(operation);
-        serde_json::to_string(&envelope).unwrap_or_else(|_| "{}".to_owned())
+        envelope_json(&Envelope::<Value>::failure(operation))
     }
 }
 
@@ -503,11 +629,7 @@ fn prepare_daemon_path() -> Result<PathBuf, DaemonExecError> {
 }
 
 fn exec_operation(error: &DaemonExecError) -> OpError {
-    let path = if error.path.is_empty() {
-        None
-    } else {
-        Some(error.path.as_str())
-    };
+    let path = error.path.as_ref().map(|path| path.display().to_string());
     OpError::from_code(ErrorKind::Unavailable, error.code, DAEMON_EXEC_MESSAGE)
         .with_details(serde_json::json!({"path": path, "cause": error.cause}))
         .with_suggestion(error.recovery)
@@ -515,7 +637,7 @@ fn exec_operation(error: &DaemonExecError) -> OpError {
 
 enum Reply {
     Value(Value),
-    Report(ExitCode, String),
+    Report(CommandReport),
 }
 
 async fn post_command(
@@ -526,7 +648,7 @@ async fn post_command(
 ) -> Result<Reply, sc_config::ConfigError> {
     let result = async {
         let endpoint = resolve(endpoint_flag)?;
-        let client = Client::new(endpoint)?.with_header("x-request-id", &correlation_id())?;
+        let client = Client::new(endpoint)?.with_header("x-request-id", correlation_id())?;
         client
             .post(path, body)
             .await
@@ -535,18 +657,13 @@ async fn post_command(
     .await;
     match result {
         Ok(value) => Ok(Reply::Value(value)),
-        Err(RequestError::Transport(error)) => {
-            let (code, text) = transport_report(&error, json);
-            Ok(Reply::Report(code, text))
-        }
+        Err(RequestError::Transport(error)) => Ok(Reply::Report(transport_report(&error, json))),
         Err(RequestError::Config(error)) => Err(error),
     }
 }
 
-fn correlation_id() -> String {
-    static NEXT: AtomicU64 = AtomicU64::new(1);
-    let tick = NEXT.fetch_add(1, Ordering::Relaxed);
-    format!("cli-{tick}")
+fn correlation_id() -> &'static str {
+    REQUEST_ID
 }
 
 enum RequestError {
@@ -568,9 +685,11 @@ fn resolve(endpoint_flag: Option<&str>) -> Result<Endpoint, RequestError> {
 }
 
 fn load_transport() -> Result<TransportConfig, sc_config::ConfigError> {
-    let Ok(config_name) = sc_config::AppName::new(APP_NAME) else {
-        return Ok(TransportConfig::default());
-    };
+    load_named_transport(APP_NAME)
+}
+
+fn load_named_transport(name: &str) -> Result<TransportConfig, sc_config::ConfigError> {
+    let config_name = sc_config::AppName::new(name)?;
     match sc_config::load::<CliConfig>(config_name) {
         Ok(config) => Ok(config.transport),
         Err(sc_config::ConfigError::MissingDefault { .. }) => Ok(TransportConfig::default()),
@@ -585,6 +704,7 @@ mod report_only_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
 
     #[test]
     fn unknown_flag_uses_the_usage_code() {
@@ -670,5 +790,60 @@ mod tests {
         assert!(report.stderr.contains("permission denied"));
         assert!(report.stderr.contains("missing-daemon"));
         assert!(report.stdout.is_empty());
+    }
+
+    #[test]
+    fn one_process_uses_one_request_id() {
+        assert_eq!(correlation_id(), REQUEST_ID);
+        assert_eq!(correlation_id(), correlation_id());
+    }
+
+    #[test]
+    fn invalid_app_name_is_not_a_default_transport() {
+        let error = load_named_transport("bad name").expect_err("name");
+        assert_eq!(error.code(), "APP.INVALID_NAME");
+    }
+
+    #[test]
+    fn json_usage_failure_emits_an_envelope() {
+        let error = parse(&["--json".into(), "--nope".into()]).expect_err("usage");
+        let body: Value = serde_json::from_str(&usage_envelope(&error)).expect("envelope");
+        assert_eq!(body["ok"], false);
+        assert_eq!(body["error"]["code"], CODE_USAGE);
+        assert!(body["error"]["suggested_action"].is_string());
+        assert!(error.to_string().starts_with("CLI.USAGE "));
+    }
+
+    #[test]
+    fn plain_results_split_stderr_and_stdout() {
+        let ok = project_value(json!({"ok": true, "data": {"id": 7}, "error": null}), false);
+        assert_eq!(ok.stdout, r#"{"id":7}"#);
+        assert!(ok.stderr.is_empty());
+        assert_eq!(ok.code, ExitCode::SUCCESS);
+
+        let bad = project_value(
+            json!({
+                "ok": false,
+                "data": null,
+                "error": {
+                    "code": "CRON.NOT_FOUND",
+                    "message": "missing",
+                    "suggested_action": "list schedules"
+                }
+            }),
+            false,
+        );
+        assert!(bad.stdout.is_empty());
+        assert_eq!(bad.stderr, "CRON.NOT_FOUND missing — list schedules");
+
+        let transport = "not-an-endpoint".parse::<Endpoint>().expect_err("endpoint");
+        let plain = transport_report(&transport, false);
+        assert!(plain.stdout.is_empty());
+        assert!(plain.stderr.starts_with("TRANSPORT.INVALID_ENDPOINT "));
+        assert!(plain.stderr.contains('—'));
+        let json = transport_report(&transport, true);
+        assert!(json.stderr.is_empty());
+        let body: Value = serde_json::from_str(&json.stdout).expect("envelope");
+        assert_eq!(body["error"]["code"], "TRANSPORT.INVALID_ENDPOINT");
     }
 }

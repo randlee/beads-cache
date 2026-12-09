@@ -22,19 +22,22 @@ async fn report_only_keeps_an_injected_daemon_down_report() {
         "cron".into(),
         "list".into(),
     ];
-    let command = parse(&args).expect("parse");
-    assert!(!matches!(command, Command::DaemonStart { .. }));
+    let command = match parse(&args).expect("parse") {
+        Command::Report(command) => command,
+        Command::DaemonStart { .. } => panic!("daemon start is not a report-only command"),
+    };
     let called = std::cell::Cell::new(false);
-    let (code, text) = execute_inner(command, async |flag, path, body, json| {
+    let output = execute_inner(command, async |flag, path, body, json| {
         called.set(true);
         assert_eq!(flag, Some(endpoint));
         assert_eq!(path, api_types::CRON_LIST_PATH);
         assert_eq!(body, &serde_json::json!({}));
         assert!(json);
-        Ok(Reply::Report(
-            ExitCode::from(EXIT_DAEMON_NOT_RUNNING),
-            report,
-        ))
+        Ok(Reply::Report(CommandReport {
+            code: ExitCode::from(EXIT_DAEMON_NOT_RUNNING),
+            stdout: report,
+            stderr: String::new(),
+        }))
     })
     .await
     .expect("configured command");
@@ -42,8 +45,9 @@ async fn report_only_keeps_an_injected_daemon_down_report() {
         called.get(),
         "the parsed request reached the injected sender"
     );
-    assert_eq!(code, ExitCode::from(EXIT_DAEMON_NOT_RUNNING));
-    let body: Value = serde_json::from_str(&text).expect("json");
+    assert_eq!(output.code, ExitCode::from(EXIT_DAEMON_NOT_RUNNING));
+    assert!(output.stderr.is_empty());
+    let body: Value = serde_json::from_str(&output.stdout).expect("json");
     assert_eq!(body["ok"], false);
     assert!(body["data"].is_null());
     assert_eq!(body["version"], "1");

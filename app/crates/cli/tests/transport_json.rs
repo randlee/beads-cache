@@ -250,12 +250,17 @@ fn missing_daemon_json_exits_3_without_a_database_or_spawn() {
         .output()
         .expect("cli");
     assert_eq!(plain.status.code(), Some(3));
-    let text = String::from_utf8(plain.stdout).expect("utf-8");
-    assert!(text.contains("DAEMON.NOT_RUNNING"), "{text}");
+    let stdout = String::from_utf8(plain.stdout).expect("utf-8");
     assert!(
-        plain.stderr.is_empty(),
-        "{}",
-        String::from_utf8_lossy(&plain.stderr)
+        stdout.trim().is_empty(),
+        "plain failure data stays off stdout: {stdout}"
+    );
+    let text = String::from_utf8(plain.stderr).expect("utf-8");
+    assert!(text.contains("DAEMON.NOT_RUNNING"), "{text}");
+    assert!(text.contains('—'), "{text}");
+    assert!(
+        text.contains(&format!("run {APP_NAME} daemon start")),
+        "{text}"
     );
 }
 

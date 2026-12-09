@@ -198,9 +198,9 @@ mod tests {
         assert_eq!(cause.kind(), StorageErrorKind::Other);
         assert_eq!(cause.code(), "STO.INVALID");
         let err = open(&OpenConfig::sqlite(path)).await.expect_err("open");
-        assert_eq!(err.code, StoreCode::Query);
+        assert_eq!(err.code, StoreCode::Unclassified);
         assert_eq!(err.message, cause.to_string());
-        assert!(err.to_string().starts_with("Query:"));
+        assert!(err.to_string().starts_with("STORE.UNCLASSIFIED:"));
         assert!(!err.code.is_retryable());
     }
 

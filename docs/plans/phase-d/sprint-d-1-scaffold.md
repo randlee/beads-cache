@@ -22,6 +22,7 @@ requirements:
   owns: []
   constrained_by:
     - REQ-BDC-1001
+    # NFR-BDC-0007 is intentionally unlisted on d-1. d-2 owns the planned reword.
 adrs:
   - ADR-BDC-0017
 owned_paths:
@@ -82,6 +83,8 @@ Binding owner instruction: [intent.md](intent.md). Copy sources for this sprint 
 ## Outcome
 
 `app/` is the `just new --release` application from sc-runtime tag `v0.5.0` (`7fbfe33789d476da2d121e41aee1a25824085273`). `51e7fb42` is only the phase-h ancestor. The daemon opens one SQLite file, creates `sc_cron_schedules` on it, and loads scaffold config with `sc-config`. The CLI does not open that file. The BD-CACHE tables are not created. The widgets table, widget CLI, and `widgets.db` are removed. Phase C is not the source.
+
+NFR-BDC-0007 is intentionally unlisted on d-1. d-2 owns the planned reword.
 
 This sprint amends REQ-BDC-1001 in place. That is the existing requirements section for the sc-runtime application scaffold. No new id. The replacement text is the Planned amendment below. This planning pass does not edit `docs/requirements.md`. It must not implement `REQ-BDC-0107` or `REQ-BDC-0720`. The daemon-only opener is ADR-BDC-0017. Acceptance criteria 2 to 5 root at ADR-BDC-0017. This sprint's generated CLI does not start the daemon. `bdc` and Python `Cache` start it on first use in d-3. A daemon that starts with no client stays deferred.
 

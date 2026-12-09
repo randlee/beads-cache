@@ -57,11 +57,7 @@ async fn main() -> ExitCode {
     ) {
         Ok(observability) => observability,
         Err(err) => {
-            return startup_exit(
-                "DAEMON.OBSERVABILITY",
-                err,
-                "fix logging configuration or sink paths and retry",
-            );
+            return startup_exit(err.code(), &err, err.recovery());
         }
     };
     let result = daemon::composition::run(&config, &transport_name, &observability).await;
@@ -177,7 +173,7 @@ mod tests {
         .expect("no worker handle exists before the stores closure runs")
         .expect_err("endpoint rejected");
         assert_eq!(
-            error,
+            error.to_string(),
             "RUNTIME.ENDPOINT_FAILED the endpoint could not be resolved: TRANSPORT.INVALID_ENDPOINT: invalid-endpoint: endpoint must start with uds: or tcp: — Use uds:<path> or tcp:<socket-addr>."
         );
         assert!(
@@ -225,7 +221,7 @@ mod tests {
         .expect("lock contention and unused sender cleanup are bounded")
         .expect_err("lock held");
         assert_eq!(
-            error,
+            error.to_string(),
             "RUNTIME.LOCK_HELD a daemon already holds the instance lock — stop the other daemon for this instance root, or choose a different instance root"
         );
         assert!(

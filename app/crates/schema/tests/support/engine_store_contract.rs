@@ -68,7 +68,7 @@ pub async fn run<S: EngineStore>(config: &OpenConfig) {
         .await
         .expect_err("bad payload");
     assert_eq!(error.code, StoreCode::Query);
-    assert!(error.to_string().starts_with("Query:"));
+    assert!(error.to_string().starts_with("STORE.QUERY:"));
     assert!(std::error::Error::source(&error).is_none());
     assert!(!error.code.is_retryable());
     assert_eq!(

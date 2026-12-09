@@ -16,14 +16,8 @@ async fn main() -> ExitCode {
             }
             report.code
         }
-        Ok(command) => cli::run(command).await,
-        Err(error) => {
-            if let Some(help) = &error.help {
-                print!("{help}");
-            } else {
-                eprintln!("{error}");
-            }
-            ExitCode::from(error.exit_code)
-        }
+        #[cfg(feature = "cron")]
+        Ok(cli::Command::Report(command)) => cli::run(command).await,
+        Err(error) => cli::write_parse_error(&error, cli::args_request_json(&args)),
     }
 }

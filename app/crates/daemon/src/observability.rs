@@ -37,9 +37,26 @@ impl std::fmt::Display for ObservabilityShutdown {
 }
 impl std::error::Error for ObservabilityShutdown {}
 
-/// Observability failed to start. The cause is the builder error text.
+/// Observability failed to start.
+#[derive(Debug)]
 pub struct ObservabilityStart {
+    code: &'static str,
     cause: String,
+    recovery: &'static str,
+}
+
+impl ObservabilityStart {
+    /// Stable code for this startup failure.
+    #[must_use]
+    pub fn code(&self) -> &'static str {
+        self.code
+    }
+
+    /// What the caller should change before retrying.
+    #[must_use]
+    pub fn recovery(&self) -> &'static str {
+        self.recovery
+    }
 }
 
 impl std::fmt::Display for ObservabilityStart {
@@ -47,6 +64,8 @@ impl std::fmt::Display for ObservabilityStart {
         formatter.write_str(&self.cause)
     }
 }
+
+impl std::error::Error for ObservabilityStart {}
 
 /// Running logger: file + console sinks under the resolved log root.
 pub struct Observability {
@@ -112,7 +131,9 @@ impl Observability {
 
 fn observe(err: impl std::fmt::Display) -> ObservabilityStart {
     ObservabilityStart {
+        code: "DAEMON.OBSERVABILITY",
         cause: err.to_string(),
+        recovery: "fix logging configuration or sink paths and retry",
     }
 }
 
@@ -149,6 +170,19 @@ fn admission_panicked() -> EventError {
                 [] as [&str; 0],
             ),
         )),
+    }
+}
+
+#[cfg(test)]
+mod start_tests {
+    #[test]
+    fn start_failure_carries_code_recovery_and_is_an_error() {
+        let error = super::observe("sink path is not a directory");
+        assert_eq!(error.code(), "DAEMON.OBSERVABILITY");
+        assert!(error.recovery().contains("logging"));
+        assert_eq!(error.to_string(), "sink path is not a directory");
+        assert!(format!("{error:?}").contains("ObservabilityStart"));
+        let _error: &dyn std::error::Error = &error;
     }
 }
 

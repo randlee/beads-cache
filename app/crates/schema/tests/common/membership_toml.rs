@@ -21,11 +21,13 @@ pub(crate) fn membership_from_toml(text: &str) -> Result<Membership, StoreError>
             format!("membership.toml is not valid TOML: {err}"),
         )
     })?;
-    let only_in = file
-        .only_in
-        .into_iter()
-        .map(|(engine, side)| (engine, EngineMembership::new(side.tables, side.columns)))
-        .collect();
+    let mut only_in = std::collections::BTreeMap::new();
+    for (engine, side) in file.only_in {
+        let side = EngineMembership::try_new(side.tables, side.columns).map_err(|err| {
+            StoreError::new(StoreCode::Membership, format!("membership.toml: {err}"))
+        })?;
+        only_in.insert(engine, side);
+    }
     Membership::try_new(file.shared, only_in)
         .map_err(|err| StoreError::new(StoreCode::Membership, format!("membership.toml: {err}")))
 }

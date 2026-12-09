@@ -76,7 +76,7 @@ use std::path::PathBuf;
 
 mod membership;
 
-pub use membership::{EngineMembership, Membership, MembershipError};
+pub use membership::{ColumnRef, EngineMembership, EngineName, Membership, MembershipError};
 
 /// Most rows one [`EngineStore::read_rows`] or [`EngineStore::write_rows`] call may move.
 pub const MAX_PAIRING_ROWS: usize = 10_000;
@@ -191,6 +191,10 @@ pub enum StoreCode {
     Unavailable,
     /// `membership.toml` failed to parse or broke the engine, table, or column rule.
     Membership,
+    /// A table name is empty or dotted. A dotted name is a column, not a table.
+    InvalidName,
+    /// The storage producer returned a kind this mapping does not treat as a query.
+    Unclassified,
 }
 
 impl StoreCode {
@@ -219,6 +223,28 @@ impl StoreCode {
             Self::Membership => {
                 "edit membership.toml: engine keys are sqlite, postgres, or mysql; tables are bare names; columns are table.column"
             }
+            Self::InvalidName => {
+                "use one table identifier with no dot; a column is written table.column"
+            }
+            Self::Unclassified => {
+                "read the storage error and retry only when that error says the call is safe to repeat"
+            }
+        }
+    }
+
+    /// Stable public code. This is not the Debug variant name.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Connection => "STORE.CONNECTION",
+            Self::Query => "STORE.QUERY",
+            Self::Migration => "STORE.MIGRATION",
+            Self::NotFound => "STORE.NOT_FOUND",
+            Self::Conflict => "STORE.CONFLICT",
+            Self::Unavailable => "STORE.UNAVAILABLE",
+            Self::Membership => "STORE.MEMBERSHIP",
+            Self::InvalidName => "STORE.INVALID_NAME",
+            Self::Unclassified => "STORE.UNCLASSIFIED",
         }
     }
 
@@ -280,14 +306,23 @@ fn map_storage_error(error: sc_storage::StorageError) -> StoreError {
         Kind::Conflict if error.retryable() => StoreCode::Unavailable,
         Kind::Conflict => StoreCode::Conflict,
         Kind::Timeout | Kind::Closed | Kind::Unavailable => StoreCode::Unavailable,
-        _ => StoreCode::Query,
+        Kind::SchemaMismatch => StoreCode::Migration,
+        Kind::Other => StoreCode::Unclassified,
+        // A storage kind added later is not a query. Callers match the stable code.
+        _ => StoreCode::Unclassified,
     };
     StoreError::new(code, error.to_string())
 }
 
+impl std::fmt::Display for StoreCode {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(self.as_str())
+    }
+}
+
 impl std::fmt::Display for StoreError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(formatter, "{:?}: {}", self.code, self.message)
+        write!(formatter, "{}: {}", self.code, self.message)
     }
 }
 
@@ -306,18 +341,18 @@ impl TableName {
     ///
     /// # Errors
     ///
-    /// Returns [`StoreCode::NotFound`] when `name` is empty or contains `.`.
+    /// Returns [`StoreCode::InvalidName`] when `name` is empty or contains `.`.
     /// A dotted name is a column, written `table.column` in membership.
     pub fn new(name: impl AsRef<str>) -> Result<Self, StoreError> {
         let name = name.as_ref();
-        if name.is_empty() || name.contains('.') {
-            return Err(StoreError::new(
-                StoreCode::NotFound,
+        require_identifier(name).map_err(|_| {
+            StoreError::new(
+                StoreCode::InvalidName,
                 format!(
                     "table name {name:?} must be one identifier, not a column or an empty name"
                 ),
-            ));
-        }
+            )
+        })?;
         Ok(Self(name.to_owned()))
     }
 
@@ -349,6 +384,22 @@ impl PartialEq<&str> for TableName {
 impl std::fmt::Display for TableName {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         formatter.write_str(self.as_str())
+    }
+}
+
+/// An empty name, or a name that contains `.`.
+#[derive(Debug)]
+pub(crate) struct InvalidIdentifier;
+
+/// Rejects an empty name or a name that contains `.`.
+///
+/// Table names, engine names, and the two sides of a column reference share
+/// this check so membership does not repeat it.
+pub(crate) fn require_identifier(name: &str) -> Result<&str, InvalidIdentifier> {
+    if name.is_empty() || name.contains('.') {
+        Err(InvalidIdentifier)
+    } else {
+        Ok(name)
     }
 }
 

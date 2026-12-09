@@ -59,7 +59,9 @@ pub async fn open_application_database(path: PathBuf) -> Result<(), String> {
     let logger = std::sync::Arc::new(
         sc_command::observability::NoopCanonicalLog::named_or_default(APP_NAME),
     );
-    cron::open(&serde_json::Value::Null, stores.sqlite_database(), logger).map(|_| ())
+    cron::open(&serde_json::Value::Null, stores.sqlite_database(), logger)
+        .map(|_| ())
+        .map_err(|error| error.to_string())
 }
 
 include!("open/sqlite/sqlite.rs");

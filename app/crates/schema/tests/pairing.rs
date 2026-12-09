@@ -19,13 +19,22 @@ fn membership_describes_shared_and_engine_sided_names() {
         common::membership_from_toml(include_str!("../membership.toml")).expect("membership");
     assert!(membership.shared().is_empty());
     let sqlite = membership.only_in().get("sqlite").expect("sqlite side");
-    assert_eq!(sqlite.tables(), &["local_notes".to_owned()]);
+    assert_eq!(
+        sqlite.tables(),
+        &[TableName::new("local_notes").expect("table")]
+    );
     assert!(sqlite.columns().is_empty());
     let postgres = membership.only_in().get("postgres").expect("postgres side");
-    assert_eq!(postgres.tables(), &["remote_audit".to_owned()]);
+    assert_eq!(
+        postgres.tables(),
+        &[TableName::new("remote_audit").expect("table")]
+    );
     assert!(postgres.columns().is_empty());
     let mysql = membership.only_in().get("mysql").expect("mysql side");
-    assert_eq!(mysql.tables(), &["remote_audit".to_owned()]);
+    assert_eq!(
+        mysql.tables(),
+        &[TableName::new("remote_audit").expect("table")]
+    );
     let engines: Vec<_> = membership.engines().collect();
     assert_eq!(engines, ["mysql", "postgres", "sqlite"]);
 }
@@ -49,7 +58,7 @@ fn membership_rejects_a_shared_table_listed_as_one_sided() {
     let mut only_in = BTreeMap::new();
     only_in.insert(
         "sqlite".to_owned(),
-        EngineMembership::new(vec!["local_notes".to_owned()], Vec::new()),
+        EngineMembership::try_new(vec!["local_notes".to_owned()], Vec::new()).expect("side"),
     );
     let err = Membership::try_new(vec!["local_notes".to_owned()], only_in).expect_err("overlap");
     assert!(err.to_string().contains("shared"));
@@ -61,13 +70,18 @@ fn store_error_display_includes_the_code_and_has_no_source() {
         code: StoreCode::Query,
         message: "missing column".to_owned(),
     };
-    assert_eq!(err.to_string(), "Query: missing column");
+    assert_eq!(err.to_string(), "STORE.QUERY: missing column");
+    assert_ne!(err.code.to_string(), format!("{:?}", err.code));
     assert!(std::error::Error::source(&err).is_none());
     assert!(!err.code.is_retryable());
     assert!(!err.code.remediation().is_empty());
     let retry = StoreError::new(StoreCode::Unavailable, "sqlite pool acquire timed out");
     assert!(retry.code.is_retryable());
-    assert!(retry.to_string().starts_with("Unavailable:"));
+    assert!(retry.to_string().starts_with("STORE.UNAVAILABLE:"));
+    let malformed = TableName::new("paired.note").expect_err("column is not a table");
+    assert_eq!(malformed.code, StoreCode::InvalidName);
+    assert_eq!(malformed.code.as_str(), "STORE.INVALID_NAME");
+    assert!(malformed.to_string().starts_with("STORE.INVALID_NAME:"));
 }
 
 #[test]
@@ -356,7 +370,7 @@ async fn stub_open_rejects_an_empty_url() {
         .await
         .expect_err("empty url");
     assert_eq!(err.code, StoreCode::Connection);
-    assert!(err.to_string().starts_with("Connection:"));
+    assert!(err.to_string().starts_with("STORE.CONNECTION:"));
     assert!(std::error::Error::source(&err).is_none());
 }
 

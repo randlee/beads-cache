@@ -11,9 +11,10 @@ pub async fn run(
     config: &crate::AppConfig,
     transport_name: &sc_transport::AppName,
     observability: &crate::observability::Observability,
-) -> Result<(), String> {
-    let targets = crate::store_targets(config, transport_name)
-        .map_err(|error| crate::agent_error::transport_error(&error))?;
+) -> Result<(), crate::agent_error::DaemonError> {
+    let targets = crate::store_targets(config, transport_name).map_err(|error| {
+        crate::agent_error::DaemonError::new(error.code(), error.fact_text(), error.recovery())
+    })?;
     #[cfg(feature = "cron")]
     let cron_config = config.cron.clone();
     #[cfg(feature = "cron")]
@@ -24,28 +25,30 @@ pub async fn run(
         tokio::task::JoinHandle<Result<(), sc_cron::CronError>>,
     )>();
     #[cfg(feature = "cron")]
-    let mut cron_failure = None;
+    let mut cron_failure: Option<crate::agent_error::DaemonError> = None;
     let builder = sc_runtime::Daemon::builder(transport_name, &config.daemon)
         .logger(observability.logger())
         .stores(move || async move {
             let stores = crate::open_stores(targets).await?;
             #[cfg(feature = "cron")]
             {
-                let cron = crate::cron::open(&cron_config, stores.sqlite_database(), cron_logger)
+                let opened = crate::cron::open(&cron_config, stores.sqlite_database(), cron_logger)
                     .map_err(|error| {
-                    sc_runtime::RuntimeError::stores_failed(
-                        "CRON.STARTUP",
-                        error,
-                        "correct cron configuration and restart the daemon",
-                        None,
-                    )
-                })?;
-                let cancel = CancellationToken::new();
-                let worker_cron = cron.clone();
-                let worker_cancel = cancel.clone();
-                let worker = tokio::spawn(async move { worker_cron.run(worker_cancel).await });
-                let _ = worker_tx.send((cancel, worker));
-                Ok(RuntimeStores { stores, cron })
+                        sc_runtime::RuntimeError::stores_failed(
+                            "CRON.STARTUP",
+                            error.to_string(),
+                            "correct cron configuration and restart the daemon",
+                            None,
+                        )
+                    })?;
+                let cancel = opened.cancel.clone();
+                let worker_cron = opened.cron.clone();
+                let worker = tokio::spawn(async move { worker_cron.run(cancel).await });
+                let _ = worker_tx.send((opened.cancel, worker));
+                Ok(RuntimeStores {
+                    stores,
+                    cron: opened.cron,
+                })
             }
             #[cfg(not(feature = "cron"))]
             Ok(RuntimeStores { stores })
@@ -67,14 +70,26 @@ pub async fn run(
                     cancel.cancel();
                     match worker.await {
                         Ok(Ok(())) => {}
-                        Ok(Err(error)) => cron_failure = Some(format!("{error:?}")),
-                        Err(error) => cron_failure = Some(format!("cron worker failed: {error}")),
+                        Ok(Err(error)) => {
+                            cron_failure = Some(crate::agent_error::DaemonError::new(
+                                "CRON.WORKER_FAILED",
+                                cron_worker_cause(&error),
+                                "inspect the cron worker error and restart the daemon",
+                            ));
+                        }
+                        Err(error) => {
+                            cron_failure = Some(crate::agent_error::DaemonError::new(
+                                "CRON.WORKER_JOIN",
+                                error.to_string(),
+                                "restart the daemon; the cron worker task did not finish",
+                            ));
+                        }
                     }
                 }
             })
             .await;
         if let Some(error) = cron_failure {
-            return Err(format!("CRON.WORKER_FAILED {error}"));
+            return Err(error);
         }
         result.map_err(|error| crate::agent_error::runtime_error(&error))
     }
@@ -98,6 +113,19 @@ fn readiness_line(endpoint: &sc_transport::Endpoint) -> String {
     match endpoint {
         sc_transport::Endpoint::Tcp(addr) => format!("listening on http://{addr}"),
         other => format!("listening on {other}"),
+    }
+}
+
+#[cfg(feature = "cron")]
+fn cron_worker_cause(error: &sc_cron::CronError) -> String {
+    match error {
+        sc_cron::CronError::InvalidCron(text) => format!("invalid cron expression: {text}"),
+        sc_cron::CronError::Invoke(error) => error.to_string(),
+        sc_cron::CronError::NotFound(id) => format!("schedule {} was not found", id.get()),
+        sc_cron::CronError::Storage(error) => error.to_string(),
+        sc_cron::CronError::LimitReached { limit } => {
+            format!("the schedule limit of {limit} has been reached")
+        }
     }
 }
 
