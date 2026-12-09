@@ -45,7 +45,7 @@ Owner confirmation is [intent.md](intent.md) ("Binding owner instruction"). Do n
 - Schedule migration, `Cron<SharedDb>`, `NewSchedule`, the `sc-cron-0-2` feature, and the beads `FileSource` loader: [sprint d-2](sprint-d-2-schema-sync.md).
 - Contract CLI transport, the fold, and the `DAEMON.NOT_RUNNING` record: [sprint d-3](sprint-d-3-cli.md).
 
-The owner decisions are ADR-BDC-0017 (Approved, 2026-12-08). That section is the one citation of the sc-runtime provenance. Sprint `adrs` lists name ADR-BDC-0017 and do not name `ADR-RUN-*`. d-1's acceptance criteria 2 to 5 root at ADR-BDC-0017. d-2 amends the `ADR-BDC-0014` / database-owner section so the live schedule table is `sc_cron_schedules` on `SharedDb`, and cites ADR-BDC-0017. d-3 records the crate-level decision in `docs/bd-cache-daemon/architecture.md`: `DAEMON.NOT_RUNNING` is a client transport error (kind `unavailable`, retryable yes, exit 3) outside contract §4, because the CLI has not reached `POST /ops/bdc`. The public contract gains no §4 row.
+The owner decisions are ADR-BDC-0017 (Approved, 2026-12-08). That section is the one citation of the sc-runtime provenance. Sprint `adrs` lists name ADR-BDC-0017 and do not name `ADR-RUN-*`. d-1's acceptance criteria 2 to 5 root at ADR-BDC-0017. d-2 amends the `ADR-BDC-0014` / database-owner section so the live schedule table is `sc_cron_schedules` on `SharedDb`, and cites ADR-BDC-0017. d-3 records the crate-level decision in `docs/bd-cache-daemon/architecture.md`: `DAEMON.NOT_RUNNING` is a client transport error (kind `unavailable`, retryable yes, exit 3) outside contract §4, because the CLI has not reached the daemon on the Unix socket. The public contract gains no §4 row.
 
 ## Config
 
