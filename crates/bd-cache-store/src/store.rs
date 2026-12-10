@@ -44,6 +44,21 @@ use crate::registry::Registration;
 /// SQLite's busy timeout on the shared file (REQ-BDC-0103).
 pub const BUSY_TIMEOUT: Duration = Duration::from_secs(5);
 
+thread_local! {
+    static LAST_INGEST_LOCK: Cell<Option<Duration>> = const { Cell::new(None) };
+}
+
+/// How long the last `ingest_scope` on this thread held the write lock.
+///
+/// The interval starts when `BEGIN IMMEDIATE` returns and ends when that
+/// transaction is dropped. Encoding the snapshot happens before the lock, and
+/// time the runner spends before the lock is taken is not included. The value
+/// is taken, so a second read is `None`.
+#[must_use]
+pub fn last_ingest_lock_hold() -> Option<Duration> {
+    LAST_INGEST_LOCK.with(Cell::take)
+}
+
 /// How many undated journal entries (applied by the v3 Python writer while the store
 /// is open, so without an epoch) the journal reads walk before they date them
 /// (ADR-STORE-0004, lead ruling S26).
@@ -1151,6 +1166,32 @@ impl<C: Deref<Target = Connection>> Drop for BusyWait<'_, C> {
     }
 }
 
+/// Records the write-lock hold of one ingest when dropped.
+///
+/// Declared before the transaction, so the transaction drops first (the lock
+/// is released) and this then stores the elapsed time.
+struct IngestLock {
+    started: Option<std::time::Instant>,
+}
+
+impl IngestLock {
+    fn pending() -> Self {
+        Self { started: None }
+    }
+
+    fn locked(&mut self) {
+        self.started = Some(std::time::Instant::now());
+    }
+}
+
+impl Drop for IngestLock {
+    fn drop(&mut self) {
+        if let Some(started) = self.started.take() {
+            LAST_INGEST_LOCK.with(|cell| cell.set(Some(started.elapsed())));
+        }
+    }
+}
+
 /// `BEGIN IMMEDIATE`: writers in other processes wait, up to the busy timeout.
 fn begin<'c>(conn: &'c mut Connection, at: Step<'_>) -> Result<Transaction<'c>, CacheError> {
     conn.transaction_with_behavior(TransactionBehavior::Immediate)
@@ -1859,12 +1900,12 @@ impl Session<'_> {
     ///
     /// The transaction holds the connection's mutex and the file's write lock
     /// for the whole snapshot: up to [`MAX_INGEST_ROWS`](bd_cache_model::MAX_INGEST_ROWS) row upserts, their
-    /// memberships and the ready base. `tests/phase_b_store.rs` measures a
-    /// 50 000-row ingest: about 1.3 s on a debug build (macOS, Apple silicon,
-    /// 2026), and it asserts a debug build stays under [`BUSY_TIMEOUT`] and a
-    /// release build under half of it. That is the most other writers
-    /// (another process, `CacheScheduleStore` on this connection) wait, so the
-    /// default busy wait suffices and no longer one is set for this call.
+    /// memberships and the ready base. Encoding the snapshot happens before
+    /// `BEGIN IMMEDIATE`. `tests/phase_b_store.rs` times the lock hold, from
+    /// that begin until the transaction is dropped, against [`BUSY_TIMEOUT`].
+    /// That hold is the most other writers (another process,
+    /// `CacheScheduleStore` on this connection) wait, so the default busy
+    /// wait suffices and no longer one is set for this call.
     fn ingest_scope(
         &mut self,
         s: &ScopeId,
@@ -1879,7 +1920,9 @@ impl Session<'_> {
             .iter()
             .map(|row| encode_row(st, row))
             .collect::<Result<Vec<_>, _>>()?;
+        let mut ingest_lock = IngestLock::pending();
         let tx = begin(self.conn, st)?;
+        ingest_lock.locked();
         let Some(s) = registered(&tx, st, s)? else {
             return Err(unknown_scope(&tx, st, s)?);
         };

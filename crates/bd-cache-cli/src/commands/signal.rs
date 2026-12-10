@@ -382,8 +382,9 @@ mod process_tests {
         reason = "test code: a failed unwrap is a test failure"
     )]
 
+    use std::io::Read;
     use std::path::{Path, PathBuf};
-    use std::process::{Command, Stdio};
+    use std::process::{Child, Command, Stdio};
     use std::time::{Duration, Instant};
 
     /// How long the test waits for a pid file or an exit at most.
@@ -445,7 +446,11 @@ mod process_tests {
     }
 
     /// The pid a script wrote whole to `path`, waited for up to [`WAIT`].
-    fn pid_in(path: &Path) -> u32 {
+    ///
+    /// When `bdc` exits first, this stops and reports its stderr. The pid
+    /// file is written by the child `bdc` runs, so waiting out the deadline
+    /// after that process has gone does not make the file appear.
+    fn pid_in(path: &Path, bdc: &mut Child) -> u32 {
         let until = Instant::now() + WAIT;
         loop {
             if let Some(pid) = std::fs::read_to_string(path)
@@ -453,6 +458,20 @@ mod process_tests {
                 .and_then(|t| t.strip_suffix('\n').and_then(|t| t.trim().parse().ok()))
             {
                 return pid;
+            }
+            if let Some(status) = bdc.try_wait().unwrap() {
+                let mut stderr = String::new();
+                let mut stdout = String::new();
+                if let Some(mut pipe) = bdc.stderr.take() {
+                    let _ = pipe.read_to_string(&mut stderr);
+                }
+                if let Some(mut pipe) = bdc.stdout.take() {
+                    let _ = pipe.read_to_string(&mut stdout);
+                }
+                panic!(
+                    "{} never appeared; bdc exited {status:?}\nstderr: {stderr}\nstdout: {stdout}",
+                    path.display()
+                );
             }
             assert!(Instant::now() < until, "{} never appeared", path.display());
             std::thread::sleep(Duration::from_millis(10));
@@ -492,17 +511,20 @@ mod process_tests {
         std::fs::write(beads.join("bd-cache.toml"), "scopes = [\"x\"]\n").unwrap();
         let (bd_pid, grandchild_pid) = (dir.path().join("bd.pid"), dir.path().join("gc.pid"));
         // The fake bd: any call starts a TERM-ignoring grandchild in its group,
-        // says its own pid last, then hangs.
-        let bd = dir.path().join("bd");
-        // A child writes the script. `fs::write` keeps a descriptor this
-        // process opened, and a concurrent test's fork inherits it, so Linux
-        // refuses the exec with ETXTBSY and the grandchild pid never appears.
+        // says its own pid last, then hangs. The script sits beside the test
+        // binary. A temp directory can be mounted `noexec`, and then this
+        // process execs nothing and the grandchild pid is never written.
+        // A child writes the script so this process does not keep a write
+        // descriptor a concurrent fork would inherit (Linux ETXTBSY).
+        let bd =
+            profile_bin("bdc").with_file_name(format!("fake-bd-signal-{}", std::process::id()));
+        let _remove_script = RemoveFile(bd.clone());
         let script = format!(
             "#!/bin/sh\n\
-             /bin/sh -c 'trap \"\" TERM; echo $$ > \"$1.tmp\"; mv \"$1.tmp\" \"$1\"; exec sleep 300' sh '{gc}' &\n\
-             while [ ! -f '{gc}' ]; do sleep 0.01; done\n\
-             echo $$ > '{bd}.tmp'; mv '{bd}.tmp' '{bd}'\n\
-             exec sleep 300\n",
+             /bin/sh -c 'trap \"\" TERM; echo $$ > \"$1.tmp\"; /bin/mv \"$1.tmp\" \"$1\"; exec /bin/sleep 300' sh '{gc}' &\n\
+             while [ ! -f '{gc}' ]; do /bin/sleep 0.01; done\n\
+             echo $$ > '{bd}.tmp'; /bin/mv '{bd}.tmp' '{bd}'\n\
+             exec /bin/sleep 300\n",
             gc = grandchild_pid.display(),
             bd = bd_pid.display(),
         );
@@ -533,8 +555,8 @@ mod process_tests {
             .spawn()
             .unwrap();
         // Ready: the bd and its grandchild run, so bdc is inside a bounded call.
-        let grandchild = pid_in(&grandchild_pid);
-        let bd_leader = pid_in(&bd_pid);
+        let grandchild = pid_in(&grandchild_pid, &mut bdc);
+        let bd_leader = pid_in(&bd_pid, &mut bdc);
         kill("-TERM", bdc.id());
         let until = Instant::now() + WAIT;
         let status = loop {
@@ -568,5 +590,14 @@ mod process_tests {
         assert!(!runs(bd_leader), "the bd {bd_leader} survived bdc");
         let envelope: serde_json::Value = serde_json::from_str(stdout.trim()).unwrap();
         assert!(envelope.get("ok").is_some(), "{stdout}");
+    }
+
+    /// Removes a script planted beside the test binary.
+    struct RemoveFile(PathBuf);
+
+    impl Drop for RemoveFile {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_file(&self.0);
+        }
     }
 }

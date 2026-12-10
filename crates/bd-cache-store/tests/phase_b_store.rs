@@ -31,7 +31,6 @@
 mod common;
 
 use std::path::PathBuf;
-use std::time::Instant;
 
 use bd_cache_model::{
     CacheStore, FilterParts, IngestSnapshot, MAX_INGEST_ROWS, Scope, ScopeFilter, ScopeId,
@@ -165,6 +164,7 @@ fn an_ingest_that_fails_mid_transaction_leaves_nothing_behind() {
     store
         .ingest_scope(&lane().id, &snap, &[], &at(), Some("rev"))
         .unwrap();
+    assert!(bd_cache_store::last_ingest_lock_hold().is_some());
     assert_eq!(store.members(&lane().id).unwrap().len(), 3);
 }
 
@@ -172,11 +172,13 @@ fn an_ingest_that_fails_mid_transaction_leaves_nothing_behind() {
 /// and the write lock for one transaction; it stays well under
 /// `BUSY_TIMEOUT`, the most another writer waits (B7Q1-050). A release build
 /// is held to half of `BUSY_TIMEOUT`. A debug build is several times slower
-/// and runs on shared CI runners (a stall during the one long transaction is
-/// the host's, not the product's), so it is held to four times
-/// `BUSY_TIMEOUT` (the ingest took about a third of `BUSY_TIMEOUT` on a
-/// developer laptop): a gross-regression bound with real headroom, so CI's
-/// debug run still executes an assertion on the timing.
+/// and runs on shared CI runners, so it is held to four times `BUSY_TIMEOUT`:
+/// a gross-regression bound with real headroom, so CI's debug run still
+/// executes an assertion on the timing.
+///
+/// The clock is the write lock (`BEGIN IMMEDIATE` until the transaction is
+/// dropped). Encoding the snapshot, and time the runner spends before the
+/// lock is taken, are not part of the hold other writers wait on.
 #[test]
 fn a_full_size_ingest_holds_the_write_lock_well_under_the_busy_timeout() {
     let tmp = TempDir::new("big");
@@ -186,12 +188,14 @@ fn a_full_size_ingest_holds_the_write_lock_well_under_the_busy_timeout() {
         .map(|i| lane_row(&format!("l{i}")))
         .collect();
     let snap = IngestSnapshot::new(&lane().id, rows, vec![]).unwrap();
-    let start = Instant::now();
     store
         .ingest_scope(&lane().id, &snap, &[], &at(), None)
         .unwrap();
-    let took = start.elapsed();
-    eprintln!("a {MAX_INGEST_ROWS}-row ingest took {took:?} (BUSY_TIMEOUT {BUSY_TIMEOUT:?})");
+    let took = bd_cache_store::last_ingest_lock_hold()
+        .expect("the ingest recorded how long it held the write lock");
+    eprintln!(
+        "a {MAX_INGEST_ROWS}-row ingest held the write lock for {took:?} (BUSY_TIMEOUT {BUSY_TIMEOUT:?})"
+    );
     assert_eq!(store.members(&lane().id).unwrap().len(), MAX_INGEST_ROWS);
     let bound = if cfg!(debug_assertions) {
         BUSY_TIMEOUT * 4

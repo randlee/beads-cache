@@ -77,6 +77,7 @@ pub use lock::FlockDrainLock;
 pub use sql::Connection;
 pub use store::{
     BUSY_TIMEOUT, ClaimedConnection, LegacyScheduleRow, READ_DATING_THRESHOLD, SqliteStore,
+    last_ingest_lock_hold,
 };
 
 use sc_runtime_db_sqlite::{

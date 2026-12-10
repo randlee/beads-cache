@@ -320,10 +320,13 @@ async fn attach_hook_state(state: &BdcState, value: &mut Value) {
     let cache = Arc::clone(&state.inner.cache);
     let read = tokio::task::spawn_blocking(move || {
         let cache = bd_cache_sync::lock_shared(&cache)?;
-        cache.hook_state()
+        let hook = cache.hook_state()?;
+        let python = cache.sync_run(SyncRow::Python.as_str())?;
+        let builtin = cache.sync_run(SyncRow::Builtin.as_str())?;
+        Ok::<_, bd_cache_model::CacheError>((hook, python, builtin))
     })
     .await;
-    let Ok(Ok(hook)) = read else {
+    let Ok(Ok((hook, python, builtin))) = read else {
         return;
     };
     if let Some(object) = value.as_object_mut() {
@@ -332,6 +335,26 @@ async fn attach_hook_state(state: &BdcState, value: &mut Value) {
             json!({ "consecutive_failures": hook.consecutive_failures }),
         );
     }
+    insert_run_id(value, "python", python.as_ref());
+    insert_run_id(value, "builtin", builtin.as_ref());
+}
+
+/// Puts the row's run id on `schedule show`. sc-cron's schedule has no run id;
+/// the cache's run record is the one `schedule show` reports (REQ-BDC-0731).
+fn insert_run_id(value: &mut Value, row: &str, run: Option<&bd_cache_model::SyncRun>) {
+    let Some(run) = run else {
+        return;
+    };
+    let Some(slot) = value.pointer_mut(&format!("/rows/{row}")) else {
+        return;
+    };
+    let Some(object) = slot.as_object_mut() else {
+        return;
+    };
+    object.insert(
+        "run_id".to_owned(),
+        Value::String(run.run_id.as_str().to_owned()),
+    );
 }
 
 /// `cache tick` on a daemon task. Dropping the request does not cancel the

@@ -2,7 +2,12 @@
 //! deliverable 3, acceptance 5): with bd unavailable, `issues get` answers
 //! from the cache and the outage is recorded for the scope. Run as real
 //! `bdc` processes against `fake-bd`.
+//!
+//! Windows has no Unix socket. `bdc` answers `DAEMON.NOT_RUNNING` there, so
+//! this file runs on Unix only. On Unix the cache still answers while bd is
+//! unavailable.
 
+#![cfg(unix)]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,

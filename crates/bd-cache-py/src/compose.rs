@@ -559,11 +559,7 @@ fn ensure_daemon(
             }
             if child.try_wait().ok().flatten().is_some() {
                 let text = std::fs::read_to_string(&stderr_path).unwrap_or_default();
-                let line = text
-                    .lines()
-                    .next()
-                    .unwrap_or("the daemon exited before accepting the Unix socket");
-                return Err(line.to_owned());
+                return Err(startup_text(&text));
             }
             if started.elapsed() > Duration::from_secs(15) {
                 let _ = child.kill();
@@ -748,6 +744,33 @@ fn open_from_api(error: bd_cache_api::ApiError) -> OpenError {
     )))
 }
 
+/// The daemon's one stderr line, as `{code} {message}`.
+///
+/// A failure before the socket accepts is `ENVELOPE {json}`. The code and
+/// message in that JSON are what [`startup_cache`] classifies. A line that is
+/// already `{code} {message}` is kept.
+fn startup_text(text: &str) -> String {
+    let line = text
+        .lines()
+        .next()
+        .unwrap_or("the daemon exited before accepting the Unix socket");
+    let Some(body) = line.strip_prefix("ENVELOPE ") else {
+        return line.to_owned();
+    };
+    let Ok(value) = serde_json::from_str::<Value>(body) else {
+        return line.to_owned();
+    };
+    let code = value
+        .pointer("/error/code")
+        .and_then(Value::as_str)
+        .unwrap_or("BD_CACHE.STORE_FAILED");
+    let message = value
+        .pointer("/error/message")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    format!("{code} {message}")
+}
+
 fn startup_cache(text: &str) -> CacheError {
     let code = text.split_whitespace().next().unwrap_or("");
     let (kind, _) = classify_code(code);
@@ -772,5 +795,28 @@ fn startup_cache(text: &str) -> CacheError {
             detail: text.to_owned(),
             source: None,
         },
+    }
+}
+
+#[cfg(test)]
+mod startup_line_tests {
+    use super::{startup_cache, startup_text};
+
+    #[test]
+    fn an_envelope_keeps_the_typed_startup_code() {
+        let missing = startup_text(
+            r#"ENVELOPE {"error":{"code":"BD_CACHE.NO_DATABASE","message":"metadata.json has no project"}}"#,
+        );
+        let error = startup_cache(&missing);
+        assert_eq!(error.code(), "BD_CACHE.NO_DATABASE");
+        assert!(error.fix().contains("BEADS_DIR"), "{}", error.fix());
+        let changed = startup_text(
+            r#"ENVELOPE {"error":{"code":"BD_CACHE.WRONG_DATABASE","message":"project changed"}}"#,
+        );
+        assert_eq!(startup_cache(&changed).code(), "BD_CACHE.WRONG_DATABASE");
+        let plain = startup_text(
+            "DAEMON.NOT_RUNNING the cache daemon listens on a Unix socket, which this operating system does not provide",
+        );
+        assert_eq!(startup_cache(&plain).code(), "BD_CACHE.BD_UNAVAILABLE");
     }
 }
