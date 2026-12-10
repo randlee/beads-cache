@@ -74,8 +74,8 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
 
-      - name: Publish dry run (sc-beads, sc-bd-cli, sc-cron)
-        run: cargo publish --dry-run -p sc-beads -p sc-bd-cli -p sc-cron
+      - name: Publish dry run (sc-beads, sc-bd-cli)
+        run: cargo publish --dry-run -p sc-beads -p sc-bd-cli
 
       - name: Crate boundaries (docs/architecture.md, Boundaries and Dependencies)
         run: |

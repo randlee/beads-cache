@@ -593,12 +593,12 @@ fn daemon_binary() -> Option<PathBuf> {
     built_for_tests()
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 fn built_for_tests() -> Option<PathBuf> {
     build_daemon_for_tests()
 }
 
-#[cfg(not(test))]
+#[cfg(not(all(test, unix)))]
 fn built_for_tests() -> Option<PathBuf> {
     None
 }
@@ -618,7 +618,7 @@ fn daemon_beside_exe() -> Option<PathBuf> {
 
 /// Builds the daemon into a target directory that is not this test's, so the
 /// package lock is not taken twice.
-#[cfg(test)]
+#[cfg(all(test, unix))]
 fn build_daemon_for_tests() -> Option<PathBuf> {
     let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let workspace = manifest.parent()?.parent()?;

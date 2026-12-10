@@ -494,23 +494,27 @@ mod process_tests {
         // The fake bd: any call starts a TERM-ignoring grandchild in its group,
         // says its own pid last, then hangs.
         let bd = dir.path().join("bd");
-        std::fs::write(
-            &bd,
-            format!(
-                "#!/bin/sh\n\
-                 /bin/sh -c 'trap \"\" TERM; echo $$ > \"$1.tmp\"; mv \"$1.tmp\" \"$1\"; exec sleep 300' sh '{gc}' &\n\
-                 while [ ! -f '{gc}' ]; do sleep 0.01; done\n\
-                 echo $$ > '{bd}.tmp'; mv '{bd}.tmp' '{bd}'\n\
-                 exec sleep 300\n",
-                gc = grandchild_pid.display(),
-                bd = bd_pid.display(),
-            ),
-        )
-        .unwrap();
-        {
-            use std::os::unix::fs::PermissionsExt as _;
-            std::fs::set_permissions(&bd, std::fs::Permissions::from_mode(0o755)).unwrap();
-        }
+        // A child writes the script. `fs::write` keeps a descriptor this
+        // process opened, and a concurrent test's fork inherits it, so Linux
+        // refuses the exec with ETXTBSY and the grandchild pid never appears.
+        let script = format!(
+            "#!/bin/sh\n\
+             /bin/sh -c 'trap \"\" TERM; echo $$ > \"$1.tmp\"; mv \"$1.tmp\" \"$1\"; exec sleep 300' sh '{gc}' &\n\
+             while [ ! -f '{gc}' ]; do sleep 0.01; done\n\
+             echo $$ > '{bd}.tmp'; mv '{bd}.tmp' '{bd}'\n\
+             exec sleep 300\n",
+            gc = grandchild_pid.display(),
+            bd = bd_pid.display(),
+        );
+        let wrote = Command::new("/bin/sh")
+            .arg("-c")
+            .arg("printf '%s' \"$1\" > \"$2\" && chmod 755 \"$2\"")
+            .arg("sh")
+            .arg(&script)
+            .arg(&bd)
+            .status()
+            .unwrap();
+        assert!(wrote.success(), "the fake bd script was not written");
         let mut bdc = Command::new(profile_bin("bdc"))
             .args([
                 "--repo",

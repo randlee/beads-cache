@@ -10,7 +10,11 @@
 //! The world, the facts and the matcher are b-2's
 //! (`crates/bd-cache-api/tests/fixtures/README.md`). The facts are real
 //! here: `/repo` in an expected value stands for the temporary repository.
+//!
+//! Windows has no Unix socket. The replay starts `bdc`, which answers
+//! `DAEMON.NOT_RUNNING` there, so this file runs on Unix only.
 
+#![cfg(unix)]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,

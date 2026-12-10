@@ -338,10 +338,32 @@ async fn attach_hook_state(state: &BdcState, value: &mut Value) {
 /// task, so the runtime's 30s handler cap cannot kill the hook.
 async fn tick(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiError> {
     let state = state.clone();
-    detach_task(async move { tick_body(&state, client_pid).await }).await
+    let leave = Arc::new(AtomicBool::new(false));
+    let stop = Arc::new(AtomicBool::new(false));
+    let body_leave = Arc::clone(&leave);
+    let body_stop = Arc::clone(&stop);
+    let waiting =
+        detach_task(async move { tick_body(&state, client_pid, body_leave, body_stop).await });
+    // A dropped wait is the handler cap or a dead client. The cap fires while
+    // the client is still alive; `kill -9` leaves no process. Only the second
+    // keeps the lease until it expires (REQ-BDC-0722).
+    let mut watch = ClientWatch {
+        pid: client_pid,
+        leave,
+        stop,
+        armed: true,
+    };
+    let result = waiting.await;
+    watch.armed = false;
+    result
 }
 
-async fn tick_body(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiError> {
+async fn tick_body(
+    state: &BdcState,
+    client_pid: Option<u32>,
+    leave: Arc<AtomicBool>,
+    stop: Arc<AtomicBool>,
+) -> Result<Value, ApiError> {
     let rows = state.inner.cron.list().await.map_err(cron_api)?;
     if rows
         .iter()
@@ -355,7 +377,6 @@ async fn tick_body(state: &BdcState, client_pid: Option<u32>) -> Result<Value, A
         }));
     }
     let payload = builtin_payload(state).await?;
-    let gone = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let mut ctx =
         bd_cache_sync::run::RunContext::on_demand(&state.inner.files, state.inner.stop.clone());
     let kill = StopFlag::new();
@@ -368,10 +389,29 @@ async fn tick_body(state: &BdcState, client_pid: Option<u32>) -> Result<Value, A
     let _clear_kill = ClearTickKill(&state.inner.tick_kill);
     ctx.holder_pid = client_pid.unwrap_or_else(std::process::id);
     ctx.lease_db = Some(state.inner.db.clone());
-    ctx.client_gone = std::sync::Arc::clone(&gone);
-    // The flag lives on this task. Cancelling the request does not drop it,
-    // so the handler cap neither kills the hook nor marks the client gone.
-    let _leave = ClientGone(gone);
+    ctx.client_gone = Arc::clone(&leave);
+    // The flag lives on this task. The handler cap sets `stop` while the
+    // client is alive, so it neither kills the hook nor marks the client gone.
+    // A client that is already dead sets the flag, and the lease stays until
+    // it expires.
+    let _stop = StopWatch(Arc::clone(&stop));
+    if let Some(pid) = client_pid {
+        let leave = Arc::clone(&leave);
+        let stop = Arc::clone(&stop);
+        tokio::spawn(async move {
+            loop {
+                if stop.load(Ordering::SeqCst) {
+                    break;
+                }
+                if client_is_gone(pid) && !stop.load(Ordering::SeqCst) {
+                    leave.store(true, Ordering::SeqCst);
+                    break;
+                }
+                tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+            }
+        });
+    }
+    let _leave = ClientGone(leave);
     let reply = run_builtin(
         &state.inner.cache,
         &payload,
@@ -473,6 +513,124 @@ struct ClearTickKill<'a>(&'a std::sync::Mutex<Option<StopFlag>>);
 impl Drop for ClearTickKill<'_> {
     fn drop(&mut self) {
         *self.0.lock().unwrap_or_else(|error| error.into_inner()) = None;
+    }
+}
+
+/// Notices a `kill -9` of the client while the detached tick is still running.
+///
+/// The handler cap drops this wait too, but the client is still alive then, so
+/// that drop only stops the poll. A dead pid keeps the lease until `expires_at`.
+struct ClientWatch {
+    pid: Option<u32>,
+    leave: Arc<AtomicBool>,
+    stop: Arc<AtomicBool>,
+    armed: bool,
+}
+
+impl Drop for ClientWatch {
+    fn drop(&mut self) {
+        if !self.armed {
+            return;
+        }
+        if self.pid.is_some_and(client_is_gone) {
+            self.leave.store(true, Ordering::SeqCst);
+        } else {
+            self.stop.store(true, Ordering::SeqCst);
+        }
+    }
+}
+
+/// Stops the client poll when the tick task ends.
+struct StopWatch(Arc<AtomicBool>);
+
+impl Drop for StopWatch {
+    fn drop(&mut self) {
+        self.0.store(true, Ordering::SeqCst);
+    }
+}
+
+/// Whether `pid` has exited. A zombie counts: the process is dead, and its
+/// parent may not have reaped it yet (REQ-BDC-0722).
+fn client_is_gone(pid: u32) -> bool {
+    #[cfg(unix)]
+    {
+        let Ok(raw) = i32::try_from(pid) else {
+            return false;
+        };
+        let Some(process) = rustix::process::Pid::from_raw(raw) else {
+            return false;
+        };
+        match rustix::process::test_kill_process(process) {
+            Err(rustix::io::Errno::SRCH) => true,
+            Ok(()) => is_zombie(raw),
+            Err(_) => false,
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = pid;
+        false
+    }
+}
+
+/// Whether `pid` is a zombie. `kill(pid, 0)` still succeeds for one.
+#[cfg(unix)]
+fn is_zombie(pid: i32) -> bool {
+    #[cfg(target_os = "linux")]
+    {
+        let Ok(text) = std::fs::read_to_string(format!("/proc/{pid}/stat")) else {
+            return false;
+        };
+        let Some(end) = text.rfind(')') else {
+            return false;
+        };
+        text[end + 1..].split_whitespace().next() == Some("Z")
+    }
+    #[cfg(target_os = "macos")]
+    {
+        // `proc_bsdinfo` begins with these two fields. The rest is padding so
+        // the buffer is larger than the struct `proc_pidinfo` writes.
+        #[repr(C)]
+        struct BsdInfo {
+            flags: u32,
+            status: u32,
+            _rest: [u8; 1024],
+        }
+        unsafe extern "C" {
+            fn proc_pidinfo(
+                pid: i32,
+                flavor: i32,
+                arg: u64,
+                buffer: *mut std::ffi::c_void,
+                buffersize: i32,
+            ) -> i32;
+        }
+        const PROC_PIDTBSDINFO: i32 = 3;
+        const SZOMB: u32 = 5;
+        let mut info = BsdInfo {
+            flags: 0,
+            status: 0,
+            _rest: [0; 1024],
+        };
+        // SAFETY: `info` is a valid writable buffer of the size we pass, and
+        // `proc_pidinfo` only writes that many bytes of the BSD info struct.
+        // A zombie makes the call return 0: the process exists for `kill`
+        // but has no BSD info.
+        let wrote = unsafe {
+            proc_pidinfo(
+                pid,
+                PROC_PIDTBSDINFO,
+                0,
+                (&raw mut info).cast(),
+                std::mem::size_of::<BsdInfo>() as i32,
+            )
+        };
+        wrote <= 0 || info.status == SZOMB
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    {
+        let _ = pid;
+        false
     }
 }
 
@@ -1128,5 +1286,22 @@ mod tests {
             tokio::time::sleep(Duration::from_millis(10)).await;
         }
         assert!(finished.load(Ordering::SeqCst));
+    }
+
+    /// `kill(pid, 0)` still succeeds for a zombie. The lease must treat that
+    /// process as gone before its parent reaps it.
+    #[cfg(unix)]
+    #[test]
+    fn a_killed_unreaped_child_is_gone() {
+        let mut child = match std::process::Command::new("/bin/sleep").arg("30").spawn() {
+            Ok(child) => child,
+            Err(error) => panic!("sleep did not start: {error}"),
+        };
+        let pid = child.id();
+        assert!(child.kill().is_ok(), "the child was not killed");
+        assert!(super::client_is_gone(pid), "a zombie is gone");
+        let _ = child.wait();
+        assert!(super::client_is_gone(pid), "a reaped process is gone");
+        assert!(!super::client_is_gone(std::process::id()));
     }
 }
