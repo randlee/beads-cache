@@ -2599,13 +2599,11 @@ impl Session<'_> {
     }
 
     fn last_applied_at(&self) -> Result<Option<Timestamp>, CacheError> {
-        // Dating, when it runs, is its own autocommit write and stays outside
-        // the snapshot. The two index reads then see one snapshot: the newest
-        // dated entry, and the newest readable time among entries another
-        // writer applied without an epoch. The seq plays no part, so entries
-        // a prune deleted leave no gap to mislead it. Health calls this; it
-        // does not write inside the snapshot.
-        self.date_undated();
+        // This method does not date. The two index reads are one snapshot:
+        // the newest dated entry, and the newest readable time among entries
+        // another writer applied without an epoch. Those reads already cover
+        // undated entries. The seq plays no part, so entries a prune deleted
+        // leave no gap to mislead it. Health calls this, and it does not write.
         let at = self.at("read the newest applied time");
         let hints_missing = self.hints_missing.get();
         let noticed = Arc::new(Mutex::new(None));
