@@ -14,7 +14,7 @@ bd-cache-model.workspace = true
 sc-beads.workspace = true
 serde_json.workspace = true
 sc-storage.workspace = true
-sc-runtime-db-sqlite.workspace = true
+sc-runtime-db-sqlite = { workspace = true, features = ["async", "sync"] }
 rusqlite = { workspace = true, features = ["bundled", "functions", "trace"] }
 fs4.workspace = true
 tracing.workspace = true

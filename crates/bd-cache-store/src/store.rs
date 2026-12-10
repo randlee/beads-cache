@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-use crate::sql::{Connection, OptionalExtension, Transaction, TransactionBehavior, params};
+use crate::sql::{Connection, OptionalExtension, Row, Transaction, TransactionBehavior, params};
 use bd_cache_model::{
     BaseEntry, CacheError, CacheStore, EscalationPage, FailingSince, FingerprintOutcome, Freshness,
     HookState, IdemKey, IngestSnapshot, JournalCounts, JournalEntry, JournalState, LeaseHolder,
@@ -19,6 +19,8 @@ use bd_cache_model::{
 };
 use sc_beads::logging::tracing;
 use sc_beads::{Actor, Bead, BeadId, BlockedRow, Edge, Fingerprint, Timestamp};
+use sc_runtime_db_sqlite::sync::SqlReader;
+use sc_storage::{StorageError, StorageValue};
 
 use crate::cache_schema::in_scope;
 use crate::cache_schema::{
@@ -143,6 +145,22 @@ fn is_missing_index(error: &crate::sql::Error) -> bool {
     )
 }
 
+fn storage_missing_index(error: &StorageError) -> bool {
+    let mut source = std::error::Error::source(error);
+    while let Some(current) = source {
+        if let Some(driver) = current.downcast_ref::<rusqlite::Error>() {
+            return matches!(
+                driver,
+                rusqlite::Error::SqliteFailure(code, Some(message))
+                    if code.extended_code == crate::sql::ffi::SQLITE_ERROR
+                        && message.starts_with("no such index")
+            );
+        }
+        source = std::error::Error::source(current);
+    }
+    false
+}
+
 fn rusqlite_source(error: &crate::sql::Error) -> Option<&rusqlite::Error> {
     let mut source = std::error::Error::source(error)?;
     loop {
@@ -151,6 +169,188 @@ fn rusqlite_source(error: &crate::sql::Error) -> Option<&rusqlite::Error> {
         }
         source = std::error::Error::source(source)?;
     }
+}
+
+/// Rows of one `base_entry` snapshot. The second statement is chosen from the first.
+enum BaseEntryRows {
+    Absent,
+    /// `indexed = 1`: the head row, then the bead's `blocked_by_json` when it has one.
+    Indexed {
+        head: Vec<StorageValue>,
+        blocked_by_json: Option<Vec<StorageValue>>,
+    },
+    /// `indexed` is not 1: the whole base row, read in the same snapshot.
+    Whole(Vec<StorageValue>),
+}
+
+fn read_base_entry(
+    reader: &mut dyn SqlReader,
+    scope: &str,
+    bead: &str,
+) -> std::result::Result<BaseEntryRows, StorageError> {
+    let scope_param = StorageValue::Text(scope.to_owned());
+    let head_rows = reader.query(
+        "SELECT fetched_at, stale, indexed FROM ready_base WHERE scope = ?1",
+        &[scope_param.clone()],
+    )?;
+    let Some(head) = head_rows.into_iter().next() else {
+        return Ok(BaseEntryRows::Absent);
+    };
+    if indexed_is_one(&head)? {
+        let blocked = reader.query(
+            "SELECT blocked_by_json FROM ready_base_blocked WHERE scope = ?1 AND bead = ?2",
+            &[scope_param, StorageValue::Text(bead.to_owned())],
+        )?;
+        Ok(BaseEntryRows::Indexed {
+            head,
+            blocked_by_json: blocked.into_iter().next(),
+        })
+    } else {
+        let whole = reader.query(
+            "SELECT blocked_json, ready_json, fetched_at, stale FROM ready_base WHERE scope = ?1",
+            &[scope_param],
+        )?;
+        let Some(row) = whole.into_iter().next() else {
+            return Err(StorageError::invalid(
+                "ready base row vanished inside one read snapshot",
+            ));
+        };
+        Ok(BaseEntryRows::Whole(row))
+    }
+}
+
+fn indexed_is_one(head: &[StorageValue]) -> std::result::Result<bool, StorageError> {
+    match head.get(2) {
+        Some(StorageValue::Integer(1)) => Ok(true),
+        Some(StorageValue::Integer(_) | StorageValue::Null) | None => Ok(false),
+        Some(other) => Err(StorageError::invalid(format!(
+            "ready base indexed was {other:?}, not an integer"
+        ))),
+    }
+}
+
+fn decode_base_entry(
+    at: Step<'_>,
+    id: &BeadId,
+    rows: BaseEntryRows,
+) -> Result<Option<BaseEntry>, CacheError> {
+    match rows {
+        BaseEntryRows::Absent => Ok(None),
+        BaseEntryRows::Indexed {
+            head,
+            blocked_by_json,
+        } => {
+            let head = Row::from_values(head);
+            let fetched_at: String = head.get(0).at(at)?;
+            let stale: i64 = head.get(1).at(at)?;
+            let json = match blocked_by_json {
+                Some(values) => Some(Row::from_values(values).get::<_, String>(0).at(at)?),
+                None => None,
+            };
+            let blocked_by = match json {
+                Some(json) => serde_json::from_str(&json).map_err(|e| {
+                    corrupt(
+                        at,
+                        format_args!(
+                            "ready base blocked_by_json of {id} is not a list of ids: {e}"
+                        ),
+                    )
+                })?,
+                None => Vec::new(),
+            };
+            Ok(Some(BaseEntry {
+                fetched_at: timestamp(at, "ready base fetched_at", &fetched_at)?,
+                stale: stale != 0,
+                blocked_by,
+            }))
+        }
+        BaseEntryRows::Whole(values) => {
+            let row = Row::from_values(values);
+            let blocked: String = row.get(0).at(at)?;
+            let ready: String = row.get(1).at(at)?;
+            let fetched_at: String = row.get(2).at(at)?;
+            let stale: i64 = row.get(3).at(at)?;
+            let (blocked, ready) = decode_ready(at, &blocked, &ready)?;
+            Ok(Some(BaseEntry::of(
+                &ReadyBase {
+                    blocked,
+                    ready,
+                    fetched_at: timestamp(at, "ready base fetched_at", &fetched_at)?,
+                    stale: stale != 0,
+                },
+                id,
+            )))
+        }
+    }
+}
+
+/// The two `last_applied_at` index reads, taken from one snapshot.
+struct AppliedTimeRows {
+    dated: Vec<Vec<StorageValue>>,
+    undated: Vec<Vec<StorageValue>>,
+}
+
+fn read_applied_times(
+    reader: &mut dyn SqlReader,
+    hints_missing: bool,
+    noticed: &Mutex<Option<String>>,
+) -> std::result::Result<AppliedTimeRows, StorageError> {
+    let mut missing = hints_missing;
+    let dated = hinted_snapshot(
+        reader,
+        &mut missing,
+        noticed,
+        NEWEST_APPLIED_EPOCH_SQL,
+        NEWEST_APPLIED_EPOCH_UNHINTED_SQL,
+    )?;
+    let undated = hinted_snapshot(
+        reader,
+        &mut missing,
+        noticed,
+        NEWEST_UNDATED_APPLIED_SQL,
+        NEWEST_UNDATED_APPLIED_UNHINTED_SQL,
+    )?;
+    Ok(AppliedTimeRows { dated, undated })
+}
+
+fn hinted_snapshot(
+    reader: &mut dyn SqlReader,
+    hints_missing: &mut bool,
+    noticed: &Mutex<Option<String>>,
+    hinted: &str,
+    unhinted: &str,
+) -> std::result::Result<Vec<Vec<StorageValue>>, StorageError> {
+    if *hints_missing {
+        return reader.query(unhinted, &[]);
+    }
+    match reader.query(hinted, &[]) {
+        Ok(rows) => Ok(rows),
+        Err(error) if storage_missing_index(&error) => {
+            *hints_missing = true;
+            let mut slot = noticed.lock().unwrap_or_else(PoisonError::into_inner);
+            if slot.is_none() {
+                *slot = Some(error.to_string());
+            }
+            drop(slot);
+            reader.query(unhinted, &[])
+        }
+        Err(error) => Err(error),
+    }
+}
+
+fn optional_integer(rows: Vec<Vec<StorageValue>>) -> crate::sql::Result<Option<i64>> {
+    let Some(values) = rows.into_iter().next() else {
+        return Ok(None);
+    };
+    Row::from_values(values).get(0).map(Some)
+}
+
+fn required_optional_integer(rows: Vec<Vec<StorageValue>>) -> crate::sql::Result<Option<i64>> {
+    let values = rows
+        .into_iter()
+        .next()
+        .ok_or(crate::sql::Error::QueryReturnedNoRows)?;
+    Row::from_values(values).get(0)
 }
 
 /// How many seqs a warning about undatable entries names.
@@ -2235,52 +2435,17 @@ impl Session<'_> {
     }
 
     fn base_entry(&self, s: &ScopeId, id: &BeadId) -> Result<Option<BaseEntry>, CacheError> {
-        // The head and the bead's row are separate statements. Published
-        // 0.5.0 cannot hold one pooled reader across both.
-        self.read("read a ready base entry", || {
-            let at = self.at("read a ready base entry");
-            let head: Option<(String, i64, Option<i64>)> = self
-                .conn
-                .prepare_cached(
-                    "SELECT fetched_at, stale, indexed FROM ready_base WHERE scope = ?1",
-                )
-                .query_row([s.name()], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
-                .optional()
-                .at(at)?;
-            let Some((fetched_at, stale, indexed)) = head else {
-                return Ok(None);
-            };
-            if indexed != Some(1) {
-                // A base another writer stored, or stored before the index
-                // existed (ADR-STORE-0004): read it whole.
-                return Ok(self.ready_base(s)?.map(|b| BaseEntry::of(&b, id)));
-            }
-            let json: Option<String> = self
-                .conn
-                .prepare_cached(
-                    "SELECT blocked_by_json FROM ready_base_blocked \
-                     WHERE scope = ?1 AND bead = ?2",
-                )
-                .query_row([s.name(), id.as_str()], |r| r.get(0))
-                .optional()
-                .at(at)?;
-            let blocked_by = match json {
-                Some(json) => serde_json::from_str(&json).map_err(|e| {
-                    corrupt(
-                        at,
-                        format_args!(
-                            "ready base blocked_by_json of {id} is not a list of ids: {e}"
-                        ),
-                    )
-                })?,
-                None => Vec::new(),
-            };
-            Ok(Some(BaseEntry {
-                fetched_at: timestamp(at, "ready base fetched_at", &fetched_at)?,
-                stale: stale != 0,
-                blocked_by,
-            }))
-        })
+        // The head chooses the second statement: the bead's index row, or the
+        // whole base when `indexed` is not 1 (ADR-STORE-0004). Both run in
+        // one `read_snapshot_async`.
+        let at = self.at("read a ready base entry");
+        let scope = s.name().to_owned();
+        let bead = id.as_str().to_owned();
+        let rows = self
+            .conn
+            .read_snapshot(move |reader| read_base_entry(reader, &scope, &bead))
+            .at(at)?;
+        decode_base_entry(at, id, rows)
     }
 
     fn has_entries_since(&self, at: &Timestamp) -> Result<bool, CacheError> {
@@ -2433,38 +2598,35 @@ impl Session<'_> {
     }
 
     fn last_applied_at(&self) -> Result<Option<Timestamp>, CacheError> {
-        // Two index reads. Published 0.5.0 cannot put them in one pooled
-        // snapshot; a concurrent commit can land between them.
-        self.read("read the newest applied time", || {
-            self.last_applied_at_now()
-        })
-    }
-
-    fn last_applied_at_now(&self) -> Result<Option<Timestamp>, CacheError> {
-        // Two index reads, no write (health calls this): the newest dated
-        // entry, and the newest readable time among those another writer
-        // applied without an epoch. The seq plays no part, so entries a prune
-        // deleted leave no gap to mislead it.
+        // Dating, when it runs, is its own autocommit write and stays outside
+        // the snapshot. The two index reads then see one snapshot: the newest
+        // dated entry, and the newest readable time among entries another
+        // writer applied without an epoch. The seq plays no part, so entries
+        // a prune deleted leave no gap to mislead it. Health calls this; it
+        // does not write inside the snapshot.
+        self.date_undated();
         let at = self.at("read the newest applied time");
-        let dated: Option<i64> = self
-            .hinted(
-                NEWEST_APPLIED_EPOCH_SQL,
-                NEWEST_APPLIED_EPOCH_UNHINTED_SQL,
-                |sql| {
-                    self.conn
-                        .prepare_cached(sql)
-                        .query_row((), |r| r.get(0))
-                        .optional()
-                },
-            )
-            .at(at)?;
-        let undated: Option<i64> = self
-            .hinted(
-                NEWEST_UNDATED_APPLIED_SQL,
-                NEWEST_UNDATED_APPLIED_UNHINTED_SQL,
-                |sql| self.conn.prepare_cached(sql).query_row((), |r| r.get(0)),
-            )
-            .at(at)?;
+        let hints_missing = self.hints_missing.get();
+        let noticed = Arc::new(Mutex::new(None));
+        let noticed_in = Arc::clone(&noticed);
+        let read = self
+            .conn
+            .read_snapshot(move |reader| read_applied_times(reader, hints_missing, &noticed_in));
+        if let Some(error) = noticed
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .take()
+        {
+            self.hints_missing.set(true);
+            tracing::warn!(
+                path = %self.path.display(),
+                error = %error,
+                "a journal index is missing; asking without index hints until the next open"
+            );
+        }
+        let read = read.at(at)?;
+        let dated = optional_integer(read.dated).at(at)?;
+        let undated = required_optional_integer(read.undated).at(at)?;
         dated
             .max(undated)
             .map(|secs| {
@@ -3130,14 +3292,11 @@ const JOURNAL_COUNTS_SQL: &str = "SELECT phase, state, COUNT(*) FROM journal GRO
 
 /// Reads that span several statements.
 impl Session<'_> {
-    /// Runs `f`. Each statement is its own read.
+    /// Runs `f`. Each statement inside `f` is its own pooled snapshot.
     ///
-    /// Published `sc-runtime-db-sqlite` 0.5.0 does not expose a pooled
-    /// deferred transaction. `read_with_deadline_async` and `ReaderPool::submit`
-    /// are `pub(crate)`, and `Transactional` begins `BEGIN IMMEDIATE` on the
-    /// writer. A multi-statement read therefore cannot share one pooled
-    /// snapshot without that private checkout, and this method does not take
-    /// the writer for the read.
+    /// `base_entry` and `last_applied_at` do not use this helper. Each of
+    /// those is one `read_snapshot_async`, so the statement that depends on
+    /// the first sees the same rows. This helper does not take the writer.
     fn read<T>(
         &self,
         what: &str,
@@ -3776,8 +3935,8 @@ mod tests {
         assert_eq!(counts.total.sum(), 12, "every entry counted once");
     }
 
-    /// On an idle file the two index reads agree with each other. Published
-    /// 0.5.0 cannot hold them in one pooled snapshot.
+    /// On an idle file the two index reads agree with each other. They share
+    /// one pooled snapshot.
     #[test]
     fn last_applied_at_is_stable_on_an_idle_file() {
         let TempStore {
