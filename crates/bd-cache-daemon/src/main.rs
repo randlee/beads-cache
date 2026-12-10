@@ -48,6 +48,19 @@ async fn main() -> ExitCode {
     if args.endpoint.is_some() {
         config.daemon.endpoint_flag = args.endpoint;
     }
+    #[cfg(windows)]
+    if config.daemon.endpoint_flag.is_none() {
+        config.daemon.endpoint_flag = Some("tcp:127.0.0.1:0".to_owned());
+    }
+    if let Some(endpoint) = config.daemon.endpoint_flag.as_deref()
+        && let Err(message) = daemon::product_endpoint(endpoint)
+    {
+        return startup_exit(
+            sc_transport::CODE_INVALID_ENDPOINT,
+            message,
+            "Unix release builds use uds:<path>; Windows uses tcp:127.0.0.1:0",
+        );
+    }
     let transport_name = match sc_transport::AppName::new(daemon::APP_NAME) {
         Ok(name) => name,
         Err(err) => {

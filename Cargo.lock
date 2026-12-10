@@ -148,6 +148,7 @@ dependencies = [
 name = "bd-cache-cli"
 version = "0.2.0"
 dependencies = [
+ "axum",
  "bd-cache-api",
  "bd-cache-cli",
  "bd-cache-model",

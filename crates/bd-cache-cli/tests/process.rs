@@ -3,9 +3,9 @@
 //! `--help` (acceptance 4, contract §8), `--format text`, `--input`, the stderr
 //! log, a caught panic, and the two binaries (REQ-BDC-0805).
 //!
-//! Tests that start the daemon run on Unix. Windows has no Unix socket, so
-//! `bdc` answers `DAEMON.NOT_RUNNING` there; that envelope is asserted on
-//! Windows and the live-daemon cases stay on Unix.
+//! Live-daemon cases in this file use Unix process control and stay on Unix.
+//! Windows reaches the daemon over `127.0.0.1`. The client for that path is
+//! tested in `daemon.rs`.
 
 #![allow(
     clippy::unwrap_used,
@@ -24,13 +24,15 @@ use std::process::Stdio;
 
 #[cfg(unix)]
 use serde_json::Value;
+use support::parse_envelope;
 #[cfg(unix)]
 use support::write_script;
 #[cfg(unix)]
 use support::{
     BD_CACHE, BDC, FAKE_BD, Ran, copy_executable, envelope_json, hermetic, metadata, path_str,
 };
-use support::{TestRepo, parse_envelope, two_beads};
+#[cfg(unix)]
+use support::{TestRepo, two_beads};
 
 /// A repository whose scope `phase-x` has been synced once.
 #[cfg(unix)]
@@ -876,23 +878,4 @@ fn sqlite_under(path: &Path) -> bool {
         }
     }
     false
-}
-
-/// Windows has no Unix socket. A command that would reach the daemon answers
-/// `DAEMON.NOT_RUNNING` and names that transport.
-#[cfg(windows)]
-#[test]
-fn windows_has_no_unix_socket_so_a_live_command_is_not_running() {
-    let repo = TestRepo::new(&two_beads());
-    let (exit, value) = repo.json(&["cache", "status"]);
-    assert_eq!(exit, 3, "{value}");
-    assert_eq!(value["ok"], false, "{value}");
-    assert_eq!(value["error"]["code"], "DAEMON.NOT_RUNNING", "{value}");
-    assert_eq!(value["error"]["kind"], "unavailable", "{value}");
-    assert_eq!(
-        value["error"]["message"],
-        "the daemon speaks a Unix socket; this operating system has no Unix socket transport",
-        "{value}"
-    );
-    assert_eq!(value["error"]["details"]["retryable"], false, "{value}");
 }

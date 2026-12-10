@@ -123,6 +123,24 @@ pub fn daemon_socket_path(parts: &SocketParts<'_>) -> PathBuf {
     daemon_runtime_dir().join(format!("bdc-{}.sock", generation(parts)))
 }
 
+/// The file beside the generation socket where Windows writes `127.0.0.1:<port>`.
+///
+/// The name is the socket path with `.endpoint` appended, the same way the CLI
+/// names the pid file. Unix production does not write it.
+#[must_use]
+pub fn daemon_endpoint_file(socket: &Path) -> PathBuf {
+    let mut path = socket.as_os_str().to_owned();
+    path.push(".endpoint");
+    PathBuf::from(path)
+}
+
+/// A published TCP address. Only `127.0.0.1` is accepted.
+#[must_use]
+pub fn loopback_endpoint(text: &str) -> Option<std::net::SocketAddr> {
+    let addr: std::net::SocketAddr = text.trim().parse().ok()?;
+    (addr.ip() == std::net::Ipv4Addr::LOCALHOST).then_some(addr)
+}
+
 /// A short directory a Unix socket name still fits in, or the platform
 /// runtime directory on Windows.
 #[must_use]
@@ -261,5 +279,20 @@ mod tests {
             env: &[],
         });
         assert!(path.as_os_str().len() < SUN_LEN, "{}", path.display());
+    }
+
+    #[test]
+    fn the_endpoint_file_sits_beside_the_socket_and_accepts_only_loopback() {
+        let socket = Path::new("/tmp/bdc-1.sock");
+        assert_eq!(
+            daemon_endpoint_file(socket),
+            PathBuf::from("/tmp/bdc-1.sock.endpoint")
+        );
+        assert_eq!(
+            loopback_endpoint("127.0.0.1:9\n").map(|addr| addr.port()),
+            Some(9)
+        );
+        assert!(loopback_endpoint("0.0.0.0:9").is_none());
+        assert!(loopback_endpoint("[::1]:9").is_none());
     }
 }

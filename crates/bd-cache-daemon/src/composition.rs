@@ -12,6 +12,15 @@ pub async fn run(
     transport_name: &sc_transport::AppName,
     observability: &crate::observability::Observability,
 ) -> Result<(), crate::agent_error::DaemonError> {
+    if let Some(flag) = config.daemon.endpoint_flag.as_deref()
+        && let Err(message) = crate::product_endpoint(flag)
+    {
+        return Err(crate::agent_error::DaemonError::from_library(
+            sc_transport::CODE_INVALID_ENDPOINT,
+            message,
+            "Unix release builds bind a Unix socket; Windows binds tcp:127.0.0.1:0",
+        ));
+    }
     let targets = crate::store_targets(config, transport_name).map_err(|error| {
         crate::agent_error::DaemonError::from_library(
             error.code(),
@@ -203,7 +212,30 @@ fn cron_worker_cause(error: &sc_cron::CronError) -> String {
 
 fn report_bound(endpoint: sc_transport::Endpoint) {
     println!("{}", readiness_line(&endpoint));
+    publish_loopback(&endpoint);
     let _ = std::io::stdout().flush();
+}
+
+/// Writes `127.0.0.1:<port>` where the CLI and Python look, when this process
+/// bound loopback TCP and `BD_CACHE_ENDPOINT_FILE` names the file. A Unix
+/// socket bind writes nothing.
+fn publish_loopback(endpoint: &sc_transport::Endpoint) {
+    let sc_transport::Endpoint::Tcp(addr) = endpoint else {
+        return;
+    };
+    if addr.ip() != std::net::Ipv4Addr::LOCALHOST {
+        return;
+    }
+    let Some(path) = std::env::var_os("BD_CACHE_ENDPOINT_FILE") else {
+        return;
+    };
+    let path = std::path::PathBuf::from(path);
+    if let Some(parent) = path.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let _ = std::fs::write(path, format!("{addr}\n"));
 }
 
 #[cfg(test)]

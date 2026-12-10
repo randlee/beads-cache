@@ -11,8 +11,8 @@
 //! (`crates/bd-cache-api/tests/fixtures/README.md`). The facts are real
 //! here: `/repo` in an expected value stands for the temporary repository.
 //!
-//! Windows has no Unix socket. The replay starts `bdc`, which answers
-//! `DAEMON.NOT_RUNNING` there, so this file runs on Unix only.
+//! This replay uses Unix process control, so it runs on Unix only. Windows
+//! reaches the daemon over `127.0.0.1`.
 
 #![cfg(unix)]
 #![allow(

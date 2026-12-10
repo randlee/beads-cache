@@ -59,6 +59,9 @@ struct Inner {
     /// `cache cron run` without `--once` starts the scheduler once, on a
     /// task that is not the request handler.
     scheduler_started: AtomicBool,
+    /// Rows disabled for `cron run`'s grace period. Restored when the
+    /// scheduler task ends, so a signal does not leave the table disabled.
+    held_rows: Arc<Mutex<Vec<sc_cron::ScheduleId>>>,
 }
 
 /// What [`prepare`] resolved from the beads files and `BD_CACHE_SETTINGS`.
@@ -200,6 +203,7 @@ pub fn build(
             tick_kill: std::sync::Mutex::new(None),
             cancel,
             scheduler_started: AtomicBool::new(false),
+            held_rows: Arc::new(Mutex::new(Vec::new())),
         }),
     })
 }
@@ -221,6 +225,9 @@ async fn bdc_route(State(state): State<BdcState>, body: Json<Body>) -> Json<Enve
 }
 
 async fn handle(state: &BdcState, body: Body) -> Result<Value, ApiError> {
+    if body.settings.get("hold_schedules").and_then(Value::as_bool) == Some(true) {
+        return hold_schedules(state).await;
+    }
     if body.settings.get("abort_tick").and_then(Value::as_bool) == Some(true) {
         if let Some(flag) = state
             .inner
@@ -513,12 +520,14 @@ async fn cron_until_disconnect(state: &BdcState) -> Result<Value, ApiError> {
         let cron = state.inner.cron.clone();
         let cancel = state.inner.cancel.clone();
         let db = state.inner.db.clone();
+        let held = Arc::clone(&state.inner.held_rows);
         tokio::spawn(async move {
             let outcome = cron.run(cancel).await;
             if let Err(error) = &outcome {
                 let error = cron_text(error);
                 tracing::error!(%error, "the long-lived scheduler stopped");
             }
+            restore_held_rows(&cron, &held).await;
             if let Err(error) = clear_tick_lease(&db).await {
                 tracing::error!(
                     %error,
@@ -528,6 +537,48 @@ async fn cron_until_disconnect(state: &BdcState) -> Result<Value, ApiError> {
         });
     }
     Ok(json!({"once": false, "started": true}))
+}
+
+/// Stops the scheduler from starting another run. Rows already in flight keep
+/// their bd calls; the scheduler task restores the flags when it ends.
+async fn hold_schedules(state: &BdcState) -> Result<Value, ApiError> {
+    {
+        let held = state
+            .inner
+            .held_rows
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        if !held.is_empty() {
+            return Ok(json!({"held": true}));
+        }
+    }
+    let rows = state.inner.cron.list().await.map_err(cron_api)?;
+    for row in rows.into_iter().filter(|row| row.enabled) {
+        state
+            .inner
+            .cron
+            .set_enabled(&row.id, false)
+            .await
+            .map_err(cron_api)?;
+        state
+            .inner
+            .held_rows
+            .lock()
+            .unwrap_or_else(|error| error.into_inner())
+            .push(row.id);
+    }
+    Ok(json!({"held": true}))
+}
+
+/// Puts back the rows [`hold_schedules`] disabled.
+async fn restore_held_rows(cron: &sc_cron::Cron<SharedDb>, held: &Mutex<Vec<sc_cron::ScheduleId>>) {
+    let ids = std::mem::take(&mut *held.lock().unwrap_or_else(|error| error.into_inner()));
+    for id in ids {
+        if let Err(error) = cron.set_enabled(&id, true).await {
+            let error = cron_text(&error);
+            tracing::error!(%error, "a schedule held for shutdown was not re-enabled");
+        }
+    }
 }
 
 /// Clears the on-demand tick's kill flag when the tick returns.

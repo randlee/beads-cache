@@ -46,6 +46,55 @@ use serde::Deserialize;
 /// Generated application name. cargo-generate fills this from `--name`.
 pub const APP_NAME: &str = "bd-cache";
 
+/// Whether this process may bind `text`.
+///
+/// A Unix release build accepts only `uds:`. Windows, and a Unix build with
+/// debug assertions, accept `tcp:127.0.0.1:<port>` and reject every other TCP
+/// address. Anything else is left for sc-runtime to report.
+///
+/// # Errors
+///
+/// A TCP address on a Unix release build, a TCP address that is not
+/// `127.0.0.1`, or a Unix socket on Windows.
+pub fn product_endpoint(text: &str) -> Result<(), String> {
+    if let Some(rest) = text.strip_prefix("tcp:") {
+        return tcp_product_endpoint(rest);
+    }
+    if text.starts_with("uds:") {
+        return uds_product_endpoint();
+    }
+    Ok(())
+}
+
+fn tcp_product_endpoint(rest: &str) -> Result<(), String> {
+    #[cfg(all(unix, not(debug_assertions)))]
+    {
+        let _ = rest;
+        return Err("a Unix release build binds the Unix socket only".to_owned());
+    }
+    #[cfg(any(windows, debug_assertions))]
+    {
+        let addr: std::net::SocketAddr = rest
+            .parse()
+            .map_err(|error| format!("tcp endpoint {rest:?} is not a socket address: {error}"))?;
+        if addr.ip() != std::net::Ipv4Addr::LOCALHOST {
+            return Err("tcp listens on 127.0.0.1 only".to_owned());
+        }
+        Ok(())
+    }
+}
+
+fn uds_product_endpoint() -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        Err("Windows binds tcp:127.0.0.1:0".to_owned())
+    }
+    #[cfg(unix)]
+    {
+        Ok(())
+    }
+}
+
 /// Resolves the instance root from configuration or the transport default.
 ///
 /// This does not invent an endpoint or a TCP port.
@@ -282,6 +331,42 @@ async fn opened_handle(path: PathBuf) -> Result<OpenedHandle, DaemonError> {
     )
     .map_err(DaemonError::CronOpen)?;
     Ok(OpenedHandle { stores, cron })
+}
+
+#[cfg(test)]
+mod product_endpoint_tests {
+    use super::product_endpoint;
+
+    #[test]
+    fn unix_release_rejects_tcp_and_keeps_the_unix_socket() {
+        let uds = product_endpoint("uds:/tmp/bdc.sock");
+        #[cfg(all(unix, not(debug_assertions)))]
+        {
+            assert!(uds.is_ok(), "{uds:?}");
+            let tcp = product_endpoint("tcp:127.0.0.1:0")
+                .err()
+                .unwrap_or_default();
+            assert!(
+                tcp.contains("Unix socket only"),
+                "a Unix release build must refuse tcp, got {tcp}"
+            );
+            let wide = product_endpoint("tcp:0.0.0.0:9").err().unwrap_or_default();
+            assert!(!wide.is_empty(), "{wide}");
+        }
+        #[cfg(all(unix, debug_assertions))]
+        {
+            assert!(uds.is_ok(), "{uds:?}");
+            assert!(product_endpoint("tcp:127.0.0.1:0").is_ok());
+            assert!(product_endpoint("tcp:0.0.0.0:9").is_err());
+        }
+        #[cfg(windows)]
+        {
+            let _ = uds;
+            assert!(product_endpoint("tcp:127.0.0.1:0").is_ok());
+            assert!(product_endpoint("tcp:0.0.0.0:9").is_err());
+            assert!(product_endpoint("uds:C:/bdc.sock").is_err());
+        }
+    }
 }
 
 include!("open/sqlite/sqlite.rs");

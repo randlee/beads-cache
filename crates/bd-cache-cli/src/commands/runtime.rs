@@ -1,11 +1,4 @@
 //! The tokio runtime of the phase-B verbs (ADR-SYNC-0008, ADR-BDC-0015).
-#![cfg_attr(
-    not(unix),
-    allow(
-        dead_code,
-        reason = "the command runtime is the Unix client's; Windows returns before it is built"
-    )
-)]
 
 use std::time::Duration;
 

@@ -1,22 +1,10 @@
-//! Unix-socket client. `bdc` starts the daemon on first use and posts the
-//! original request JSON. The daemon calls `bd_cache_api::decode`.
+//! Daemon client. `bdc` starts the daemon on first use and posts the original
+//! request JSON. The daemon calls `bd_cache_api::decode`.
 //!
-//! A start that never accepts the socket is `DAEMON.NOT_RUNNING` (kind
-//! `unavailable`, retryable, exit 3). That outcome is not an [`ApiError`].
-//!
-//! On Windows the socket is not available, so `post` returns that error and
-//! the Unix client below is not called.
-#![cfg_attr(
-    not(unix),
-    allow(
-        dead_code,
-        unused_variables,
-        unused_mut,
-        unreachable_code,
-        clippy::unused_async,
-        reason = "Windows has no Unix socket; post returns DAEMON.NOT_RUNNING and these helpers stay for the Unix client"
-    )
-)]
+//! Unix production posts on the generation's Unix socket. Windows posts to
+//! the `127.0.0.1` port the daemon publishes beside that socket. A start that
+//! never accepts is `DAEMON.NOT_RUNNING` (kind `unavailable`, retryable, exit
+//! 3). That outcome is not an [`ApiError`].
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -27,6 +15,8 @@ use std::time::{Duration, Instant};
 use bd_cache_api::{
     ApiError, Command as ApiCommand, SocketParts, canonical_json, classify_code, daemon_socket_path,
 };
+#[cfg(windows)]
+use bd_cache_api::{daemon_endpoint_file, loopback_endpoint};
 use sc_command::{Envelope, ErrorKind, OpError};
 use sc_observability_types::ErrorCode;
 use sc_transport::CODE_DAEMON_NOT_RUNNING;
@@ -51,13 +41,13 @@ pub(crate) enum StartCause {
     UnwritableHome,
     /// `spawn` failed.
     SpawnFailed,
-    /// The process exited before the socket accepted a connection.
+    /// The process exited before the endpoint accepted a connection.
     ExitedEarly,
-    /// The socket was not accepting when the start deadline passed.
+    /// The endpoint was not accepting when the start deadline passed.
     StartTimeout,
     /// The request was sent and the reply did not arrive.
     RequestFailedAfterSend,
-    /// The socket could not be connected, or this OS has no Unix socket.
+    /// The endpoint could not be connected.
     Connect,
 }
 
@@ -84,13 +74,13 @@ impl StartCause {
             Self::MissingBinary => "build bd-cache-daemon and leave it beside bdc",
             Self::UnwritableHome => "make the daemon home and the pid file writable",
             Self::SpawnFailed | Self::ExitedEarly | Self::StartTimeout | Self::Connect => {
-                "retry the command once the daemon can accept its Unix socket"
+                "retry the command once the daemon can accept its endpoint"
             }
         }
     }
 }
 
-/// The CLI never reached a daemon on the Unix socket.
+/// The CLI never reached a daemon on its endpoint.
 #[derive(Debug)]
 pub(crate) struct NotRunning {
     /// What the CLI saw.
@@ -117,18 +107,10 @@ pub(crate) fn post(
     request: &Value,
     settings: &Settings,
 ) -> Result<Value, PostError> {
-    #[cfg(not(unix))]
-    {
-        let _ = (command, request, settings);
-        Err(transport_unavailable())
-    }
-    #[cfg(unix)]
-    {
-        let rt = crate::commands::runtime::runtime().map_err(PostError::Api)?;
-        let result = rt.block_on(post_async(command, request, settings, None));
-        rt.shutdown_timeout(crate::commands::runtime::ONE_SHOT_TEARDOWN);
-        result
-    }
+    let rt = crate::commands::runtime::runtime().map_err(PostError::Api)?;
+    let result = rt.block_on(post_async(command, request, settings, None));
+    rt.shutdown_timeout(crate::commands::runtime::ONE_SHOT_TEARDOWN);
+    result
 }
 
 /// `cache cron run` without `--once`: stay on the socket until a signal.
@@ -142,44 +124,57 @@ pub(crate) fn cron_until_signal(
     signals: &Signals,
     shutdown_timeout: Duration,
 ) -> Result<Value, PostError> {
-    #[cfg(not(unix))]
-    {
-        let _ = (command, request, settings, signals, shutdown_timeout);
-        Err(transport_unavailable())
-    }
-    #[cfg(unix)]
-    {
-        let rt = crate::commands::runtime::runtime().map_err(PostError::Api)?;
-        let stop = signals.stop().clone();
-        let hurry = signals.hurry().clone();
-        let result = rt.block_on(async {
-            let socket = ensure_daemon(settings).await?;
-            eprintln!("worker started");
-            // The scheduler runs on the daemon worker. This post only starts
-            // it and returns. It is not held open for the life of the run, so
-            // the 600s one-shot timeout does not apply. The process then waits
-            // for the stop signal locally.
-            let posted = post_on(&socket, command, request, settings, Some(LISTEN_TIMEOUT)).await?;
-            if posted.get("started").and_then(Value::as_bool) != Some(true) {
-                return Ok(posted);
-            }
-            until_stopped(stop).await;
-            tokio::select! {
-                () = tokio::time::sleep(shutdown_timeout) => {}
-                () = until_stopped(hurry) => {}
-            }
-            crate::commands::signal::signal_daemon();
-            tokio::time::sleep(Duration::from_millis(300)).await;
-            Ok(json!({
-                "once": false,
-                "stopped": true,
-                "drained": true,
-                "idle": true,
-            }))
-        });
-        rt.shutdown_timeout(crate::commands::runtime::ONE_SHOT_TEARDOWN);
-        result
-    }
+    let rt = crate::commands::runtime::runtime().map_err(PostError::Api)?;
+    let stop = signals.stop().clone();
+    let hurry = signals.hurry().clone();
+    let result = rt.block_on(async {
+        let link = ensure_daemon(settings).await?;
+        eprintln!("worker started");
+        // The scheduler runs on the daemon worker. This post only starts
+        // it and returns. It is not held open for the life of the run, so
+        // the 600s one-shot timeout does not apply. The process then waits
+        // for the stop signal locally.
+        let posted = post_on(
+            &link,
+            command,
+            request,
+            settings,
+            Some(LISTEN_TIMEOUT),
+            false,
+        )
+        .await?;
+        if posted.get("started").and_then(Value::as_bool) != Some(true) {
+            return Ok(posted);
+        }
+        until_stopped(stop).await;
+        // Stop new runs now. The one already in flight keeps its bd call
+        // until the grace period ends and this process signals the daemon.
+        // A run that started during the wait would be cancelled at that
+        // signal and recorded as a failure.
+        let _ = post_on(
+            &link,
+            command,
+            request,
+            settings,
+            Some(LISTEN_TIMEOUT),
+            true,
+        )
+        .await;
+        tokio::select! {
+            () = tokio::time::sleep(shutdown_timeout) => {}
+            () = until_stopped(hurry) => {}
+        }
+        crate::commands::signal::signal_daemon();
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        Ok(json!({
+            "once": false,
+            "stopped": true,
+            "drained": true,
+            "idle": true,
+        }))
+    });
+    rt.shutdown_timeout(crate::commands::runtime::ONE_SHOT_TEARDOWN);
+    result
 }
 
 /// A post failure: a typed cache error, a daemon envelope, or the socket never came up.
@@ -204,7 +199,7 @@ async fn post_async(
     settings: &Settings,
     stop: Option<StopFlag>,
 ) -> Result<Value, PostError> {
-    let socket = ensure_daemon(settings).await?;
+    let link = ensure_daemon(settings).await?;
     if let Some(stop) = stop
         && stop.is_stopped()
     {
@@ -215,79 +210,116 @@ async fn post_async(
             "idle": true,
         }));
     }
-    post_on(&socket, command, request, settings, Some(REQUEST_TIMEOUT)).await
+    post_on(
+        &link,
+        command,
+        request,
+        settings,
+        Some(REQUEST_TIMEOUT),
+        false,
+    )
+    .await
+}
+
+/// Where a post goes. Unix production uses the socket. Windows uses the
+/// published `127.0.0.1` port. The TCP variant is also compiled for Unix
+/// crate tests while debug assertions are on, so `cargo test` can post
+/// through the Windows client. A Unix release binary and `cargo test
+/// --release` do not include it.
+#[derive(Clone, Debug)]
+enum Link {
+    #[cfg(unix)]
+    Unix(PathBuf),
+    #[cfg(any(windows, all(test, debug_assertions)))]
+    Tcp(std::net::SocketAddr),
 }
 
 async fn post_on(
-    socket: &Path,
+    link: &Link,
     command: ApiCommand,
     request: &Value,
     settings: &Settings,
     timeout: Option<Duration>,
+    hold_schedules: bool,
 ) -> Result<Value, PostError> {
-    #[cfg(not(unix))]
-    {
-        let _ = (socket, command, request, settings, timeout);
-        Err(transport_unavailable())
+    let (client, url) = http_target(link, timeout)?;
+    let mut settings_value = settings.overlay().to_value();
+    if hold_schedules && let Some(object) = settings_value.as_object_mut() {
+        object.insert("hold_schedules".to_owned(), Value::Bool(true));
+    }
+    let body = json!({
+        "command": command.path(),
+        "request": request,
+        "settings": settings_value,
+        "client_pid": std::process::id(),
+    });
+    let response = client.post(url).json(&body).send().await.map_err(|error| {
+        let message = format!("the daemon did not accept its endpoint: {error}");
+        if error.is_timeout() || (!error.is_connect() && error.is_request()) {
+            not_running_sent(message)
+        } else {
+            start_failed(StartCause::Connect, message)
+        }
+    })?;
+    let text = response.text().await.map_err(|error| {
+        start_failed(
+            StartCause::RequestFailedAfterSend,
+            format!("the daemon's reply could not be read: {error}"),
+        )
+    })?;
+    let value: Value = serde_json::from_str(&text).map_err(|error| {
+        start_failed(
+            StartCause::RequestFailedAfterSend,
+            format!("the daemon's reply was not an envelope: {error}"),
+        )
+    })?;
+    if value.get("ok").and_then(Value::as_bool) == Some(true) {
+        return Ok(value.get("data").cloned().unwrap_or(Value::Null));
+    }
+    Err(reported_reply(command, &text, &value))
+}
+
+fn http_target(
+    link: &Link,
+    timeout: Option<Duration>,
+) -> Result<(reqwest::Client, String), PostError> {
+    let mut builder = reqwest::Client::builder();
+    let url = match link {
+        #[cfg(unix)]
+        Link::Unix(socket) => {
+            builder = builder.unix_socket(socket.as_path());
+            "http://localhost/ops/bdc".to_owned()
+        }
+        #[cfg(any(windows, all(test, debug_assertions)))]
+        Link::Tcp(addr) => format!("http://{addr}/ops/bdc"),
+    };
+    if let Some(timeout) = timeout {
+        builder = builder.timeout(timeout);
+    }
+    let client = builder.build().map_err(|error| {
+        start_failed(
+            StartCause::Connect,
+            format!("the daemon client could not be built: {error}"),
+        )
+    })?;
+    Ok((client, url))
+}
+
+async fn ensure_daemon(settings: &Settings) -> Result<Link, PostError> {
+    let socket = socket_path(settings);
+    retire_previous(settings, &socket);
+    if let Some(link) = probe_link(&socket) {
+        note_pid_file(&socket);
+        return Ok(link);
     }
     #[cfg(unix)]
     {
-        let mut builder = reqwest::Client::builder().unix_socket(socket);
-        if let Some(timeout) = timeout {
-            builder = builder.timeout(timeout);
-        }
-        let client = builder.build().map_err(|error| {
-            start_failed(
-                StartCause::Connect,
-                format!("the Unix socket client could not be built: {error}"),
-            )
-        })?;
-        let body = json!({
-            "command": command.path(),
-            "request": request,
-            "settings": settings.overlay().to_value(),
-            "client_pid": std::process::id(),
-        });
-        let response = client
-            .post("http://localhost/ops/bdc")
-            .json(&body)
-            .send()
-            .await
-            .map_err(|error| {
-                let message = format!("the daemon did not accept the Unix socket: {error}");
-                if error.is_timeout() || (!error.is_connect() && error.is_request()) {
-                    not_running_sent(message)
-                } else {
-                    start_failed(StartCause::Connect, message)
-                }
-            })?;
-        let text = response.text().await.map_err(|error| {
-            start_failed(
-                StartCause::RequestFailedAfterSend,
-                format!("the daemon's reply could not be read: {error}"),
-            )
-        })?;
-        let value: Value = serde_json::from_str(&text).map_err(|error| {
-            start_failed(
-                StartCause::RequestFailedAfterSend,
-                format!("the daemon's reply was not an envelope: {error}"),
-            )
-        })?;
-        if value.get("ok").and_then(Value::as_bool) == Some(true) {
-            return Ok(value.get("data").cloned().unwrap_or(Value::Null));
-        }
-        Err(reported_reply(command, &text, &value))
+        let _ = fs::remove_file(&socket);
     }
-}
-
-async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
-    let socket = socket_path(settings);
-    retire_previous(settings, &socket);
-    if unix_connect(&socket) {
-        note_pid_file(&socket);
-        return Ok(socket);
+    #[cfg(windows)]
+    {
+        let _ = fs::remove_file(daemon_endpoint_file(&socket));
     }
-    let _ = fs::remove_file(&socket);
     let binary = daemon_binary().ok_or_else(|| {
         start_failed(
             StartCause::MissingBinary,
@@ -319,13 +351,15 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
     let mut child = Command::new(&binary);
     child
         .arg("--endpoint")
-        .arg(format!("uds:{}", socket.display()))
+        .arg(spawn_endpoint(&socket))
         .current_dir(&home)
         .env_clear()
         .envs(forwarded_env(settings))
         .envs(bd_on_path(&home, settings)?)
         .env("XDG_RUNTIME_DIR", &home)
         .env("BD_CACHE_SOCKET", &socket);
+    #[cfg(windows)]
+    child.env("BD_CACHE_ENDPOINT_FILE", daemon_endpoint_file(&socket));
     // A client's HOME is what hook and Python children keep. The daemon's
     // own directory is only the fallback when the client has none.
     if std::env::var_os("HOME").is_none() {
@@ -376,24 +410,48 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
         let _ = child.kill();
         return Err(error);
     }
-    wait_for_socket(socket, child).await
+    wait_for_link(socket, child).await
 }
 
-async fn wait_for_socket(
-    socket: PathBuf,
-    mut child: std::process::Child,
-) -> Result<PathBuf, PostError> {
+fn spawn_endpoint(socket: &Path) -> String {
+    #[cfg(unix)]
+    {
+        format!("uds:{}", socket.display())
+    }
+    #[cfg(windows)]
+    {
+        let _ = socket;
+        "tcp:127.0.0.1:0".to_owned()
+    }
+}
+
+fn probe_link(socket: &Path) -> Option<Link> {
+    #[cfg(unix)]
+    {
+        unix_connect(socket).then(|| Link::Unix(socket.to_path_buf()))
+    }
+    #[cfg(windows)]
+    {
+        let text = fs::read_to_string(daemon_endpoint_file(socket)).ok()?;
+        let addr = loopback_endpoint(&text)?;
+        std::net::TcpStream::connect_timeout(&addr, Duration::from_millis(200))
+            .ok()
+            .map(|_stream| Link::Tcp(addr))
+    }
+}
+
+async fn wait_for_link(socket: PathBuf, mut child: std::process::Child) -> Result<Link, PostError> {
     let stdout = child.stdout.take();
     let stderr = child.stderr.take();
     let started = Instant::now();
     let mut stderr_text = String::new();
     loop {
-        if unix_connect(&socket) {
+        if let Some(link) = probe_link(&socket) {
             // The child stays up for the next command. Its pipes are dropped
             // here; the process itself is not waited.
             drop(stdout);
             drop(stderr);
-            return Ok(socket);
+            return Ok(link);
         }
         if let Some(status) = child.try_wait().map_err(|error| {
             start_failed(
@@ -409,16 +467,14 @@ async fn wait_for_socket(
             }
             return Err(start_failed(
                 StartCause::ExitedEarly,
-                format!(
-                    "the daemon exited {status} before accepting the Unix socket: {stderr_text}"
-                ),
+                format!("the daemon exited {status} before accepting its endpoint: {stderr_text}"),
             ));
         }
         if started.elapsed() > LISTEN_TIMEOUT {
             let _ = child.kill();
             return Err(start_failed(
                 StartCause::StartTimeout,
-                "the daemon did not accept the Unix socket before the start deadline",
+                "the daemon did not accept its endpoint before the start deadline",
             ));
         }
         tokio::time::sleep(Duration::from_millis(50)).await;
@@ -676,16 +732,9 @@ fn daemon_binary() -> Option<PathBuf> {
     Some(sibling)
 }
 
+#[cfg(unix)]
 fn unix_connect(socket: &Path) -> bool {
-    #[cfg(unix)]
-    {
-        std::os::unix::net::UnixStream::connect(socket).is_ok()
-    }
-    #[cfg(not(unix))]
-    {
-        let _ = socket;
-        false
-    }
+    std::os::unix::net::UnixStream::connect(socket).is_ok()
 }
 
 async fn until_stopped(flag: StopFlag) {
@@ -731,18 +780,6 @@ fn start_failed(cause: StartCause, message: impl Into<String>) -> PostError {
 
 fn not_running_sent(message: impl Into<String>) -> PostError {
     start_failed(StartCause::RequestFailedAfterSend, message)
-}
-
-#[cfg(not(unix))]
-fn transport_unavailable() -> PostError {
-    PostError::NotRunning(NotRunning {
-        message:
-            "the daemon speaks a Unix socket; this operating system has no Unix socket transport"
-                .to_owned(),
-        retryable: false,
-        suggestion: "run bdc on a system that provides Unix sockets".to_owned(),
-        cause: StartCause::Connect,
-    })
 }
 
 fn path_text(path: &Path) -> String {
@@ -841,5 +878,68 @@ mod tests {
         };
         assert_eq!(cause, Some(StartCause::RequestFailedAfterSend));
         assert!(!retryable);
+    }
+
+    /// `cfg(any(windows, all(test, debug_assertions)))` compiles the TCP client.
+    /// This test is off when debug assertions are off, so the release latency
+    /// job does not bind `127.0.0.1`.
+    #[cfg(debug_assertions)]
+    #[tokio::test]
+    async fn a_loopback_tcp_post_uses_the_windows_client() -> Result<(), String> {
+        let endpoint: sc_transport::Endpoint = "tcp:127.0.0.1:0"
+            .parse()
+            .map_err(|error: sc_transport::TransportError| error.to_string())?;
+        let listener = sc_transport::bind(&endpoint)
+            .await
+            .map_err(|error| error.to_string())?;
+        let bound = listener
+            .local_endpoint()
+            .map_err(|error| error.to_string())?;
+        let addr = match bound {
+            sc_transport::Endpoint::Tcp(addr) => addr,
+            other => return Err(format!("local_endpoint was not tcp: {other}")),
+        };
+        assert_eq!(addr.ip(), std::net::Ipv4Addr::LOCALHOST);
+        assert_ne!(addr.port(), 0);
+        let serve = tokio::spawn(async move {
+            use axum::serve::Listener as _;
+            use tokio::io::{AsyncReadExt, AsyncWriteExt};
+            let mut listener = listener;
+            let (mut stream, _peer) = listener.accept().await;
+            let mut buf = [0u8; 4096];
+            let _ = stream.read(&mut buf).await;
+            let body = br#"{"ok":true,"data":{"posted":true}}"#;
+            let header = format!(
+                "HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+                body.len()
+            );
+            stream
+                .write_all(header.as_bytes())
+                .await
+                .map_err(|error| error.to_string())?;
+            stream
+                .write_all(body)
+                .await
+                .map_err(|error| error.to_string())?;
+            Ok::<(), String>(())
+        });
+        let settings = crate::config::resolve(
+            &crate::config::Flags::default(),
+            &std::collections::BTreeMap::new(),
+        )
+        .map_err(|error| error.to_string())?;
+        let data = post_on(
+            &Link::Tcp(addr),
+            ApiCommand::CacheStatus,
+            &json!({}),
+            &settings,
+            Some(Duration::from_secs(5)),
+            false,
+        )
+        .await
+        .map_err(|error| format!("{error:?}"))?;
+        assert_eq!(data.get("posted").and_then(Value::as_bool), Some(true));
+        serve.await.map_err(|error| error.to_string())??;
+        Ok(())
     }
 }

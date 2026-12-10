@@ -1,4 +1,7 @@
-//! Opens `Cache` by starting the daemon and posting over its Unix socket.
+//! Opens `Cache` by starting the daemon and posting to it.
+//!
+//! Unix production uses the generation's Unix socket. Windows uses the
+//! `127.0.0.1` port the daemon publishes beside that socket.
 //!
 //! A second `Cache()` for the same repository in this process is
 //! `BD_CACHE.STORE_IN_USE` until the first is closed. This module does not
@@ -7,20 +10,19 @@
 
 use std::collections::BTreeSet;
 use std::fmt;
-#[cfg(unix)]
 use std::fs::File;
 use std::path::{Path, PathBuf};
-#[cfg(unix)]
 use std::process::{Command as ProcessCommand, Stdio};
 use std::sync::Mutex;
 use std::time::Duration;
-#[cfg(unix)]
 use std::time::Instant;
 
 use bd_cache_api::{
     Command, SettingsOverlay, SocketParts, canonical_json, classify_code, daemon_socket_path,
     millis_of,
 };
+#[cfg(windows)]
+use bd_cache_api::{daemon_endpoint_file, loopback_endpoint};
 use bd_cache_model::{CacheError, ConfigOrigin, ScopeId};
 use serde_json::{Map, Value, json};
 
@@ -136,7 +138,7 @@ pub(crate) struct Opened {
     pub(crate) repo: PathBuf,
     /// Cache file the daemon opens. Python does not open it.
     pub(crate) cache_path: PathBuf,
-    /// Unix socket of the daemon for this repository.
+    /// Generation socket. On Windows the published port lives beside it.
     socket: PathBuf,
     /// `bd` binary forwarded to the daemon.
     bd: String,
@@ -497,79 +499,104 @@ fn ensure_daemon(
     project_dir: &Path,
     beads_dir: Option<&Path>,
 ) -> Result<Option<std::process::Child>, String> {
-    #[cfg(not(unix))]
-    {
-        let _ = (repo, bd, socket, overlay, project_dir, beads_dir);
-        Err(
-            "DAEMON.NOT_RUNNING the cache daemon listens on a Unix socket, which this operating system does not provide — run bd-cache on an operating system with Unix sockets"
-                .to_owned(),
-        )
+    if endpoint_ready(socket) {
+        return Ok(None);
+    }
+    if let Some(parent) = socket.parent() {
+        std::fs::create_dir_all(parent).map_err(|error| error.to_string())?;
     }
     #[cfg(unix)]
     {
-        if unix_connect(socket) {
-            return Ok(None);
-        }
-        if let Some(parent) = socket.parent() {
-            std::fs::create_dir_all(parent).map_err(|error| error.to_string())?;
-        }
         let _ = std::fs::remove_file(socket);
-        let binary = daemon_binary().ok_or_else(|| {
-            "DAEMON.NOT_RUNNING the bd-cache-daemon binary was not found beside this module — build bd-cache-daemon"
-                .to_owned()
-        })?;
-        let home = daemon_home(repo, socket);
-        std::fs::create_dir_all(home.join("config")).map_err(|error| error.to_string())?;
-        std::fs::write(home.join("config").join("default.json"), DAEMON_CONFIG)
-            .map_err(|error| error.to_string())?;
-        let stderr_path = home.join("startup.err");
-        let stderr = File::create(&stderr_path).map_err(|error| error.to_string())?;
-        let mut child = ProcessCommand::new(&binary);
-        child
-            .arg("--endpoint")
-            .arg(format!("uds:{}", socket.display()))
-            .current_dir(&home)
-            .env_clear()
-            .envs(std::env::vars().filter(|(key, _)| {
-                !key.starts_with("BD_CACHE__")
-                    && key != "BD_CACHE_SETTINGS"
-                    && key != "BD_CACHE_REPO"
-            }))
-            .env("XDG_RUNTIME_DIR", &home)
-            .env("BD_CACHE_REPO", repo)
-            .env("BD_CACHE_BD", bd)
-            .env("BD_CACHE_SOCKET", socket)
-            .env("BD_CACHE_PROJECT_DIR", project_dir)
-            .env("BD_CACHE_SETTINGS", canonical_json(overlay))
-            .stdout(Stdio::null())
-            .stderr(Stdio::from(stderr));
-        if let Some(dir) = beads_dir {
-            child.env("BEADS_DIR", dir);
+    }
+    #[cfg(windows)]
+    {
+        let _ = std::fs::remove_file(daemon_endpoint_file(socket));
+    }
+    let binary = daemon_binary().ok_or_else(|| {
+        "DAEMON.NOT_RUNNING the bd-cache-daemon binary was not found beside this module — build bd-cache-daemon"
+            .to_owned()
+    })?;
+    let home = daemon_home(repo, socket);
+    std::fs::create_dir_all(home.join("config")).map_err(|error| error.to_string())?;
+    std::fs::write(home.join("config").join("default.json"), DAEMON_CONFIG)
+        .map_err(|error| error.to_string())?;
+    let stderr_path = home.join("startup.err");
+    let stderr = File::create(&stderr_path).map_err(|error| error.to_string())?;
+    let mut child = ProcessCommand::new(&binary);
+    child
+        .arg("--endpoint")
+        .arg(spawn_endpoint(socket))
+        .current_dir(&home)
+        .env_clear()
+        .envs(std::env::vars().filter(|(key, _)| {
+            !key.starts_with("BD_CACHE__") && key != "BD_CACHE_SETTINGS" && key != "BD_CACHE_REPO"
+        }))
+        .env("XDG_RUNTIME_DIR", &home)
+        .env("BD_CACHE_REPO", repo)
+        .env("BD_CACHE_BD", bd)
+        .env("BD_CACHE_SOCKET", socket)
+        .env("BD_CACHE_PROJECT_DIR", project_dir)
+        .env("BD_CACHE_SETTINGS", canonical_json(overlay))
+        .stdout(Stdio::null())
+        .stderr(Stdio::from(stderr));
+    #[cfg(windows)]
+    child.env("BD_CACHE_ENDPOINT_FILE", daemon_endpoint_file(socket));
+    if let Some(dir) = beads_dir {
+        child.env("BEADS_DIR", dir);
+    }
+    if std::env::var_os("HOME").is_none() {
+        child.env("HOME", &home);
+    }
+    let mut child = child
+        .spawn()
+        .map_err(|error| format!("DAEMON.NOT_RUNNING the daemon did not start: {error}"))?;
+    let started = Instant::now();
+    loop {
+        if endpoint_ready(socket) {
+            return Ok(Some(child));
         }
-        if std::env::var_os("HOME").is_none() {
-            child.env("HOME", &home);
+        if child.try_wait().ok().flatten().is_some() {
+            let text = std::fs::read_to_string(&stderr_path).unwrap_or_default();
+            return Err(startup_text(&text));
         }
-        let mut child = child
-            .spawn()
-            .map_err(|error| format!("DAEMON.NOT_RUNNING the daemon did not start: {error}"))?;
-        let started = Instant::now();
-        loop {
-            if unix_connect(socket) {
-                return Ok(Some(child));
-            }
-            if child.try_wait().ok().flatten().is_some() {
-                let text = std::fs::read_to_string(&stderr_path).unwrap_or_default();
-                return Err(startup_text(&text));
-            }
-            if started.elapsed() > Duration::from_secs(15) {
-                let _ = child.kill();
-                return Err(
-                    "DAEMON.NOT_RUNNING the daemon did not accept the Unix socket before the start deadline"
-                        .to_owned(),
-                );
-            }
-            std::thread::sleep(Duration::from_millis(50));
+        if started.elapsed() > Duration::from_secs(15) {
+            let _ = child.kill();
+            return Err(
+                "DAEMON.NOT_RUNNING the daemon did not accept its endpoint before the start deadline"
+                    .to_owned(),
+            );
         }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+}
+
+fn spawn_endpoint(socket: &Path) -> String {
+    #[cfg(unix)]
+    {
+        format!("uds:{}", socket.display())
+    }
+    #[cfg(windows)]
+    {
+        let _ = socket;
+        "tcp:127.0.0.1:0".to_owned()
+    }
+}
+
+fn endpoint_ready(socket: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        unix_connect(socket)
+    }
+    #[cfg(windows)]
+    {
+        let Ok(text) = std::fs::read_to_string(daemon_endpoint_file(socket)) else {
+            return false;
+        };
+        let Some(addr) = loopback_endpoint(&text) else {
+            return false;
+        };
+        std::net::TcpStream::connect_timeout(&addr, Duration::from_millis(200)).is_ok()
     }
 }
 
@@ -653,17 +680,35 @@ pub(crate) fn abort_tick(socket: &Path) -> Result<Value, bd_cache_api::ApiError>
 }
 
 fn post_on(socket: &Path, body: &Value) -> Result<Value, bd_cache_api::ApiError> {
-    #[cfg(not(unix))]
-    {
-        let _ = (socket, body);
-        Err(bd_cache_api::ApiError::from_envelope(
-            Some("unavailable"),
-            "DAEMON.NOT_RUNNING",
-            "the cache daemon listens on a Unix socket, which this operating system does not provide",
-            Map::new(),
-            Some("run bd-cache on an operating system with Unix sockets".to_owned()),
-        ))
-    }
+    let (client, url) = http_target(socket)?;
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .map_err(|error| {
+            bd_cache_api::ApiError::internal(format!("cannot start a tokio runtime: {error}"))
+        })?;
+    runtime.block_on(async {
+        let response = client.post(url).json(body).send().await.map_err(|error| {
+            daemon_unavailable(format!("the daemon did not accept its endpoint: {error}"))
+        })?;
+        let text = response.text().await.map_err(|error| {
+            bd_cache_api::ApiError::internal(format!(
+                "the daemon's reply could not be read: {error}"
+            ))
+        })?;
+        let value: Value = serde_json::from_str(&text).map_err(|error| {
+            bd_cache_api::ApiError::internal(format!(
+                "the daemon's reply was not an envelope: {error}"
+            ))
+        })?;
+        if value.get("ok").and_then(Value::as_bool) == Some(true) {
+            return Ok(value.get("data").cloned().unwrap_or(Value::Null));
+        }
+        Err(envelope_error(&value))
+    })
+}
+
+fn http_target(socket: &Path) -> Result<(reqwest::Client, String), bd_cache_api::ApiError> {
     #[cfg(unix)]
     {
         let client = reqwest::Client::builder()
@@ -675,43 +720,34 @@ fn post_on(socket: &Path, body: &Value) -> Result<Value, bd_cache_api::ApiError>
                     "the Unix socket client could not be built: {error}"
                 ))
             })?;
-        let runtime = tokio::runtime::Builder::new_current_thread()
-            .enable_all()
+        Ok((client, "http://localhost/ops/bdc".to_owned()))
+    }
+    #[cfg(windows)]
+    {
+        let text = std::fs::read_to_string(daemon_endpoint_file(socket))
+            .map_err(|_| daemon_unavailable("the daemon did not publish its loopback endpoint"))?;
+        let addr = loopback_endpoint(&text)
+            .ok_or_else(|| daemon_unavailable("the published endpoint is not 127.0.0.1"))?;
+        let client = reqwest::Client::builder()
+            .timeout(Duration::from_secs(600))
             .build()
             .map_err(|error| {
-                bd_cache_api::ApiError::internal(format!("cannot start a tokio runtime: {error}"))
-            })?;
-        runtime.block_on(async {
-            let response = client
-                .post("http://localhost/ops/bdc")
-                .json(body)
-                .send()
-                .await
-                .map_err(|error| {
-                    bd_cache_api::ApiError::from_envelope(
-                        Some("unavailable"),
-                        "DAEMON.NOT_RUNNING",
-                        format!("the daemon did not accept the Unix socket: {error}"),
-                        Map::new(),
-                        Some("start the cache daemon and retry".to_owned()),
-                    )
-                })?;
-            let text = response.text().await.map_err(|error| {
                 bd_cache_api::ApiError::internal(format!(
-                    "the daemon's reply could not be read: {error}"
+                    "the loopback client could not be built: {error}"
                 ))
             })?;
-            let value: Value = serde_json::from_str(&text).map_err(|error| {
-                bd_cache_api::ApiError::internal(format!(
-                    "the daemon's reply was not an envelope: {error}"
-                ))
-            })?;
-            if value.get("ok").and_then(Value::as_bool) == Some(true) {
-                return Ok(value.get("data").cloned().unwrap_or(Value::Null));
-            }
-            Err(envelope_error(&value))
-        })
+        Ok((client, format!("http://{addr}/ops/bdc")))
     }
+}
+
+fn daemon_unavailable(message: impl Into<String>) -> bd_cache_api::ApiError {
+    bd_cache_api::ApiError::from_envelope(
+        Some("unavailable"),
+        "DAEMON.NOT_RUNNING",
+        message,
+        Map::new(),
+        Some("start the cache daemon and retry".to_owned()),
+    )
 }
 
 fn envelope_error(value: &Value) -> bd_cache_api::ApiError {
@@ -753,7 +789,7 @@ fn startup_text(text: &str) -> String {
     let line = text
         .lines()
         .next()
-        .unwrap_or("the daemon exited before accepting the Unix socket");
+        .unwrap_or("the daemon exited before accepting its endpoint");
     let Some(body) = line.strip_prefix("ENVELOPE ") else {
         return line.to_owned();
     };
