@@ -1,5 +1,6 @@
 //! Application-owned composition for the shared SQLite cron table.
 
+use std::future::Future;
 use std::num::NonZeroU64;
 use std::sync::Arc;
 use std::time::Duration;
@@ -82,10 +83,13 @@ impl Invoker for SchedulerInvoker {
         if cancel.is_cancelled() {
             linked.cancel();
         }
-        let invocation = self.inner.invoke(job, input, env, linked.clone());
-        tokio::pin!(invocation);
+        let mut invocation = std::pin::pin!(self.inner.invoke(job, input, env, linked.clone()));
+        // The sync jobs open SQLite on the calling thread. `block_in_place`
+        // lets that blocking call run on the multi-thread runtime.
+        let polled =
+            std::future::poll_fn(|cx| tokio::task::block_in_place(|| invocation.as_mut().poll(cx)));
         tokio::select! {
-            result = &mut invocation => result,
+            result = polled => result,
             () = self.parent.cancelled() => {
                 linked.cancel();
                 Err(cancelled_invoke("scheduler cancelled the invocation"))

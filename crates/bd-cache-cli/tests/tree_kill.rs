@@ -150,7 +150,7 @@ fn a_hooks_child_and_grandchild_are_killed_at_its_deadline() {
             "cache",
             "schedule",
             "set",
-            "0 0 1 1 *",
+            "0 0 0 1 1 *",
             "--budget-ms",
             "20000",
             "--hook-reserve-ms",
@@ -202,7 +202,7 @@ fn a_python_rows_child_and_grandchild_are_killed_at_its_timeout() {
         bdc(
             &repo,
             dir.path(),
-            &["cache", "schedule", "set", "0 0 1 1 *"]
+            &["cache", "schedule", "set", "0 0 0 1 1 *"]
         )
         .0,
         0

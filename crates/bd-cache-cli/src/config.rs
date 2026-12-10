@@ -15,19 +15,20 @@
 //! - The cache file is found by the store's rules or named by `cache_path`;
 //!   no consumer path is known (ADR-BDC-0015 amends ADR-CLI-0004).
 //!
-//! The merged [`RepoConfig`] is opened through
-//! `bd_cache_sync::compose_with_config`.
+//! The CLI does not read `.beads/bd-cache.toml` or `metadata.json`. It sends
+//! the flag and `BD_CACHE__*` overlay. The daemon reads those files with
+//! `FileSource`.
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use bd_cache_api::ApiError;
-use bd_cache_model::{BdKey, RepoConfig};
-use bd_cache_store::{
-    BEADS_DIR_ENV, BeadsDirOverride, ConfigLoadError, REPO_CONFIG_FILE, load_repo_config_with,
-};
+use bd_cache_model::RepoConfig;
 use serde_json::{Map, Value, json};
+
+/// `$BEADS_DIR`, forwarded to the daemon rather than read here.
+const BEADS_DIR_ENV: &str = "BEADS_DIR";
 
 /// The prefix of every environment override (sc-config's naming rule).
 pub(crate) const ENV_PREFIX: &str = "BD_CACHE__";
@@ -59,17 +60,25 @@ pub(crate) struct Flags {
     pub(crate) bd: Option<String>,
 }
 
-/// Everything a command needs to open its cache.
+/// Everything a command sends to the daemon.
 #[derive(Debug, Clone)]
 pub(crate) struct Settings {
     /// The repository root, absolute.
     pub(crate) repo: PathBuf,
-    /// The merged configuration.
-    pub(crate) config: RepoConfig,
+    /// Flag and env overrides only. The daemon merges them onto the file.
+    pub(crate) overlay: Map<String, Value>,
     /// The bd binary.
     pub(crate) bd: String,
     /// `$BEADS_DIR` from the given environment.
     pub(crate) beads_dir_env: Option<OsString>,
+}
+
+impl Settings {
+    /// The JSON object the daemon applies over the beads files.
+    #[must_use]
+    pub(crate) fn overlay(&self) -> Map<String, Value> {
+        self.overlay.clone()
+    }
 }
 
 /// Resolves the configuration of one command.
@@ -82,10 +91,10 @@ pub(crate) struct Settings {
 /// `metadata.json` are resolved once, when the cache is opened.
 pub(crate) fn resolve(flags: &Flags, env: &BTreeMap<String, String>) -> Result<Settings, ApiError> {
     let repo = repo_root(flags, env)?;
-    let mut config = read_toml(&repo)?;
+    let mut config = RepoConfig::default();
     apply_env(&mut config, env)?;
-    if let Some(p) = &flags.cache_path {
-        config.cache_path = Some(PathBuf::from(p));
+    if let Some(path) = &flags.cache_path {
+        config.cache_path = Some(PathBuf::from(path));
     }
     validate(&config)?;
     let bd = flags
@@ -95,23 +104,52 @@ pub(crate) fn resolve(flags: &Flags, env: &BTreeMap<String, String>) -> Result<S
         .unwrap_or_else(|| "bd".to_owned());
     let beads_dir_env = env
         .get(BEADS_DIR_ENV)
-        .filter(|v| !v.is_empty())
+        .filter(|value| !value.is_empty())
         .map(OsString::from);
-    // Validated here, before any command runs; the cache is opened (and the
-    // cache file and `metadata.json` resolved) once, by the composition.
-    BeadsDirOverride::new(beads_dir_env.as_deref()).map_err(|e| {
-        ApiError::config_invalid(
-            "sync_beads_dir_unresolvable",
-            e.to_string(),
-            details(&[("key", json!(BEADS_DIR_ENV))]),
-        )
-    })?;
+    if let Some(value) = beads_dir_env.as_deref() {
+        std::path::absolute(value).map_err(|error| {
+            ApiError::config_invalid(
+                "sync_beads_dir_unresolvable",
+                format!("$BEADS_DIR cannot be made absolute: {error}"),
+                details(&[("key", json!(BEADS_DIR_ENV))]),
+            )
+        })?;
+    }
     Ok(Settings {
         repo,
-        config,
+        overlay: overlay_of(flags, env, &config),
         bd,
         beads_dir_env,
     })
+}
+
+fn overlay_of(
+    flags: &Flags,
+    env: &BTreeMap<String, String>,
+    config: &RepoConfig,
+) -> Map<String, Value> {
+    let mut overlay = Map::new();
+    if flags.cache_path.is_some() || env_value(env, "CACHE_PATH").is_some() {
+        if let Some(path) = &config.cache_path {
+            overlay.insert("cache_path".to_owned(), json!(path));
+        }
+    }
+    if env_value(env, "SCOPES").is_some() {
+        overlay.insert("scopes".to_owned(), json!(config.scopes));
+    }
+    if env_value(env, "CALL_TIMEOUT_S").is_some() {
+        overlay.insert("call_timeout_s".to_owned(), json!(config.call_timeout_s));
+    }
+    if env_value(env, "MISS_FILL_TIMEOUT_MS").is_some() {
+        overlay.insert(
+            "miss_fill_timeout_ms".to_owned(),
+            json!(config.miss_fill_timeout_ms),
+        );
+    }
+    if env_value(env, "MAX_ATTEMPTS").is_some() {
+        overlay.insert("max_attempts".to_owned(), json!(config.max_attempts));
+    }
+    overlay
 }
 
 /// `BD_CACHE__<key>`, when set.
@@ -147,39 +185,6 @@ fn repo_root(flags: &Flags, env: &BTreeMap<String, String>) -> Result<PathBuf, A
             details(&[("key", json!("repo"))]),
         )
     })
-}
-
-fn load_error(e: &ConfigLoadError) -> ApiError {
-    let path = match e {
-        ConfigLoadError::Read { path, .. }
-        | ConfigLoadError::Parse { path, .. }
-        | ConfigLoadError::Scope { path, .. } => path,
-    };
-    let cause = std::error::Error::source(e).map(ToString::to_string);
-    let message = match cause {
-        Some(c) => format!("{e} ({c})"),
-        None => e.to_string(),
-    };
-    ApiError::config_invalid(
-        e.code(),
-        message,
-        details(&[("path", json!(path.display().to_string()))]),
-    )
-    .with_suggested_action(e.fix())
-}
-
-/// Reads `<repo>/.beads/bd-cache.toml` through `bd-cache-store`'s one loader,
-/// which drops a top-level `bd` key (never read from TOML) and says so; the
-/// warning is the CLI's.
-fn read_toml(repo: &Path) -> Result<RepoConfig, ApiError> {
-    let loaded = load_repo_config_with(repo, BdKey::Strip).map_err(|e| load_error(&e))?;
-    if loaded.bd_key_stripped {
-        sc_beads::logging::tracing::warn!(
-            file = %repo.join(REPO_CONFIG_FILE).display(),
-            "bd in .beads/bd-cache.toml is ignored: the bd binary comes from --bd or BD_CACHE__BD"
-        );
-    }
-    Ok(loaded.config)
 }
 
 fn env_invalid(key: &str, value: &str, expected: &str) -> ApiError {

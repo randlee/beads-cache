@@ -86,6 +86,7 @@ use serde_json::{Value, json};
 mod args;
 mod commands;
 mod config;
+mod daemon;
 mod help;
 mod log;
 mod render;
@@ -200,7 +201,7 @@ fn run_stoppable(
                 .unwrap_or_else(|| "a panic with no message".to_owned());
             let e = ApiError::internal(format!("bdc panicked: {why}"))
                 .with_suggested_action("report this bug, with the command that caused it");
-            finish(&Err(e), text)
+            finish(&Err(commands::Failure::Api(e)), text)
         }
     }
 }
@@ -265,20 +266,53 @@ pub fn run_process() -> ExitCode {
     }
 }
 
-/// The exit code and stdout of a result.
-fn finish(result: &Result<Value, ApiError>, text: bool) -> (i32, String) {
-    let exit = match result {
-        Ok(_) => 0,
-        Err(e) => e.exit_code().unwrap_or(EXIT_ERROR),
+/// `--format text` for an error the daemon already wrapped in an envelope.
+fn reported_text(body: &str) -> String {
+    let Ok(value) = serde_json::from_str::<Value>(body.trim()) else {
+        return body.to_owned();
     };
-    // USAGE is always JSON (contract §8).
-    let usage = result
+    let Some(error) = value.get("error") else {
+        return body.to_owned();
+    };
+    let code = error
+        .get("code")
+        .and_then(Value::as_str)
+        .unwrap_or("BD_CACHE.INTERNAL");
+    let message = error.get("message").and_then(Value::as_str).unwrap_or("");
+    let mut out = format!("error: {code}: {message}\n");
+    if let Some(action) = error.get("suggested_action").and_then(Value::as_str) {
+        out.push_str(&format!("suggested action: {action}\n"));
+    }
+    out
+}
+
+/// The exit code and stdout of a result.
+fn finish(result: &Result<Value, commands::Failure>, text: bool) -> (i32, String) {
+    let api = match result {
+        Ok(data) => Ok(data.clone()),
+        Err(commands::Failure::Api(error)) => Err(error.clone()),
+        Err(commands::Failure::Reported { exit, body }) => {
+            if text && *exit != EXIT_USAGE {
+                return (*exit, reported_text(body));
+            }
+            return (*exit, body.clone());
+        }
+        Err(commands::Failure::NotRunning { message }) => {
+            return (EXIT_ERROR, daemon::not_running_envelope(message));
+        }
+    };
+    let exit = match &api {
+        Ok(_) => 0,
+        Err(error) => error.exit_code().unwrap_or(EXIT_ERROR),
+    };
+    // USAGE is always JSON (contract §8). A missed daemon is an envelope too.
+    let usage = api
         .as_ref()
-        .is_err_and(|e| e.exit_code() == Some(EXIT_USAGE));
+        .is_err_and(|error| error.exit_code() == Some(EXIT_USAGE));
     let out = if text && !usage {
-        render::text::render(result)
+        render::text::render(&api)
     } else {
-        render::json::envelope(result)
+        render::json::envelope(&api)
     };
     (exit, out)
 }
@@ -311,21 +345,26 @@ fn dispatch(
         return finish(&Ok(data), false);
     }
     if let Some(e) = commands::beads::unserved(&args::words(argv)) {
-        return finish(&Err(e), format == Some("text"));
+        return finish(&Err(commands::Failure::Api(e)), format == Some("text"));
     }
     let relaxed = args::has_flag(argv, "--input");
     let matches = match args::clap_tree(relaxed)
         .try_get_matches_from(std::iter::once(NAME.to_owned()).chain(argv.iter().cloned()))
     {
         Ok(m) => m,
-        Err(e) => return finish(&Err(usage_from_clap(&e, argv)), false),
+        Err(e) => {
+            return finish(
+                &Err(commands::Failure::Api(usage_from_clap(&e, argv))),
+                false,
+            );
+        }
     };
     let (path, leaf) = leaf(&matches);
     let Some(spec) = args::command(&path) else {
         let valid = args::children(&path);
         let e =
             ApiError::usage("no command given", &valid).with_detail("did_you_mean", Value::Null);
-        return finish(&Err(e), false);
+        return finish(&Err(commands::Failure::Api(e)), false);
     };
     let text = leaf.get_one::<String>("format").map(String::as_str) == Some("text");
     let from_input = leaf.get_one::<String>("input").is_some();
@@ -336,14 +375,14 @@ fn dispatch(
                 &["--input"],
             )
             .with_detail("did_you_mean", Value::Null);
-            return finish(&Err(e), false);
+            return finish(&Err(commands::Failure::Api(e)), false);
         }
         Some(source) => request::from_input(source),
         None => request::from_matches(spec, leaf),
     };
     let request = match request {
         Ok(r) => r,
-        Err(e) => return finish(&Err(e), text),
+        Err(e) => return finish(&Err(commands::Failure::Api(e)), text),
     };
     let flags = config::Flags {
         repo: leaf.get_one::<String>("repo").cloned(),
@@ -441,11 +480,11 @@ fn help(argv: &[String], format: Option<&str>, stdout: Stdout) -> (i32, String) 
             Err(e) => usage_from_clap(&e, &without),
             Ok(_) => ApiError::usage("unknown command", &args::children(&path)),
         };
-        return finish(&Err(e), false);
+        return finish(&Err(commands::Failure::Api(e)), false);
     }
     let Some(h) = help::of(&path) else {
         let e = ApiError::usage("unknown command", &args::children(""));
-        return finish(&Err(e), false);
+        return finish(&Err(commands::Failure::Api(e)), false);
     };
     let as_text = match format {
         Some("text") => true,

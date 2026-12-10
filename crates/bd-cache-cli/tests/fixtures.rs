@@ -1,12 +1,11 @@
-//! Acceptance 1 of sprint b-3 (REQ-BDC-0801): the shared fixtures replay through `run()`.
+//! Acceptance 1 of sprint b-3 (REQ-BDC-0801): the shared fixtures replay through `bdc`.
 //!
 //! b-2's fixtures (`crates/bd-cache-api/tests/fixtures/*.json`) run with each
 //! step's request given whole through `--input`, so the CLI hands the decoder
 //! exactly what the bindings hand it. This crate's own fixture
 //! (`tests/fixtures/cli_commands.json`) types every command of contract §5.2
-//! and §6 as argv. Both run in process: `run()` over a real SQLite cache file
-//! in a temporary repository, with sc-bd-cli's `FakeBd` over the fixture's
-//! world as the `bd` invoker.
+//! and §6 as argv. Both spawn `bdc`, which talks to the daemon over the Unix
+//! socket. `fake-bd` serves the fixture's world from a scenario file.
 //!
 //! The world, the facts and the matcher are b-2's
 //! (`crates/bd-cache-api/tests/fixtures/README.md`). The facts are real
@@ -22,16 +21,18 @@
 
 mod support;
 
-use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use sc_bd_cli::testing::FakeBd;
+use bd_cache_cli::scenario::{SCENARIO_ENV, Scenario};
+use sc_beads::DepType;
 use sc_beads::testing::{FakeBackend, ManualClock, bead};
-use sc_beads::{Clock, DepType};
 use serde_json::{Map, Value, json};
-use support::{DATABASE, PROJECT, metadata, parse_envelope};
+use support::{DATABASE, FAKE_BD, PROJECT, hermetic, metadata, parse_envelope};
 use tempfile::TempDir;
+
+/// The `bdc` binary built for this test run.
+const BDC: &str = env!("CARGO_BIN_EXE_bdc");
 
 /// Where every world's clock starts (b-2's fixture README).
 const START: &str = "2026-10-23T10:00:00Z";
@@ -56,20 +57,19 @@ fn cli_fixtures_dir() -> PathBuf {
 /// One fixture's world: the fake bd, its clock, and a repository on disk.
 struct World {
     bd: FakeBackend,
-    clock: Arc<ManualClock>,
     dir: TempDir,
 }
 
 impl World {
     fn new(fixture: &Value) -> Self {
         let clock = Arc::new(ManualClock::new(START));
-        let bd = FakeBackend::new(Arc::clone(&clock));
+        let bd = FakeBackend::new(clock);
         let dir = TempDir::new().unwrap();
         let beads = dir.path().join("repo").join(".beads");
         std::fs::create_dir_all(&beads).unwrap();
         std::fs::write(beads.join("metadata.json"), metadata(DATABASE, PROJECT)).unwrap();
         std::fs::write(beads.join("bd-cache.toml"), "scopes = [\"x\"]\n").unwrap();
-        let w = Self { bd, clock, dir };
+        let w = Self { bd, dir };
         let spec = &fixture["world"];
         for b in spec["beads"].as_array().into_iter().flatten() {
             let obj = b.as_object().unwrap();
@@ -117,36 +117,68 @@ impl World {
             .insert(sc_beads::parse_bd_row(&row).unwrap_or_else(|e| panic!("bead {id}: {e}")));
     }
 
-    /// `run(["--repo", <repo>, args...])` with the fake bd as the invoker.
-    fn run(&self, args: &[&str]) -> (i32, String) {
-        let root = self.root();
-        let mut full = vec!["--repo".to_owned(), root.to_str().unwrap().to_owned()];
-        full.extend(args.iter().map(|a| (*a).to_owned()));
-        let clock: Arc<dyn Clock> = Arc::clone(&self.clock) as Arc<dyn Clock>;
-        bd_cache_cli::run(
-            &full,
-            &BTreeMap::new(),
-            Some(Box::new(FakeBd::over(self.bd.clone()))),
-            clock,
-        )
+    fn scenario_path(&self) -> PathBuf {
+        self.dir.path().join("scenario.json")
     }
 
-    /// As [`World::run`], with `env` as the environment.
-    fn run_env(&self, args: &[&str], env: &[(&str, &str)]) -> (i32, String) {
-        let root = self.root();
-        let mut full = vec!["--repo".to_owned(), root.to_str().unwrap().to_owned()];
-        full.extend(args.iter().map(|a| (*a).to_owned()));
-        let env: BTreeMap<String, String> = env
+    /// Writes the live beads so `fake-bd` serves them on the next `bdc` call.
+    fn snapshot(&self) {
+        let mut scenario = Scenario::new(START);
+        scenario.rows = self.bd.rows();
+        scenario
+            .save(&self.scenario_path())
+            .expect("the scenario file");
+    }
+
+    /// Pulls rows `fake-bd` wrote back, so a later `bd_update` sees them.
+    fn reload(&self) {
+        let scenario = Scenario::load(&self.scenario_path()).expect("the scenario file");
+        let ids: Vec<String> = self
+            .bd
+            .rows()
             .iter()
-            .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+            .map(|row| row.id.as_str().to_owned())
             .collect();
-        let clock: Arc<dyn Clock> = Arc::clone(&self.clock) as Arc<dyn Clock>;
-        bd_cache_cli::run(
-            &full,
-            &env,
-            Some(Box::new(FakeBd::over(self.bd.clone()))),
-            clock,
-        )
+        for id in &ids {
+            self.bd.remove(id);
+        }
+        self.bd.insert_all(scenario.rows);
+    }
+
+    /// `bdc --repo <repo> --bd <fake-bd> args...` against the daemon.
+    fn run(&self, args: &[&str]) -> (i32, String) {
+        self.run_env(args, &[])
+    }
+
+    /// As [`World::run`], with `env` added to the hermetic environment.
+    fn run_env(&self, args: &[&str], env: &[(&str, &str)]) -> (i32, String) {
+        self.snapshot();
+        let root = self.root();
+        let mut full = vec![
+            "--repo".to_owned(),
+            root.to_str().unwrap().to_owned(),
+            "--bd".to_owned(),
+            FAKE_BD.to_owned(),
+        ];
+        full.extend(args.iter().map(|a| (*a).to_owned()));
+        let mut cmd = hermetic(BDC);
+        cmd.args(&full)
+            .env(SCENARIO_ENV, self.scenario_path())
+            .env("BD_CACHE_CLOCK", START);
+        for (key, value) in env {
+            cmd.env(key, value);
+        }
+        let output = cmd.output().expect("bdc starts");
+        let exit = output.status.code().unwrap_or(1);
+        let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
+        if !output.stderr.is_empty() {
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            if exit != 0 && stdout.trim().is_empty() {
+                panic!("bdc exit {exit}: {stderr}");
+            }
+        }
+        self.reload();
+        (exit, stdout)
     }
 
     /// `/repo` in an expected string is this world's repository root.

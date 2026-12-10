@@ -63,7 +63,7 @@ def scripted(repo, tmp_path):
     cache = repo.open()
     os.chmod(cache.path, 0o600)
     cache.scopes_add("mine", all=True)
-    cache.schedule_set("0 0 1 1 *")
+    cache.schedule_set("0 0 0 1 1 *")
     return cache, python
 
 

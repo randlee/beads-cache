@@ -20,16 +20,9 @@
 //! and exits 0, or 3 with `TICK_RUN_FAILED` naming each failed row
 //! (`details.rows`).
 
-use std::time::{Duration, Instant};
-
-use bd_cache_api::request::CronRun;
-use bd_cache_api::{ApiError, Command};
-use bd_cache_sync::{FrontEnd, SystemSchedules};
-use serde_json::{Value, json};
+use bd_cache_api::Command;
 
 use crate::args::{ArgSpec, CommandSpec, Shape, Ty};
-use crate::commands::runtime::{self, runtime};
-use crate::commands::signal::Signals;
 
 /// The `cache cron` commands.
 pub(crate) const COMMANDS: &[CommandSpec] = &[CommandSpec {
@@ -58,44 +51,3 @@ pub(crate) const COMMANDS: &[CommandSpec] = &[CommandSpec {
     ],
     one_of: None,
 }];
-
-/// Runs `cron run` or `cron run --once` over `schedules`.
-pub(crate) fn run(
-    schedules: &SystemSchedules,
-    req: &CronRun,
-    signals: &Signals,
-) -> Result<Value, ApiError> {
-    let rt = runtime()?;
-    if req.once() {
-        let once = rt.block_on(schedules.cron_run_once(signals.stop().clone()));
-        rt.shutdown_timeout(runtime::ONE_SHOT_TEARDOWN);
-        let once = once.map_err(|e| FrontEnd::Cli.api_error(&e))?;
-        return match once.error() {
-            Some(e) => Err(e),
-            None => Ok(once.data()),
-        };
-    }
-    // The runs in flight get the grace period with their bd calls running.
-    signals.defer_bd_kill();
-    let timeout = Duration::from_millis(req.shutdown_timeout_ms());
-    let stopped = rt.block_on(async {
-        #[cfg(windows)]
-        let _console = crate::commands::signal::console_stop(signals);
-        schedules
-            .cron_run_hurried(
-                signals.stop().clone(),
-                signals.hurry().clone(),
-                timeout,
-                || signals.kill_bd(),
-            )
-            .await
-    });
-    // The blocking pool (a killed step, a lease release) within the rest of the bound.
-    rt.shutdown_timeout(stopped.finish_by.saturating_duration_since(Instant::now()));
-    if stopped.worker_ended {
-        return Err(ApiError::internal(
-            "the cron worker ended without a signal (see the log); cron run stopped",
-        ));
-    }
-    Ok(json!({"once": false, "stopped": true, "drained": stopped.drained, "idle": stopped.idle}))
-}

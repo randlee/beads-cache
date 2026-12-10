@@ -19,17 +19,17 @@ fake-bd = ["sc-bd-cli/test-support", "sc-beads/testing"]
 [dependencies]
 bd-cache-api.workspace = true
 bd-cache-model.workspace = true
-bd-cache-store.workspace = true
-bd-cache-sync = { workspace = true, features = ["sc-cron-0-2"] }
 clap.workspace = true
+reqwest = { version = "0.13", default-features = false, features = ["json"] }
 sc-bd-cli.workspace = true
 sc-beads.workspace = true
-sc-command.workspace = true
+sc-command = "0.5.0"
 sc-observability-types.workspace = true
+sc-transport = "0.5.0"
 serde.workspace = true
 serde_json.workspace = true
-# The runtime of `cron run`, `tick` and the switch (ADR-SYNC-0008).
-tokio = { workspace = true, features = ["rt-multi-thread"] }
+# The runtime of the Unix-socket client (ADR-BDC-0017).
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "net"] }
 toml.workspace = true
 
 # bdc stops its bd children on SIGTERM / SIGINT / SIGHUP (RSH-001, ADR-CLI-0005).

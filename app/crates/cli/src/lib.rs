@@ -3,6 +3,8 @@
 //! A missing daemon does not start the daemon. `--json` prints one envelope.
 //! `DAEMON.NOT_RUNNING` exits 3.
 
+pub mod bdc;
+
 use std::ffi::OsStr;
 use std::fmt;
 use std::path::{Path, PathBuf};

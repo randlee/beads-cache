@@ -1,32 +1,32 @@
 //! Front-end verbs over the daemon's one `SharedDb`.
 //!
-//! [`execute`] is the call a front end makes for `cache schedule *`,
-//! `cache cron run`, and `cache sync *`. The row changes go through
-//! [`super::schedules`] on that handle.
+//! [`execute`] is the call a front end makes for `cache schedule *` and
+//! `cache sync *`. `cache cron run` and `cache tick` are the route's, because
+//! they run the built-in sync job rather than only changing a row.
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use bd_cache_api::Request;
-use bd_cache_model::CacheError;
+use bd_cache_api::{ApiError, Request};
+use bd_cache_model::{BUILTIN_ROW, PYTHON_ROW};
 use sc_cron::Cron;
 use sc_runtime_db_sqlite::SharedDb;
+use serde_json::{Value, json};
 
-use super::cron::{cron_run_hurried, cron_run_once};
 use super::schedules::{self, ScheduleSet, UsePython};
 
-/// Runs one front-end request on `db`.
+/// Runs one front-end request on `db` and returns its `data` JSON.
 ///
 /// # Errors
 ///
-/// The schedule verb's error. A request this module does not run is
+/// The schedule verb's [`ApiError`]. A request this module does not run is
 /// `BD_CACHE.SCHEDULE_INVALID`.
 pub async fn execute(
     db: &SharedDb,
     cron: &Cron<SharedDb>,
     cache_path: &Path,
     request: &Request,
-) -> Result<(), CacheError> {
+) -> Result<Value, ApiError> {
     match request {
         Request::ScheduleSet(set) => {
             schedules::set(
@@ -41,23 +41,25 @@ pub async fn execute(
                 },
             )
             .await
+            .map_err(ApiError::from)?;
+            show_json(cron).await
         }
-        Request::ScheduleShow(_) => {
-            schedules::show(cron).await?;
-            Ok(())
+        Request::ScheduleShow(_) => show_json(cron).await,
+        Request::ScheduleEnable(_) => {
+            schedules::set_enabled(db, true)
+                .await
+                .map_err(ApiError::from)?;
+            show_json(cron).await
         }
-        Request::ScheduleEnable(_) => schedules::set_enabled(db, true).await,
-        Request::ScheduleDisable(_) => schedules::set_enabled(db, false).await,
+        Request::ScheduleDisable(_) => {
+            schedules::set_enabled(db, false)
+                .await
+                .map_err(ApiError::from)?;
+            show_json(cron).await
+        }
         Request::ScheduleClear(_) => {
-            schedules::clear(db).await?;
-            Ok(())
-        }
-        Request::CronRun(run) => {
-            if run.once() {
-                cron_run_once(cron).await
-            } else {
-                cron_run_hurried(cron, Duration::from_millis(run.shutdown_timeout_ms())).await
-            }
+            let cleared = schedules::clear(db).await.map_err(ApiError::from)?;
+            Ok(json!({ "cleared": cleared }))
         }
         Request::SyncUsePython(set) => {
             schedules::use_python(
@@ -72,13 +74,62 @@ pub async fn execute(
                 },
             )
             .await
+            .map_err(ApiError::from)?;
+            show_json(cron).await
         }
-        Request::SyncUseBuiltin(_) => schedules::use_builtin(db).await,
-        Request::CacheTick(_) => cron_run_once(cron).await,
-        _ => Err(bd_cache_model::CacheError::ScheduleInvalid {
-            detail: "this request is not a schedule or sync verb".into(),
-            field: "request",
-            reason: bd_cache_model::ScheduleReason::OutOfRange,
-        }),
+        Request::SyncUseBuiltin(_) => {
+            schedules::use_builtin(db).await.map_err(ApiError::from)?;
+            show_json(cron).await
+        }
+        _ => Err(ApiError::from(
+            bd_cache_model::CacheError::ScheduleInvalid {
+                detail: "this request is not a schedule or sync verb".into(),
+                field: "request",
+                reason: bd_cache_model::ScheduleReason::OutOfRange,
+            },
+        )),
     }
+}
+
+async fn show_json(cron: &Cron<SharedDb>) -> Result<Value, ApiError> {
+    let rows = cron.list().await.map_err(|error| {
+        ApiError::from(bd_cache_model::CacheError::store_failed(
+            "show schedules",
+            super::schedules::cron_failure(error),
+        ))
+    })?;
+    let builtin = rows.iter().find(|row| row.name == BUILTIN_ROW);
+    let python = rows.iter().find(|row| row.name == PYTHON_ROW);
+    let mode = if python.is_some_and(|row| row.enabled) {
+        "python"
+    } else if builtin.is_some_and(|row| row.enabled) {
+        "builtin"
+    } else {
+        "none"
+    };
+    Ok(json!({
+        "mode": mode,
+        "rows": {
+            "builtin": row_json(builtin),
+            "python": row_json(python),
+        },
+        "hook": null,
+        "lease": null,
+        "scopes": [],
+        "flags": [],
+    }))
+}
+
+fn row_json(row: Option<&sc_cron::Schedule>) -> Value {
+    let Some(row) = row else {
+        return Value::Null;
+    };
+    json!({
+        "name": row.name,
+        "enabled": row.enabled,
+        "expr": row.cron.as_str(),
+        "next_run_at": serde_json::to_value(&row.next_due_at).unwrap_or(Value::Null),
+        "last_run_at": row.last_run_at.as_ref().map(|time| serde_json::to_value(time).unwrap_or(Value::Null)),
+        "outcome": row.last_error.as_ref().map(ToString::to_string),
+    })
 }

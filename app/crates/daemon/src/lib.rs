@@ -4,6 +4,8 @@
 //! not check the application database. `GET /ready` probes the configured store.
 
 pub mod agent_error;
+#[cfg(feature = "cron")]
+pub mod bdc;
 pub mod beads_files;
 pub mod composition;
 #[cfg(feature = "cron")]

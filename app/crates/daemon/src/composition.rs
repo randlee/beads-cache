@@ -29,10 +29,34 @@ pub async fn run(
     let builder = sc_runtime::Daemon::builder(transport_name, &config.daemon)
         .logger(observability.logger())
         .stores(move || async move {
-            let cache_path = targets.path.clone();
+            #[cfg(feature = "cron")]
+            let fallback_path = targets.path.clone();
+            #[cfg(feature = "cron")]
+            let prepared = match std::env::var_os("BD_CACHE_REPO") {
+                Some(repo) => Some(crate::bdc::prepare(std::path::Path::new(&repo))?),
+                None => None,
+            };
+            #[cfg(feature = "cron")]
+            let stores = if let Some(prepared) = &prepared {
+                store_sqlite::prime_identity(
+                    &prepared.cache_path,
+                    prepared.loaded.identity.clone(),
+                );
+                crate::open_stores(crate::StoreTargets {
+                    path: prepared.cache_path.clone(),
+                })
+                .await?
+            } else {
+                crate::open_stores(targets).await?
+            };
+            #[cfg(not(feature = "cron"))]
             let stores = crate::open_stores(targets).await?;
             #[cfg(feature = "cron")]
             {
+                let cache_path = prepared
+                    .as_ref()
+                    .map(|prepared| prepared.cache_path.clone())
+                    .unwrap_or(fallback_path);
                 let opened = crate::cron::open(
                     &cron_config,
                     stores.sqlite_database(),
@@ -49,11 +73,44 @@ pub async fn run(
                 })?;
                 let cancel = opened.cancel.clone();
                 let worker_cron = opened.cron.clone();
-                let worker = tokio::spawn(async move { worker_cron.run(cancel).await });
-                let _ = worker_tx.send((opened.cancel, worker));
+                // A beads daemon starts the scheduler from `cache cron run`,
+                // so an on-demand tick is the only holder of the sync lease.
+                let beads_daemon = prepared.is_some();
+                let worker = tokio::spawn(async move {
+                    if beads_daemon {
+                        cancel.cancelled().await;
+                        Ok(())
+                    } else {
+                        worker_cron.run(cancel).await
+                    }
+                });
+                let _ = worker_tx.send((opened.cancel.clone(), worker));
+                let bdc = match prepared {
+                    Some(prepared) => {
+                        let db = stores.sqlite_database();
+                        let cron = opened.cron.clone();
+                        let cron_cancel = opened.cancel.clone();
+                        Some(
+                            tokio::task::spawn_blocking(move || {
+                                crate::bdc::build(db, cron, prepared, cron_cancel)
+                            })
+                            .await
+                            .map_err(|error| {
+                                sc_runtime::RuntimeError::stores_failed(
+                                    "BD_CACHE.STORE_FAILED",
+                                    error.to_string(),
+                                    "the cache open task did not finish",
+                                    None,
+                                )
+                            })??,
+                        )
+                    }
+                    None => None,
+                };
                 Ok(RuntimeStores {
                     stores,
                     cron: opened.cron,
+                    bdc,
                 })
             }
             #[cfg(not(feature = "cron"))]
@@ -62,7 +119,11 @@ pub async fn run(
         .routes(|state: RuntimeStores| {
             #[cfg(feature = "cron")]
             {
-                crate::routes::router(state.stores).merge(crate::cron::router(state.cron))
+                let mut router = crate::routes::router(state.stores);
+                if let Some(bdc) = state.bdc {
+                    router = router.merge(crate::bdc::router(bdc));
+                }
+                router.merge(crate::cron::router(state.cron))
             }
             #[cfg(not(feature = "cron"))]
             crate::routes::router(state.stores)
@@ -113,6 +174,8 @@ pub(crate) struct RuntimeStores {
     pub(crate) stores: service::Stores,
     #[cfg(feature = "cron")]
     pub(crate) cron: sc_cron::Cron<sc_runtime_db_sqlite::SharedDb>,
+    #[cfg(feature = "cron")]
+    pub(crate) bdc: Option<crate::bdc::BdcState>,
 }
 
 fn readiness_line(endpoint: &sc_transport::Endpoint) -> String {

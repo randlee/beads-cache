@@ -796,6 +796,7 @@ compared on every pytest run) is the proof: it records every 0.1 verb's replies,
 argv, and a change to any of them is a diff.
 
 - a five-field cron expression is rejected; `InvalidCron` (`SCHEDULE_INVALID`) shows the six-field form of the expression it rejected;
+- sprint d-3: `bdc` posts the original request JSON to the daemon on a Unix socket; a start that never accepts that socket is the client transport error `DAEMON.NOT_RUNNING` (not a §4 row);
 - nothing that exists changes;
 - 0.2.x issues no `DeprecationWarning`;
 - the new methods live in two namespaces that mirror the two surfaces: `cache.beads` maps to

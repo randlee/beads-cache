@@ -34,9 +34,26 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 
-use bd_cache_sync::StopFlag;
 #[cfg(windows)]
 use sc_beads::logging::tracing;
+
+/// A flag a command watches. A signal sets it; the command reads it.
+#[derive(Debug, Clone, Default)]
+pub(crate) struct StopFlag {
+    stopped: Arc<AtomicBool>,
+}
+
+impl StopFlag {
+    /// Sets the flag.
+    pub(crate) fn stop(&self) {
+        self.stopped.store(true, Ordering::SeqCst);
+    }
+
+    /// Whether [`stop`](Self::stop) has run.
+    pub(crate) fn is_stopped(&self) -> bool {
+        self.stopped.load(Ordering::SeqCst)
+    }
+}
 
 /// `SIGTERM`'s number on every Unix: the default stop signal.
 const SIGTERM: i32 = 15;

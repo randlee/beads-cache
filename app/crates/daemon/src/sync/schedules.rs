@@ -61,12 +61,20 @@ pub struct ScheduleSet {
 }
 
 fn reject_expr(expr: &str) -> Result<CronExpr, CacheError> {
-    CronExpr::parse(expr).map_err(|_| CacheError::ScheduleInvalid {
-        detail: format!(
-            "{expr} is rejected; the accepted form is six fields, seven fields, or @hourly, @daily, @weekly, @monthly, or @yearly"
-        ),
-        field: "cron",
-        reason: ScheduleReason::OutOfRange,
+    CronExpr::parse(expr).map_err(|_| {
+        let fields: Vec<&str> = expr.split_whitespace().collect();
+        let six = if fields.len() == 5 {
+            format!("0 {}", fields.join(" "))
+        } else {
+            expr.to_owned()
+        };
+        CacheError::ScheduleInvalid {
+            detail: format!(
+                "{expr} is rejected; the six-field form is {six}; the accepted form is six fields, seven fields, or @hourly, @daily, @weekly, @monthly, or @yearly"
+            ),
+            field: "cron",
+            reason: ScheduleReason::OutOfRange,
+        }
     })
 }
 
