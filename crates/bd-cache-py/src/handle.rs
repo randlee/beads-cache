@@ -880,15 +880,23 @@ impl PyCache {
 }
 
 #[cfg(test)]
-#[expect(
-    clippy::unwrap_used,
-    clippy::panic,
-    reason = "test code: a failed unwrap is a test failure"
+#[cfg_attr(
+    unix,
+    expect(
+        clippy::unwrap_used,
+        clippy::panic,
+        reason = "test code: a failed unwrap is a test failure"
+    )
 )]
 mod tests {
     use super::*;
 
     /// A beads repository with just the metadata the store needs.
+    ///
+    /// The real composition listens on a Unix socket, so this helper and the
+    /// test that starts one are Unix-only. Windows still reports
+    /// `DAEMON.NOT_RUNNING`.
+    #[cfg(unix)]
     fn repo() -> tempfile::TempDir {
         let dir = tempfile::TempDir::new().unwrap();
         std::fs::create_dir(dir.path().join(".beads")).unwrap();
@@ -900,6 +908,7 @@ mod tests {
         dir
     }
 
+    #[cfg(unix)]
     fn inner(dir: &std::path::Path) -> Result<(Inner, PathBuf), OpenError> {
         Ok(Inner::from_opened(compose::open(
             dir,
@@ -926,6 +935,7 @@ mod tests {
         assert!(closed_message(&cases[2]).contains("something panicked while holding the cache"));
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_panicking_verb_on_a_real_composition_closes_the_slot_and_frees_the_cache_file() {
         let dir = repo();
