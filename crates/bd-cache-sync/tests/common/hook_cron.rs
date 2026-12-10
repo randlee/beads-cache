@@ -88,6 +88,7 @@ impl Drive {
             expire: flags.expire,
             holder_pid: std::process::id(),
             client_gone: Arc::new(std::sync::atomic::AtomicBool::new(false)),
+            lease_db: None,
         }
     }
 }
@@ -159,10 +160,6 @@ where
             run_builtin(&cache, &payload, &ctx, run_id).await
         })
     })
-}
-
-fn millis(duration: Duration) -> u64 {
-    u64::try_from(duration.as_millis()).unwrap()
 }
 
 /// A fake cache whose built-in row is triggered on `Cron<SharedDb>`.
@@ -274,8 +271,8 @@ impl HookCron {
         let hook = payload.hook.as_ref();
         let set = ScheduleSet {
             expr: "0 * * * * *".to_owned(),
-            budget_ms: Some(millis(payload.budget.budget())),
-            hook_reserve_ms: Some(millis(payload.budget.hook_reserve())),
+            budget_ms: Some(payload.budget.budget()),
+            hook_reserve_ms: Some(payload.budget.hook_reserve()),
             post_sync: hook.map(|hook| hook.target()),
             python: hook.map(|hook| hook.interpreter().path().to_path_buf()),
             env: hook

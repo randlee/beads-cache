@@ -550,6 +550,8 @@ dating, the plans and SQL work (VM steps), the undatable-entry warning and the h
 
 **Status:** Approved (lead ruling S32, bc-lead, 2026-10-24); revised for QA6-002/QA6-003 (fix-a-7-8); tempfile for doctests (QA7-005, fix-a-7-10). Amended by ADR-BDC-0014 (sprint b-7): the runtime dependency `sc-cron`. Amended in sprint b-7 (fix round 1, B7Q1-006): the dev-dependency feature rusqlite `trace`.
 
+*Noted by sprint d-3 (ADR-BDC-0017, not a new approval):* `sc-cron` is a dev-dependency. The live schedule is the daemon's `Cron<SharedDb>`. The store does not ship a `CacheScheduleStore`. ADR-STORE-0004 is not amended.
+
 Context: the Crate Layout of [`../architecture.md`](../architecture.md) lists each
 crate's dependencies; the store's test-only features were recorded nowhere (ARCH-403),
 and the store took `tracing` directly, which the layout does not list (ARCH-401).

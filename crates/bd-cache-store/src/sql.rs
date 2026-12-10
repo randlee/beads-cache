@@ -20,6 +20,7 @@
 use std::cell::{Cell, RefCell};
 use std::fmt;
 use std::future::Future;
+use std::mem::ManuallyDrop;
 use std::pin::Pin;
 use std::sync::{Arc, Mutex};
 
@@ -657,7 +658,8 @@ struct Session {
 /// `file_reads` is set at open and queried by `&self`, so it is not a `RefCell`.
 pub struct Connection {
     db: SharedDb,
-    runtime: Option<Runtime>,
+    /// Taken in `Drop`. There is no `Option`: the runtime exists until then.
+    runtime: ManuallyDrop<Runtime>,
     active: RefCell<Option<Session>>,
     user_version: Cell<i32>,
     busy_timeout_ms: Cell<i64>,
@@ -745,7 +747,7 @@ impl Connection {
         // and `read_with_deadline_async` is `pub(crate)`.
         Ok(Self {
             db,
-            runtime: Some(runtime),
+            runtime: ManuallyDrop::new(runtime),
             active: RefCell::new(None),
             user_version: Cell::new(0),
             busy_timeout_ms: Cell::new(5_000),
@@ -756,9 +758,7 @@ impl Connection {
     }
 
     fn runtime(&self) -> &Runtime {
-        self.runtime
-            .as_ref()
-            .expect("the worker runtime stays until the connection drops")
+        &self.runtime
     }
 }
 
@@ -766,11 +766,12 @@ impl Drop for Connection {
     fn drop(&mut self) {
         // The daemon drops this connection on its async runtime. Dropping a
         // Tokio runtime there panics, so the runtime is dropped on a thread.
-        if let Some(runtime) = self.runtime.take() {
-            let _ = std::thread::Builder::new()
-                .name("bd-cache-runtime-drop".to_owned())
-                .spawn(move || drop(runtime));
-        }
+        // SAFETY: `open` stores the runtime, and `Drop` is the only place that
+        // takes it. Drop runs once, so the value is not used again.
+        let runtime = unsafe { ManuallyDrop::take(&mut self.runtime) };
+        let _ = std::thread::Builder::new()
+            .name("bd-cache-runtime-drop".to_owned())
+            .spawn(move || drop(runtime));
     }
 }
 
@@ -944,7 +945,7 @@ impl Connection {
         self.begin_session()?;
         Ok(Transaction {
             conn: self,
-            committed: Cell::new(false),
+            committed: false,
         })
     }
 
@@ -1389,9 +1390,12 @@ impl Statement<'_> {
 }
 
 /// A transaction on the one writer.
+///
+/// `committed` is a plain `bool`. `commit` takes `self` and `Drop` takes
+/// `&mut self`, so the flag does not need interior mutability.
 pub struct Transaction<'conn> {
     conn: &'conn Connection,
-    committed: Cell<bool>,
+    committed: bool,
 }
 
 impl Transaction<'_> {
@@ -1400,9 +1404,9 @@ impl Transaction<'_> {
     /// # Errors
     ///
     /// Returns the writer error when the commit fails.
-    pub fn commit(self) -> Result<()> {
+    pub fn commit(mut self) -> Result<()> {
         self.conn.finish_session(true)?;
-        self.committed.set(true);
+        self.committed = true;
         Ok(())
     }
 
@@ -1418,7 +1422,7 @@ impl Transaction<'_> {
 
 impl Drop for Transaction<'_> {
     fn drop(&mut self) {
-        if !self.committed.get() {
+        if !self.committed {
             let _ = self.conn.finish_session(false);
         }
     }

@@ -8,7 +8,9 @@
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use bd_cache_model::{CacheError, ScheduleReason, SyncRow};
+use bd_cache_model::{
+    CacheError, DEFAULT_BUDGET_MS, DEFAULT_HOOK_RESERVE_MS, ScheduleReason, SyncRow,
+};
 use sc_cron::{Cron, CronError, CronExpr, NewSchedule, Schedule};
 use sc_invoke::{Job, JobKind};
 use sc_runtime_db_sqlite::SharedDb;
@@ -43,15 +45,20 @@ pub struct UsePython {
     pub cron: Option<String>,
 }
 
+/// The extra time a stored job is given past its budget.
+const JOB_TIMEOUT_MARGIN: Duration = Duration::from_millis(10_000);
+
 /// `schedule set`'s inputs beyond the expression.
+///
+/// Times are [`Duration`]. Milliseconds appear only in the stored JSON.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ScheduleSet {
     /// The cron expression.
     pub expr: String,
     /// `--budget-ms`.
-    pub budget_ms: Option<u64>,
+    pub budget_ms: Option<Duration>,
     /// `--hook-reserve-ms`.
-    pub hook_reserve_ms: Option<u64>,
+    pub hook_reserve_ms: Option<Duration>,
     /// `--post-sync`.
     pub post_sync: Option<String>,
     /// Hook interpreter.
@@ -155,6 +162,9 @@ where
     F: FnMut(&mut Vec<Schedule>) -> Result<(), CacheError> + Send + 'static,
 {
     let db = db.clone();
+    // The transaction callback is `Fn` and may run again after a retry, so the
+    // `FnMut` step is shared. A poisoned lock is that previous attempt's panic;
+    // recovering it lets the retry call the closure.
     let mutate = std::sync::Arc::new(std::sync::Mutex::new(mutate));
     db.transaction(move |tx| {
         let mutate = std::sync::Arc::clone(&mutate);
@@ -181,11 +191,15 @@ where
     .map_err(|error| storage_failed(step, error))?
 }
 
+fn millis_of(timeout: Duration) -> u64 {
+    u64::try_from(timeout.as_millis()).unwrap_or(u64::MAX)
+}
+
 fn builtin_payload(set: &ScheduleSet) -> Result<Value, CacheError> {
     let mut value = json!({
         "target": "builtin",
-        "budget_ms": set.budget_ms.unwrap_or(25_000),
-        "hook_reserve_ms": set.hook_reserve_ms.unwrap_or(5_000),
+        "budget_ms": millis_of(set.budget_ms.unwrap_or(Duration::from_millis(DEFAULT_BUDGET_MS))),
+        "hook_reserve_ms": millis_of(set.hook_reserve_ms.unwrap_or(Duration::from_millis(DEFAULT_HOOK_RESERVE_MS))),
     });
     if let Some(post_sync) = &set.post_sync {
         let python = set
@@ -218,19 +232,29 @@ fn builtin_payload(set: &ScheduleSet) -> Result<Value, CacheError> {
 pub async fn set(db: &SharedDb, set: &ScheduleSet) -> Result<(), CacheError> {
     let parsed = reject_expr(&set.expr)?;
     let payload = builtin_payload(set)?;
+    if let SyncPayload::Builtin(builtin) = &SyncPayload::decode(&payload)?
+        && let Some(hook) = &builtin.hook
+    {
+        hook.interpreter()
+            .check_import(hook.env().child_env(Vec::new()))
+            .await?;
+    }
     let expr = set.expr.clone();
-    let timeout = Duration::from_millis(set.budget_ms.unwrap_or(25_000).saturating_add(10_000));
+    let timeout = set
+        .budget_ms
+        .unwrap_or(Duration::from_millis(DEFAULT_BUDGET_MS))
+        .saturating_add(JOB_TIMEOUT_MARGIN);
     write_rows(db, "set the built-in schedule", move |rows| {
         let python_enabled = rows
             .iter()
-            .any(|row| row.name == SyncRow::Python.as_str() && row.enabled);
+            .any(|row| SyncRow::Python.names(&row.name) && row.enabled);
         let enabled = rows
             .iter()
-            .find(|row| row.name == SyncRow::Builtin.as_str())
+            .find(|row| SyncRow::Builtin.names(&row.name))
             .map_or(!python_enabled, |row| row.enabled);
         if let Some(row) = rows
             .iter_mut()
-            .find(|row| row.name == SyncRow::Builtin.as_str())
+            .find(|row| SyncRow::Builtin.names(&row.name))
         {
             row.cron = parsed.clone();
             row.job.spec = payload.clone();
@@ -257,7 +281,7 @@ pub async fn set(db: &SharedDb, set: &ScheduleSet) -> Result<(), CacheError> {
         if enabled {
             for row in rows
                 .iter_mut()
-                .filter(|row| row.name == SyncRow::Python.as_str())
+                .filter(|row| SyncRow::Python.names(&row.name))
             {
                 row.enabled = false;
             }
@@ -279,7 +303,7 @@ pub async fn show(cron: &Cron<SharedDb>) -> Result<Vec<ScheduleView>, CacheError
         .map_err(|error| store_failed("show schedules", error))?;
     Ok(rows
         .into_iter()
-        .filter(|row| row.name == SyncRow::Builtin.as_str() || row.name == SyncRow::Python.as_str())
+        .filter(|row| SyncRow::Builtin.names(&row.name) || SyncRow::Python.names(&row.name))
         .map(|row| ScheduleView {
             name: row.name,
             expr: row.cron.as_str().to_owned(),
@@ -296,7 +320,7 @@ pub async fn show(cron: &Cron<SharedDb>) -> Result<Vec<ScheduleView>, CacheError
 /// leave both sync rows enabled.
 pub async fn set_enabled(db: &SharedDb, enabled: bool) -> Result<(), CacheError> {
     write_rows(db, "set the built-in schedule flag", move |rows| {
-        if !rows.iter().any(|row| row.name == SyncRow::Builtin.as_str()) {
+        if !rows.iter().any(|row| SyncRow::Builtin.names(&row.name)) {
             return Err(CacheError::ScheduleInvalid {
                 detail: "no built-in sync row".into(),
                 field: "schedule",
@@ -306,7 +330,7 @@ pub async fn set_enabled(db: &SharedDb, enabled: bool) -> Result<(), CacheError>
         if enabled
             && rows
                 .iter()
-                .any(|row| row.name == SyncRow::Python.as_str() && row.enabled)
+                .any(|row| SyncRow::Python.names(&row.name) && row.enabled)
         {
             return Err(CacheError::ScheduleInvalid {
                 detail: "the Python sync row is enabled".into(),
@@ -315,16 +339,22 @@ pub async fn set_enabled(db: &SharedDb, enabled: bool) -> Result<(), CacheError>
             });
         }
         {
-            let builtin = rows
+            let Some(builtin) = rows
                 .iter_mut()
-                .find(|row| row.name == SyncRow::Builtin.as_str())
-                .expect("the built-in row was present");
+                .find(|row| SyncRow::Builtin.names(&row.name))
+            else {
+                return Err(CacheError::ScheduleInvalid {
+                    detail: "no built-in sync row".into(),
+                    field: "schedule",
+                    reason: ScheduleReason::NoBuiltinRow,
+                });
+            };
             builtin.enabled = enabled;
         }
         if enabled {
             for row in rows
                 .iter_mut()
-                .filter(|row| row.name == SyncRow::Python.as_str())
+                .filter(|row| SyncRow::Python.names(&row.name))
             {
                 row.enabled = false;
             }
@@ -346,7 +376,7 @@ pub async fn clear(db: &SharedDb) -> Result<bool, CacheError> {
             let rows = tx.select::<Schedule>(&Query::new(Filter::all())).await?;
             let Some(builtin) = rows
                 .into_iter()
-                .find(|row| row.name == SyncRow::Builtin.as_str())
+                .find(|row| SyncRow::Builtin.names(&row.name))
             else {
                 return Ok(false);
             };
@@ -376,14 +406,14 @@ pub async fn use_python(
     let expr = request.cron.clone().unwrap_or_else(|| {
         existing
             .iter()
-            .find(|row| row.name == SyncRow::Builtin.as_str())
+            .find(|row| SyncRow::Builtin.names(&row.name))
             .map(|row| row.cron.as_str().to_owned())
             .unwrap_or_else(|| "@daily".to_owned())
     });
     let parsed = reject_expr(&expr)?;
     let timeout_ms = request
         .timeout
-        .map(|timeout| timeout.as_millis() as u64)
+        .map(millis_of)
         .unwrap_or(DEFAULT_PYTHON_TIMEOUT_MS);
     let payload = json!({
         "target": "python",
@@ -393,19 +423,22 @@ pub async fn use_python(
         "env": request.env,
         "timeout_ms": timeout_ms,
     });
-    SyncPayload::decode(&payload)?;
+    let decoded = SyncPayload::decode(&payload)?;
+    if let SyncPayload::Python(python) = &decoded {
+        python
+            .interpreter()
+            .check_import(python.env().child_env(Vec::new()))
+            .await?;
+    }
     let timeout = Duration::from_millis(timeout_ms);
     write_rows(db, "enable the python schedule", move |rows| {
         for row in rows
             .iter_mut()
-            .filter(|row| row.name == SyncRow::Builtin.as_str())
+            .filter(|row| SyncRow::Builtin.names(&row.name))
         {
             row.enabled = false;
         }
-        if let Some(row) = rows
-            .iter_mut()
-            .find(|row| row.name == SyncRow::Python.as_str())
-        {
+        if let Some(row) = rows.iter_mut().find(|row| SyncRow::Python.names(&row.name)) {
             row.cron = parsed.clone();
             row.enabled = true;
             row.job.spec = payload.clone();
@@ -440,7 +473,7 @@ pub async fn use_python(
 /// `BD_CACHE.SCHEDULE_INVALID` when the built-in row is absent.
 pub async fn use_builtin(db: &SharedDb) -> Result<(), CacheError> {
     write_rows(db, "enable the built-in schedule", |rows| {
-        if !rows.iter().any(|row| row.name == SyncRow::Builtin.as_str()) {
+        if !rows.iter().any(|row| SyncRow::Builtin.names(&row.name)) {
             return Err(CacheError::ScheduleInvalid {
                 detail: "no built-in sync row".into(),
                 field: "schedule",
@@ -448,9 +481,9 @@ pub async fn use_builtin(db: &SharedDb) -> Result<(), CacheError> {
             });
         }
         for row in rows.iter_mut() {
-            if row.name == SyncRow::Builtin.as_str() {
+            if SyncRow::Builtin.names(&row.name) {
                 row.enabled = true;
-            } else if row.name == SyncRow::Python.as_str() {
+            } else if SyncRow::Python.names(&row.name) {
                 row.enabled = false;
             }
         }

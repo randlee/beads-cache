@@ -803,3 +803,49 @@ fn metadata_comes_from_beads_dir_when_set() {
     let path = cache_path_of(&repo, &[], &[("BEADS_DIR", path_str(other.path()))]);
     assert!(path.ends_with("elsewhere.bd-cache.sqlite3"), "{path}");
 }
+
+/// A `BD_CACHE_DAEMON` that is not a file is `DAEMON.NOT_RUNNING` and opens no cache.
+#[test]
+fn a_missing_daemon_binary_is_not_running_and_opens_no_cache_file() {
+    let repo = TestRepo::new(&two_beads());
+    let root = repo.root();
+    let missing = root.join("no-such-daemon");
+    let (exit, value) = envelope_json(&repo.bdc_raw(
+        &root,
+        &[
+            "--repo",
+            path_str(&root),
+            "--bd",
+            FAKE_BD,
+            "cache",
+            "status",
+        ],
+        &[("BD_CACHE_DAEMON", path_str(&missing))],
+    ));
+    assert_eq!(exit, 3, "{value}");
+    assert_eq!(value["error"]["code"], "DAEMON.NOT_RUNNING");
+    assert_eq!(value["error"]["kind"], "unavailable");
+    assert_eq!(value["error"]["details"]["retryable"], true);
+    assert!(
+        !sqlite_under(&root),
+        "a missing daemon must not create a cache file"
+    );
+}
+
+fn sqlite_under(path: &Path) -> bool {
+    let mut pending = vec![path.to_path_buf()];
+    while let Some(dir) = pending.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                pending.push(path);
+            } else if path.extension().and_then(|ext| ext.to_str()) == Some("sqlite3") {
+                return true;
+            }
+        }
+    }
+    false
+}

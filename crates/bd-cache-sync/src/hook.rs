@@ -314,6 +314,9 @@ pub(crate) async fn run_hook(
     if let Some(dir) = beads_dir {
         set.push(("BEADS_DIR".into(), dir.as_os_str().to_owned()));
     }
+    if let Some(socket) = std::env::var_os("BD_CACHE_SOCKET") {
+        set.push(("BD_CACHE_SOCKET".into(), socket));
+    }
     let env = hook.env().child_env(set);
     let redactor = Redactor::of(hook.env().names());
     let cwd = TempCwd::new().map_err(|e| {

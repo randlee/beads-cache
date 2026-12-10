@@ -335,6 +335,8 @@ tests it.
 
 *Amended by sprint d-2:* Cargo feature `sc-cron-0-2` is d-2-only. It keeps local `sc-cron` 0.2.0 out of the daemon graph. d-3 deletes that feature and declares registry `sc-cron` 0.5.0 on `crates/bd-cache-sync`.
 
+*Noted by sprint d-3 (not a new approval):* that feature is deleted. Registry `sc-cron` 0.5.0 is the scheduler. This crate does not export `compose` or `compose_tuned`. The daemon owns the cache file.
+
 Context: ADR-BDC-0006 lists `sc-cron`'s third-party crates; this crate has
 its own. Every one is already in `[workspace.dependencies]` (a-1), and the
 sibling crates it composes are there too (lead ruling S7, bc-lead,

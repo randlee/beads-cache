@@ -47,7 +47,7 @@ async fn an_incremental_sync_of_a_1000_bead_scope_is_incremental_and_its_time_is
     let repo = Repo::new().await;
     repo.set(&ScheduleSet {
         expr: "0 * * * * *".into(),
-        budget_ms: Some(25_000),
+        budget_ms: Some(std::time::Duration::from_millis(25_000)),
         hook_reserve_ms: None,
         post_sync: None,
         python: None,

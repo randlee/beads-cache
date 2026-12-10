@@ -15,7 +15,7 @@ use pyo3::prelude::*;
 use sc_bd_cli::argv::ALL_STATUSES;
 use sc_beads::{Actor, BeadId};
 use serde::Serialize;
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 
 use crate::compose::{self, OpenError, OpenKind, Opened, Overrides};
 use crate::convert::to_py;
@@ -66,6 +66,19 @@ impl Inner {
     ) -> Result<Value, bd_cache_api::ApiError> {
         self.opened.post(command, request)
     }
+
+    fn post_with(
+        &self,
+        command: Command,
+        request: &Value,
+        settings: &Value,
+    ) -> Result<Value, bd_cache_api::ApiError> {
+        self.opened.post_with(command, request, settings)
+    }
+
+    pub(crate) fn socket(&self) -> &std::path::Path {
+        self.opened.socket()
+    }
 }
 
 impl fmt::Debug for Inner {
@@ -84,6 +97,55 @@ pub(crate) const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// ([`bd_cache::Cache::legacy_scope`], which strips nothing again).
 fn scope(phase: &str) -> PyResult<ScopeId> {
     compose::parse_phase(phase).map_err(|e| PyValueError::new_err(format!("phase: {e}")))
+}
+
+/// Settings that tell the daemon this post is a 0.1 verb.
+fn v01() -> Value {
+    json!({"compat": "0.1"})
+}
+
+/// `v01` plus `extra` keys. `extra` wins on a shared key.
+fn v01_with(extra: Value) -> Value {
+    let mut settings = v01();
+    if let (Some(base), Some(extra)) = (settings.as_object_mut(), extra.as_object()) {
+        for (key, value) in extra {
+            base.insert(key.clone(), value.clone());
+        }
+    }
+    settings
+}
+
+/// A 0.1 `get(miss_timeout=0)` reports `BD_UNAVAILABLE`. The 0.2 verb keeps
+/// `NOT_CACHED`.
+fn zero_miss(error: bd_cache_api::ApiError) -> bd_cache_api::ApiError {
+    if error.code() != "BD_CACHE.NOT_CACHED" {
+        return error;
+    }
+    bd_cache_api::ApiError::from_envelope(
+        Some("unavailable"),
+        "BD_CACHE.BD_UNAVAILABLE",
+        error.message(),
+        Map::new(),
+        Some(
+            "transient backend outage: the drain retries without counting an attempt; a timed-out write retries"
+                .to_owned(),
+        ),
+    )
+}
+
+/// `resolve` of a seq that is not escalated, including one that is absent,
+/// is `NOT_ESCALATED` on the 0.1 verb.
+fn not_escalated(error: bd_cache_api::ApiError) -> bd_cache_api::ApiError {
+    if error.code() != "BD_CACHE.NOT_FOUND" {
+        return error;
+    }
+    bd_cache_api::ApiError::from_envelope(
+        Some("conflict"),
+        "BD_CACHE.NOT_ESCALATED",
+        error.message(),
+        error.details().clone(),
+        Some("resolve only entries listed as escalated in status".to_owned()),
+    )
 }
 
 /// A number of attempts from 1 to `MAX_MAX_ATTEMPTS`.
@@ -150,9 +212,12 @@ impl PyCache {
             .map(|names| {
                 names
                     .iter()
-                    .map(|n| compose::parse_phase(n))
+                    .map(|n| {
+                        compose::parse_phase(n).map_err(|_error| {
+                            PyValueError::new_err(format!("scopes: {n:?} is not a phase name"))
+                        })
+                    })
                     .collect::<Result<Vec<_>, _>>()
-                    .map_err(|e| PyValueError::new_err(format!("scopes: {e}")))
             })
             .transpose()?;
         let overrides = Overrides {
@@ -239,9 +304,14 @@ impl PyCache {
             .transpose()?;
         let mut request = json!({ "id": id.as_str() });
         if let Some(timeout) = timeout {
-            request["miss_timeout_ms"] = json!(timeout.as_millis() as u64);
+            request["miss_timeout_ms"] = json!(crate::view::millis(timeout));
         }
-        self.remote(py, Command::IssuesGet, request)
+        let zero = timeout.is_some_and(|timeout| timeout.is_zero());
+        match self.legacy_data(py, Command::IssuesGet, request) {
+            Ok(data) => to_py(py, &crate::view::issues_get(&data)),
+            Err(Exchange::Api(error)) if zero => Err(api_err(py, &zero_miss(error))),
+            Err(error) => Err(exchange_err(py, error)),
+        }
     }
 
     /// A fresh read of `ids` (one `bd list --id`, all statuses) under `timeout` seconds.
@@ -259,11 +329,16 @@ impl PyCache {
             .iter()
             .map(|i| bead_id(i))
             .collect::<PyResult<Vec<_>>>()?;
-        let _timeout = seconds("timeout", timeout)?;
-        self.remote(
+        let timeout = seconds("timeout", timeout)?;
+        self.remote_view(
             py,
             Command::CacheRefreshIssues,
-            json!({ "id": ids.iter().map(|id| id.as_str()).collect::<Vec<_>>() }),
+            json!({
+                "ids": ids.iter().map(|id| id.as_str()).collect::<Vec<_>>(),
+                "timeout_ms": crate::view::millis(timeout),
+            }),
+            v01(),
+            crate::view::refresh_issues,
         )
     }
 
@@ -300,27 +375,53 @@ impl PyCache {
             Some(p) if !p.is_none() => json_text(py, p)?,
             _ => String::new(),
         };
-        if bd_cache_model::parse_precondition(&pre_json).is_err() {
-            return Err(bad_argument(
-                "precondition",
-                "precondition is not valid JSON guards",
+        if let Err(error) = bd_cache_model::parse_precondition(&pre_json) {
+            return Err(cache_err(py, &error));
+        }
+        let args_value: Value = serde_json::from_str(&args_json).map_err(|error| {
+            cache_err(
+                py,
+                &ModelError::BadArgs {
+                    detail: format!("args are not JSON: {error}"),
+                },
+            )
+        })?;
+        if op == "update"
+            && crate::view::write_body(op, id.as_str(), "", "", &args_value, &Value::Null)
+                .get("patch")
+                .and_then(Value::as_object)
+                .is_some_and(Map::is_empty)
+        {
+            return Err(cache_err(
+                py,
+                &ModelError::BadArgs {
+                    detail: "update needs one of status, assignee, add_labels, remove_labels, append_notes, metadata".to_owned(),
+                },
             ));
         }
+        let pre_value = if pre_json.is_empty() {
+            Value::Null
+        } else {
+            serde_json::from_str(&pre_json).unwrap_or(Value::Null)
+        };
         let command = match op {
             "close" => Command::IssuesClose,
             "dep_add" => Command::DependenciesAdd,
             _ => Command::IssuesUpdate,
         };
-        self.remote(
+        self.remote_view(
             py,
             command,
-            json!({
-                "id": id.as_str(),
-                "args": args_json,
-                "precondition": pre_json,
-                "idempotency_key": key.as_str(),
-                "actor": who.as_str(),
-            }),
+            crate::view::write_body(
+                op,
+                id.as_str(),
+                who.as_str(),
+                key.as_str(),
+                &args_value,
+                &pre_value,
+            ),
+            v01(),
+            crate::view::write_receipt,
         )
     }
 
@@ -345,10 +446,20 @@ impl PyCache {
                 format!("{st:?} is not a bd status; use one of {ALL_STATUSES}"),
             ));
         }
-        self.remote(
+        let mut request = Map::new();
+        request.insert("scope".to_owned(), json!(s.to_string()));
+        if let Some(status) = status {
+            request.insert("status".to_owned(), json!([status]));
+        }
+        if let Some(label) = label {
+            request.insert("label".to_owned(), json!([label]));
+        }
+        self.remote_view(
             py,
             Command::IssuesList,
-            json!({ "scope": s.to_string(), "status": status, "label": label }),
+            Value::Object(request),
+            v01(),
+            crate::view::issues_list,
         )
     }
 
@@ -369,13 +480,20 @@ impl PyCache {
         let within = fresh_within
             .map(|t| seconds("fresh_within", t))
             .transpose()?;
-        self.remote(
+        let mut request = Map::new();
+        request.insert("scope".to_owned(), json!(s.to_string()));
+        if let Some(timeout) = within {
+            request.insert(
+                "fresh_within_ms".to_owned(),
+                json!(crate::view::millis(timeout)),
+            );
+        }
+        self.remote_view(
             py,
             Command::Ready,
-            json!({
-                "scope": s.to_string(),
-                "fresh_within_ms": within.map(|timeout| timeout.as_millis() as u64),
-            }),
+            Value::Object(request),
+            v01(),
+            crate::view::ready,
         )
     }
 
@@ -385,11 +503,22 @@ impl PyCache {
     fn sync<'py>(&self, py: Python<'py>, phase: &str, timeout: f64) -> PyResult<Bound<'py, PyAny>> {
         let s = scope(phase)?;
         let after = seconds("timeout", timeout)?;
-        self.remote(
-            py,
-            Command::CacheRefreshScopes,
-            json!({ "scope": s.to_string(), "timeout_ms": after.as_millis() as u64 }),
-        )
+        let data = self
+            .legacy_data(
+                py,
+                Command::CacheRefreshScopes,
+                json!({ "scopes": [s.to_string()], "timeout_ms": crate::view::millis(after) }),
+            )
+            .map_err(|error| exchange_err(py, error))?;
+        if let Some(error) = data.pointer("/results/0/error")
+            && !error.is_null()
+        {
+            let report = data.pointer("/results/0/report");
+            if report.is_none() || report == Some(&Value::Null) {
+                return Err(api_err(py, &refresh_error(error)));
+            }
+        }
+        to_py(py, &crate::view::refresh_scope(&data))
     }
 
     /// Applies pending writes in order (REQ-BDC-0402).
@@ -406,79 +535,111 @@ impl PyCache {
         crate::phase_b::refuse_in_run(py, "drain")?;
         let gate = seconds("start_gate_s", start_gate_s)?;
         let hard = seconds("hard_s", hard_s)?;
-        self.remote(
+        let (gate_ms, hard_deadline_ms) = crate::view::flush_bounds(gate, hard);
+        self.remote_view(
             py,
             Command::CacheFlush,
             json!({
-                "start_gate_ms": gate.as_millis() as u64,
-                "hard_ms": hard.as_millis() as u64,
+                "start_gate_ms": gate_ms,
+                "deadline_ms": hard_deadline_ms,
             }),
+            v01(),
+            crate::view::flush,
         )
     }
 
     /// One journal entry by `seq`, in any state (REQ-BDC-0908).
     fn entry<'py>(&self, py: Python<'py>, seq: i64) -> PyResult<Bound<'py, PyAny>> {
-        self.remote(py, Command::JournalGet, json!({ "seq": seq }))
+        self.remote_view(
+            py,
+            Command::JournalGet,
+            json!({ "seq": seq }),
+            v01(),
+            crate::view::journal_get,
+        )
     }
 
     /// Settles an escalated entry with the lead's `note`; returns `None`.
     fn resolve(&self, py: Python<'_>, seq: i64, note: &str, actor: &str) -> PyResult<()> {
         let who = parse_actor(actor)?;
-        self.remote(
+        match self.legacy_data(
             py,
             Command::JournalResolve,
             json!({ "seq": seq, "note": note, "actor": who.as_str() }),
-        )?;
-        Ok(())
+        ) {
+            Ok(_) => Ok(()),
+            Err(Exchange::Api(error)) => Err(api_err(py, &not_escalated(error))),
+            Err(error) => Err(exchange_err(py, error)),
+        }
     }
 
     /// Prunes a phase; returns `{scope, beads_deleted, out_of_scope_swept}`.
     fn prune<'py>(&self, py: Python<'py>, phase: &str) -> PyResult<Bound<'py, PyAny>> {
         let s = scope(phase)?;
-        self.remote(py, Command::CacheEvict, json!({ "scope": s.to_string() }))
+        self.legacy_remote(py, Command::CacheEvict, json!({ "scope": s.to_string() }))
     }
 
     /// The store's status: `{meta, journal, phases, escalated, outage, stale}`.
     fn status<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
-        self.remote(py, Command::CacheStatus, json!({}))
+        self.remote_view(
+            py,
+            Command::CacheStatus,
+            json!({}),
+            v01(),
+            crate::view::status,
+        )
     }
 
     /// Escalated entries not yet announced, as journal-entry dicts.
     fn unannounced_escalations<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
-        self.remote(
+        self.remote_view(
             py,
             Command::JournalList,
             json!({ "state": "escalated", "unannounced": true }),
+            v01(),
+            crate::view::journal_list,
         )
     }
 
     /// Records that the escalation `seq` was announced; returns `None`.
     fn mark_announced(&self, py: Python<'_>, seq: i64) -> PyResult<()> {
-        self.remote(py, Command::JournalAnnounce, json!({ "seq": seq }))?;
+        self.legacy_remote(py, Command::JournalAnnounce, json!({ "seq": seq }))?;
         Ok(())
     }
 
     /// The phase's last announced sync-failure cause, or `None`.
     fn sync_alert(&self, py: Python<'_>, phase: &str) -> PyResult<Option<String>> {
         let s = scope(phase)?;
-        let data = self.remote(py, Command::CacheStatus, json!({ "scope": s.to_string() }))?;
+        let data = self.remote_settings(
+            py,
+            Command::CacheStatus,
+            json!({}),
+            v01_with(json!({ "sync_alert_of": s.to_string() })),
+        )?;
         Ok(data.extract::<Option<String>>().unwrap_or(None))
     }
 
     /// Sets the phase's sync-failure cause; `None` clears it. Returns `None`.
     fn set_sync_alert(&self, py: Python<'_>, phase: &str, cause: Option<String>) -> PyResult<()> {
         let s = scope(phase)?;
-        self.remote(
+        self.remote_settings(
             py,
             Command::CacheStatus,
-            json!({ "scope": s.to_string(), "cause": cause }),
+            json!({}),
+            v01_with(json!({ "sync_alert": { "scope": s.to_string(), "cause": cause } })),
         )?;
         Ok(())
     }
 
     /// Open work for the stop rule: `{pending, escalated_unannounced}`.
     fn open_work<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
-        self.remote(py, Command::CacheStatus, json!({ "open_work": true }))
+        self.remote_view(
+            py,
+            Command::CacheHealth,
+            json!({}),
+            v01(),
+            crate::view::open_work,
+        )
     }
 
     /// The 0.2 namespaces: `cache.beads` and `cache.manage` (`api.rs`).
@@ -529,6 +690,41 @@ fn open_err(py: Python<'_>, e: OpenError) -> PyErr {
     }
 }
 
+fn exchange_err(py: Python<'_>, error: Exchange) -> PyErr {
+    match error {
+        Exchange::Api(error) => api_err(py, &error),
+        Exchange::Closed(not_run) => ClosedError::new_err(closed_message(&not_run)),
+    }
+}
+
+/// A post that did not return `data`.
+enum Exchange {
+    /// The daemon refused the command.
+    Api(bd_cache_api::ApiError),
+    /// The handle is closed.
+    Closed(NotRun),
+}
+
+/// The `error` object of one `cache refresh scopes` result, as an [`ApiError`].
+fn refresh_error(error: &Value) -> bd_cache_api::ApiError {
+    let code = error
+        .get("code")
+        .and_then(Value::as_str)
+        .unwrap_or("BD_CACHE.INTERNAL");
+    let message = error
+        .get("message")
+        .and_then(Value::as_str)
+        .unwrap_or("the sync failed");
+    let kind = error.get("kind").and_then(Value::as_str);
+    let details = error
+        .get("details")
+        .and_then(Value::as_object)
+        .cloned()
+        .unwrap_or_default();
+    let fix = error.get("fix").and_then(Value::as_str).map(str::to_owned);
+    bd_cache_api::ApiError::from_envelope(kind, code, message, details, fix)
+}
+
 /// The advice every closed-handle message ends with.
 const REOPEN: &str = "open a new bd_cache_rs.Cache to keep using it";
 
@@ -566,6 +762,43 @@ impl PyCache {
         self.remote(py, command, request.clone())
     }
 
+    /// Posts a 0.1 verb and returns `data`, or the daemon's error.
+    fn legacy_data(
+        &self,
+        py: Python<'_>,
+        command: Command,
+        request: Value,
+    ) -> Result<Value, Exchange> {
+        self.exchange(py, command, request, v01())
+    }
+
+    /// Posts a 0.1 verb and converts `data` to Python.
+    fn legacy_remote<'py>(
+        &self,
+        py: Python<'py>,
+        command: Command,
+        request: Value,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.remote_view(py, command, request, v01(), |data| data.clone())
+    }
+
+    fn exchange(
+        &self,
+        py: Python<'_>,
+        command: Command,
+        request: Value,
+        settings: Value,
+    ) -> Result<Value, Exchange> {
+        match py.detach(|| {
+            self.inner
+                .with(|inner| inner.post_with(command, &request, &settings))
+        }) {
+            Ok(Ok(data)) => Ok(data),
+            Ok(Err(error)) => Err(Exchange::Api(error)),
+            Err(not_run) => Err(Exchange::Closed(not_run)),
+        }
+    }
+
     /// Posts `request` over the Unix socket and converts `data` to Python.
     fn remote<'py>(
         &self,
@@ -573,8 +806,34 @@ impl PyCache {
         command: Command,
         request: Value,
     ) -> PyResult<Bound<'py, PyAny>> {
-        match py.detach(|| self.inner.with(|inner| inner.post(command, &request))) {
-            Ok(Ok(data)) => to_py(py, &data),
+        self.remote_view(py, command, request, Value::Null, |data| data.clone())
+    }
+
+    /// Posts `request` with `settings` and converts `data` to Python.
+    fn remote_settings<'py>(
+        &self,
+        py: Python<'py>,
+        command: Command,
+        request: Value,
+        settings: Value,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.remote_view(py, command, request, settings, |data| data.clone())
+    }
+
+    /// Posts `request` and reshapes `data` before converting it to Python.
+    fn remote_view<'py>(
+        &self,
+        py: Python<'py>,
+        command: Command,
+        request: Value,
+        settings: Value,
+        view: fn(&Value) -> Value,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        match py.detach(|| {
+            self.inner
+                .with(|inner| inner.post_with(command, &request, &settings))
+        }) {
+            Ok(Ok(data)) => to_py(py, &view(&data)),
             Ok(Err(error)) => Err(api_err(py, &error)),
             Err(not_run) => Err(ClosedError::new_err(closed_message(&not_run))),
         }

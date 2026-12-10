@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use bd_cache::Cache;
-use bd_cache_model::CacheConfig;
+use bd_cache_model::{CacheConfig, CacheError};
 use bd_cache_store::{FlockDrainLock, SqliteStore};
 use sc_bd_cli::BdCli;
 #[cfg(not(test))]
@@ -39,9 +39,50 @@ pub(crate) struct CachePythonJob {
 }
 
 fn invoke_failed(error: impl std::fmt::Display) -> InvokeError {
-    InvokeError {
-        kind: InvokeErrorKind::SpawnFailed,
-        message: error.to_string(),
+    let message = error.to_string();
+    let kind = if message.contains("BD_CACHE.TICK_IN_FLIGHT") {
+        InvokeErrorKind::SpawnFailed
+    } else {
+        InvokeErrorKind::Exited { code: None }
+    };
+    InvokeError { kind, message }
+}
+
+fn stamp_run_id(mut error: InvokeError, run_id: &str) -> InvokeError {
+    if !error.message.contains("run_id=") {
+        error.message = format!("{} run_id={run_id}", error.message);
+    }
+    error
+}
+
+fn cache_invoke(error: CacheError) -> InvokeError {
+    match error {
+        CacheError::TickInFlight { detail, .. } => InvokeError {
+            kind: InvokeErrorKind::SpawnFailed,
+            message: detail,
+        },
+        CacheError::TickRunFailed {
+            detail,
+            reason,
+            run_id,
+            ..
+        } if reason == bd_cache_model::TickRunReason::Timeout => InvokeError {
+            kind: InvokeErrorKind::TimedOut,
+            message: format!("{detail} run_id={}", run_id.as_str()),
+        },
+        CacheError::TickRunFailed {
+            detail,
+            run_id,
+            exit_status,
+            ..
+        } => InvokeError {
+            kind: InvokeErrorKind::Exited { code: exit_status },
+            message: format!("{detail} run_id={}", run_id.as_str()),
+        },
+        other => InvokeError {
+            kind: InvokeErrorKind::Exited { code: None },
+            message: format!("{} {}", other.code(), other.detail()),
+        },
     }
 }
 
@@ -86,8 +127,7 @@ impl Invoker for CacheBuiltinJob {
                 message: "the built-in sync row was cancelled".into(),
             });
         }
-        let SyncPayload::Builtin(payload) =
-            SyncPayload::decode(&job.spec).map_err(invoke_failed)?
+        let SyncPayload::Builtin(payload) = SyncPayload::decode(&job.spec).map_err(cache_invoke)?
         else {
             return Err(invoke_failed(
                 "cache-builtin was given a python payload; the row was not run",
@@ -102,7 +142,7 @@ impl Invoker for CacheBuiltinJob {
             backend,
             Arc::clone(&clock),
         )
-        .map_err(invoke_failed)?;
+        .map_err(cache_invoke)?;
         let shared = Arc::new(Mutex::new(cache));
         let ctx = RunContext {
             row: SyncRow::Builtin,
@@ -115,12 +155,13 @@ impl Invoker for CacheBuiltinJob {
             expire: StopFlag::new(),
             holder_pid: std::process::id(),
             client_gone: Arc::new(std::sync::atomic::AtomicBool::new(false)),
+            lease_db: Some(self.store.database()),
         };
         let run_id = new_run_id(clock.now_utc().unix().saturating_mul(1000));
         let shown = run_id.as_str().to_owned();
         let reply = run_builtin(&shared, &payload, &ctx, run_id)
             .await
-            .map_err(invoke_failed)?;
+            .map_err(|error| stamp_run_id(cache_invoke(error), &shown))?;
         Ok(vec![json!({
             "outcome": reply.outcome,
             "run_id": shown,
@@ -156,7 +197,7 @@ impl Invoker for CachePythonJob {
                 message: "the python sync row was cancelled".into(),
             });
         }
-        let SyncPayload::Python(payload) = SyncPayload::decode(&job.spec).map_err(invoke_failed)?
+        let SyncPayload::Python(payload) = SyncPayload::decode(&job.spec).map_err(cache_invoke)?
         else {
             return Err(invoke_failed(
                 "cache-python was given a built-in payload; the row was not run",
@@ -165,18 +206,22 @@ impl Invoker for CachePythonJob {
         let finished =
             bd_cache_sync::python_job::run(&self.store, &self.path, &payload, job.timeout)
                 .await
-                .map_err(invoke_failed)?;
+                .map_err(cache_invoke)?;
         let stderr = if finished.stderr.is_empty() {
             format!("the python sync row for {} exited", self.path.display())
         } else {
             finished.stderr
         };
+        let stderr = format!("{stderr} run_id={}", finished.run_id.as_str());
         match finished.status {
             None => Err(InvokeError {
                 kind: InvokeErrorKind::TimedOut,
                 message: stderr,
             }),
-            Some(status) if status.success() => Ok(vec![json!({"exit": 0})]),
+            Some(status) if status.success() => Ok(vec![json!({
+                "exit_status": 0,
+                "run_id": finished.run_id.as_str(),
+            })]),
             Some(status) => Err(InvokeError {
                 kind: InvokeErrorKind::Exited {
                     code: status.code(),

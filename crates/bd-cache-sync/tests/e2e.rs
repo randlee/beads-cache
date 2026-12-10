@@ -25,7 +25,7 @@ use common::repo::Repo;
 fn every_minute(budget_ms: Option<u64>) -> ScheduleSet {
     ScheduleSet {
         expr: "0 * * * * *".into(),
-        budget_ms,
+        budget_ms: budget_ms.map(std::time::Duration::from_millis),
         hook_reserve_ms: None,
         post_sync: None,
         python: None,
@@ -72,7 +72,7 @@ async fn a_scheduled_run_with_a_slow_bd_ends_within_its_budget() {
     // The default reserve is 5000 ms, which does not fit in a 1000 ms budget
     // (reserve is 0 to budget_ms - 1000). This run's budget is the bound.
     let mut set = every_minute(Some(1_000));
-    set.hook_reserve_ms = Some(0);
+    set.hook_reserve_ms = Some(std::time::Duration::ZERO);
     repo.set(&set).await.unwrap();
     let started = std::time::Instant::now();
     repo.run_once().await.unwrap();

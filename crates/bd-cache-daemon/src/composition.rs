@@ -65,7 +65,7 @@ pub async fn run(
                 )
                 .map_err(|error| {
                     sc_runtime::RuntimeError::stores_failed(
-                        "CRON.STARTUP",
+                        crate::bdc::CRON_STARTUP_CODE,
                         error.to_string(),
                         "correct cron configuration and restart the daemon",
                         None,
@@ -88,22 +88,23 @@ pub async fn run(
                 let bdc = match prepared {
                     Some(prepared) => {
                         let db = stores.sqlite_database();
+                        let db_for_check = db.clone();
                         let cron = opened.cron.clone();
                         let cron_cancel = opened.cancel.clone();
-                        Some(
-                            tokio::task::spawn_blocking(move || {
-                                crate::bdc::build(db, cron, prepared, cron_cancel)
-                            })
-                            .await
-                            .map_err(|error| {
-                                sc_runtime::RuntimeError::stores_failed(
-                                    "BD_CACHE.STORE_FAILED",
-                                    error.to_string(),
-                                    "the cache open task did not finish",
-                                    None,
-                                )
-                            })??,
-                        )
+                        let built = tokio::task::spawn_blocking(move || {
+                            crate::bdc::build(db, cron, prepared, cron_cancel)
+                        })
+                        .await
+                        .map_err(|error| {
+                            sc_runtime::RuntimeError::stores_failed(
+                                crate::bdc::STORE_FAILED_CODE,
+                                error.to_string(),
+                                "the cache open task did not finish",
+                                None,
+                            )
+                        })??;
+                        crate::bdc::check_schedule_version(&db_for_check).await?;
+                        Some(built)
                     }
                     None => None,
                 };

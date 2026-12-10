@@ -64,7 +64,7 @@ async fn schedule_set_show_enable_disable_clear_round_trip() {
     repo.set(&set("*/30 * * * * *")).await.unwrap();
     assert_eq!(repo.flags().await, (Some(true), None));
     repo.set(&ScheduleSet {
-        budget_ms: Some(30_000),
+        budget_ms: Some(std::time::Duration::from_millis(30_000)),
         ..set("0 * * * * *")
     })
     .await

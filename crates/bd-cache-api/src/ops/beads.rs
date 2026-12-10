@@ -43,6 +43,23 @@ fn served_scopes<S: CacheStore, L: DrainLock, B: CacheBackend>(
 /// one with no completed sync since it was last evicted, or ever (S67):
 /// such a scope is never answered with an empty list. A prune deletes the
 /// scope's sync state, so an evicted scope is unsynced until its next sync.
+/// A 0.1 read names a configured scope even before its first sync, and the
+/// core answers that with an empty list. A 0.2 read still refuses a scope
+/// the cache does not yet serve.
+fn read_scope<S: CacheStore, L: DrainLock, B: CacheBackend>(
+    cache: &Cache<S, L, B>,
+    scope: Option<&ScopeId>,
+    legacy: bool,
+) -> Result<ScopeId, ApiError> {
+    if legacy {
+        return match scope.cloned() {
+            Some(scope) => Ok(scope),
+            None => Err(ApiError::scope_required(&served_scopes(cache)?)),
+        };
+    }
+    required_scope(cache, scope)
+}
+
 fn required_scope<S: CacheStore, L: DrainLock, B: CacheBackend>(
     cache: &Cache<S, L, B>,
     scope: Option<&ScopeId>,
@@ -100,8 +117,9 @@ pub(crate) fn issues_get<S: CacheStore, L: DrainLock, B: CacheBackend>(
 pub(crate) fn issues_list<S: CacheStore, L: DrainLock, B: CacheBackend>(
     cache: &mut Cache<S, L, B>,
     req: &IssuesList,
+    legacy: bool,
 ) -> Result<IssuesListData, ApiError> {
-    let scope = required_scope(cache, req.scope.as_ref())?;
+    let scope = read_scope(cache, req.scope.as_ref(), legacy)?;
     let reply = cache.list(&scope, None, None)?;
     let mut rows: Vec<RowView> = reply
         .rows
@@ -133,8 +151,9 @@ pub(crate) fn issues_list<S: CacheStore, L: DrainLock, B: CacheBackend>(
 pub(crate) fn ready<S: CacheStore, L: DrainLock, B: CacheBackend>(
     cache: &mut Cache<S, L, B>,
     req: &Ready,
+    legacy: bool,
 ) -> Result<ReadyData, ApiError> {
-    let scope = required_scope(cache, req.scope.as_ref())?;
+    let scope = read_scope(cache, req.scope.as_ref(), legacy)?;
     let reply = cache.ready(&scope, req.fresh_within_ms.map(Duration::from_millis))?;
     let outage = cache.status()?.store.outage;
     let mut rows: Vec<RowView> = reply

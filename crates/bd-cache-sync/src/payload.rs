@@ -30,13 +30,39 @@ pub(crate) fn schedule_name(row: SyncRow) -> &'static str {
     row.as_str()
 }
 
-/// The sc-cron job kind for `row`. One constructor owns both names.
+/// The sc-cron job kind for `row`. Both names are built once.
 pub fn job_kind(row: SyncRow) -> sc_invoke::JobKind {
-    let name = match row {
-        SyncRow::Builtin => "cache-builtin",
-        SyncRow::Python => "cache-python",
-    };
-    sc_invoke::JobKind::new(name).expect("sync job kind")
+    static KINDS: std::sync::OnceLock<(sc_invoke::JobKind, sc_invoke::JobKind)> =
+        std::sync::OnceLock::new();
+    let kinds = KINDS.get_or_init(|| (fixed_kind("cache-builtin"), fixed_kind("cache-python")));
+    match row {
+        SyncRow::Builtin => kinds.0.clone(),
+        SyncRow::Python => kinds.1.clone(),
+    }
+}
+
+fn fixed_kind(name: &'static str) -> sc_invoke::JobKind {
+    match sc_invoke::JobKind::new(name) {
+        Ok(kind) => kind,
+        Err(error) => panic!("{name} is a fixed sync job kind: {error}"),
+    }
+}
+
+/// Why a module name was refused.
+enum ModuleNameError {
+    Empty,
+    TooLong,
+    NotAnIdentifier,
+}
+
+impl ModuleNameError {
+    fn detail(self, module: &str) -> String {
+        match self {
+            Self::Empty => "the module name is empty".to_owned(),
+            Self::TooLong => format!("{module:?} is longer than 256 bytes"),
+            Self::NotAnIdentifier => format!("{module:?} is not a dotted module name"),
+        }
+    }
 }
 
 /// Interpreter plus dotted module. This is not a `PythonHook` type.
@@ -47,12 +73,15 @@ struct ModuleTarget {
 }
 
 impl ModuleTarget {
-    fn new(interpreter: &Path, module: &str) -> Result<Self, ()> {
-        if module.is_empty()
-            || module.len() > 256
-            || !module.split('.').all(super::identifier::is_identifier)
-        {
-            return Err(());
+    fn new(interpreter: &Path, module: &str) -> Result<Self, ModuleNameError> {
+        if module.is_empty() {
+            return Err(ModuleNameError::Empty);
+        }
+        if module.len() > 256 {
+            return Err(ModuleNameError::TooLong);
+        }
+        if !module.split('.').all(super::identifier::is_identifier) {
+            return Err(ModuleNameError::NotAnIdentifier);
         }
         Ok(Self {
             interpreter: interpreter.to_path_buf(),
@@ -223,11 +252,11 @@ impl TrustedInterpreter {
                 ),
             ));
         }
-        let hook = ModuleTarget::new(path, module).map_err(|()| {
+        let hook = ModuleTarget::new(path, module).map_err(|error| {
             invalid(
                 module_field,
                 ScheduleReason::BadModule,
-                format!("{module:?} is not a dotted module name"),
+                error.detail(module),
             )
         })?;
         Ok(Self { hook })

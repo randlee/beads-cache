@@ -33,8 +33,8 @@ pub async fn execute(
                 db,
                 &ScheduleSet {
                     expr: set.cron().to_owned(),
-                    budget_ms: set.budget_ms(),
-                    hook_reserve_ms: set.hook_reserve_ms(),
+                    budget_ms: set.budget_ms().map(Duration::from_millis),
+                    hook_reserve_ms: set.hook_reserve_ms().map(Duration::from_millis),
                     post_sync: set.post_sync().map(str::to_owned),
                     python: set.python().map(PathBuf::from),
                     env: set.env().to_vec(),
@@ -81,12 +81,8 @@ pub async fn execute(
             schedules::use_builtin(db).await.map_err(ApiError::from)?;
             show_json(cron).await
         }
-        _ => Err(ApiError::from(
-            bd_cache_model::CacheError::ScheduleInvalid {
-                detail: "this request is not a schedule or sync verb".into(),
-                field: "request",
-                reason: bd_cache_model::ScheduleReason::OutOfRange,
-            },
+        _ => Err(ApiError::internal(
+            "this request is not a schedule or sync verb",
         )),
     }
 }
@@ -107,8 +103,19 @@ async fn show_json(cron: &Cron<SharedDb>) -> Result<Value, ApiError> {
     } else {
         "none"
     };
+    let enabled = builtin.is_some_and(|row| row.enabled);
+    let timeout_ms = builtin
+        .map(|row| u64::try_from(row.job.timeout.as_millis()).unwrap_or(u64::MAX))
+        .unwrap_or(0);
+    let flags: Vec<&str> = if builtin.is_some() && !rows.iter().any(|row| row.enabled) {
+        vec!["both_disabled"]
+    } else {
+        Vec::new()
+    };
     Ok(json!({
         "mode": mode,
+        "enabled": enabled,
+        "timeout_ms": timeout_ms,
         "rows": {
             "builtin": row_json(builtin),
             "python": row_json(python),
@@ -116,7 +123,7 @@ async fn show_json(cron: &Cron<SharedDb>) -> Result<Value, ApiError> {
         "hook": null,
         "lease": null,
         "scopes": [],
-        "flags": [],
+        "flags": flags,
     }))
 }
 
@@ -135,6 +142,7 @@ fn row_json(row: Option<&sc_cron::Schedule>) -> Value {
     json!({
         "name": row.name,
         "enabled": row.enabled,
+        "budget_ms": row.job.spec.get("budget_ms").cloned().unwrap_or(Value::Null),
         "expr": row.cron.as_str(),
         "next_run_at": serde_json::to_value(row.next_due_at).unwrap_or(Value::Null),
         "last_run_at": row.last_run_at.as_ref().map(|time| serde_json::to_value(time).unwrap_or(Value::Null)),

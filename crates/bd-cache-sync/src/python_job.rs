@@ -12,7 +12,7 @@ use std::process::ExitStatus;
 use std::time::Duration;
 
 use bd_cache::Cache;
-use bd_cache_model::{CacheError, SyncRow};
+use bd_cache_model::{CacheError, SyncRow, TickRunReason};
 use bd_cache_store::{FlockDrainLock, SqliteStore};
 use sc_bd_cli::{BdCli, ProjectLocks};
 use sc_beads::{Clock, Deadline, ProjectRef, SystemClock};
@@ -26,6 +26,8 @@ use super::trust::TrustedCacheFile;
 
 /// What one Python sync invocation left behind.
 pub struct PythonRun {
+    /// The id minted for this invocation.
+    pub run_id: bd_cache_model::RunId,
     /// The tick process status, or `None` when the run was killed.
     pub status: Option<ExitStatus>,
     /// Stderr of the events that ran, redacted and cut to 8 KiB.
@@ -37,8 +39,10 @@ const HOOK_PROTOCOL: &str = "sc-cron.hook.v1";
 /// Spawns `interpreter -I -m module` for `cron.stop`, takes the tick lease, then
 /// spawns `cron.tick`.
 ///
-/// `Ok(None)` is an actual kill at the deadline. A wait or read failure is
-/// `BD_CACHE.STORE_FAILED` and keeps the source.
+/// [`PythonRun::status`] is `None` when the run was killed at its deadline or
+/// by shutdown. [`PythonRun::stderr`] is the redacted stderr of the events
+/// that ran. A wait or read failure is `BD_CACHE.STORE_FAILED` and keeps the
+/// source. A held lease is `BD_CACHE.TICK_IN_FLIGHT` with that holder.
 ///
 /// # Errors
 ///
@@ -73,16 +77,19 @@ pub async fn run(
         &Value::Null,
         &deadline_text,
         timeout,
+        &run_id,
     )
     .await?;
     let Some(stop) = stop else {
         return Ok(PythonRun {
+            run_id,
             status: None,
             stderr: redactor.stderr(&stop_err),
         });
     };
     if !stop.success() {
         return Ok(PythonRun {
+            run_id,
             status: Some(stop),
             stderr: redactor.stderr(&stop_err),
         });
@@ -120,13 +127,14 @@ pub async fn run(
             std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false)),
         )? {
             LeaseTaken::Taken(lease) => Ok(lease),
-            LeaseTaken::Held(_) => Err(CacheError::store_failed(
-                format!(
-                    "the python sync row {} is already running",
+            LeaseTaken::Held(holder) => Err(CacheError::TickInFlight {
+                detail: format!(
+                    "BD_CACHE.TICK_IN_FLIGHT run_id={} the python sync row {} is already running",
+                    holder.run_id,
                     SyncRow::Python.as_str()
                 ),
-                std::io::Error::other("a live tick lease is held"),
-            )),
+                holder,
+            }),
         }
     })
     .await
@@ -141,6 +149,7 @@ pub async fn run(
         &tick_payload,
         &deadline_text,
         timeout,
+        &run_id,
     )
     .await;
     tokio::task::spawn_blocking(move || drop(lease))
@@ -148,6 +157,7 @@ pub async fn run(
         .map_err(|error| CacheError::store_failed("release the python tick lease", error))?;
     let (status, tick_err) = tick?;
     Ok(PythonRun {
+        run_id,
         status,
         stderr: redactor.stderr(&format!("{stop_err}{tick_err}")),
     })
@@ -160,6 +170,7 @@ async fn spawn_event(
     body: &Value,
     deadline: &str,
     timeout: Duration,
+    run_id: &bd_cache_model::RunId,
 ) -> Result<(Option<ExitStatus>, String), CacheError> {
     let cwd = TempCwd::new().map_err(|error| {
         CacheError::store_failed("create the python sync working directory", error)
@@ -179,6 +190,9 @@ async fn spawn_event(
     if let Some(dir) = payload.beads_dir() {
         set.push((OsString::from("BEADS_DIR"), dir.as_os_str().to_owned()));
     }
+    if let Some(socket) = std::env::var_os("BD_CACHE_SOCKET") {
+        set.push((OsString::from("BD_CACHE_SOCKET"), socket));
+    }
     let spec = ChildSpec {
         program: payload.interpreter().path(),
         args: vec![
@@ -196,7 +210,7 @@ async fn spawn_event(
         .await
         .map_err(|error| CacheError::store_failed("run the python sync row", error))?;
     if event == "cron.stop" && captured.status.is_some_and(|status| status.success()) {
-        continue_reply(&captured.stdout.bytes)?;
+        continue_reply(&captured.stdout.bytes, run_id)?;
     }
     Ok((
         captured.status,
@@ -221,16 +235,21 @@ fn until_stop(timeout: Duration) -> impl Future<Output = ()> {
     }
 }
 
-fn continue_reply(stdout: &[u8]) -> Result<(), CacheError> {
+fn continue_reply(stdout: &[u8], run_id: &bd_cache_model::RunId) -> Result<(), CacheError> {
     let reply: HookReply = serde_json::from_slice(stdout)
         .map_err(|error| CacheError::store_failed("read the python cron.stop reply", error))?;
     if reply.action == "continue" {
         return Ok(());
     }
-    Err(CacheError::store_failed(
-        "the python cron.stop reply did not continue",
-        std::io::Error::other(reply.action),
-    ))
+    Err(CacheError::TickRunFailed {
+        detail: format!("the python cron.stop reply was {}", reply.action),
+        row: SyncRow::Python.as_str().to_owned(),
+        run_id: run_id.clone(),
+        reason: TickRunReason::Exit,
+        exit_status: Some(1),
+        stderr: reply.action,
+        restored: None,
+    })
 }
 
 #[derive(serde::Deserialize)]

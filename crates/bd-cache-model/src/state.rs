@@ -333,6 +333,12 @@ impl SyncRow {
         }
     }
 
+    /// Whether `name` is this row's table name.
+    #[must_use]
+    pub fn names(self, name: &str) -> bool {
+        name == self.as_str()
+    }
+
     /// The sync row named `name`, if it is one.
     #[must_use]
     pub fn of(name: &str) -> Option<Self> {

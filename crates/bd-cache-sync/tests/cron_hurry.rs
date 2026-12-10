@@ -30,7 +30,7 @@ async fn a_second_stop_kills_the_runs_without_waiting_for_the_grace() {
     let repo = Repo::new().await;
     repo.set(&ScheduleSet {
         expr: "* * * * * *".into(),
-        budget_ms: Some(30_000),
+        budget_ms: Some(std::time::Duration::from_millis(30_000)),
         hook_reserve_ms: None,
         post_sync: None,
         python: None,

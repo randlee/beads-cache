@@ -40,8 +40,14 @@ pub use cache_schema::{
 };
 /// Records `identity` for the next open of `path`.
 ///
-/// `service::Stores::open` cannot take the identity itself. The daemon loads
-/// it from the beads files and primes this path immediately before that open.
+/// `service::Stores::open` cannot take the identity: that constructor belongs
+/// to the scaffold and does not grow a parameter in this sprint. The daemon
+/// loads the identity from the beads files and primes this path immediately
+/// before the open. The open removes the entry. A later open of the same path
+/// sees nothing unless it was primed again, and two opens of one path depend
+/// on that remove happening. The map is process-wide because the open path
+/// does not carry the value. A poisoned lock is recovered, so a panic in one
+/// open does not leave the identity stuck.
 pub fn prime_identity(path: &Path, identity: DatabaseIdentity) {
     primed()
         .lock()

@@ -22,7 +22,7 @@ Architecture and crate-local ADRs: [architecture.md](architecture.md).
 
 ## REQ-CRON-0001: Parse before write
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
 (five-field expressions are rejected, REQ-CRON-0015)
 
 Schedule input is validated before anything is stored, once, by type:
@@ -42,7 +42,7 @@ schedule, and each row is bounded by the limits above.
 
 ## REQ-CRON-0002: Next-run computation in UTC
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
 (five-field expressions are rejected, REQ-CRON-0015)
 
 The grammar is the `cron` crate's in UTC: six or seven fields, seconds
@@ -56,7 +56,7 @@ further occurrence ends the schedule with reason `no future occurrence`.
 
 ## REQ-CRON-0003: Jitter
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 `start` draws one jitter per schedule from the injected `JitterSource`,
 in `[0, min(period / 2, 30 min))`, where the period is the gap between the
@@ -67,7 +67,7 @@ life of the schedule, and is drawn again only when the name is restarted.
 
 ## REQ-CRON-0004: Missed-tick replay per policy
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 An occurrence is missed when the worker sees it only after the occurrence
 following it is also due: the process was down or the host was suspended.
@@ -81,7 +81,7 @@ from its next future occurrence.
 
 ## REQ-CRON-0005: Stop check and per-run timeout
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6 (the
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6 (the
 three-way answer, ADR-CRON-0007); amended by ADR-CRON-0009 (the `Stop` alias is removed)
 
 Before every run the worker asks the stop check: `Job::should_stop`, or for a
@@ -112,7 +112,7 @@ constrained by REQ-BDC-0703, NFR-BDC-0004
 
 ## REQ-CRON-0006: One run in flight per schedule
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
 
 A tick that comes due while the schedule's previous run is still in flight
 is skipped and logged, not queued. A run that panics is recorded as
@@ -125,7 +125,7 @@ two processes on one database file).
 
 ## REQ-CRON-0007: Generation fencing
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
 
 Every schedule has an id that is stable for its name and a generation that
 rises each time an ended name is started again. Every run-state write
@@ -141,7 +141,7 @@ makes the worker reload at once.
 
 ## REQ-CRON-0008: Stores read no clock
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 `ScheduleStore` methods take every instant as a `Timestamp` argument (UTC,
 microsecond precision, valid by construction) and keep it as given; text
@@ -152,7 +152,7 @@ that does not parse is a `Corrupt` store error, never silently replaced.
 
 ## REQ-CRON-0009: SQLite store
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
 (`SCHEMA_VERSION` 2, the `enabled` column); amended by ADR-BDC-0014 (the store is a seam)
 
 `SqliteScheduleStore` implements `ScheduleStore` over bundled SQLite, in one
@@ -174,7 +174,7 @@ that exceed the REQ-CRON-0001 limits. Schedules survive reopening the file.
 
 ## REQ-CRON-0010: Injected time and randomness
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 The scheduler reads time only through `Clock` and randomness only through
 `JitterSource`. `SystemClock` and `SystemJitter` are the real
@@ -188,7 +188,7 @@ moving monotonic time.
 
 ## REQ-CRON-0011: A general-purpose scheduler
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6 (two
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6 (two
 codes added; the Python hook protocol is generic)
 
 `sc-cron` depends on no bd-cache or sc-beads crate, and no beads, bd or
@@ -208,7 +208,7 @@ and Dependencies (`sc-cron` may depend on none)
 
 ## REQ-CRON-0012: Bounded shutdown
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 `WorkerHandle::shutdown(deadline)` stops ticking and waits for each in-flight
 run until that run's own deadline, recording its outcome. If the shutdown

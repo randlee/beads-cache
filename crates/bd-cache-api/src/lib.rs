@@ -96,6 +96,7 @@ mod filter;
 mod ops;
 mod page;
 pub mod request;
+pub mod socket;
 mod v0;
 
 #[doc(inline)]
@@ -103,13 +104,20 @@ pub use data::Data;
 #[doc(inline)]
 pub use decode::decode;
 #[doc(inline)]
-pub use error::{ApiError, CODE_PREFIX, ERROR_TABLE, ErrorKind, ErrorSpec, Unsupported, spec};
+pub use error::{
+    ApiError, CODE_PREFIX, ERROR_TABLE, ErrorKind, ErrorSpec, Unsupported, classify_code, spec,
+};
 #[doc(inline)]
-pub use ops::{CacheFacts, SyncFacts, SyncRowFacts, SyncRows, execute, execute_health};
+pub use ops::{
+    CacheFacts, SyncFacts, SyncRowFacts, SyncRows, execute, execute_health, execute_legacy,
+};
 #[doc(inline)]
 pub use page::{Cursor, ListSort};
 #[doc(inline)]
 pub use request::{Command, Request};
+pub use socket::{
+    SocketParts, canonical_json, daemon_runtime_dir, daemon_socket_path, env_fingerprint,
+};
 #[doc(inline)]
 pub use v0::{entry_args, patch_args};
 

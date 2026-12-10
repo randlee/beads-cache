@@ -21,7 +21,8 @@ pub struct SyncFiles {
 
 /// Waits until no step of a run holds `cache`, or `deadline` passes.
 ///
-/// A poisoned mutex is idle.
+/// A poisoned mutex is not held by a live step, so the wait ends. The next
+/// command still refuses that cache (`lock_shared`).
 #[must_use]
 pub fn join_idle<S: CacheStore, L: DrainLock, B: CacheBackend>(
     cache: &SharedCache<S, L, B>,

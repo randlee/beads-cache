@@ -158,12 +158,33 @@ pub(crate) fn remember_daemon(pid: u32) {
 }
 
 /// Sends `SIGTERM` to the remembered daemon. Its own handler stops its `bd` groups.
-fn signal_daemon() {
+pub(crate) fn signal_daemon() {
     let pid = DAEMON_PID.load(Ordering::SeqCst);
     if pid == 0 {
         return;
     }
     terminate_pid(pid);
+}
+
+/// Sends `SIGKILL` to `pid` without searching `PATH`.
+///
+/// Retirement uses this after the runtime drain bound, when `SIGTERM` left
+/// the previous daemon holding the instance lock.
+pub(crate) fn kill_pid(pid: u32) {
+    #[cfg(unix)]
+    {
+        let Ok(raw) = i32::try_from(pid) else {
+            return;
+        };
+        let Some(pid) = rustix::process::Pid::from_raw(raw) else {
+            return;
+        };
+        let _ = rustix::process::kill_process(pid, rustix::process::Signal::KILL);
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = pid;
+    }
 }
 
 /// Sends `SIGTERM` to `pid` without searching `PATH`.

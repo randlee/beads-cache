@@ -17,6 +17,7 @@ pub(crate) mod tick;
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
+use std::time::Duration;
 
 use bd_cache_api::{ApiError, Command, Request, decode};
 use bd_cache_model::IngestSnapshot;
@@ -70,6 +71,10 @@ pub(crate) enum Failure {
     NotRunning {
         /// What the CLI saw.
         message: String,
+        /// A connect failure may be retried. A failure after send may not.
+        retryable: bool,
+        /// What the caller can do.
+        suggestion: String,
     },
 }
 
@@ -102,7 +107,7 @@ pub(crate) fn run(command: Command, request: &Value, ctx: &Context<'_>) -> Resul
                 &request,
                 &settings,
                 ctx.signals,
-                run.shutdown_timeout_ms(),
+                Duration::from_millis(run.shutdown_timeout_ms()),
             )
         }
     } else {
@@ -114,6 +119,8 @@ pub(crate) fn run(command: Command, request: &Value, ctx: &Context<'_>) -> Resul
         Err(PostError::Reported { exit, body }) => Err(Failure::Reported { exit, body }),
         Err(PostError::NotRunning(down)) => Err(Failure::NotRunning {
             message: down.message,
+            retryable: down.retryable,
+            suggestion: down.suggestion,
         }),
     }
 }
@@ -124,7 +131,10 @@ fn attach_stdin(request: &mut Value) -> Result<(), ApiError> {
     let object = request
         .as_object_mut()
         .ok_or_else(|| ApiError::bad_args("scopes ingest needs a request object"))?;
-    let scope = object.get("scope").and_then(Value::as_str).unwrap_or("x");
+    let scope = object.get("scope").and_then(Value::as_str).ok_or_else(|| {
+        ApiError::bad_member("scope", "scopes ingest needs a scope")
+            .with_suggested_action("pass the scope the rows belong to")
+    })?;
     let scope = bd_cache_model::ScopeId::new(scope)
         .map_err(|error| ApiError::bad_member("scope", format!("the scope is refused: {error}")))?;
     let snapshot = IngestSnapshot::from_reader(&scope, std::io::stdin().lock())

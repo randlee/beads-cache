@@ -227,4 +227,6 @@ jobs:
       # Unix and the p95 reported (lead ruling S80); Windows reports both (S79).
       # The log also reports the ungated pending-write case.
       - name: Latency (NFR-BDC-0002, release profile)
-        run: cargo test --locked --release -p bd-cache-cli --test latency -- --ignored --nocapture
+        run: |
+          cargo build --locked --release -p bd-cache-daemon --bin bd-cache-daemon
+          cargo test --locked --release -p bd-cache-cli --test latency -- --ignored --nocapture

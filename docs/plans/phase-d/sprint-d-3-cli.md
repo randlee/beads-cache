@@ -124,6 +124,7 @@ requirements:
 adrs:
   - ADR-BDC-0006
   - ADR-BDC-0009
+  - ADR-BDC-0011
   - ADR-BDC-0014
   - ADR-BDC-0015
   - ADR-BDC-0017
@@ -136,7 +137,13 @@ adrs:
   - ADR-PY-0001
   - ADR-PY-0003
   - ADR-PY-0006
+  - ADR-STORE-0001
+  - ADR-STORE-0002
+  - ADR-STORE-0003
   - ADR-STORE-0005
+  - ADR-STORE-0006
+  - ADR-SYNC-0001
+  - ADR-SYNC-0002
   - ADR-SYNC-0006
   - ADR-SYNC-0008
 owned_paths:

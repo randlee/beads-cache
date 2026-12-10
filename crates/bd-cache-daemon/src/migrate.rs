@@ -196,10 +196,10 @@ fn rejected_expressions(rows: &[LegacyRow]) -> Vec<RejectedExpr> {
 fn schedule_bodies(rows: &[LegacyRow]) -> Result<Vec<LegacyScheduleRow>, CacheError> {
     let builtin_on = rows
         .iter()
-        .any(|row| row.name == SyncRow::Builtin.as_str() && row.enabled);
+        .any(|row| SyncRow::Builtin.names(&row.name) && row.enabled);
     let python_on = rows
         .iter()
-        .any(|row| row.name == SyncRow::Python.as_str() && row.enabled);
+        .any(|row| SyncRow::Python.names(&row.name) && row.enabled);
     let python_enabled = python_on && !builtin_on;
     let mut out = Vec::with_capacity(rows.len());
     for row in rows {
@@ -243,11 +243,11 @@ fn schedule_bodies(rows: &[LegacyRow]) -> Result<Vec<LegacyScheduleRow>, CacheEr
             });
         }
         let enabled = match row.name.as_str() {
-            name if name == SyncRow::Builtin.as_str() => row.enabled,
-            name if name == SyncRow::Python.as_str() => python_enabled && row.enabled,
+            name if SyncRow::Builtin.names(name) => row.enabled,
+            name if SyncRow::Python.names(name) => python_enabled && row.enabled,
             _ => row.enabled,
         };
-        let sync_row = if row.name == SyncRow::Python.as_str() {
+        let sync_row = if SyncRow::Python.names(&row.name) {
             SyncRow::Python
         } else {
             SyncRow::Builtin

@@ -28,9 +28,9 @@
 //! so an aborted run drops the hook's supervisor and kills its process tree,
 //! and the lease guard's drop releases the lease.
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
 
 use bd_cache::Cache;
@@ -53,10 +53,48 @@ use super::trust::TrustedCacheFile;
 use bd_cache_model::SyncRow;
 
 /// A cache shared by a run's blocking parts, its lease guard and its host.
+///
+/// A poisoned mutex is `STORE_FAILED` on every command path ([`lock_shared`],
+/// `lease::hold`). The cache is not used after a panic. `join_idle` treats a
+/// poisoned mutex as not held, so a waiter does not block forever, and the
+/// next command still refuses it. A lease drop does not write through a
+/// poisoned guard; the row stays until `expires_at`.
 pub type SharedCache<S, L, B> = Arc<Mutex<Cache<S, L, B>>>;
 
+/// Locks `shared`. A poisoned mutex is `STORE_FAILED`.
+///
+/// # Errors
+///
+/// `BD_CACHE.STORE_FAILED` when a previous run panicked while holding the cache.
+pub fn lock_shared<S, L, B>(
+    shared: &SharedCache<S, L, B>,
+) -> Result<MutexGuard<'_, Cache<S, L, B>>, CacheError>
+where
+    S: CacheStore,
+    L: DrainLock,
+    B: CacheBackend,
+{
+    shared.lock().map_err(|error| {
+        CacheError::store_failed(
+            "the cache mutex was poisoned by a panic in an earlier run; restart the process",
+            PoisonedCache(error.to_string()),
+        )
+    })
+}
+
+#[derive(Debug)]
+struct PoisonedCache(String);
+
+impl std::fmt::Display for PoisonedCache {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl std::error::Error for PoisonedCache {}
+
 /// What a run knows besides its payload.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct RunContext {
     /// The row that runs, for the logs and the reply.
     pub row: SyncRow,
@@ -88,6 +126,10 @@ pub struct RunContext {
     /// Set when the client that started this run has gone. The lease is then
     /// left until `expires_at` instead of being deleted when `bd` returns.
     pub client_gone: Arc<AtomicBool>,
+    /// The daemon's shared database. Cloning it does not open a file. The
+    /// committed lease is read through its reader pool. `None` when the run
+    /// has no shared database.
+    pub lease_db: Option<sc_runtime_db_sqlite::SharedDb>,
 }
 
 impl RunContext {
@@ -107,6 +149,7 @@ impl RunContext {
             expire: StopFlag::new(),
             holder_pid: std::process::id(),
             client_gone: Arc::new(AtomicBool::new(false)),
+            lease_db: None,
         }
     }
 }
@@ -273,14 +316,25 @@ where
     L: DrainLock + 'static,
     B: CacheBackend + 'static,
 {
+    let committed = if cache.try_lock().is_err() {
+        read_committed_lease(ctx.lease_db.as_ref()).await?
+    } else {
+        None
+    };
     let prepared = {
         let shared = Arc::clone(cache);
         let payload = payload.clone();
         let ctx = ctx.clone();
-        blocking(move || prepare(&shared, &payload, &ctx, run_id)).await?
+        blocking(move || prepare(&shared, &payload, &ctx, run_id, committed)).await?
     };
     let mut prepared = match prepared {
-        Ok(p) => p,
+        Ok(ready) => ready,
+        Err(mut skipped) if skipped.skipped == Some(NEED_LEASE) => {
+            let holder = read_committed_lease(ctx.lease_db.as_ref()).await?;
+            skipped.skipped = Some("in_flight");
+            skipped.holder = holder.as_ref().map(HolderView::from);
+            return Ok(*skipped);
+        }
         Err(skipped) => return Ok(*skipped),
     };
     let outcome = match (&payload.hook, prepared.request.take()) {
@@ -372,40 +426,81 @@ where
     )
 }
 
-/// The committed lease row, read without the cache mutex.
+/// The committed lease row, read through the shared reader pool.
 ///
-/// The holder of a tick keeps that mutex for the whole `bd` call. A second
-/// tick must still see the live row (REQ-BDC-0722), so it reads the file
-/// directly while the holder is blocked.
-fn read_committed_lease(path: &Path) -> Option<LeaseHolder> {
-    let conn = rusqlite::Connection::open(path).ok()?;
-    conn.busy_timeout(Duration::from_millis(200)).ok()?;
-    let (run_id, pid, host, expires_at): (String, i64, String, String) = conn
-        .query_row(
-            "SELECT run_id, pid, host, expires_at FROM tick_lease WHERE id = 1",
-            [],
-            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?)),
-        )
-        .ok()?;
-    let expires_at = Timestamp::parse(&expires_at).ok()?;
-    let now = sc_beads::SystemClock.now_utc().unix();
-    if expires_at.unix() <= now {
-        return None;
+/// The holder of a tick keeps the cache mutex for the whole `bd` call. A
+/// second tick still sees the live row (REQ-BDC-0722) without opening another
+/// file. A read that fails is `STORE_FAILED`, not "no lease".
+async fn read_committed_lease(
+    db: Option<&sc_runtime_db_sqlite::SharedDb>,
+) -> Result<Option<LeaseHolder>, CacheError> {
+    let Some(db) = db else {
+        return Ok(None);
+    };
+    use sc_runtime_db_sqlite::SqlReader;
+    use sc_storage::{StorageValue, Transactional};
+    let rows = db
+        .transaction(|tx| {
+            Box::pin(async move {
+                SqlReader::query(
+                    tx,
+                    "SELECT run_id, pid, host, expires_at FROM tick_lease WHERE id = 1",
+                    &[],
+                )
+                .await
+            })
+        })
+        .await
+        .map_err(|error| CacheError::store_failed("read the tick lease", error))?;
+    let Some(row) = rows.into_iter().next() else {
+        return Ok(None);
+    };
+    let mut columns = row.into_iter();
+    let (
+        Some(StorageValue::Text(run_id)),
+        Some(StorageValue::Integer(pid)),
+        Some(StorageValue::Text(host)),
+        Some(StorageValue::Text(expires_at)),
+    ) = (
+        columns.next(),
+        columns.next(),
+        columns.next(),
+        columns.next(),
+    )
+    else {
+        return Err(CacheError::store_failed(
+            "read the tick lease",
+            std::io::Error::other(
+                "the tick_lease row did not have run_id, pid, host and expires_at",
+            ),
+        ));
+    };
+    let expires_at = Timestamp::parse(&expires_at)
+        .map_err(|error| CacheError::store_failed("read the tick lease expiry", error))?;
+    if expires_at.unix() <= sc_beads::SystemClock.now_utc().unix() {
+        return Ok(None);
     }
-    Some(LeaseHolder {
-        run_id: RunId::new(run_id).ok()?,
-        pid: u32::try_from(pid).ok()?,
+    let run_id = RunId::new(run_id)
+        .map_err(|error| CacheError::store_failed("read the tick lease run id", error))?;
+    let pid = u32::try_from(pid)
+        .map_err(|error| CacheError::store_failed("read the tick lease pid", error))?;
+    Ok(Some(LeaseHolder {
+        run_id,
+        pid,
         host,
         expires_at,
-    })
+    }))
 }
 
 /// Steps 1 to 3 and the hook's request, with the cache's mutex held.
+const NEED_LEASE: &str = "need_lease";
+
 fn prepare<S, L, B>(
     shared: &SharedCache<S, L, B>,
     payload: &BuiltinPayload,
     ctx: &RunContext,
     run_id: RunId,
+    committed: Option<LeaseHolder>,
 ) -> Result<Result<Prepared, Box<BuiltinReply>>, CacheError>
 where
     S: CacheStore + 'static,
@@ -435,14 +530,19 @@ where
     // The holder is inside `bd` with the cache mutex. Read the committed row
     // without waiting out the budget, so this tick reports that holder.
     if shared.try_lock().is_err()
-        && let Some(holder) = read_committed_lease(&ctx.cache_path)
+        && let Some(holder) = &committed
     {
-        return skip(reply, Some(&holder));
+        return skip(reply, Some(holder));
     }
     // A step sc-cron timed out may still hold the cache: wait at most the
-    // run's budget for it, then skip as in flight.
+    // run's budget for it, then skip as in flight. The committed row is read
+    // on the async side after this returns `NEED_LEASE`.
     let Some(mut guard) = hold_within(shared, payload.budget.work())? else {
-        return skip(reply, read_committed_lease(&ctx.cache_path).as_ref());
+        reply.outcome = RunStatus::Skipped;
+        reply.skipped = Some(NEED_LEASE);
+        reply.hook.status = HookStep::Skipped;
+        step(reply.row, &reply.run_id, RunStep::Lease, "in_flight");
+        return Ok(Err(Box::new(reply)));
     };
     let cache = &mut *guard;
     let clock = cache.clock();

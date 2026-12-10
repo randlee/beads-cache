@@ -272,13 +272,19 @@ fn run_front_end(
     interrupt: &mut Option<PyErr>,
 ) -> Result<Value, ApiError> {
     let request = request.clone();
+    let socket = inner.socket().to_path_buf();
     std::thread::scope(|scope| {
         let helper = scope.spawn(|| inner.post(command, &request));
+        let mut aborted = false;
         while !helper.is_finished() {
             std::thread::sleep(SIGNAL_POLL);
             let signalled = Python::attach(|py| py.check_signals());
             if let Err(error) = signalled {
                 *interrupt = Some(error);
+                if !aborted && command == Command::CacheTick {
+                    aborted = true;
+                    let _ = crate::compose::abort_tick(&socket);
+                }
             }
         }
         helper

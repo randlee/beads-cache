@@ -48,6 +48,6 @@ pub use payload::{
     TrustedInterpreter,
 };
 pub use run::HookStep;
-pub use run::{BuiltinReply, RunContext, RunStatus, SharedCache, run_builtin};
+pub use run::{BuiltinReply, RunContext, RunStatus, SharedCache, lock_shared, run_builtin};
 pub use schedules::{ScheduleSet, ScheduleView, UsePython};
 pub use text::MAX_KEPT_STDERR_BYTES;

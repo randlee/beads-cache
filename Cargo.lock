@@ -225,6 +225,7 @@ dependencies = [
  "bd-cache-model",
  "pyo3",
  "reqwest",
+ "rustix",
  "sc-bd-cli",
  "sc-beads",
  "serde",

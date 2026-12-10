@@ -15,12 +15,15 @@
 //!    whole), which goes to `bd_cache_api::decode`: validation lives there,
 //!    so every front end returns the same code for the same input.
 //! 3. The configuration (flag > `BD_CACHE__*` env > `.beads/bd-cache.toml` >
-//!    default; no upward search) is opened through
-//!    `bd_cache_sync::compose_with_config`, and `bd_cache_sync::execute_api`
-//!    runs the request (ADR-BDC-0015 Amendment 1: every front end calls it,
-//!    so `cache health` is never answered without the sync rows). The phase-B verbs a front end runs (`cache schedule *`,
-//!    `cache cron run`, `cache tick`, `cache sync *`) run over
-//!    `bd-cache-sync` (ADR-BDC-0015). Every new command is on the `cache`
+//!    default; no upward search) is sent to the daemon with the original
+//!    request JSON. The daemon calls `bd_cache_api::decode` and runs the
+//!    command (ADR-BDC-0017). [`run`] and [`run_with`] still take an invoker
+//!    and a clock so existing callers compile; the daemon owns `bd` and time,
+//!    and those arguments are ignored. Settings reach the daemon through the
+//!    spawn environment and the per-generation socket
+//!    (`bd_cache_api::daemon_socket_path`). The phase-B verbs (`cache schedule *`,
+//!    `cache cron run`, `cache tick`, `cache sync *`) run in the daemon
+//!    (ADR-BDC-0015). Every new command is on the `cache`
 //!    management surface; none joins the `/v0`-shaped beads surface
 //!    (ADR-BDC-0009).
 //! 4. The result is one [`sc_command::Envelope`] on stdout, or text with
@@ -280,6 +283,10 @@ fn reported_text(body: &str) -> String {
         .unwrap_or("BD_CACHE.INTERNAL");
     let message = error.get("message").and_then(Value::as_str).unwrap_or("");
     let mut out = format!("error: {code}: {message}\n");
+    if let Some(retryable) = error.pointer("/details/retryable") {
+        use std::fmt::Write as _;
+        let _ = writeln!(out, "retryable: {retryable}");
+    }
     if let Some(action) = error.get("suggested_action").and_then(Value::as_str) {
         use std::fmt::Write as _;
         let _ = writeln!(out, "suggested action: {action}");
@@ -298,8 +305,16 @@ fn finish(result: &Result<Value, commands::Failure>, text: bool) -> (i32, String
             }
             return (*exit, body.clone());
         }
-        Err(commands::Failure::NotRunning { message }) => {
-            return (EXIT_ERROR, daemon::not_running_envelope(message));
+        Err(commands::Failure::NotRunning {
+            message,
+            retryable,
+            suggestion,
+        }) => {
+            let body = daemon::not_running_envelope(message, *retryable, suggestion);
+            if text {
+                return (EXIT_ERROR, reported_text(&body));
+            }
+            return (EXIT_ERROR, body);
         }
     };
     let exit = match &api {

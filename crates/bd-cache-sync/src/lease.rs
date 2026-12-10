@@ -41,7 +41,7 @@
 //! explicitly while it holds the mutex.
 
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError, TryLockError};
+use std::sync::{Arc, Mutex, MutexGuard, TryLockError};
 use std::time::{Duration, Instant};
 
 use bd_cache::Cache;
@@ -247,7 +247,13 @@ impl TickLease {
             fallback: Some(Box::new(move |run_id: RunId| {
                 let released = match fallback.try_lock() {
                     Ok(mut guard) => Some(guard.lease_release(&run_id)),
-                    Err(TryLockError::Poisoned(p)) => Some(p.into_inner().lease_release(&run_id)),
+                    Err(TryLockError::Poisoned(_)) => {
+                        tracing::error!(
+                            run_id = %run_id,
+                            "the cache mutex was poisoned; the tick lease stays until expires_at"
+                        );
+                        None
+                    }
                     Err(TryLockError::WouldBlock) => None,
                 };
                 match released {
@@ -257,8 +263,13 @@ impl TickLease {
                     None => {
                         if let Ok(handle) = tokio::runtime::Handle::try_current() {
                             drop(handle.spawn_blocking(move || {
-                                let mut guard =
-                                    fallback.lock().unwrap_or_else(PoisonError::into_inner);
+                                let Ok(mut guard) = fallback.lock() else {
+                                    tracing::error!(
+                                        run_id = %run_id,
+                                        "the cache mutex was poisoned; the tick lease stays until expires_at"
+                                    );
+                                    return;
+                                };
                                 log_release(&run_id, guard.lease_release(&run_id));
                             }));
                         } else {

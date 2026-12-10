@@ -7,11 +7,12 @@
 //! other request calls [`bd_cache_sync::health::execute_api`].
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
 use axum::Json;
-use axum::extract::State;
+use axum::extract::{DefaultBodyLimit, State};
 use bd_cache::Cache;
 use bd_cache_api::{ApiError, CacheFacts, Command, Request, decode, execute, execute_health};
 use bd_cache_model::BUILTIN_ROW;
@@ -48,7 +49,13 @@ struct Inner {
     files: SyncFiles,
     facts: CacheFacts,
     stop: StopFlag,
+    /// Kill flag of the on-demand tick in flight. A client that caught
+    /// Ctrl-C sets it; the process-wide `stop` is left alone.
+    tick_kill: std::sync::Mutex<Option<StopFlag>>,
     cancel: CancellationToken,
+    /// `cache cron run` without `--once` starts the scheduler once, on a
+    /// task that is not the request handler.
+    scheduler_started: AtomicBool,
 }
 
 /// What [`prepare`] resolved from the beads files and `BD_CACHE_SETTINGS`.
@@ -61,6 +68,11 @@ pub struct Prepared {
     pub repo: PathBuf,
     /// `--bd` / `BD_CACHE_BD`, or `bd`.
     pub bd: String,
+    /// A sub-second per-call cap from the Python overlay. The file's
+    /// `call_timeout_s` is whole seconds; this replaces the duration.
+    pub call_timeout: Option<std::time::Duration>,
+    /// Directory `bd` runs in. Defaults to the repository.
+    pub project_dir: PathBuf,
 }
 
 #[derive(Debug, Deserialize, Default)]
@@ -75,6 +87,10 @@ struct Overlay {
     miss_fill_timeout_ms: Option<u64>,
     #[serde(default)]
     max_attempts: Option<u32>,
+    /// Sub-second per-call cap, in milliseconds. Python sends this so a
+    /// fraction of a second is not truncated to a whole second.
+    #[serde(default)]
+    call_timeout_ms: Option<u64>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -96,13 +112,19 @@ struct Body {
 /// A beads file the daemon cannot use, or a repository path that is not UTF-8.
 pub fn prepare(repo: &Path) -> Result<Prepared, sc_runtime::RuntimeError> {
     let mut loaded = crate::beads_files::load(repo).map_err(beads_failed)?;
-    apply_overlay(&mut loaded, repo)?;
+    let call_timeout = apply_overlay(&mut loaded, repo)?;
     let bd = std::env::var("BD_CACHE_BD").unwrap_or_else(|_| "bd".to_owned());
+    let project_dir = std::env::var("BD_CACHE_PROJECT_DIR")
+        .ok()
+        .filter(|text| !text.is_empty())
+        .map_or_else(|| repo.to_path_buf(), PathBuf::from);
     Ok(Prepared {
         cache_path: loaded.cache_path.clone(),
         loaded,
         repo: repo.to_path_buf(),
         bd,
+        call_timeout,
+        project_dir,
     })
 }
 
@@ -126,15 +148,20 @@ pub fn build(
     let store =
         SqliteStore::from_shared(prepared.cache_path.clone(), db.clone()).map_err(|error| {
             stores_failed(
-                "BD_CACHE.STORE_FAILED",
+                STORE_FAILED_CODE,
                 error.to_string(),
                 "the daemon could not adopt the open cache file",
             )
         })?;
     let repo = path_utf8(&prepared.repo)?;
-    let project = ProjectRef::local(Some(repo.clone()));
+    let project_dir = path_utf8(&prepared.project_dir)?;
+    let project = ProjectRef::local(Some(project_dir));
+    let mut cache_config = prepared.loaded.config.cache_config(project);
+    if let Some(timeout) = prepared.call_timeout {
+        cache_config.call_timeout = timeout;
+    }
     let cache = Cache::new(
-        prepared.loaded.config.cache_config(project),
+        cache_config,
         store,
         FlockDrainLock::for_cache_file(&prepared.cache_path),
         backend,
@@ -142,14 +169,18 @@ pub fn build(
     )
     .map_err(|error| {
         stores_failed(
-            "BD_CACHE.STORE_FAILED",
+            STORE_FAILED_CODE,
             error.to_string(),
             "the daemon could not open the cache",
         )
     })?;
-    record_schedule_version(&prepared.cache_path).map_err(|error| {
+    db.apply_schema(
+        "INSERT INTO meta(key, value) VALUES ('sc_cron_schedule_version', '2')
+         ON CONFLICT(key) DO NOTHING",
+    )
+    .map_err(|error| {
         stores_failed(
-            "BD_CACHE.STORE_FAILED",
+            STORE_FAILED_CODE,
             error.to_string(),
             "the daemon could not record the schedule version",
         )
@@ -177,7 +208,9 @@ pub fn build(
             files,
             facts,
             stop: StopFlag::new(),
+            tick_kill: std::sync::Mutex::new(None),
             cancel,
+            scheduler_started: AtomicBool::new(false),
         }),
     })
 }
@@ -187,6 +220,7 @@ pub fn build(
 pub fn router(state: BdcState) -> OpenApiRouter {
     OpenApiRouter::new()
         .route("/ops/bdc", axum::routing::post(bdc_route))
+        .layer(DefaultBodyLimit::max(2 * bd_cache_model::MAX_INGEST_BYTES))
         .with_state(state)
 }
 
@@ -198,13 +232,31 @@ async fn bdc_route(State(state): State<BdcState>, body: Json<Body>) -> Json<Enve
 }
 
 async fn handle(state: &BdcState, body: Body) -> Result<Value, ApiError> {
-    identity_drift(state)?;
-    ensure_schedule_version(&state.inner.cache_path)?;
-    let _settings = body.settings;
+    if body.settings.get("abort_tick").and_then(Value::as_bool) == Some(true) {
+        if let Some(flag) = state
+            .inner
+            .tick_kill
+            .lock()
+            .unwrap_or_else(|error| error.into_inner())
+            .clone()
+        {
+            flag.stop();
+        }
+        return Ok(json!({"aborted": true}));
+    }
+    identity_drift(state).await?;
+    refuse_foreign_schedule(&state.inner.db).await?;
+    if let Some(scope) = body.settings.get("sync_alert_of").and_then(Value::as_str) {
+        return sync_alert_of(state, scope).await;
+    }
+    if let Some(alert) = body.settings.get("sync_alert") {
+        return set_sync_alert(state, alert).await;
+    }
+    let legacy = body.settings.get("compat").and_then(Value::as_str) == Some("0.1");
     let command = Command::parse(&body.command)
         .ok_or_else(|| ApiError::usage(format!("unknown command {}", body.command), &[]))?;
     let decoded = decode(command, &body.request)?;
-    dispatch(state, command, &decoded, body.client_pid).await
+    dispatch(state, command, &decoded, body.client_pid, legacy).await
 }
 
 async fn dispatch(
@@ -212,6 +264,7 @@ async fn dispatch(
     command: Command,
     decoded: &Request,
     client_pid: Option<u32>,
+    legacy: bool,
 ) -> Result<Value, ApiError> {
     if let Request::CronRun(run) = decoded {
         return if run.once() {
@@ -228,27 +281,31 @@ async fn dispatch(
             decoded,
         )
         .await?;
-        trigger_named(state, "bd-cache.sync.python").await?;
-        return Ok(shown);
+        let _shown = shown;
+        return trigger_named(state, "bd-cache.sync.python").await;
     }
     if let Request::CacheTick(_) = decoded {
         return tick(state, client_pid).await;
     }
     if command.is_front_end() {
-        return front_end::execute(
+        let mut value = front_end::execute(
             &state.inner.db,
             &state.inner.cron,
             &state.inner.cache_path,
             decoded,
         )
-        .await;
+        .await?;
+        if command == Command::ScheduleShow {
+            attach_hook_state(state, &mut value).await;
+        }
+        return Ok(value);
     }
     if let Request::CacheHealth(health) = decoded {
         let sync = health::sync_facts(&state.inner.cron).await;
         let health = *health;
         let cache = Arc::clone(&state.inner.cache);
         return tokio::task::spawn_blocking(move || {
-            let mut cache = cache.lock().unwrap_or_else(|error| error.into_inner());
+            let mut cache = bd_cache_sync::lock_shared(&cache)?;
             execute_health(&mut *cache, health, sync).map(|data| data.to_json())
         })
         .await
@@ -258,19 +315,63 @@ async fn dispatch(
     let facts = state.inner.facts.clone();
     let cache = Arc::clone(&state.inner.cache);
     tokio::task::spawn_blocking(move || {
-        let mut cache = cache.lock().unwrap_or_else(|error| error.into_inner());
-        execute(&mut *cache, &decoded, &facts).map(|data| data.to_json())
+        let mut cache = bd_cache_sync::lock_shared(&cache)?;
+        let run = if legacy {
+            bd_cache_api::execute_legacy(&mut *cache, &decoded, &facts)
+        } else {
+            execute(&mut *cache, &decoded, &facts)
+        };
+        run.map(|data| data.to_json())
     })
     .await
     .map_err(|error| ApiError::internal(format!("the cache task did not finish: {error}")))?
 }
 
+async fn attach_hook_state(state: &BdcState, value: &mut Value) {
+    let cache = Arc::clone(&state.inner.cache);
+    let read = tokio::task::spawn_blocking(move || {
+        let cache = bd_cache_sync::lock_shared(&cache)?;
+        cache.hook_state()
+    })
+    .await;
+    let Ok(Ok(hook)) = read else {
+        return;
+    };
+    if let Some(object) = value.as_object_mut() {
+        object.insert(
+            "hook".to_owned(),
+            json!({ "consecutive_failures": hook.consecutive_failures }),
+        );
+    }
+}
+
 async fn tick(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiError> {
+    let rows = state.inner.cron.list().await.map_err(cron_api)?;
+    if rows
+        .iter()
+        .any(|row| bd_cache_model::SyncRow::Python.names(&row.name) && row.enabled)
+    {
+        return Err(ApiError::from(bd_cache_model::CacheError::Precondition {
+            detail: "the Python sync row is enabled".into(),
+            unmet: std::collections::BTreeMap::new(),
+            reason: bd_cache_model::PreconditionReason::PythonSyncEnabled,
+            source: None,
+        }));
+    }
     let payload = builtin_payload(state).await?;
     let gone = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let mut ctx =
         bd_cache_sync::run::RunContext::on_demand(&state.inner.files, state.inner.stop.clone());
+    let kill = StopFlag::new();
+    ctx.kill = kill.clone();
+    *state
+        .inner
+        .tick_kill
+        .lock()
+        .unwrap_or_else(|error| error.into_inner()) = Some(kill);
+    let _clear_kill = ClearTickKill(&state.inner.tick_kill);
     ctx.holder_pid = client_pid.unwrap_or_else(std::process::id);
+    ctx.lease_db = Some(state.inner.db.clone());
     ctx.client_gone = std::sync::Arc::clone(&gone);
     // Dropped when the client disconnects, including `kill -9` of `bdc`.
     // The blocking tick keeps running and leaves the lease until it expires.
@@ -293,53 +394,76 @@ async fn tick(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiErr
 }
 
 async fn cron_once(state: &BdcState) -> Result<Value, ApiError> {
+    let state = state.clone();
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    tokio::spawn(async move {
+        let _ = tx.send(cron_once_body(&state).await);
+    });
+    rx.await
+        .map_err(|_| ApiError::internal("the one-shot scheduler dropped its result"))?
+}
+
+async fn cron_once_body(state: &BdcState) -> Result<Value, ApiError> {
     let rows = state.inner.cron.list().await.map_err(cron_api)?;
     let mut ran = Vec::new();
+    let mut failed = Vec::new();
     for row in rows.into_iter().filter(|row| row.enabled) {
         let name = row.name.clone();
         match state.inner.cron.trigger(&row.id).await {
             Ok(_) => ran.push(json!({"row": name, "outcome": "ok"})),
-            Err(error) if format!("{error:?}").contains("already running") => {
-                ran.push(json!({"row": name, "outcome": "skipped"}));
-            }
-            Err(error) => return Err(tick_failed(&name, format!("{error:?}"))),
+            Err(error) => match invoke_of(&error) {
+                Some(message) if message.starts_with("BD_CACHE.TICK_IN_FLIGHT") => {
+                    ran.push(json!({"row": name, "outcome": "skipped"}));
+                }
+                Some(message) => failed.push(row_failure(&name, &message, &error)),
+                None => {
+                    let message = cron_text(&error);
+                    failed.push(row_failure(&name, &message, &error));
+                }
+            },
         }
     }
-    Ok(json!({"once": true, "ran": ran}))
+    if failed.is_empty() {
+        return Ok(json!({"once": true, "ran": ran}));
+    }
+    Err(rows_failed(failed))
 }
 
-/// Holds the request open. Dropping it (the client closed the socket) cancels
-/// the scheduler, which kills the in-flight hook and script trees.
+/// Starts the scheduler on a daemon task and returns. The request is not the
+/// scheduler's lifetime, so the runtime's 30s handler cap does not cancel it.
 async fn cron_until_disconnect(state: &BdcState) -> Result<Value, ApiError> {
-    let cancel = state.inner.cancel.clone();
-    let cron = state.inner.cron.clone();
-    let _guard = CancelOnDrop {
-        cancel: cancel.clone(),
-        cache_path: state.inner.cache_path.clone(),
-    };
-    let _ = cron.run(cancel).await;
-    Ok(json!({
-        "once": false,
-        "stopped": true,
-        "drained": true,
-        "idle": true,
-    }))
+    if state
+        .inner
+        .scheduler_started
+        .compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
+        .is_ok()
+    {
+        let cron = state.inner.cron.clone();
+        let cancel = state.inner.cancel.clone();
+        let db = state.inner.db.clone();
+        tokio::spawn(async move {
+            let outcome = cron.run(cancel).await;
+            if let Err(error) = &outcome {
+                let error = cron_text(error);
+                tracing::error!(%error, "the long-lived scheduler stopped");
+            }
+            if let Err(error) = clear_tick_lease(&db).await {
+                tracing::error!(
+                    %error,
+                    "the tick lease was not deleted; it stays until expires_at"
+                );
+            }
+        });
+    }
+    Ok(json!({"once": false, "started": true}))
 }
 
-struct CancelOnDrop {
-    cancel: CancellationToken,
-    cache_path: std::path::PathBuf,
-}
+/// Clears the on-demand tick's kill flag when the tick returns.
+struct ClearTickKill<'a>(&'a std::sync::Mutex<Option<StopFlag>>);
 
-impl Drop for CancelOnDrop {
+impl Drop for ClearTickKill<'_> {
     fn drop(&mut self) {
-        self.cancel.cancel();
-        // The cron-run socket is gone. The job's own drop can miss the row
-        // while its thread is still inside `bd`, so delete it here.
-        if let Ok(conn) = rusqlite::Connection::open(&self.cache_path) {
-            let _ = conn.busy_timeout(std::time::Duration::from_secs(2));
-            let _ = conn.execute("DELETE FROM tick_lease WHERE id = 1", []);
-        }
+        *self.0.lock().unwrap_or_else(|error| error.into_inner()) = None;
     }
 }
 
@@ -352,43 +476,56 @@ impl Drop for ClientGone {
     }
 }
 
-async fn trigger_named(state: &BdcState, name: &str) -> Result<(), ApiError> {
+async fn trigger_named(state: &BdcState, name: &str) -> Result<Value, ApiError> {
     let rows = state.inner.cron.list().await.map_err(cron_api)?;
     let Some(row) = rows.into_iter().find(|row| row.name == name && row.enabled) else {
-        return Ok(());
+        return Ok(Value::Null);
     };
     let triggered = state.inner.cron.trigger(&row.id).await;
     if sc_bd_cli::shutdown::requested().is_some() {
+        let detail = match &triggered {
+            Err(error) => cron_text(error),
+            Ok(_) => String::new(),
+        };
         let restored = bd_cache_sync::schedules::use_builtin(&state.inner.db)
             .await
             .is_ok();
-        return Err(signal_stopped(name, restored));
+        return Err(signal_stopped(name, restored, &detail));
     }
     match triggered {
-        Ok(_) => Ok(()),
-        // A row that is already running is `TICK_IN_FLIGHT`, including when
-        // the python job reports that as its invoke message.
-        Err(sc_cron::CronError::Invoke(error)) if error.message.contains("already running") => {
-            Err(tick_failed(name, error.message))
+        Ok(output) => Ok(output.into_iter().next().unwrap_or(Value::Null)),
+        Err(sc_cron::CronError::Invoke(error))
+            if error.message.starts_with("BD_CACHE.TICK_IN_FLIGHT") =>
+        {
+            Err(tick_in_flight(state, name, error.message).await)
         }
-        // The row's own timeout kills the tree and restores the built-in row.
         Err(sc_cron::CronError::Invoke(error)) if error.kind == sc_invoke::ErrorKind::TimedOut => {
             let restored = bd_cache_sync::schedules::use_builtin(&state.inner.db)
                 .await
                 .is_ok();
             Err(tick_timed_out(name, error.message, restored))
         }
-        Err(sc_cron::CronError::Invoke(error)) => Err(tick_output(name, error.message)),
-        Err(error) => Err(tick_failed(name, format!("{error:?}"))),
+        Err(sc_cron::CronError::Invoke(error)) => {
+            let code = match error.kind {
+                sc_invoke::ErrorKind::Exited { code } => code,
+                _ => None,
+            };
+            let restored = bd_cache_sync::schedules::use_builtin(&state.inner.db)
+                .await
+                .is_ok();
+            Err(tick_output(name, error.message, code, restored))
+        }
+        Err(error) => Err(tick_failed(name, cron_text(&error))),
     }
 }
 
 /// A sync row killed at its deadline, as `TICK_RUN_FAILED` (`timeout`).
 fn tick_timed_out(row: &str, stderr: String, restored: bool) -> ApiError {
+    let (run_id, stderr) = marked_run(&stderr);
     ApiError::from(bd_cache_model::CacheError::TickRunFailed {
         detail: stderr.clone(),
         row: row.to_owned(),
-        run_id: bd_cache_sync::lease::new_run_id(0),
+        run_id,
         reason: bd_cache_model::TickRunReason::Timeout,
         exit_status: None,
         stderr,
@@ -397,77 +534,109 @@ fn tick_timed_out(row: &str, stderr: String, restored: bool) -> ApiError {
 }
 
 /// A sync row's own stderr, already redacted, as `TICK_RUN_FAILED`.
-fn tick_output(row: &str, stderr: String) -> ApiError {
-    let run_id = bd_cache_sync::lease::new_run_id(0);
+fn tick_output(row: &str, stderr: String, exit_status: Option<i32>, restored: bool) -> ApiError {
+    let (run_id, stderr) = marked_run(&stderr);
     ApiError::from(bd_cache_model::CacheError::TickRunFailed {
         detail: stderr.clone(),
         row: row.to_owned(),
         run_id,
         reason: bd_cache_model::TickRunReason::Exit,
-        exit_status: Some(1),
+        exit_status,
         stderr,
-        restored: None,
+        restored: Some(restored),
     })
+}
+
+/// The run id stamped after a capped stderr, and that stderr without the stamp.
+///
+/// The stamp is how a job reports the id it minted. The stored stderr stays the
+/// capped text: an 8 KiB stream does not grow by the id.
+fn marked_run(message: &str) -> (bd_cache_model::RunId, String) {
+    const MARK: &str = " run_id=";
+    if let Some(index) = message.rfind(MARK) {
+        let id = &message[index + MARK.len()..];
+        if !id.chars().any(char::is_whitespace)
+            && let Ok(run_id) = bd_cache_model::RunId::new(id.to_owned())
+        {
+            return (run_id, message[..index].to_owned());
+        }
+    }
+    (run_id_of(message), message.to_owned())
 }
 
 /// `sc_cron_schedule_version` this daemon serves. A file that names another
 /// value is `STORE_FAILED` before the command does any work.
 const SCHEDULE_VERSION: &str = "2";
 
-fn record_schedule_version(path: &Path) -> Result<(), rusqlite::Error> {
-    let conn = rusqlite::Connection::open(path)?;
-    conn.busy_timeout(std::time::Duration::from_secs(2))?;
-    conn.execute(
-        "INSERT INTO meta(key, value) VALUES ('sc_cron_schedule_version', ?1)
-         ON CONFLICT(key) DO NOTHING",
-        [SCHEDULE_VERSION],
-    )?;
-    Ok(())
+/// Refuses a command when the cache file names another schedule version.
+///
+/// The read goes through the shared reader pool. A file another process
+/// rewrote is seen on the next command, without opening a second database.
+async fn refuse_foreign_schedule(db: &SharedDb) -> Result<(), ApiError> {
+    check_schedule_version(db).await.map_err(|error| {
+        ApiError::from(bd_cache_model::CacheError::store_failed(
+            error.to_string(),
+            ScheduleVersionMismatch,
+        ))
+    })
 }
 
-fn ensure_schedule_version(path: &Path) -> Result<(), ApiError> {
-    let conn =
-        rusqlite::Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
-            .map_err(|error| {
-                ApiError::from(bd_cache_model::CacheError::store_failed(
-                    "read sc_cron_schedule_version",
-                    error,
-                ))
-            })?;
-    let found = match conn.query_row(
-        "SELECT value FROM meta WHERE key = 'sc_cron_schedule_version'",
-        [],
-        |row| row.get::<_, String>(0),
-    ) {
-        Ok(value) => Some(value),
-        Err(rusqlite::Error::QueryReturnedNoRows) => None,
+#[derive(Debug)]
+struct ScheduleVersionMismatch;
+
+impl std::fmt::Display for ScheduleVersionMismatch {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str("sc_cron_schedule version mismatch")
+    }
+}
+
+impl std::error::Error for ScheduleVersionMismatch {}
+
+/// Reads the schedule version through the shared reader pool.
+pub async fn check_schedule_version(db: &SharedDb) -> Result<(), sc_runtime::RuntimeError> {
+    let found = match read_meta(db, "sc_cron_schedule_version").await {
+        Ok(value) => value,
         Err(error) => {
-            return Err(ApiError::from(bd_cache_model::CacheError::store_failed(
-                "read sc_cron_schedule_version",
+            return Err(stores_failed(
+                STORE_FAILED_CODE,
                 error,
-            )));
+                "the daemon could not read sc_cron_schedule_version",
+            ));
         }
     };
     if found.as_deref() == Some(SCHEDULE_VERSION) {
         return Ok(());
     }
     let found = found.as_deref().unwrap_or("absent");
-    Err(ApiError::from(bd_cache_model::CacheError::store_failed(
+    Err(stores_failed(
+        STORE_FAILED_CODE,
         format!("sc_cron_schedule_version is {found}, this code serves version {SCHEDULE_VERSION}"),
-        std::io::Error::other("sc_cron_schedule version mismatch"),
-    )))
+        "open a cache this daemon's schedule version can serve",
+    ))
 }
 
-fn signal_stopped(row: &str, restored: bool) -> ApiError {
+fn signal_stopped(row: &str, restored: bool, detail: &str) -> ApiError {
     ApiError::from(bd_cache_model::CacheError::TickRunFailed {
         detail: format!("the sync row {row} was stopped by a signal"),
         row: row.to_owned(),
-        run_id: bd_cache_sync::lease::new_run_id(0),
+        run_id: run_id_of(detail),
         reason: bd_cache_model::TickRunReason::Signal,
         exit_status: None,
         stderr: String::new(),
         restored: Some(restored),
     })
+}
+
+fn cron_text(error: &sc_cron::CronError) -> String {
+    match error {
+        sc_cron::CronError::InvalidCron(text) => text.clone(),
+        sc_cron::CronError::Invoke(inner) => inner.message.clone(),
+        sc_cron::CronError::NotFound(_) => "the schedule row was not found".to_owned(),
+        sc_cron::CronError::Storage(error) => error.to_string(),
+        sc_cron::CronError::LimitReached { limit } => {
+            format!("the schedule limit {limit} is reached")
+        }
+    }
 }
 
 fn cron_api(error: sc_cron::CronError) -> ApiError {
@@ -478,29 +647,98 @@ fn cron_api(error: sc_cron::CronError) -> ApiError {
 }
 
 fn tick_failed(row: &str, detail: String) -> ApiError {
-    let run_id = bd_cache_sync::lease::new_run_id(0);
-    if detail.contains("already running") {
-        let expires_at = sc_beads::Timestamp::parse("2099-01-01T00:00:00Z")
-            .unwrap_or_else(|_| sc_beads::SystemClock.now_utc());
-        return ApiError::from(bd_cache_model::CacheError::TickInFlight {
-            detail,
-            holder: bd_cache_model::LeaseHolder {
-                run_id,
-                pid: std::process::id(),
-                host: "localhost".to_owned(),
-                expires_at,
-            },
-        });
-    }
     ApiError::from(bd_cache_model::CacheError::TickRunFailed {
-        detail,
+        detail: detail.clone(),
         row: row.to_owned(),
+        run_id: run_id_of(&detail),
+        reason: bd_cache_model::TickRunReason::Exit,
+        exit_status: None,
+        stderr: detail,
+        restored: None,
+    })
+}
+
+fn invoke_of(error: &sc_cron::CronError) -> Option<&str> {
+    match error {
+        sc_cron::CronError::Invoke(inner) => Some(inner.message.as_str()),
+        _ => None,
+    }
+}
+
+fn row_failure(name: &str, message: &str, error: &sc_cron::CronError) -> Value {
+    let exit_status = match error {
+        sc_cron::CronError::Invoke(inner) => match inner.kind {
+            sc_invoke::ErrorKind::Exited { code } => code,
+            _ => None,
+        },
+        _ => None,
+    };
+    let reason = match error {
+        sc_cron::CronError::Invoke(inner) if inner.kind == sc_invoke::ErrorKind::TimedOut => {
+            "timeout"
+        }
+        _ => "exit",
+    };
+    json!({
+        "row": name,
+        "run_id": run_id_of(message).as_str(),
+        "reason": reason,
+        "exit_status": exit_status,
+        "detail": message,
+    })
+}
+
+fn rows_failed(rows: Vec<Value>) -> ApiError {
+    let first_row = rows
+        .first()
+        .and_then(|row| row.get("row"))
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_owned();
+    let first_id = rows
+        .first()
+        .and_then(|row| row.get("run_id"))
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let run_id = bd_cache_model::RunId::new(first_id.to_owned())
+        .unwrap_or_else(|_| bd_cache_sync::lease::new_run_id(1));
+    ApiError::from(bd_cache_model::CacheError::TickRunFailed {
+        detail: format!("{} schedule rows failed", rows.len()),
+        row: first_row,
         run_id,
         reason: bd_cache_model::TickRunReason::Exit,
-        exit_status: Some(1),
+        exit_status: None,
         stderr: String::new(),
         restored: None,
     })
+    .with_detail("rows", rows)
+}
+
+fn run_id_of(message: &str) -> bd_cache_model::RunId {
+    let marked = message
+        .split_whitespace()
+        .find(|word| word.starts_with("run_id="))
+        .and_then(|word| word.strip_prefix("run_id="));
+    marked
+        .and_then(|text| bd_cache_model::RunId::new(text.to_owned()).ok())
+        .unwrap_or_else(|| bd_cache_sync::lease::new_run_id(1))
+}
+
+async fn tick_in_flight(state: &BdcState, row: &str, detail: String) -> ApiError {
+    match read_lease(&state.inner.db).await {
+        Ok(Some(holder)) => {
+            ApiError::from(bd_cache_model::CacheError::TickInFlight { detail, holder })
+        }
+        Ok(None) | Err(_) => ApiError::from(bd_cache_model::CacheError::TickRunFailed {
+            detail: detail.clone(),
+            row: row.to_owned(),
+            run_id: run_id_of(&detail),
+            reason: bd_cache_model::TickRunReason::Exit,
+            exit_status: None,
+            stderr: detail,
+            restored: None,
+        }),
+    }
 }
 
 async fn builtin_payload(state: &BdcState) -> Result<BuiltinPayload, ApiError> {
@@ -520,16 +758,147 @@ async fn builtin_payload(state: &BdcState) -> Result<BuiltinPayload, ApiError> {
     }
 }
 
-fn apply_overlay(loaded: &mut LoadedBeads, repo: &Path) -> Result<(), sc_runtime::RuntimeError> {
+async fn read_meta(db: &SharedDb, key: &str) -> Result<Option<String>, String> {
+    use sc_runtime_db_sqlite::SqlReader;
+    use sc_storage::{StorageValue, Transactional};
+    let key = key.to_owned();
+    let rows = db
+        .transaction(move |tx| {
+            let key = key.clone();
+            Box::pin(async move {
+                SqlReader::query(
+                    tx,
+                    "SELECT value FROM meta WHERE key = ?",
+                    &[StorageValue::Text(key)],
+                )
+                .await
+            })
+        })
+        .await
+        .map_err(|error| error.to_string())?;
+    Ok(
+        match rows.into_iter().next().and_then(|mut row| row.pop()) {
+            Some(StorageValue::Text(value)) => Some(value),
+            _ => None,
+        },
+    )
+}
+
+async fn clear_tick_lease(db: &SharedDb) -> Result<(), String> {
+    use sc_runtime_db_sqlite::SqlWriter;
+    use sc_storage::Transactional;
+    db.transaction(|tx| {
+        Box::pin(
+            async move { SqlWriter::execute(tx, "DELETE FROM tick_lease WHERE id = 1", &[]).await },
+        )
+    })
+    .await
+    .map(|_| ())
+    .map_err(|error| error.to_string())
+}
+
+async fn read_lease(db: &SharedDb) -> Result<Option<bd_cache_model::LeaseHolder>, String> {
+    use sc_runtime_db_sqlite::SqlReader;
+    use sc_storage::{StorageValue, Transactional};
+    let rows = db
+        .transaction(|tx| {
+            Box::pin(async move {
+                SqlReader::query(
+                    tx,
+                    "SELECT run_id, pid, host, expires_at FROM tick_lease WHERE id = 1",
+                    &[],
+                )
+                .await
+            })
+        })
+        .await
+        .map_err(|error| error.to_string())?;
+    let Some(row) = rows.into_iter().next() else {
+        return Ok(None);
+    };
+    let mut columns = row.into_iter();
+    let Some(StorageValue::Text(run_id)) = columns.next() else {
+        return Ok(None);
+    };
+    let Some(StorageValue::Integer(pid)) = columns.next() else {
+        return Ok(None);
+    };
+    let Some(StorageValue::Text(host)) = columns.next() else {
+        return Ok(None);
+    };
+    let Some(StorageValue::Text(expires_at)) = columns.next() else {
+        return Ok(None);
+    };
+    let expires_at = sc_beads::Timestamp::parse(&expires_at).map_err(|error| error.to_string())?;
+    if expires_at.unix() <= sc_beads::SystemClock.now_utc().unix() {
+        return Ok(None);
+    }
+    let run_id = bd_cache_model::RunId::new(run_id).map_err(|error| error.to_string())?;
+    let pid = u32::try_from(pid).map_err(|error| error.to_string())?;
+    Ok(Some(bd_cache_model::LeaseHolder {
+        run_id,
+        pid,
+        host,
+        expires_at,
+    }))
+}
+
+async fn sync_alert_of(state: &BdcState, scope: &str) -> Result<Value, ApiError> {
+    let scope = bd_cache_model::ScopeId::new(scope.to_owned())
+        .map_err(|error| ApiError::bad_member("scope", error.to_string()))?;
+    let cache = Arc::clone(&state.inner.cache);
+    let alert = tokio::task::spawn_blocking(move || {
+        let cache = bd_cache_sync::lock_shared(&cache)?;
+        cache.sync_alert(&scope)
+    })
+    .await
+    .map_err(|error| ApiError::internal(format!("the cache task did not finish: {error}")))??;
+    Ok(match alert {
+        Some(text) => Value::String(text),
+        None => Value::Null,
+    })
+}
+
+async fn set_sync_alert(state: &BdcState, alert: &Value) -> Result<Value, ApiError> {
+    let scope = alert
+        .get("scope")
+        .and_then(Value::as_str)
+        .ok_or_else(|| ApiError::bad_member("scope", "sync_alert needs a scope"))?;
+    let scope = bd_cache_model::ScopeId::new(scope.to_owned())
+        .map_err(|error| ApiError::bad_member("scope", error.to_string()))?;
+    let cause = match alert.get("cause") {
+        None | Some(Value::Null) => None,
+        Some(Value::String(text)) => Some(text.clone()),
+        Some(_) => {
+            return Err(ApiError::bad_member(
+                "cause",
+                "sync_alert cause is a string or null",
+            ));
+        }
+    };
+    let cache = Arc::clone(&state.inner.cache);
+    tokio::task::spawn_blocking(move || {
+        let mut cache = bd_cache_sync::lock_shared(&cache)?;
+        cache.set_sync_alert(&scope, cause.as_deref())
+    })
+    .await
+    .map_err(|error| ApiError::internal(format!("the cache task did not finish: {error}")))??;
+    Ok(Value::Null)
+}
+
+fn apply_overlay(
+    loaded: &mut LoadedBeads,
+    repo: &Path,
+) -> Result<Option<std::time::Duration>, sc_runtime::RuntimeError> {
     let Some(raw) = std::env::var("BD_CACHE_SETTINGS").ok() else {
-        return Ok(());
+        return Ok(None);
     };
     if raw.trim().is_empty() {
-        return Ok(());
+        return Ok(None);
     }
     let overlay: Overlay = serde_json::from_str(&raw).map_err(|error| {
         stores_failed(
-            "BD_CACHE.CONFIG_INVALID",
+            CONFIG_INVALID_CODE,
             error.to_string(),
             "BD_CACHE_SETTINGS must be the CLI's JSON overlay",
         )
@@ -554,46 +923,83 @@ fn apply_overlay(loaded: &mut LoadedBeads, repo: &Path) -> Result<(), sc_runtime
         };
         loaded.config.cache_path = Some(loaded.cache_path.clone());
     }
+    loaded.config.validate().map_err(|error| {
+        stores_failed(
+            CONFIG_INVALID_CODE,
+            error.to_string(),
+            "fix the timeout or max_attempts named by the CLI overlay",
+        )
+    })?;
     loaded
         .config
         .configured_scopes()
         .map(|_| ())
         .map_err(|error| {
             stores_failed(
-                "BD_CACHE.CONFIG_INVALID",
+                CONFIG_INVALID_CODE,
                 error.to_string(),
                 "fix the scope named by the CLI overlay",
             )
-        })
+        })?;
+    Ok(overlay
+        .call_timeout_ms
+        .map(std::time::Duration::from_millis))
 }
 
 /// A metadata.json that no longer names the project this daemon opened is
 /// `WRONG_DATABASE`. The open file is not rewritten (REQ-BDC-0104).
-fn identity_drift(state: &BdcState) -> Result<(), ApiError> {
-    let facts = &state.inner.facts;
+async fn identity_drift(state: &BdcState) -> Result<(), ApiError> {
+    let facts = state.inner.facts.clone();
+    tokio::task::spawn_blocking(move || identity_drift_blocking(&facts))
+        .await
+        .map_err(|error| {
+            ApiError::internal(format!("the identity check did not finish: {error}"))
+        })?
+}
+
+fn identity_drift_blocking(facts: &CacheFacts) -> Result<(), ApiError> {
     let Some(beads) = &facts.beads_dir else {
         return Ok(());
     };
-    let text = match std::fs::read_to_string(Path::new(beads).join("metadata.json")) {
+    let path = Path::new(beads).join("metadata.json");
+    let text = match bd_cache_store::read_bounded(&path) {
         Ok(text) => text,
-        Err(_) => return Ok(()),
+        Err(error) => {
+            return Err(ApiError::from(bd_cache_model::CacheError::NoDatabase {
+                detail: format!(
+                    "metadata.json at {} could not be read: {error}",
+                    path.display()
+                ),
+                source: None,
+            }));
+        }
     };
-    let Ok(value) = serde_json::from_str::<Value>(&text) else {
-        return Ok(());
+    let value: Value = serde_json::from_str(&text).map_err(|error| {
+        ApiError::from(bd_cache_model::CacheError::NoDatabase {
+            detail: format!("metadata.json at {} is not JSON: {error}", path.display()),
+            source: None,
+        })
+    })?;
+    let project = value.get("project_id").and_then(Value::as_str);
+    let database = value.get("dolt_database").and_then(Value::as_str);
+    let (Some(project), Some(database)) = (project, database) else {
+        return Err(ApiError::from(bd_cache_model::CacheError::NoDatabase {
+            detail: format!(
+                "metadata.json at {} is missing project_id or dolt_database",
+                path.display()
+            ),
+            source: None,
+        }));
     };
-    let project = value
-        .get("project_id")
-        .and_then(Value::as_str)
-        .unwrap_or("");
-    let database = value
-        .get("dolt_database")
-        .and_then(Value::as_str)
-        .unwrap_or("");
     if project == facts.project_id && database == facts.database {
         return Ok(());
     }
     Err(ApiError::from(bd_cache_model::CacheError::WrongDatabase {
-        detail: format!("project {project}, file {}", facts.project_id),
+        detail: format!(
+            "metadata.json at {} names project {project}; this daemon opened {}",
+            path.display(),
+            facts.project_id
+        ),
     }))
 }
 
@@ -626,7 +1032,7 @@ impl Clock for FixedClock {
 fn beads_directory(repo: &Path) -> Result<PathBuf, sc_runtime::RuntimeError> {
     let override_dir = bd_cache_store::BeadsDirOverride::from_env().map_err(|error| {
         stores_failed(
-            "BD_CACHE.CONFIG_INVALID",
+            CONFIG_INVALID_CODE,
             error.to_string(),
             "fix BEADS_DIR or unset it",
         )
@@ -637,16 +1043,21 @@ fn beads_directory(repo: &Path) -> Result<PathBuf, sc_runtime::RuntimeError> {
 fn beads_failed(error: BeadsLoadError) -> sc_runtime::RuntimeError {
     let (code, remediation) = match &error {
         BeadsLoadError::Identity(_) | BeadsLoadError::BeadsDir(_) => (
-            "BD_CACHE.NO_DATABASE",
+            NO_DATABASE_CODE,
             "run from the beads repository root (or set BEADS_DIR) after bd init",
         ),
         BeadsLoadError::Config(_) | BeadsLoadError::Toml { .. } => (
-            "BD_CACHE.CONFIG_INVALID",
+            CONFIG_INVALID_CODE,
             "fix .beads/bd-cache.toml or metadata.json",
         ),
     };
     stores_failed(code, error.to_string(), remediation)
 }
+
+pub(crate) const STORE_FAILED_CODE: &str = "BD_CACHE.STORE_FAILED";
+pub(crate) const CONFIG_INVALID_CODE: &str = "BD_CACHE.CONFIG_INVALID";
+pub(crate) const NO_DATABASE_CODE: &str = "BD_CACHE.NO_DATABASE";
+pub(crate) const CRON_STARTUP_CODE: &str = "CRON.STARTUP";
 
 fn stores_failed(
     code: &'static str,
@@ -659,7 +1070,7 @@ fn stores_failed(
 fn path_utf8(path: &Path) -> Result<String, sc_runtime::RuntimeError> {
     path.to_str().map(str::to_owned).ok_or_else(|| {
         stores_failed(
-            "BD_CACHE.CONFIG_INVALID",
+            CONFIG_INVALID_CODE,
             format!("{} is not valid UTF-8", path.display()),
             "move the repository to a UTF-8 path",
         )

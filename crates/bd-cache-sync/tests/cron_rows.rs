@@ -160,8 +160,8 @@ async fn cron_run_ends_when_its_worker_dies() {
 async fn an_overrunning_hook_ends_its_run_before_sc_crons_timeout() {
     let repo = Repo::new().await;
     repo.set(&ScheduleSet {
-        budget_ms: Some(5_000),
-        hook_reserve_ms: Some(0),
+        budget_ms: Some(std::time::Duration::from_millis(5_000)),
+        hook_reserve_ms: Some(std::time::Duration::ZERO),
         ..every_minute()
     })
     .await

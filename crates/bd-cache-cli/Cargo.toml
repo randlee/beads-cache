@@ -7,7 +7,8 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true
-# sc-command is a git dependency (ADR-CLI-0001), which crates.io refuses.
+# These are binaries. sc-command is crates.io 0.5.0 (ADR-CLI-0001 as amended
+# by ADR-BDC-0017); publish stays false because the package is not a library release.
 publish = false
 
 [features]

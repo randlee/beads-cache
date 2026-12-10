@@ -1,6 +1,6 @@
 [package]
 name = "bd-cache-py"
-description = "Python bindings (maturin / PyO3) for bd-cache over the real SQLite store, flock drain lock and bd CLI."
+description = "Python bindings (maturin / PyO3) for bd-cache. Cache is a client of the bd-cache-daemon Unix socket."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -23,6 +23,7 @@ serde_json.workspace = true
 tokio = { workspace = true, features = ["rt", "macros", "time"] }
 reqwest = { version = "0.13", default-features = false, features = ["json"] }
 pyo3 = { workspace = true, features = ["abi3-py39"] }
+rustix = { workspace = true, features = ["std", "process"] }
 
 [dev-dependencies]
 tempfile.workspace = true

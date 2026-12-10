@@ -70,7 +70,8 @@ impl std::error::Error for BeadsLoadError {
 
 /// Loads `<repo>/.beads/bd-cache.toml` and `metadata.json`.
 ///
-/// The directory is `$BEADS_DIR` when that is set, otherwise `<repo>/.beads/`.
+/// The config file is always the repository's. `$BEADS_DIR`, when set, is
+/// only the beads database (`metadata.json` and what `bd` is given).
 ///
 /// # Errors
 ///
@@ -79,7 +80,8 @@ impl std::error::Error for BeadsLoadError {
 pub fn load(repo: &Path) -> Result<LoadedBeads, BeadsLoadError> {
     let override_dir = BeadsDirOverride::from_env().map_err(BeadsLoadError::BeadsDir)?;
     let beads = beads_dir(repo, override_dir.as_ref());
-    let toml_path = beads.join("bd-cache.toml");
+    let config_dir = repo.join(".beads");
+    let toml_path = config_dir.join("bd-cache.toml");
     let loaded = Layers::new()
         .push(FileSource::new(&toml_path).optional())
         .load::<serde_json::Value>()
@@ -90,12 +92,12 @@ pub fn load(repo: &Path) -> Result<LoadedBeads, BeadsLoadError> {
     let (value, bd_key_stripped) = strip_bd(loaded);
     let config: RepoConfig =
         serde_json::from_value(value).map_err(|error| BeadsLoadError::Toml {
-            path: beads.join("bd-cache.toml"),
+            path: config_dir.join("bd-cache.toml"),
             source: Box::new(error),
         })?;
     if let Err(error) = config.configured_scopes() {
         return Err(BeadsLoadError::Config(ConfigLoadError::Scope {
-            path: beads.join("bd-cache.toml"),
+            path: config_dir.join("bd-cache.toml"),
             source: error,
         }));
     }

@@ -2,6 +2,8 @@
 
 use crate::api_types;
 
+const OBSERVABILITY_SHUTDOWN: &str = "DAEMON.OBSERVABILITY_SHUTDOWN";
+
 /// Formats a secret-free cause with its stable code and recovery.
 #[must_use]
 pub fn format_agent_error(code: &str, cause: impl std::fmt::Display, recovery: &str) -> String {
@@ -88,7 +90,7 @@ pub fn finish(
 ) -> Result<(), DaemonError> {
     let shutdown = shutdown.map_err(|cause| {
         DaemonError::new(
-            "DAEMON.OBSERVABILITY_SHUTDOWN",
+            OBSERVABILITY_SHUTDOWN,
             cause.to_string(),
             "inspect sink health and retry shutdown",
         )
