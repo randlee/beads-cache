@@ -14,7 +14,11 @@
 //! | a schema change (rebuild) | [`a_schema_change_rebuilds`] |
 //! | `WRONG_DATABASE` | [`a_cache_file_of_another_project_is_wrong_database`] |
 //! | a retry after a lost reply | [`a_retry_after_a_lost_reply`] |
+//!
+//! Windows has no Unix socket. `bdc` answers `DAEMON.NOT_RUNNING` there, so
+//! these scenarios run on Unix only. `tests/process.rs` asserts that envelope.
 
+#![cfg(unix)]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
