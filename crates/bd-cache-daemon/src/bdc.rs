@@ -18,7 +18,7 @@ use bd_cache_api::{
     ApiError, CacheFacts, Command, DaemonCode, Request, SettingsOverlay, decode, execute,
     execute_health,
 };
-use bd_cache_model::{BUILTIN_ROW, SyncRow};
+use bd_cache_model::SyncRow;
 use bd_cache_store::{FlockDrainLock, SCHEMA_VERSION, SqliteStore};
 use sc_bd_cli::{BdCli, ProjectLocks};
 use sc_beads::{Clock, ProjectRef, SystemClock, Timestamp};
@@ -334,7 +334,14 @@ async fn attach_hook_state(state: &BdcState, value: &mut Value) {
     }
 }
 
+/// `cache tick` on a daemon task. Dropping the request does not cancel the
+/// task, so the runtime's 30s handler cap cannot kill the hook.
 async fn tick(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiError> {
+    let state = state.clone();
+    detach_task(async move { tick_body(&state, client_pid).await }).await
+}
+
+async fn tick_body(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiError> {
     let rows = state.inner.cron.list().await.map_err(cron_api)?;
     if rows
         .iter()
@@ -362,8 +369,8 @@ async fn tick(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiErr
     ctx.holder_pid = client_pid.unwrap_or_else(std::process::id);
     ctx.lease_db = Some(state.inner.db.clone());
     ctx.client_gone = std::sync::Arc::clone(&gone);
-    // Dropped when the client disconnects, including `kill -9` of `bdc`.
-    // The blocking tick keeps running and leaves the lease until it expires.
+    // The flag lives on this task. Cancelling the request does not drop it,
+    // so the handler cap neither kills the hook nor marks the client gone.
     let _leave = ClientGone(gone);
     let reply = run_builtin(
         &state.inner.cache,
@@ -384,12 +391,25 @@ async fn tick(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiErr
 
 async fn cron_once(state: &BdcState) -> Result<Value, ApiError> {
     let state = state.clone();
+    detach_task(async move { cron_once_body(&state).await }).await
+}
+
+/// Runs `work` on a task the request handler does not own.
+///
+/// The handler awaits the result. Cancelling the handler drops that wait and
+/// leaves the task running, so a handler cap cannot cancel the work.
+async fn detach_task<T>(
+    work: impl std::future::Future<Output = Result<T, ApiError>> + Send + 'static,
+) -> Result<T, ApiError>
+where
+    T: Send + 'static,
+{
     let (tx, rx) = tokio::sync::oneshot::channel();
     tokio::spawn(async move {
-        let _ = tx.send(cron_once_body(&state).await);
+        let _ = tx.send(work.await);
     });
     rx.await
-        .map_err(|_| ApiError::internal("the one-shot scheduler dropped its result"))?
+        .map_err(|_| ApiError::internal("the detached task dropped its result"))?
 }
 
 async fn cron_once_body(state: &BdcState) -> Result<Value, ApiError> {
@@ -456,7 +476,7 @@ impl Drop for ClearTickKill<'_> {
     }
 }
 
-/// Sets the flag when the tick request is dropped.
+/// Sets the flag when the detached tick task ends without releasing the lease.
 struct ClientGone(std::sync::Arc<std::sync::atomic::AtomicBool>);
 
 impl Drop for ClientGone {
@@ -740,7 +760,9 @@ async fn builtin_payload(state: &BdcState) -> Result<BuiltinPayload, ApiError> {
             bd_cache_sync::schedules::cron_failure(error),
         ))
     })?;
-    let builtin = rows.into_iter().find(|row| row.name == BUILTIN_ROW);
+    let builtin = rows
+        .into_iter()
+        .find(|row| SyncRow::Builtin.names(&row.name));
     let Some(row) = builtin else {
         return Ok(BuiltinPayload::default());
     };
@@ -1076,5 +1098,35 @@ fn op_error(error: &ApiError) -> OpError {
     match error.suggested_action() {
         Some(action) => built.with_suggestion(action),
         None => built,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::time::Duration;
+
+    use super::detach_task;
+
+    #[tokio::test]
+    async fn dropping_the_handler_does_not_cancel_the_detached_task() {
+        let finished = Arc::new(AtomicBool::new(false));
+        let flag = Arc::clone(&finished);
+        let (started_tx, started_rx) = tokio::sync::oneshot::channel();
+        let waiter = detach_task(async move {
+            let _ = started_tx.send(());
+            tokio::time::sleep(Duration::from_millis(30)).await;
+            flag.store(true, Ordering::SeqCst);
+            Ok(true)
+        });
+        let handler = tokio::spawn(waiter);
+        let _ = started_rx.await;
+        handler.abort();
+        let deadline = std::time::Instant::now() + Duration::from_secs(2);
+        while !finished.load(Ordering::SeqCst) && std::time::Instant::now() < deadline {
+            tokio::time::sleep(Duration::from_millis(10)).await;
+        }
+        assert!(finished.load(Ordering::SeqCst));
     }
 }

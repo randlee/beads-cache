@@ -13,6 +13,28 @@ pub fn format_agent_error(code: &str, cause: impl std::fmt::Display, recovery: &
     api_types::agent_line(code, cause, recovery)
 }
 
+/// One stderr line for a failure before the socket accepts.
+///
+/// The CLI reads this line and no other shape. Kind comes from
+/// [`bd_cache_api::classify_code`].
+#[must_use]
+pub fn startup_envelope(code: &str, cause: impl std::fmt::Display, recovery: &str) -> String {
+    let (kind, _) = bd_cache_api::classify_code(code);
+    let body = serde_json::json!({
+        "version": "1",
+        "ok": false,
+        "data": null,
+        "error": {
+            "kind": kind.as_str(),
+            "code": code,
+            "message": cause.to_string(),
+            "details": {},
+            "suggested_action": recovery,
+        }
+    });
+    format!("ENVELOPE {body}")
+}
+
 /// Process failure with a stable code, cause, and recovery.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DaemonError {

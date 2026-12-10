@@ -1,8 +1,8 @@
 //! Daemon process. Loads config, starts logging, then builds the daemon.
 //!
-//! Early failures print one stderr line, `<code> <cause> — <recovery>`, before
-//! logging exists. `/health` does not check the application database. `GET /ready`
-//! does.
+//! Early failures print one stderr line, `ENVELOPE` plus one JSON envelope,
+//! before logging exists. `/health` does not check the application database.
+//! `GET /ready` does.
 
 // rustc 1.98 needs a deeper query limit to lay out the daemon future when
 // the MySQL store is generated.
@@ -80,7 +80,14 @@ async fn main() -> ExitCode {
     match daemon::agent_error::finish(result, observability.shutdown()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("{error}");
+            eprintln!(
+                "{}",
+                daemon::agent_error::startup_envelope(
+                    error.code(),
+                    error.cause(),
+                    error.recovery()
+                )
+            );
             ExitCode::from(1)
         }
     }
@@ -126,14 +133,22 @@ fn log_root(
 }
 
 fn transport_exit(error: &sc_transport::TransportError) -> ExitCode {
-    eprintln!("{}", daemon::agent_error::transport_error(error));
+    let cause = if error.subject().is_empty() {
+        error.detail()
+    } else {
+        error.fact_text()
+    };
+    eprintln!(
+        "{}",
+        daemon::agent_error::startup_envelope(error.code(), cause, error.recovery())
+    );
     ExitCode::from(1)
 }
 
 fn startup_exit(code: &str, cause: impl std::fmt::Display, recovery: &str) -> ExitCode {
     eprintln!(
         "{}",
-        daemon::agent_error::format_agent_error(code, cause, recovery)
+        daemon::agent_error::startup_envelope(code, &cause, recovery)
     );
     ExitCode::from(1)
 }
@@ -159,7 +174,7 @@ fn usage(err: clap::Error) -> ExitCode {
         .unwrap_or("invalid arguments");
     eprintln!(
         "{}",
-        daemon::agent_error::format_agent_error("CLI.USAGE", cause, "run with --help")
+        daemon::agent_error::startup_envelope("CLI.USAGE", cause, "run with --help")
     );
     ExitCode::from(2)
 }

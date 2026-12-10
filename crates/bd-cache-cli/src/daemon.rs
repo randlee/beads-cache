@@ -421,49 +421,30 @@ async fn wait_for_socket(
 }
 
 fn startup_reported(stderr: &str) -> Option<PostError> {
-    let line = stderr.lines().find(|line| !line.is_empty())?;
-    if let Some(error) = line.strip_prefix("ENVELOPE ") {
-        let value: Value = serde_json::from_str(error).ok()?;
-        let code = value
-            .pointer("/error/code")
-            .and_then(Value::as_str)
-            .unwrap_or("");
-        let (_, exit) = classify_code(code);
-        let body = if error.ends_with('\n') {
-            error.to_owned()
-        } else {
-            format!("{error}\n")
-        };
-        return Some(PostError::Reported { exit, body });
-    }
-    let code = line.split_whitespace().next()?;
-    if !code.contains('.') {
-        return None;
-    }
-    let message = line[code.len()..].trim();
+    let line = stderr.lines().find(|line| line.starts_with("ENVELOPE "))?;
+    let error = line.strip_prefix("ENVELOPE ")?;
+    let value: Value = serde_json::from_str(error).ok()?;
+    let code = value
+        .pointer("/error/code")
+        .and_then(Value::as_str)
+        .unwrap_or("");
     let (kind, exit) = classify_code(code);
-    let error = OpError::new(command_kind(kind), ErrorCode::new_owned(code), message)
-        .with_suggestion("inspect the daemon's stderr");
-    let envelope = Envelope::<Value>::failure(error);
-    let body = match serde_json::to_string(&envelope) {
-        Ok(text) => format!("{text}\n"),
-        Err(_) => format!(
-            "{}\n",
-            json!({
-                "version": "1",
-                "ok": false,
-                "data": null,
-                "error": {
-                    "kind": kind_name(kind),
-                    "code": code,
-                    "message": message,
-                    "details": {},
-                    "suggested_action": "inspect the daemon's stderr",
-                }
-            })
-        ),
-    };
+    let body = envelope_with_kind(&value, kind);
     Some(PostError::Reported { exit, body })
+}
+
+/// The daemon's envelope, with `kind` taken from `classify_code`.
+fn envelope_with_kind(value: &Value, kind: bd_cache_api::ErrorKind) -> String {
+    let mut value = value.clone();
+    if let Some(fields) = value.get_mut("error").and_then(Value::as_object_mut) {
+        fields.insert("kind".to_owned(), Value::String(kind.as_str().to_owned()));
+    }
+    let text = serde_json::to_string(&value).unwrap_or_else(|_| value.to_string());
+    if text.ends_with('\n') {
+        text
+    } else {
+        format!("{text}\n")
+    }
 }
 
 fn reported_reply(command: ApiCommand, text: &str, value: &Value) -> PostError {
@@ -508,16 +489,6 @@ fn unknown_outcome_envelope() -> String {
             }
         })
     )
-}
-
-fn kind_name(kind: bd_cache_api::ErrorKind) -> &'static str {
-    match kind {
-        bd_cache_api::ErrorKind::InvalidInput => "invalid_input",
-        bd_cache_api::ErrorKind::NotFound => "not_found",
-        bd_cache_api::ErrorKind::Unavailable => "unavailable",
-        bd_cache_api::ErrorKind::Conflict => "conflict",
-        bd_cache_api::ErrorKind::Internal => "internal",
-    }
 }
 
 /// Puts `--bd` on `PATH` as `bd`, so the daemon's sync jobs spawn the same binary.
@@ -769,16 +740,6 @@ fn transport_unavailable() -> PostError {
     })
 }
 
-fn command_kind(kind: bd_cache_api::ErrorKind) -> ErrorKind {
-    match kind {
-        bd_cache_api::ErrorKind::InvalidInput => ErrorKind::InvalidInput,
-        bd_cache_api::ErrorKind::NotFound => ErrorKind::NotFound,
-        bd_cache_api::ErrorKind::Unavailable => ErrorKind::Unavailable,
-        bd_cache_api::ErrorKind::Conflict => ErrorKind::Conflict,
-        bd_cache_api::ErrorKind::Internal => ErrorKind::Internal,
-    }
-}
-
 fn path_text(path: &Path) -> String {
     path.to_string_lossy().into_owned()
 }
@@ -846,18 +807,25 @@ mod tests {
 
     #[test]
     fn startup_exit_comes_from_classify_code() {
-        let usage = match startup_reported("CLI.USAGE the arguments were refused") {
-            Some(PostError::Reported { exit, .. }) => exit,
-            _ => -1,
+        let usage_line = r#"ENVELOPE {"ok":false,"error":{"kind":"internal","code":"CLI.USAGE","message":"the arguments were refused"}}"#;
+        let usage = match startup_reported(usage_line) {
+            Some(PostError::Reported { exit, body }) => (exit, body),
+            _ => (-1, String::new()),
         };
-        assert_eq!(usage, 2);
-        let (exit, body) =
-            match startup_reported("BD_CACHE.NO_DATABASE the repository has no database") {
-                Some(PostError::Reported { exit, body }) => (exit, body),
-                _ => (-1, String::new()),
-            };
+        assert_eq!(usage.0, 2);
+        assert!(
+            usage.1.contains("\"kind\":\"invalid_input\""),
+            "{}",
+            usage.1
+        );
+        let store_line = r#"ENVELOPE {"ok":false,"error":{"kind":"internal","code":"BD_CACHE.NO_DATABASE","message":"the repository has no database"}}"#;
+        let (exit, body) = match startup_reported(store_line) {
+            Some(PostError::Reported { exit, body }) => (exit, body),
+            _ => (-1, String::new()),
+        };
         assert_eq!(exit, 3);
         assert!(body.contains("BD_CACHE.NO_DATABASE"), "{body}");
+        assert!(startup_reported("BD_CACHE.NO_DATABASE the repository has no database").is_none());
     }
 
     #[test]
