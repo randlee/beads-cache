@@ -22,6 +22,7 @@ use std::path::Path;
 #[cfg(unix)]
 use std::process::Stdio;
 
+#[cfg(unix)]
 use serde_json::Value;
 #[cfg(unix)]
 use support::write_script;

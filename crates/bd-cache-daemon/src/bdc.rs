@@ -1312,7 +1312,9 @@ mod tests {
     }
 
     /// `kill(pid, 0)` still succeeds for a zombie. The lease must treat that
-    /// process as gone before its parent reaps it.
+    /// process as gone before its parent reaps it. `Child::kill` can return
+    /// before the kernel marks the child a zombie, so this polls without
+    /// reaping.
     #[cfg(unix)]
     #[test]
     fn a_killed_unreaped_child_is_gone() {
@@ -1322,6 +1324,10 @@ mod tests {
         };
         let pid = child.id();
         assert!(child.kill().is_ok(), "the child was not killed");
+        let deadline = std::time::Instant::now() + Duration::from_secs(2);
+        while !super::client_is_gone(pid) && std::time::Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(10));
+        }
         assert!(super::client_is_gone(pid), "a zombie is gone");
         let _ = child.wait();
         assert!(super::client_is_gone(pid), "a reaped process is gone");
