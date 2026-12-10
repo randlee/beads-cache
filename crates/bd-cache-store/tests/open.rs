@@ -375,6 +375,42 @@ fn a_refused_file_keeps_its_journal_mode_version_and_data() {
     assert_eq!(before.0, "delete", "the journal mode is untouched");
 }
 
+/// Schema creation fails after SharedDb has persisted WAL. The file was a
+/// rollback journal, so the failed open puts that header back.
+#[test]
+fn a_failed_initialize_keeps_a_rollback_journal() {
+    let tmp = TempDir::new("init-fails");
+    let path = file(&tmp);
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    {
+        let conn = raw(&path);
+        conn.execute_batch("CREATE TABLE beads (id TEXT PRIMARY KEY)")
+            .unwrap();
+        let mode: String = conn
+            .pragma_query_value(None, "journal_mode", |row| row.get(0))
+            .unwrap();
+        assert_eq!(mode, "delete");
+    }
+    let err = SqliteStore::open_at(&path, &identity()).unwrap_err();
+    assert_eq!(err.code(), "BD_CACHE.STORE_FAILED", "{err}");
+    let mode: String = raw(&path)
+        .pragma_query_value(None, "journal_mode", |row| row.get(0))
+        .unwrap();
+    assert_eq!(mode, "delete", "a failed open does not leave WAL");
+    let version: i32 = raw(&path)
+        .pragma_query_value(None, "user_version", |row| row.get(0))
+        .unwrap();
+    assert_eq!(version, 0);
+    for suffix in ["-wal", "-shm"] {
+        let mut sidecar = path.as_os_str().to_os_string();
+        sidecar.push(suffix);
+        assert!(
+            !std::path::Path::new(&sidecar).exists(),
+            "open left {suffix}"
+        );
+    }
+}
+
 /// A read uses the reader pool and returns while a writer transaction is open
 /// (NFR-BDC-0007). The second open of this file is still refused.
 #[test]

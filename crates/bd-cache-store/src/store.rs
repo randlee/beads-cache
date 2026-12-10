@@ -634,6 +634,28 @@ enum ExistingFile {
     Sqlite(JournalHeader),
 }
 
+/// Drops `conn` when this open created one, then puts a rollback journal back.
+///
+/// SharedDb has already persisted WAL by the time `open` returns an error or
+/// a later step fails. The connection is dropped first, matching an inspect
+/// refusal, so the header write is not blocked by the reader pool. An
+/// already-WAL file is left alone. A restore failure replaces `error`.
+fn restore_rollback(
+    conn: Option<Connection>,
+    header: Option<&JournalHeader>,
+    path: &Path,
+    error: CacheError,
+) -> CacheError {
+    drop(conn);
+    let Some(header) = header else {
+        return error;
+    };
+    match header.restore(path) {
+        Ok(()) => error,
+        Err(restore) => failed(step(path, "restore the journal mode"), restore),
+    }
+}
+
 fn classify_existing(path: &Path) -> Result<ExistingFile, CacheError> {
     let at = |what| step(path, what);
     let meta = std::fs::metadata(path).map_err(|error| failed(at("read the cache file"), error))?;
@@ -834,8 +856,10 @@ impl SqliteStore {
     /// In order (ADR-STORE-0002): opens one `SharedDb` and reads `user_version`,
     /// `sc_cron_schedule`, and `project_id` on its reader pool
     /// ([`Connection::read_snapshot`], which awaits `read_snapshot_async`).
-    /// A refusal drops that database and puts a rollback journal back, so the
-    /// file is left as it was. Then it sets a 5 s busy timeout and, in one
+    /// SharedDb persists WAL as it opens. A failure after that, including an
+    /// error from the open itself, drops the connection and puts a rollback
+    /// journal back, so the file is left as it was. An already-WAL file is not
+    /// rewritten. On success it sets a 5 s busy timeout and, in one
     /// transaction, checks `user_version` (0 is initialized to 3, 3 is
     /// opened, anything else refused), creates the v3 tables and the additive
     /// extensions when absent, records `dolt_database` and `project_id` on
@@ -1046,8 +1070,9 @@ impl SqliteStore {
 
     fn open_inner(path: &Path, identity: Option<&DatabaseIdentity>) -> Result<Self, CacheError> {
         let at = |what| step(path, what);
-        // SharedDb persists WAL as it opens. Classify the file first. A refusal
-        // drops that database and puts a rollback journal back.
+        // SharedDb persists WAL inside its open, before this function hears
+        // about a later failure. Classify first and keep that header until
+        // this open has fully succeeded.
         let existing = if path.is_file() {
             Some(classify_existing(path)?)
         } else {
@@ -1066,42 +1091,67 @@ impl SqliteStore {
             std::fs::create_dir_all(dir)
                 .map_err(|e| failed(at("create the cache directory"), e))?;
         }
-        let mut conn = Connection::open(path).at(at("open"))?;
-        match existing {
-            Some(ExistingFile::Empty) => conn.set_known_user_version(0),
-            Some(ExistingFile::Sqlite(header)) => match inspect_on_shared(&conn, path, identity) {
+        let (treat_as_empty, header) = match existing {
+            Some(ExistingFile::Empty) => (true, None),
+            Some(ExistingFile::Sqlite(header)) => (false, Some(header)),
+            None => (false, None),
+        };
+        let mut conn = match Connection::open(path).at(at("open")) {
+            Ok(conn) => conn,
+            Err(error) => return Err(restore_rollback(None, header.as_ref(), path, error)),
+        };
+        // `header` stays borrowed until the last failure path. Success drops
+        // it without restoring, so WAL from this open remains.
+        let give_up = |conn, error| restore_rollback(Some(conn), header.as_ref(), path, error);
+        if treat_as_empty {
+            conn.set_known_user_version(0);
+        } else if header.is_some() {
+            match inspect_on_shared(&conn, path, identity) {
                 Ok(version) => conn.set_known_user_version(version),
-                Err(error) => {
-                    drop(conn);
-                    if let Err(restore) = header.restore(path) {
-                        return Err(failed(at("restore the journal mode"), restore));
-                    }
-                    return Err(error);
-                }
-            },
-            None => {}
+                Err(error) => return Err(give_up(conn, error)),
+            }
         }
         let claim = match early_claim {
             Some(claim) => claim,
             None => {
-                let canonical = path
-                    .canonicalize()
-                    .map_err(|e| failed(at("resolve the cache file"), e))?;
-                claim_path(&canonical, at("open"))?
+                let canonical = match path.canonicalize() {
+                    Ok(canonical) => canonical,
+                    Err(error) => {
+                        return Err(give_up(conn, failed(at("resolve the cache file"), error)));
+                    }
+                };
+                match claim_path(&canonical, at("open")) {
+                    Ok(claim) => claim,
+                    Err(error) => return Err(give_up(conn, error)),
+                }
             }
         };
-        conn.busy_timeout(BUSY_TIMEOUT)
-            .at(at("set the busy timeout"))?;
+        if let Err(error) = conn
+            .busy_timeout(BUSY_TIMEOUT)
+            .at(at("set the busy timeout"))
+        {
+            return Err(give_up(conn, error));
+        }
         // The pooled reads already accepted this file. The transaction creates
         // the schema. `user_version` is never changed from 3.
-        let undatable = initialize(&mut conn, path, identity)?;
-        let mode: String = conn
+        let undatable = match initialize(&mut conn, path, identity) {
+            Ok(undatable) => undatable,
+            Err(error) => return Err(give_up(conn, error)),
+        };
+        let mode: String = match conn
             .pragma_update_and_check(None, "journal_mode", "WAL", |r| r.get(0))
-            .at(at("set WAL mode"))?;
+            .at(at("set WAL mode"))
+        {
+            Ok(mode) => mode,
+            Err(error) => return Err(give_up(conn, error)),
+        };
         if !mode.eq_ignore_ascii_case("wal") {
-            return Err(corrupt(
-                at("set WAL mode"),
-                format_args!("SQLite kept journal_mode {mode}"),
+            return Err(give_up(
+                conn,
+                corrupt(
+                    at("set WAL mode"),
+                    format_args!("SQLite kept journal_mode {mode}"),
+                ),
             ));
         }
         Ok(Self {
