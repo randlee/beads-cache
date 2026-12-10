@@ -210,6 +210,15 @@ impl RunId {
         Ok(Self(id))
     }
 
+    /// A run id from a clock reading, a process id, and a counter.
+    ///
+    /// The text is `{unix_ms}-{pid}-{n}`. None of those pieces is blank, so
+    /// this cannot fail the empty-id check.
+    #[must_use]
+    pub fn mint(unix_ms: i64, pid: u32, n: u64) -> Self {
+        Self(format!("{unix_ms}-{pid}-{n}"))
+    }
+
     /// The id's text.
     #[must_use]
     pub fn as_str(&self) -> &str {
@@ -322,6 +331,12 @@ impl SyncRow {
             Self::Builtin => BUILTIN_ROW,
             Self::Python => PYTHON_ROW,
         }
+    }
+
+    /// Whether `name` is this row's table name.
+    #[must_use]
+    pub fn names(self, name: &str) -> bool {
+        name == self.as_str()
     }
 
     /// The sync row named `name`, if it is one.

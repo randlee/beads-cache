@@ -1,17 +1,9 @@
-//! The commands: decode the request, open the cache, run the operation.
+//! The commands: decode the request, then post the original JSON.
 //!
-//! Every surface (a) and (b) command is a `bd-cache-api` [`Command`]: its
-//! request goes through [`bd_cache_api::decode`], then
-//! [`bd_cache_sync::execute_api`] over the composed cache (which gives
-//! `cache health` the sync rows' state, ADR-BDC-0015 amendment 1), and the
-//! `data` comes back unreshaped (contract §8, MCP design constraint). The phase-B verbs
-//! a front end runs ([`Command::is_front_end`]: `cache schedule *`, `cron
-//! run`, `tick`, `sync *`) are decoded by the same decoder, then run over
-//! `bd-cache-sync`: `cron run` here ([`cron`]), the others through
-//! [`bd_cache_sync::execute`] (ADR-BDC-0015). The request is decoded
-//! **before** the cache is opened, so a bad request never touches the store.
-//! `scopes ingest` decodes its snapshot from stdin as it reads it
-//! (REQ-BDC-0726), once the rest of its request has decoded.
+//! Every surface (a) and (b) command is a `bd-cache-api` [`Command`]. The CLI
+//! calls [`bd_cache_api::decode`] so a bad request, including `USAGE`, is
+//! answered here. The socket carries that same request JSON. The daemon
+//! decodes it again and runs it. This process does not open the cache.
 
 pub(crate) mod beads;
 pub(crate) mod cron;
@@ -27,13 +19,14 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use bd_cache_api::{ApiError, Command, Request, decode};
-use bd_cache_sync::{ComposeError, Composed, FrontEnd, compose_with_config};
+use bd_cache_model::IngestSnapshot;
 use sc_bd_cli::CliInvoker;
 use sc_beads::Clock;
-use serde_json::{Map, Value};
+use serde_json::Value;
 
 use crate::commands::signal::Signals;
-use crate::config::{self, Flags, Settings};
+use crate::config::{self, Flags};
+use crate::daemon::{self, PostError};
 
 /// What a command runs with, besides its request.
 pub(crate) struct Context<'a> {
@@ -41,12 +34,12 @@ pub(crate) struct Context<'a> {
     pub(crate) flags: Flags,
     /// The environment given to [`crate::run`].
     pub(crate) env: &'a BTreeMap<String, String>,
-    /// The bd to use instead of the configured binary (tests).
+    /// The bd to use instead of the configured binary (tests). The socket
+    /// cannot carry it; tests pass the `fake-bd` binary with `--bd`.
     pub(crate) invoker: Option<Box<dyn CliInvoker>>,
-    /// The command's clock.
+    /// The command's clock. The daemon uses its own clock.
     pub(crate) clock: Arc<dyn Clock>,
-    /// What a signal did (RSH-001, REQ-BDC-0730): `cron run`, `tick` and
-    /// `sync use-python` stop on its flag.
+    /// What a signal did (RSH-001, REQ-BDC-0730).
     pub(crate) signals: &'a Signals,
     /// `scopes ingest` reads its snapshot from stdin (no `--input`).
     pub(crate) ingest_stdin: bool,
@@ -61,116 +54,102 @@ impl std::fmt::Debug for Context<'_> {
     }
 }
 
+/// Why a command did not return `data`.
+#[derive(Debug)]
+pub(crate) enum Failure {
+    /// A decoded cache error, including `USAGE`.
+    Api(ApiError),
+    /// The daemon's envelope, already encoded.
+    Reported {
+        /// Process exit.
+        exit: i32,
+        /// One JSON envelope and a newline.
+        body: String,
+    },
+    /// The CLI never reached the daemon on the Unix socket.
+    NotRunning {
+        /// What the CLI saw.
+        message: String,
+        /// A connect failure may be retried. A failure after send may not.
+        retryable: bool,
+        /// What the caller can do.
+        suggestion: String,
+        /// Which start step failed.
+        cause: daemon::StartCause,
+    },
+}
+
 /// Runs `command` with `request` and returns its `data`.
 ///
 /// # Errors
 ///
-/// The decoder's errors, then the configuration and open-time errors
-/// (`CONFIG_INVALID`, `NO_DATABASE`, `WRONG_DATABASE`, `SCHEMA_VERSION`,
-/// `STORE_FAILED`), then the command's own.
-pub(crate) fn run(command: Command, request: &Value, ctx: Context<'_>) -> Result<Value, ApiError> {
-    let mut decoded = decode(command, request)?;
+/// The decoder's errors, then a daemon the CLI could not reach, then the
+/// command's own error as the daemon reported it.
+pub(crate) fn run(command: Command, request: &Value, ctx: &Context<'_>) -> Result<Value, Failure> {
+    // The daemon keeps time. The field stays so callers still pass a clock.
+    #[allow(
+        clippy::no_effect_underscore_binding,
+        reason = "Context.clock is part of the command signature and is not read here"
+    )]
+    let _clock = &ctx.clock;
+    let mut request = request.clone();
     if ctx.ingest_stdin {
-        decoded = scopes::with_stdin_snapshot(decoded, std::io::stdin().lock())?;
+        attach_stdin(&mut request).map_err(Failure::Api)?;
     }
-    let settings = config::resolve(&ctx.flags, ctx.env)?;
-    let mut composed = open(&settings, ctx.invoker, Arc::clone(&ctx.clock))?;
-    if !command.is_front_end() {
-        let facts = composed.facts();
-        return Ok(bd_cache_sync::execute_api(
-            &composed.schedules,
-            &mut composed.cache,
-            &decoded,
-            &facts,
-        )?
-        .to_json());
-    }
-    run_front_end(composed, &decoded, ctx.signals)
-}
-
-/// Runs a phase-B verb over `bd-cache-sync` (ADR-BDC-0015): `cron run`
-/// here, every other one through [`bd_cache_sync::execute`].
-fn run_front_end(composed: Composed, req: &Request, signals: &Signals) -> Result<Value, ApiError> {
-    let schedules = composed
-        .into_schedules()
-        .map_err(|e| FrontEnd::Cli.api_error(&e))?;
-    if let Request::CronRun(r) = req {
-        return cron::run(&schedules, r, signals);
-    }
-    let rt = runtime::runtime()?;
-    let out = rt.block_on(bd_cache_sync::execute(
-        &schedules,
-        req,
-        signals.stop(),
-        FrontEnd::Cli,
-    ));
-    rt.shutdown_timeout(runtime::ONE_SHOT_TEARDOWN);
-    out
-}
-
-/// A composition error as the contract's code (contract §2, §4).
-fn compose_error(e: &ComposeError) -> ApiError {
-    match e {
-        ComposeError::Cache(c) => ApiError::from(c),
-        ComposeError::Config(c) => ApiError::config_invalid(e.code(), c.to_string(), Map::new())
-            .with_suggested_action(e.fix()),
-        ComposeError::BeadsDir(_) | ComposeError::RepoRootNotUtf8(_) => {
-            ApiError::config_invalid(e.code(), e.to_string(), Map::new())
-                .with_suggested_action(e.fix())
+    let decoded = decode(command, &request).map_err(Failure::Api)?;
+    let settings = config::resolve(&ctx.flags, ctx.env).map_err(Failure::Api)?;
+    let posted = if let Request::CronRun(run) = &decoded {
+        if run.once() {
+            daemon::post(command, &request, &settings)
+        } else {
+            ctx.signals.defer_bd_kill();
+            daemon::cron_until_signal(
+                command,
+                &request,
+                &settings,
+                ctx.signals,
+                run.shutdown_timeout(),
+            )
         }
-        _ => ApiError::internal(format!("cannot open the cache ({}): {e}", e.code())),
+    } else {
+        daemon::post(command, &request, &settings)
+    };
+    match posted {
+        Ok(data) => Ok(data),
+        Err(PostError::Api(error)) => Err(Failure::Api(error)),
+        Err(PostError::Reported { exit, body }) => Err(Failure::Reported { exit, body }),
+        Err(PostError::NotRunning(down)) => Err(Failure::NotRunning {
+            message: down.message,
+            retryable: down.retryable,
+            suggestion: down.suggestion,
+            cause: down.cause,
+        }),
     }
 }
 
-/// Opens the cache of `settings`: the merged configuration through
-/// `compose_with_config`, with the configured `bd`.
-///
-/// An injected `invoker` (an in-process test's fake bd) is composed with
-/// `compose_with_config_and_backend` over the same merged configuration, so
-/// env and flag overrides apply on both paths (lead ruling S72).
-fn open(
-    settings: &Settings,
-    invoker: Option<Box<dyn CliInvoker>>,
-    clock: Arc<dyn Clock>,
-) -> Result<Composed, ApiError> {
-    let beads_dir = settings.beads_dir_env.as_deref();
-    match invoker {
-        None => compose_with_config(
-            &settings.repo,
-            settings.config.clone(),
-            &settings.bd,
-            clock,
-            beads_dir,
-        )
-        .map_err(|e| compose_error(&e)),
-        Some(invoker) => open_with_invoker(settings, invoker, clock),
-    }
-}
-
-#[cfg(feature = "fake-bd")]
-fn open_with_invoker(
-    settings: &Settings,
-    invoker: Box<dyn CliInvoker>,
-    clock: Arc<dyn Clock>,
-) -> Result<Composed, ApiError> {
-    bd_cache_sync::compose_with_config_and_backend(
-        &settings.repo,
-        settings.config.clone(),
-        |_locks| sc_bd_cli::BdCli::with_invoker(invoker),
-        Arc::new(sc_bd_cli::ProjectLocks::new()),
-        clock,
-        settings.beads_dir_env.as_deref(),
-    )
-    .map_err(|e| compose_error(&e))
-}
-
-#[cfg(not(feature = "fake-bd"))]
-fn open_with_invoker(
-    _settings: &Settings,
-    _invoker: Box<dyn CliInvoker>,
-    _clock: Arc<dyn Clock>,
-) -> Result<Composed, ApiError> {
-    Err(ApiError::internal(
-        "an injected bd invoker needs the fake-bd feature; this build runs the configured bd",
-    ))
+/// Copies a stdin snapshot into the request JSON. The socket still carries
+/// JSON, not a decoded [`Request`].
+fn attach_stdin(request: &mut Value) -> Result<(), ApiError> {
+    let object = request
+        .as_object_mut()
+        .ok_or_else(|| ApiError::bad_args("scopes ingest needs a request object"))?;
+    let scope = object.get("scope").and_then(Value::as_str).ok_or_else(|| {
+        ApiError::bad_member("scope", "scopes ingest needs a scope")
+            .with_suggested_action("pass the scope the rows belong to")
+    })?;
+    let scope = bd_cache_model::ScopeId::new(scope)
+        .map_err(|error| ApiError::bad_member("scope", format!("the scope is refused: {error}")))?;
+    let snapshot = IngestSnapshot::from_reader(&scope, std::io::stdin().lock())
+        .map_err(|error| ApiError::from(&error))?;
+    let rows = serde_json::to_value(snapshot.rows()).map_err(|error| {
+        ApiError::internal(format!("the ingest rows could not be encoded: {error}"))
+    })?;
+    let blocked = serde_json::to_value(snapshot.blocked()).map_err(|error| {
+        ApiError::internal(format!(
+            "the ingest blocked rows could not be encoded: {error}"
+        ))
+    })?;
+    object.insert("rows".to_owned(), rows);
+    object.insert("blocked".to_owned(), blocked);
+    Ok(())
 }

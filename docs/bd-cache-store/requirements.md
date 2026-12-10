@@ -58,6 +58,8 @@ step injected to fail); the `BeadsDirOverride` doctest; `test_beads_dir_env_name
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24)
 
+*Amended by sprint d-2:* A file whose `user_version` is already 3 and that still has `sc_cron_schedule` fails ordinary open with `BD_CACHE.SCHEDULE_INVALID`, kind `invalid_input`. That is not `BD_CACHE.SCHEMA_VERSION`. `schedule set` can replace the stored expression. Ordinary reads stay failed until migration succeeds. A file whose `user_version` is another nonzero value is still `BD_CACHE.SCHEMA_VERSION` and is left unchanged. Version 0 is initialized to 3.
+
 Open sets a 5 s busy timeout; `user_version` 0 is initialized to 3, 3 is
 opened, any other value is `BD_CACHE.SCHEMA_VERSION`. The first open
 records `dolt_database` and `project_id` in `meta`; a later open with
@@ -80,6 +82,8 @@ another path (a symlink) that resolves to it.
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24)
 
+*Amended by sprint d-2:* The live schedule extension is `sc_cron_schedules`. v3 DDL stays byte for byte and `user_version` stays 3. `format_golden.rs` assertions that the live schedule table is `sc_cron_schedule` change to `sc_cron_schedules`.
+
 The v3 tables and indexes are created with the baseline Python implementation's DDL; the
 extensions are the tables `scope`, `scope_member`, `ready_base` and
 `ready_base_blocked`, nullable columns only (including `ready_base.indexed` and `journal.applied_epoch`) and
@@ -100,6 +104,8 @@ Python's `json.dumps(sort_keys=True)` of the row with its edge triples.
 ## REQ-STORE-0004: Every CacheStore rule over SQLite
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24)
+
+*Amended by sprint d-2:* The refused one-connection claim is that second store open. One `SharedDb` open still has the writer connection and the reader pool. The `CacheStore` rules otherwise stay.
 
 `SqliteStore` keeps every rule of the `CacheStore` doc comment
 (`bd-cache-model`, ADR-MODEL-0003), including the newer-row guard comparing
@@ -185,6 +191,8 @@ run is the consumer's own test against the published wheel.*
 ## REQ-STORE-0007: The one repository configuration loader
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24); amended by ADR-BDC-0013 (sprint b-7: the loader also reads the `[[scope]]` tables, and a `scopes` entry is a `ConfigLoadError` only when it is not a valid `ScopeName`; a valid entry is a phase-a scope)
+
+*Amended by sprint d-2 and applied in sprint d-3:* `load_repo_config` is not the reader. The daemon reads `.beads/bd-cache.toml` and `metadata.json` with `FileSource` layers. Dependents stop calling `load_repo_config`.
 
 `load_repo_config(repo_root)` reads `<repo_root>/.beads/bd-cache.toml` into
 a-1's `RepoConfig`: a missing file is the default; an unreadable file,

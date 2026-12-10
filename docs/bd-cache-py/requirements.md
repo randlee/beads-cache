@@ -13,6 +13,8 @@ fake `bd` program (`tests/fake_bd_main.py`), which logs every argv.
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24); amended by lead rulings S38/S42 (bc-lead, 2026-10-24, fix-a-7-12): the `config` error kind is reserved (nothing produces it while `ConfigLoadError` has no further variants); amended by the b-9 fix round 1 (lead ruling, B9Q1-040/041, ADR-PY-0002 amendment): the reserved `config` kind is removed, and the `OSError` of an unreadable config file carries `errno` and `filename`
 
+*Amended by sprint d-3:* the handle is the Unix-socket client. The daemon holds the database connection. A second `Cache()` in one process is still `STORE_IN_USE` until close. `tick` and the sync methods go over the socket and do not open the file. `Cache(...)` starts the daemon on first use. It does not open `Cache<SqliteStore, FlockDrainLock, BdCli>`, and it does not call `load_repo_config`, `compose_tuned`, or `SqliteStore`.
+
 `bd_cache_rs.Cache(repo_root, *, bd_binary="bd", project_dir=None, scopes=None,
 cache_path=None, call_timeout_s=None, miss_fill_timeout_ms=None,
 max_attempts=None)` opens the cache of a repository over

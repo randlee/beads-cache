@@ -1,6 +1,6 @@
 [package]
 name = "bd-cache-py"
-description = "Python bindings (maturin / PyO3) for bd-cache over the real SQLite store, flock drain lock and bd CLI."
+description = "Python bindings (maturin / PyO3) for bd-cache. Cache is a client of the bd-cache-daemon Unix socket."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -14,19 +14,16 @@ name = "bd_cache_rs"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-bd-cache.workspace = true
 bd-cache-api.workspace = true
 bd-cache-model.workspace = true
-bd-cache-store.workspace = true
-# Cache.tick(), schedule_* and sync_use_* run over bd-cache-sync (ADR-PY-0006).
-bd-cache-sync.workspace = true
 sc-bd-cli.workspace = true
 sc-beads.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-# The current-thread runtime a tick builds on its helper thread (ADR-PY-0006).
-tokio.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "time", "net"] }
+reqwest = { version = "0.13", default-features = false, features = ["json"] }
 pyo3 = { workspace = true, features = ["abi3-py39"] }
+rustix = { workspace = true, features = ["std", "process"] }
 
 [dev-dependencies]
 tempfile.workspace = true

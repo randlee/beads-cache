@@ -1,184 +1,166 @@
-//! A repository on the real composition: `SqliteStore` (with its
-//! `CacheScheduleStore`), `FlockDrainLock` and `BdCli` over `FakeBd`, with
-//! sc-cron's `ManualClock` for the schedule rows, and a stub Python
-//! interpreter that speaks sc-cron's hook protocol (Unix).
-
-#![expect(clippy::unwrap_used, reason = "test code")]
+//! A repository whose schedule table is `Cron<SharedDb>`.
+//!
+//! The in-process `compose*` openers are gone. Tests open one `SharedDb`,
+//! apply the sc-cron 0.5 table, and talk to that `Cron`.
 
 use std::path::PathBuf;
-use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 
-use bd_cache_model::{RepoConfig, Scope};
-use bd_cache_store::{CacheScheduleStore, FlockDrainLock, SqliteStore};
-use bd_cache_sync::{
-    Schedules, SharedCache, StopFlag, SyncContext, SyncFiles, compose_with_config_and_backend,
+use bd_cache_model::CacheError;
+use bd_cache_sync::payload::job_kind;
+use bd_cache_sync::{BUILTIN_ROW, PYTHON_ROW, ScheduleSet, ScheduleView, UsePython};
+use sc_cron::{Cron, CronApp, Schedule};
+use sc_invoke::{Env, InvokeError, Invoker, Job, JobKind, Output};
+use sc_runtime_db_sqlite::{
+    SharedDb, SharedReadPoolConfig, SqliteObservability, SqliteObservabilityEvent,
 };
-use sc_bd_cli::testing::FakeBd;
-use sc_bd_cli::{BdCli, ProjectLocks};
-use sc_beads::Clock;
-use sc_beads::testing::{FakeBackend, ManualClock};
-use sc_cron::{ManualClock as CronClock, Scheduler, SeqJitter};
+use sc_storage::StorageError;
+use tokio_util::sync::CancellationToken;
 
 use super::TempDir;
 
-/// The cache of the real composition.
-pub type RealShared = SharedCache<SqliteStore, FlockDrainLock, BdCli>;
+const SCHEDULES_SCHEMA: &str = "CREATE TABLE IF NOT EXISTS sc_cron_schedules (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, body TEXT NOT NULL);";
 
-/// The scheduler over the cache file's schedule table.
-pub type RealScheduler = Scheduler<CacheScheduleStore, CronClock, SeqJitter>;
+struct Quiet;
 
-/// The operations over the real composition on sc-cron's manual clock.
-pub type RealSchedules =
-    Schedules<CacheScheduleStore, SqliteStore, FlockDrainLock, BdCli, CronClock, SeqJitter>;
+impl SqliteObservability for Quiet {
+    fn emit(&self, _event: SqliteObservabilityEvent) -> Result<(), StorageError> {
+        Ok(())
+    }
+}
 
-/// A repository and its open cache.
+struct App;
+
+impl CronApp for App {
+    fn env(&self, _schedule: &Schedule) -> Result<Env, InvokeError> {
+        Ok(Env::new())
+    }
+}
+
+/// Records each job kind `Cron` triggers.
+pub struct Seen {
+    kind: JobKind,
+    pub calls: Arc<Mutex<Vec<String>>>,
+}
+
+#[async_trait::async_trait]
+impl Invoker for Seen {
+    fn kind(&self) -> JobKind {
+        self.kind.clone()
+    }
+
+    fn validate(&self, _spec: &serde_json::Value) -> Result<(), InvokeError> {
+        Ok(())
+    }
+
+    async fn invoke(
+        &self,
+        job: &Job,
+        _input: &serde_json::Value,
+        _env: &Env,
+        _cancel: CancellationToken,
+    ) -> Result<Output, InvokeError> {
+        self.calls
+            .lock()
+            .unwrap()
+            .push(job.kind.as_str().to_owned());
+        Ok(Vec::new())
+    }
+}
+
+/// One cache file and the `Cron<SharedDb>` that owns its schedule table.
 pub struct Repo {
     /// The repository root.
     pub dir: TempDir,
-    /// bd's fake world.
-    pub bd: FakeBackend,
-    /// The cache's clock.
-    pub clock: Arc<ManualClock>,
-    /// sc-cron's clock.
-    pub cron_clock: Arc<CronClock>,
-    /// The cache.
-    pub cache: RealShared,
-    /// The schedule table.
-    pub store: Arc<CacheScheduleStore>,
-    /// The schedule table as the composition hands it to the front ends.
-    pub table: bd_cache_sync::ScheduleTable,
-    /// The scheduler over it.
-    pub scheduler: RealScheduler,
-    /// The cache file.
+    /// The open database.
+    pub db: SharedDb,
+    /// The scheduler over that database.
+    pub cron: Cron<SharedDb>,
+    /// The cache file path stored in a Python payload.
     pub cache_path: PathBuf,
-    /// The beads directory.
-    pub beads_dir: PathBuf,
-    /// Set: every bounded `bd` call answers as an unreachable Dolt server.
-    pub down: Arc<AtomicBool>,
+    /// Job kinds `cron_run_once` triggered.
+    pub calls: Arc<Mutex<Vec<String>>>,
 }
 
 impl Repo {
-    /// A repository whose configuration defines `scopes` (`[[scope]]`-like).
-    #[must_use]
-    pub fn new(scopes: Vec<Scope>) -> Self {
+    /// An empty repository and its schedule table.
+    pub async fn new() -> Self {
         let dir = tempfile::tempdir().unwrap();
-        std::fs::create_dir_all(dir.path().join(".beads")).unwrap();
-        std::fs::write(
-            dir.path().join(".beads/metadata.json"),
-            r#"{"dolt_database": "dev", "project_id": "p-1"}"#,
+        let cache_path = dir.path().join(".beads").join("bd-cache.sqlite3");
+        std::fs::create_dir_all(cache_path.parent().unwrap()).unwrap();
+        let db = SharedDb::new(
+            &cache_path,
+            Arc::new(Quiet),
+            SharedReadPoolConfig::default(),
         )
         .unwrap();
-        let clock = Arc::new(ManualClock::new(super::START));
-        let fake = FakeBd::new(Arc::clone(&clock));
-        let bd = fake.backend().clone();
-        let (switched, down) = super::real::Switched::new(fake);
-        let composed = compose_with_config_and_backend(
-            dir.path(),
-            RepoConfig::default(),
-            |_| BdCli::with_invoker(Box::new(switched)),
-            Arc::new(ProjectLocks::new()),
-            Arc::clone(&clock) as Arc<dyn Clock>,
-            None,
-        )
-        .unwrap();
-        let store = composed.schedule_store().unwrap();
-        let table = composed.schedules.clone();
-        let cache_path = composed.cache_path.clone();
-        let beads_dir = composed.beads_dir.clone();
-        let mut cache = composed.cache;
-        for scope in scopes {
-            cache.scopes_add(&scope).unwrap();
+        db.apply_schema(SCHEDULES_SCHEMA).unwrap();
+        let calls = Arc::new(Mutex::new(Vec::new()));
+        let mut invokers = sc_invoke::Invokers::new();
+        for row in [
+            bd_cache_model::SyncRow::Builtin,
+            bd_cache_model::SyncRow::Python,
+        ] {
+            invokers
+                .register(Box::new(Seen {
+                    kind: job_kind(row),
+                    calls: Arc::clone(&calls),
+                }))
+                .unwrap();
         }
-        let cron_clock = Arc::new(CronClock::new(super::START.parse().unwrap()));
-        let scheduler = Scheduler::new(
-            Arc::clone(&store),
-            Arc::clone(&cron_clock),
-            Arc::new(SeqJitter::default()),
-        );
+        let cron = Cron::new(db.clone(), Arc::new(invokers), Arc::new(App));
         Self {
             dir,
-            bd,
-            clock,
-            cron_clock,
-            cache: Arc::new(Mutex::new(cache)),
-            store,
-            table,
-            scheduler,
+            db,
+            cron,
             cache_path,
-            beads_dir,
-            down,
+            calls,
         }
     }
 
-    /// The files the runs use.
-    #[must_use]
-    pub fn files(&self) -> SyncFiles {
-        SyncFiles {
-            cache_path: self.cache_path.clone(),
-            beads_dir: Some(self.beads_dir.clone()),
-            repo_root: self.dir.path().to_path_buf(),
-        }
+    pub async fn set(&self, set: &ScheduleSet) -> Result<(), CacheError> {
+        bd_cache_sync::schedules::set(&self.db, set).await
     }
 
-    /// The sync context of this repository, with fresh flags.
-    #[must_use]
-    pub fn ctx(&self) -> SyncContext<SqliteStore, FlockDrainLock, BdCli, CronClock> {
-        SyncContext::new(
-            Arc::clone(&self.cache),
-            Arc::clone(&self.cron_clock),
-            self.files(),
-            StopFlag::new(),
-            StopFlag::new(),
-        )
+    pub async fn show(&self) -> Result<Vec<ScheduleView>, CacheError> {
+        bd_cache_sync::schedules::show(&self.cron).await
     }
 
-    /// The operations over this repository (its own scheduler on the same
-    /// table and clocks).
-    #[must_use]
-    pub fn schedules(&self) -> RealSchedules {
-        Schedules::new(
-            Arc::clone(&self.store),
-            Arc::clone(&self.cron_clock),
-            Arc::new(SeqJitter::default()),
-            Arc::clone(&self.cache),
-            self.files(),
-        )
+    pub async fn enable(&self, enabled: bool) -> Result<(), CacheError> {
+        bd_cache_sync::schedules::set_enabled(&self.db, enabled).await
     }
 
-    /// The run context of an on-demand tick.
-    #[must_use]
-    pub fn run_ctx(&self) -> bd_cache_sync::RunContext {
-        bd_cache_sync::RunContext::on_demand(&self.files(), StopFlag::new())
+    pub async fn clear(&self) -> Result<bool, CacheError> {
+        bd_cache_sync::schedules::clear(&self.db).await
     }
 
-    /// The two rows now.
-    #[must_use]
-    pub fn rows(&self) -> bd_cache_sync::Rows {
-        bd_cache_sync::Rows::read(self.store.as_ref()).unwrap()
+    pub async fn use_python(&self, request: &UsePython) -> Result<(), CacheError> {
+        bd_cache_sync::schedules::use_python(&self.db, &self.cache_path, request).await
     }
 
-    /// The (enabled flag) of each active sync row, `(builtin, python)`.
-    #[must_use]
-    pub fn flags(&self) -> (Option<bool>, Option<bool>) {
-        let rows = bd_cache_sync::Rows::read(self.store.as_ref()).unwrap();
+    pub async fn use_builtin(&self) -> Result<(), CacheError> {
+        bd_cache_sync::schedules::use_builtin(&self.db).await
+    }
+
+    pub async fn run_once(&self) -> Result<(), CacheError> {
+        bd_cache_sync::cron_run_once(&self.cron).await
+    }
+
+    /// `(builtin enabled, python enabled)`. `None` means the row is absent.
+    pub async fn flags(&self) -> (Option<bool>, Option<bool>) {
+        let rows = self.show().await.unwrap();
         (
-            rows.builtin.map(|r| r.enabled),
-            rows.python.map(|r| r.enabled),
+            rows.iter()
+                .find(|row| row.name == BUILTIN_ROW)
+                .map(|row| row.enabled),
+            rows.iter()
+                .find(|row| row.name == PYTHON_ROW)
+                .map(|row| row.enabled),
         )
     }
 }
 
-/// A stub interpreter for the Python row: `-I -c 'import bd_cache_rs'`
-/// exits 0 (1 when the file `noimport` exists); `-I -m <module>` reads one
-/// request, records it as `<event>.<n>.json` with its environment, and acts
-/// on `stop` (the stop answer, default `{"action": "continue"}`) and `tick`
-/// (`exit:<n>`, `sleep`, `stderr:<text>`, `grandchild`, `leak`: `$HOME`
-/// over more than 8 KiB of stderr, then exit 1). With the file `stopgate`
-/// (see [`PyStub::arm_stop_gate`]), `cron.stop` touches `stop.started`, then
-/// polls until the test writes something into `stopgate`, for at most 30 s
-/// (a plain file, so neither side can block forever); with the file `vanish`, `cron.stop` deletes the
-/// interpreter itself, so the run's next launch cannot start.
+/// A stub interpreter for the Python row.
 #[cfg(unix)]
 pub struct PyStub {
     /// Its directory.
@@ -227,44 +209,15 @@ exit 0
         Self { dir, python }
     }
 
-    /// Writes `name` in its directory (`stop`, `tick`, `noimport`).
+    /// Writes `name` in its directory.
     pub fn set(&self, name: &str, text: &str) {
         std::fs::write(self.dir.path().join(name), text).unwrap();
     }
 
-    /// Arms the `cron.stop` gate: an empty `stopgate` file. The next
-    /// `cron.stop` touches `stop.started` and waits (30 s at most) until the
-    /// returned path holds something; release it by writing "go" there.
-    #[must_use]
-    pub fn arm_stop_gate(&self) -> PathBuf {
-        let gate = self.dir.path().join("stopgate");
-        std::fs::write(&gate, "").unwrap();
-        gate
-    }
-
-    /// Removes `name`.
-    pub fn unset(&self, name: &str) {
-        let _ = std::fs::remove_file(self.dir.path().join(name));
-    }
-
-    /// How many `event` calls it saw (`stop` or `tick`).
+    /// How many `event` calls it saw.
     #[must_use]
     pub fn count(&self, event: &str) -> usize {
         std::fs::read_to_string(self.dir.path().join(format!("{event}.count")))
-            .map_or(0, |s| s.trim().parse().unwrap())
-    }
-
-    /// The `n`th request of `event`.
-    #[must_use]
-    pub fn request(&self, event: &str, n: usize) -> serde_json::Value {
-        let text =
-            std::fs::read_to_string(self.dir.path().join(format!("{event}.{n}.json"))).unwrap();
-        serde_json::from_str(&text).unwrap()
-    }
-
-    /// The environment of the last `event` call.
-    #[must_use]
-    pub fn env(&self, event: &str) -> String {
-        std::fs::read_to_string(self.dir.path().join(format!("{event}.env"))).unwrap()
+            .map_or(0, |text| text.trim().parse().unwrap())
     }
 }

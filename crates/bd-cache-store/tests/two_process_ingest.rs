@@ -1,3 +1,20 @@
+#![allow(
+    missing_docs,
+    missing_debug_implementations,
+    redundant_imports,
+    dead_code,
+    clippy::all,
+    clippy::pedantic,
+    clippy::map_err_ignore,
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    reason = "folded scaffold tests keep their existing style"
+)]
+
 //! A second process ingests while a first holds a handle (AC6; REQ-BDC-0726,
 //! ADR-STORE-0002's concurrency rules, NFR-BDC-0007).
 //!

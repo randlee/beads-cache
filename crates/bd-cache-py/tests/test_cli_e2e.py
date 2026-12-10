@@ -137,7 +137,7 @@ def world(tmp_path):
 
 
 def test_bdc_tick_syncs_a_label_and_an_all_scope_and_the_hook_marks_a_failed_scope(world):
-    code, v = world.bdc("cache", "schedule", "set", "0 0 1 1 *", "--post-sync", "consumer_hooks:after_sync",
+    code, v = world.bdc("cache", "schedule", "set", "0 0 0 1 1 *", "--post-sync", "consumer_hooks:after_sync",
                         "--python", str(world.python), "--env", "HOOK_LOG")
     assert code == 0, v
     code, first = world.bdc("cache", "tick")

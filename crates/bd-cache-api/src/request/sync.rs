@@ -198,9 +198,18 @@ impl CronRun {
         self.once
     }
     /// How long a stop waits for the runs in flight (0 to [`Self::MAX_SHUTDOWN_TIMEOUT_MS`] ms).
+    ///
+    /// This is the JSON boundary. Callers carry [`std::time::Duration`] from
+    /// [`Self::shutdown_timeout`].
     #[must_use]
     pub fn shutdown_timeout_ms(&self) -> u64 {
         self.shutdown_timeout_ms
+    }
+
+    /// How long a stop waits, as a duration.
+    #[must_use]
+    pub fn shutdown_timeout(&self) -> std::time::Duration {
+        crate::duration_from_millis(self.shutdown_timeout_ms)
     }
 }
 

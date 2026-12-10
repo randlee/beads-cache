@@ -468,6 +468,23 @@ impl CacheLocation {
             cache_path,
         })
     }
+
+    /// The cache path for an identity the daemon already loaded.
+    ///
+    /// This does not read `metadata.json` again.
+    #[must_use]
+    pub fn from_loaded(repo_root: &Path, config: &RepoConfig, identity: DatabaseIdentity) -> Self {
+        let cache_path = match &config.cache_path {
+            Some(path) => repo_root.join(path),
+            None => repo_root
+                .join(DEFAULT_CACHE_DIR)
+                .join(format!("{}.bd-cache.sqlite3", identity.dolt_database)),
+        };
+        Self {
+            identity,
+            cache_path,
+        }
+    }
 }
 
 /// `.beads/bd-cache.toml` could not be loaded.

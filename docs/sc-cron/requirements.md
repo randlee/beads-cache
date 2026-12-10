@@ -1,6 +1,6 @@
 # sc-cron Requirements
 
-Status: REQ-CRON-0001..0012 are Approved (lead ruling 2026-10-24, a-3 QA-2).
+Status: REQ-CRON-0001 through REQ-CRON-0012 and REQ-CRON-0016 are superseded (sprint d-3). They name the local 0.2.0 API (`ScheduleSpec`, `Scheduler`, `SqliteScheduleStore`, generation fencing, jitter, missed-tick replay, `TargetResolver`, and the crate's own SQLite file), which registry `sc-cron` 0.5.0 does not keep. REQ-CRON-0015, REQ-CRON-0017, and REQ-CRON-0018 stay as amended. REQ-CRON-0013 and REQ-CRON-0014 stay as amended by d-2.
 REQ-CRON-0013..0015 are Approved (Rand's rulings, 2026-10-25); b-6 also amends REQ-CRON-0001,
 0002, 0005, 0006, 0007, 0009 and 0011, marked in each.
 
@@ -22,8 +22,8 @@ Architecture and crate-local ADRs: [architecture.md](architecture.md).
 
 ## REQ-CRON-0001: Parse before write
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
-(five-field expressions are accepted, REQ-CRON-0015)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+(five-field expressions are rejected, REQ-CRON-0015)
 
 Schedule input is validated before anything is stored, once, by type:
 `ScheduleName` (1 to `MAX_NAME_LEN` = 128 bytes, no surrounding whitespace,
@@ -42,12 +42,12 @@ schedule, and each row is bounded by the limits above.
 
 ## REQ-CRON-0002: Next-run computation in UTC
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
-(five-field expressions, REQ-CRON-0015)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+(five-field expressions are rejected, REQ-CRON-0015)
 
 The grammar is the `cron` crate's in UTC: six or seven fields, seconds
 first, year optional, or `@yearly`, `@monthly`, `@weekly`, `@daily`,
-`@hourly`; and, from b-6, standard five-field crontab (REQ-CRON-0015). A schedule's next run is the first `occurrence + jitter` strictly
+`@hourly`. A five-field expression is rejected (REQ-CRON-0015). A schedule's next run is the first `occurrence + jitter` strictly
 after now, so a restart inside an open jitter window still fires that
 occurrence. The next run is stored after every tick. An expression with no
 further occurrence ends the schedule with reason `no future occurrence`.
@@ -56,7 +56,7 @@ further occurrence ends the schedule with reason `no future occurrence`.
 
 ## REQ-CRON-0003: Jitter
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 `start` draws one jitter per schedule from the injected `JitterSource`,
 in `[0, min(period / 2, 30 min))`, where the period is the gap between the
@@ -67,7 +67,7 @@ life of the schedule, and is drawn again only when the name is restarted.
 
 ## REQ-CRON-0004: Missed-tick replay per policy
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 An occurrence is missed when the worker sees it only after the occurrence
 following it is also due: the process was down or the host was suspended.
@@ -81,7 +81,7 @@ from its next future occurrence.
 
 ## REQ-CRON-0005: Stop check and per-run timeout
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6 (the
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6 (the
 three-way answer, ADR-CRON-0007); amended by ADR-CRON-0009 (the `Stop` alias is removed)
 
 Before every run the worker asks the stop check: `Job::should_stop`, or for a
@@ -112,7 +112,7 @@ constrained by REQ-BDC-0703, NFR-BDC-0004
 
 ## REQ-CRON-0006: One run in flight per schedule
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
 
 A tick that comes due while the schedule's previous run is still in flight
 is skipped and logged, not queued. A run that panics is recorded as
@@ -125,7 +125,7 @@ two processes on one database file).
 
 ## REQ-CRON-0007: Generation fencing
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
 
 Every schedule has an id that is stable for its name and a generation that
 rises each time an ended name is started again. Every run-state write
@@ -141,7 +141,7 @@ makes the worker reload at once.
 
 ## REQ-CRON-0008: Stores read no clock
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 `ScheduleStore` methods take every instant as a `Timestamp` argument (UTC,
 microsecond precision, valid by construction) and keep it as given; text
@@ -152,7 +152,7 @@ that does not parse is a `Corrupt` store error, never silently replaced.
 
 ## REQ-CRON-0009: SQLite store
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6
 (`SCHEMA_VERSION` 2, the `enabled` column); amended by ADR-BDC-0014 (the store is a seam)
 
 `SqliteScheduleStore` implements `ScheduleStore` over bundled SQLite, in one
@@ -174,7 +174,7 @@ that exceed the REQ-CRON-0001 limits. Schedules survive reopening the file.
 
 ## REQ-CRON-0010: Injected time and randomness
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 The scheduler reads time only through `Clock` and randomness only through
 `JitterSource`. `SystemClock` and `SystemJitter` are the real
@@ -188,7 +188,7 @@ moving monotonic time.
 
 ## REQ-CRON-0011: A general-purpose scheduler
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6 (two
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2); amended by b-6 (two
 codes added; the Python hook protocol is generic)
 
 `sc-cron` depends on no bd-cache or sc-beads crate, and no beads, bd or
@@ -208,7 +208,7 @@ and Dependencies (`sc-cron` may depend on none)
 
 ## REQ-CRON-0012: Bounded shutdown
 
-**Status:** Approved (lead ruling 2026-10-24, a-3 QA-2)
+**Status:** Superseded (sprint d-3). Was Approved (lead ruling 2026-10-24, a-3 QA-2)
 
 `WorkerHandle::shutdown(deadline)` stops ticking and waits for each in-flight
 run until that run's own deadline, recording its outcome. If the shutdown
@@ -226,6 +226,8 @@ them on tokio's blocking pool.
 ## REQ-CRON-0013: Python hook target
 
 **Status:** Approved (Rand's rulings, 2026-10-25)
+
+*Amended by sprint d-2:* The Python sync row's runner is the daemon's Rust spawn. Events, stdin JSON, the stop answer, and tree kill stay. There is no `PythonHook` type on the 0.5.0 payload.
 
 A schedule's worker runs a `HookTarget`: a Rust `Job`, or a Python module
 (`HookTarget::Python(PythonHook)`). A Python target runs as
@@ -264,7 +266,7 @@ REQ-CRON-0010 (time is injected), REQ-CRON-0011
 
 ## REQ-CRON-0016: A hook target per schedule row
 
-**Status:** Approved (Rand, 2026-10-26); implemented by sprint b-8
+**Status:** Superseded (sprint d-3). Registry `sc-cron` 0.5.0 does not keep `TargetResolver`. Was Approved (Rand, 2026-10-26); implemented by sprint b-8.
 
 `Scheduler::spawn_worker_with(resolver)` takes a `TargetResolver` (ADR-CRON-0009) that maps each
 schedule row to its `HookTarget`, a Rust `Job` or a Python module (`<interpreter> -I -m
@@ -281,6 +283,8 @@ target; an unresolvable row recorded `Failed` and still active.
 ## REQ-CRON-0017: Several rows' enabled flags, and a row written with its flag, in one transaction
 
 **Status:** Approved (Rand, 2026-10-26); implemented by sprint b-7
+
+*Amended by sprint d-2:* One enabled row is still one transaction. The live API is `Cron<SharedDb>` and `NewSchedule`. At most one of the two sync rows is enabled, and a write that would enable both does not.
 
 `ScheduleStore::set_enabled_many(&[(name, enabled)])` sets the `enabled` flag of every named
 active schedule in one transaction, touching no other column, and changes nothing, returning
@@ -308,6 +312,8 @@ row changes nothing.
 
 **Status:** Approved (Rand, 2026-10-26); implemented by sprint b-8
 
+*Amended by sprint d-2:* Hook isolation stays. The Phase D runner is the daemon's Rust spawn (tree kill, capped pipes). Registry `sc-cron` 0.5.0 does not export `process::supervise`.
+
 `sc_cron::process` exports `ChildSpec`, `ChildEnv`, `TempCwd`, `Captured` and `supervise`: a
 caller's child runs in its own process group (Unix) or job object (Windows), killed with
 everything it started at the caller's expiry or when the future is dropped, from a working
@@ -324,9 +330,11 @@ child that sees only the allowlisted variables under `ChildEnv::Only`.
 
 **Status:** Approved (Rand's rulings, 2026-10-25)
 
-Each schedule has an `enabled` boolean, stored in an `enabled` column that
-defaults to 1. `Scheduler::set_enabled(name, enabled)` (and `set_enabled_async`)
-updates only that column of the active schedule with that name, so its id,
+*Amended by sprint d-2:* `enabled` lives on the schedule body / `NewSchedule`, not as a SQL column on `sc_cron_schedules`. `set_enabled` still flips that flag.
+
+Each schedule has an `enabled` boolean on the schedule body. It is not a
+stored column. `Scheduler::set_enabled(name, enabled)` (and `set_enabled_async`)
+updates only that flag of the active schedule with that name, so its id,
 generation, expression, payload, timeout, jitter and run state are unchanged;
 a name with no active schedule is `CronError::NotFound` (`NOT_FOUND`). A
 disabled schedule never fires: the worker keeps no slot for it, and its stored
@@ -361,17 +369,12 @@ schedule is enabled, and a stop check can disable a schedule (REQ-CRON-0005).
 
 **Status:** Approved (Rand's rulings, 2026-10-25)
 
-A standard five-field crontab expression (minute, hour, day of month, month,
-day of week) is accepted, in UTC, and fires at second 0 of each matching
-minute. It is read with crontab's meaning, not the `cron` crate's: the day of
-week counts Sunday as 0 or 7 and Monday as 1 (names `SUN`..`SAT` are accepted,
-and a range or step may be used), where the `cron` crate counts Sunday as 1;
-and when both the day of month and the day of week are restricted (neither
-field starts with `*`), a day matches if either field matches. A day-of-week
-field outside this grammar (for instance `5L` or `1#2`) is
-`CronError::BadExpression`; the six- and seven-field forms keep the `cron`
-crate's grammar and numbering, and the `@` macros are unchanged. Fewer than
-five fields remain `BadExpression`. The expression is stored as given.
+*Amended by sprint d-2:* Five-field input is rejected. Six-field, seven-field, and `@macro` expressions follow registry `sc-cron` 0.5.0 `CronExpr::parse`. Do not normalize a five-field input by prepending a field. d-3 is constrained by this same text.
+
+A five-field expression is rejected and is not stored. Six-field, seven-field,
+and `@macro` expressions are the accepted forms, in UTC. Nothing is prepended
+to a five-field input. An expression outside that grammar is rejected. The
+accepted expression is stored as given.
 
 **Refines:** ADR-BDC-0006 (expression parse before write); amends
 REQ-CRON-0001 and REQ-CRON-0002

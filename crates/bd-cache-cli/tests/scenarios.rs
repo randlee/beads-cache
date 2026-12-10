@@ -14,7 +14,11 @@
 //! | a schema change (rebuild) | [`a_schema_change_rebuilds`] |
 //! | `WRONG_DATABASE` | [`a_cache_file_of_another_project_is_wrong_database`] |
 //! | a retry after a lost reply | [`a_retry_after_a_lost_reply`] |
+//!
+//! These scenarios use Unix process control, so they run on Unix only.
+//! Windows reaches the daemon over `127.0.0.1`.
 
+#![cfg(unix)]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,

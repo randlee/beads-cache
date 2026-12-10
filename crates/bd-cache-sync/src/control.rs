@@ -19,7 +19,7 @@ use tokio::sync::Notify;
 /// # Examples
 ///
 /// ```
-/// use bd_cache_sync::StopFlag;
+/// use bd_cache_sync::control::StopFlag;
 /// let flag = StopFlag::new();
 /// let seen_by_the_run = flag.clone();
 /// assert!(!seen_by_the_run.is_stopped());
@@ -84,7 +84,7 @@ impl StopFlag {
 /// use std::sync::Arc;
 /// use std::time::Duration;
 /// use bd_cache_model::TickBudget;
-/// use bd_cache_sync::Budget;
+/// use bd_cache_sync::control::Budget;
 /// use sc_beads::testing::ManualClock;
 ///
 /// let clock = Arc::new(ManualClock::default());

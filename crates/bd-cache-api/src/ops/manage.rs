@@ -444,6 +444,7 @@ pub(crate) fn cache_scopes<S: CacheStore, L: DrainLock, B: CacheBackend>(
 pub(crate) fn cache_refresh_scopes<S: CacheStore, L: DrainLock, B: CacheBackend>(
     cache: &mut Cache<S, L, B>,
     req: &CacheRefreshScopes,
+    legacy: bool,
 ) -> Result<CacheRefreshScopesData, ApiError> {
     let scopes: Vec<ScopeId> = if req.scopes.is_empty() {
         known_scopes(cache)?
@@ -455,7 +456,12 @@ pub(crate) fn cache_refresh_scopes<S: CacheStore, L: DrainLock, B: CacheBackend>
     let mut results = Vec::with_capacity(scopes.len());
     for s in scopes {
         let d = Deadline::after(&*cache.clock(), deadline_after);
-        let result = match cache.sync(&s, d) {
+        let synced = if legacy {
+            cache.sync_legacy(&s, d)
+        } else {
+            cache.sync(&s, d)
+        };
+        let result = match synced {
             Ok(r) => RefreshScopeResult {
                 scope: s.name().to_owned(),
                 error: sync_report_error(&s, &r, deadline_after),
@@ -515,6 +521,7 @@ fn sync_report_error(s: &ScopeId, r: &SyncReport, deadline: Duration) -> Option<
 fn refresh_error(e: &CacheError) -> RefreshError {
     RefreshError {
         details: ApiError::from(e).details().clone(),
+        fix: Some(e.fix().to_owned()),
         ..RefreshError::of(OpError::of(e))
     }
 }

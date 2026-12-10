@@ -58,6 +58,8 @@ the caller's rule (the store also refuses a second connection in a process).
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24)
 
+*Amended by sprint d-2:* The reader pool does not change the `Arc<Mutex<Cache>>` / `spawn_blocking` decision. The copied decision stays.
+
 Context: ADR-CORE-0001: a `Cache` is `Send`, `!Sync`, its verbs block, and
 `sc-cron` times a run out by dropping its future, which never stops a
 blocking thread.
@@ -330,6 +332,10 @@ tests it.
 ## ADR-SYNC-0006: Third-party and dev dependencies of bd-cache-sync
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24); amended by ADR-SYNC-0008 (the dependency list after b-8)
+
+*Amended by sprint d-2:* Cargo feature `sc-cron-0-2` is d-2-only. It keeps local `sc-cron` 0.2.0 out of the daemon graph. d-3 deletes that feature and declares registry `sc-cron` 0.5.0 on `crates/bd-cache-sync`.
+
+*Noted by sprint d-3 (not a new approval):* that feature is deleted. Registry `sc-cron` 0.5.0 is the scheduler. This crate does not export `compose` or `compose_tuned`. The daemon owns the cache file.
 
 Context: ADR-BDC-0006 lists `sc-cron`'s third-party crates; this crate has
 its own. Every one is already in `[workspace.dependencies]` (a-1), and the

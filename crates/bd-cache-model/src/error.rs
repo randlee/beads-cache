@@ -312,6 +312,8 @@ pub enum ScheduleReason {
     OutOfRange,
     /// `cron_required`: no expression was given and there is no row to take one from.
     CronRequired,
+    /// `wrong_legacy_version`: `sc_cron_schedule_version` is not the version this code migrates.
+    WrongLegacyVersion,
 }
 
 impl ScheduleReason {
@@ -327,6 +329,7 @@ impl ScheduleReason {
             Self::BadModule => "bad_module",
             Self::OutOfRange => "out_of_range",
             Self::CronRequired => "cron_required",
+            Self::WrongLegacyVersion => "wrong_legacy_version",
         }
     }
 }
@@ -791,9 +794,12 @@ impl CacheError {
                 }
                 IngestReason::Membership => "list each bead once and resend the whole snapshot",
             },
-            Self::ScheduleInvalid { .. } => {
-                "fix the named option; switch rows with bdc cache sync use-python|use-builtin"
-            }
+            Self::ScheduleInvalid { reason, .. } => match reason {
+                ScheduleReason::WrongLegacyVersion => {
+                    "restore the cache file from backup, or upgrade the writer that created this schedule table"
+                }
+                _ => "fix the named option; switch rows with bdc cache sync use-python|use-builtin",
+            },
             Self::TickRunFailed { reason, .. } => match reason {
                 TickRunReason::Untrusted => {
                     "fix the cache file's owner or mode (owned by this user, not writable by others); bdc cache sync use-builtin restores the built-in sync"

@@ -276,6 +276,9 @@ pub struct RefreshError {
     /// The code's details, as an envelope error has them (contract §4):
     /// `timed_out` for `BD_UNAVAILABLE`; `{}` when the code has none.
     pub details: Map<String, Value>,
+    /// The 0.1 fix text, when this error was built from a [`CacheError`](bd_cache_model::CacheError).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fix: Option<String>,
 }
 
 impl RefreshError {
@@ -289,6 +292,7 @@ impl RefreshError {
             kind: spec.map_or(ErrorKind::Internal, |s| s.kind),
             retryable: spec.is_some_and(|s| s.retryable),
             details: Map::new(),
+            fix: None,
             error,
         }
     }

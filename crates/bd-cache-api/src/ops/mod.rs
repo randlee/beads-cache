@@ -146,10 +146,47 @@ pub fn execute<S: CacheStore, L: DrainLock, B: CacheBackend>(
     request: &Request,
     facts: &CacheFacts,
 ) -> Result<Data, ApiError> {
+    execute_in(cache, request, facts, false)
+}
+
+/// [`execute`] for a 0.1 verb.
+///
+/// `sync` registers a phase-a scope. `list`, `ready` and `evict` refuse a
+/// filter scope of the same name (REQ-BDC-0812). A 0.2 call uses [`execute`].
+///
+/// # Errors
+///
+/// The same errors as [`execute`].
+pub fn execute_legacy<S: CacheStore, L: DrainLock, B: CacheBackend>(
+    cache: &mut Cache<S, L, B>,
+    request: &Request,
+    facts: &CacheFacts,
+) -> Result<Data, ApiError> {
+    execute_in(cache, request, facts, true)
+}
+
+fn execute_in<S: CacheStore, L: DrainLock, B: CacheBackend>(
+    cache: &mut Cache<S, L, B>,
+    request: &Request,
+    facts: &CacheFacts,
+    legacy: bool,
+) -> Result<Data, ApiError> {
     Ok(match request {
         Request::IssuesGet(r) => Data::IssuesGet(Box::new(issues_get(cache, r)?)),
-        Request::IssuesList(r) => Data::IssuesList(issues_list(cache, r)?),
-        Request::Ready(r) => Data::Ready(ready(cache, r)?),
+        Request::IssuesList(r) => {
+            let mut owned = r.clone();
+            if legacy && let Some(scope) = owned.scope.clone() {
+                owned.scope = Some(cache.legacy_scope(&scope)?);
+            }
+            Data::IssuesList(issues_list(cache, &owned, legacy)?)
+        }
+        Request::Ready(r) => {
+            let mut owned = r.clone();
+            if legacy && let Some(scope) = owned.scope.clone() {
+                owned.scope = Some(cache.legacy_scope(&scope)?);
+            }
+            Data::Ready(ready(cache, &owned, legacy)?)
+        }
         Request::DependenciesList(r) => Data::DependenciesList(dependencies_list(cache, r)?),
         Request::IssuesUpdate(r) => Data::IssuesUpdate(Box::new(issues_update(cache, r)?)),
         Request::IssuesClose(r) => Data::IssuesClose(Box::new(issues_close(cache, r)?)),
@@ -164,10 +201,18 @@ pub fn execute<S: CacheStore, L: DrainLock, B: CacheBackend>(
             ));
         }
         Request::CacheScopes(_) | Request::ScopesList(_) => Data::CacheScopes(cache_scopes(cache)?),
-        Request::CacheRefreshScopes(r) => Data::CacheRefreshScopes(cache_refresh_scopes(cache, r)?),
+        Request::CacheRefreshScopes(r) => {
+            Data::CacheRefreshScopes(cache_refresh_scopes(cache, r, legacy)?)
+        }
         Request::CacheRefreshIssues(r) => Data::CacheRefreshIssues(cache_refresh_issues(cache, r)?),
         Request::CacheFlush(r) => Data::CacheFlush(cache_flush(cache, r)?),
-        Request::CacheEvict(r) => Data::CacheEvict(cache_evict(cache, r)?),
+        Request::CacheEvict(r) => {
+            let mut owned = r.clone();
+            if legacy {
+                owned.scope = cache.legacy_scope(&owned.scope)?;
+            }
+            Data::CacheEvict(cache_evict(cache, &owned)?)
+        }
         Request::JournalGet(r) => Data::JournalGet(journal_get(cache, r)?),
         Request::JournalList(r) => Data::JournalList(journal_list(cache, *r)?),
         Request::JournalResolve(r) => Data::JournalResolve(journal_resolve(cache, r)?),

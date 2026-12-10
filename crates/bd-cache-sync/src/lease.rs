@@ -1,3 +1,7 @@
+#![expect(
+    dead_code,
+    reason = "ported lease helpers; the front end in d-3 is what calls them"
+)]
 //! One sync at a time: [`TickLease`], the RAII guard over the cache file's
 //! `tick_lease` row, and the run id (REQ-BDC-0722, ADR-SYNC-0008).
 //!
@@ -36,8 +40,8 @@
 //! expiry. So it cannot deadlock. Every run of this crate releases
 //! explicitly while it holds the mutex.
 
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Mutex, MutexGuard, PoisonError, TryLockError};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, TryLockError};
 use std::time::{Duration, Instant};
 
 use bd_cache::Cache;
@@ -46,7 +50,7 @@ use bd_cache_model::{
 };
 use sc_beads::{CacheBackend, Clock, Deadline, Timestamp};
 
-use crate::run::SharedCache;
+use super::run::SharedCache;
 
 /// How long after a run's deadline its lease expires (REQ-BDC-0722).
 ///
@@ -67,26 +71,23 @@ const HOLD_RETRY: Duration = Duration::from_millis(5);
 /// reads milliseconds; an on-demand run's on the cache's clock, which reads
 /// whole seconds (its milliseconds are then `000`).
 ///
-/// # Errors
-///
-/// Never in practice: the text is never blank, which is all `RunId` refuses;
-/// the refusal is passed on rather than replaced.
-pub fn new_run_id(unix_ms: i64) -> Result<RunId, CacheError> {
+#[must_use]
+pub fn new_run_id(unix_ms: i64) -> RunId {
     static COUNTER: AtomicU64 = AtomicU64::new(1);
     let n = COUNTER.fetch_add(1, Ordering::Relaxed);
-    RunId::new(format!("{unix_ms}-{}-{n}", std::process::id())).map_err(|e| CacheError::BadArgs {
-        detail: format!("run id: {e}"),
-    })
+    RunId::mint(unix_ms, std::process::id(), n)
 }
 
 /// A run id on the cache's clock (an on-demand run).
-pub(crate) fn run_id_now(clock: &dyn Clock) -> Result<RunId, CacheError> {
+#[must_use]
+pub(crate) fn run_id_now(clock: &dyn Clock) -> RunId {
     new_run_id(clock.now_utc().unix().saturating_mul(1000))
 }
 
 /// A run id on sc-cron's clock (a scheduled run, minted by the resolver).
-pub(crate) fn run_id_on<C: sc_cron::Clock + ?Sized>(clock: &C) -> Result<RunId, CacheError> {
-    new_run_id(clock.now().timestamp_millis())
+#[must_use]
+pub(crate) fn run_id_on(unix_ms: i64) -> RunId {
+    new_run_id(unix_ms)
 }
 
 /// This host's name, for the lease row (`HOSTNAME`, `COMPUTERNAME`, or `localhost`).
@@ -139,14 +140,23 @@ pub(crate) fn hold_within<S: CacheStore, L: DrainLock, B: CacheBackend>(
     }
 }
 
-fn poisoned(e: &dyn std::fmt::Display) -> CacheError {
-    CacheError::StoreFailed {
-        detail: format!(
-            "the cache mutex was poisoned by a panic in an earlier run ({e}); restart the process"
-        ),
-        source: None,
+fn poisoned(error: impl std::fmt::Display) -> CacheError {
+    CacheError::store_failed(
+        "the cache mutex was poisoned by a panic in an earlier run; restart the process",
+        PoisonedMutex(error.to_string()),
+    )
+}
+
+#[derive(Debug)]
+struct PoisonedMutex(String);
+
+impl std::fmt::Display for PoisonedMutex {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(&self.0)
     }
 }
+
+impl std::error::Error for PoisonedMutex {}
 
 /// What taking the lease gave.
 #[derive(Debug)]
@@ -170,6 +180,10 @@ pub struct TickLease {
     holder: LeaseHolder,
     took_over: Option<LeaseHolder>,
     released: bool,
+    /// Set when the client that asked for this run is gone. A `kill -9` of
+    /// that process must leave the row until `expires_at` (REQ-BDC-0722);
+    /// the daemon thread that is still inside `bd` must not delete it.
+    leave: Arc<AtomicBool>,
     fallback: Option<Fallback>,
 }
 
@@ -196,6 +210,8 @@ impl TickLease {
         cache: &mut Cache<S, L, B>,
         run_id: RunId,
         deadline: Deadline,
+        pid: u32,
+        leave: Arc<AtomicBool>,
     ) -> Result<LeaseTaken, CacheError>
     where
         S: CacheStore + 'static,
@@ -213,7 +229,7 @@ impl TickLease {
         })?;
         let holder = LeaseHolder {
             run_id,
-            pid: std::process::id(),
+            pid,
             host: host(),
             expires_at,
         };
@@ -227,10 +243,17 @@ impl TickLease {
             holder,
             took_over,
             released: false,
+            leave,
             fallback: Some(Box::new(move |run_id: RunId| {
                 let released = match fallback.try_lock() {
                     Ok(mut guard) => Some(guard.lease_release(&run_id)),
-                    Err(TryLockError::Poisoned(p)) => Some(p.into_inner().lease_release(&run_id)),
+                    Err(TryLockError::Poisoned(_)) => {
+                        tracing::error!(
+                            run_id = %run_id,
+                            "the cache mutex was poisoned; the tick lease stays until expires_at"
+                        );
+                        None
+                    }
                     Err(TryLockError::WouldBlock) => None,
                 };
                 match released {
@@ -240,8 +263,13 @@ impl TickLease {
                     None => {
                         if let Ok(handle) = tokio::runtime::Handle::try_current() {
                             drop(handle.spawn_blocking(move || {
-                                let mut guard =
-                                    fallback.lock().unwrap_or_else(PoisonError::into_inner);
+                                let Ok(mut guard) = fallback.lock() else {
+                                    tracing::error!(
+                                        run_id = %run_id,
+                                        "the cache mutex was poisoned; the tick lease stays until expires_at"
+                                    );
+                                    return;
+                                };
                                 log_release(&run_id, guard.lease_release(&run_id));
                             }));
                         } else {
@@ -261,7 +289,6 @@ impl TickLease {
     }
 
     /// The lease row this run wrote.
-    #[cfg(feature = "testing")]
     #[must_use]
     pub fn holder(&self) -> &LeaseHolder {
         &self.holder
@@ -280,6 +307,14 @@ impl TickLease {
         cache: &mut Cache<S, L, B>,
     ) -> bool {
         self.released = true;
+        if self.leave.load(Ordering::SeqCst) {
+            self.fallback = None;
+            tracing::info!(
+                run_id = %self.run_id(),
+                "the tick client is gone; the lease is left until it expires"
+            );
+            return false;
+        }
         log_release(self.run_id(), cache.lease_release(self.run_id()))
     }
 }
@@ -302,7 +337,7 @@ pub(crate) fn log_release(run_id: &RunId, result: Result<bool, CacheError>) -> b
 
 impl Drop for TickLease {
     fn drop(&mut self) {
-        if self.released {
+        if self.released || self.leave.load(Ordering::SeqCst) {
             return;
         }
         let run_id = self.holder.run_id.clone();
@@ -321,8 +356,8 @@ mod tests {
 
     #[test]
     fn a_run_id_is_unix_ms_pid_and_a_counter() {
-        let a = new_run_id(1_761_472_800_123).unwrap();
-        let b = new_run_id(1_761_472_800_123).unwrap();
+        let a = new_run_id(1_761_472_800_123);
+        let b = new_run_id(1_761_472_800_123);
         let pid = std::process::id().to_string();
         let parts: Vec<&str> = a.as_str().split('-').collect();
         assert_eq!(parts.first(), Some(&"1761472800123"));

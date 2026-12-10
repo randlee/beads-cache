@@ -29,13 +29,33 @@ pub(crate) fn render(result: &Result<Value, ApiError>) -> String {
 /// An error as text: `error: CODE: message`, then the action and details.
 #[must_use]
 pub(crate) fn error(e: &ApiError) -> String {
-    let mut out = format!("error: {}: {}\n", e.code(), e.message());
-    if let Some(action) = e.suggested_action() {
+    describe(
+        e.code(),
+        e.message(),
+        e.suggested_action(),
+        Some(&Value::Object(e.details().clone())),
+    )
+}
+
+/// The same lines [`error`] writes, for an envelope the daemon already built.
+#[must_use]
+pub(crate) fn describe(
+    code: &str,
+    message: &str,
+    action: Option<&str>,
+    details: Option<&Value>,
+) -> String {
+    let mut out = format!("error: {code}: {message}\n");
+    if let Some(action) = action.filter(|action| !action.is_empty()) {
         let _ = writeln!(out, "suggested action: {action}");
     }
-    if !e.details().is_empty() {
+    if let Some(details) = details.filter(|details| {
+        !details.is_null()
+            && !matches!(details, Value::Object(map) if map.is_empty())
+            && !matches!(details, Value::Array(items) if items.is_empty())
+    }) {
         out.push_str("details:\n");
-        value(&mut out, &Value::Object(e.details().clone()), 1);
+        value(&mut out, details, 1);
     }
     out
 }

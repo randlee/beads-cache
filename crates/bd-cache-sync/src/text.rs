@@ -48,10 +48,16 @@ impl Redactor {
         let mut pairs: Vec<(String, String)> = names
             .iter()
             .filter_map(|name| {
-                std::env::var(name)
-                    .ok()
-                    .filter(|v| !v.is_empty())
-                    .map(|v| (v, format!("<redacted:{name}>")))
+                let value = std::env::var_os(name)?;
+                let text = value
+                    .to_str()
+                    .map(str::to_owned)
+                    .unwrap_or_else(|| value.to_string_lossy().into_owned());
+                if text.is_empty() {
+                    None
+                } else {
+                    Some((text, format!("<redacted:{name}>")))
+                }
             })
             .collect();
         pairs.sort_by_key(|(value, _)| std::cmp::Reverse(value.len()));

@@ -3,8 +3,9 @@
 //! `--help` (acceptance 4, contract §8), `--format text`, `--input`, the stderr
 //! log, a caught panic, and the two binaries (REQ-BDC-0805).
 //!
-//! Every test runs `bdc` as a process against `fake-bd` (contract §8, "Real
-//! process").
+//! Live-daemon cases in this file use Unix process control and stay on Unix.
+//! Windows reaches the daemon over `127.0.0.1`. The client for that path is
+//! tested in `daemon.rs`.
 
 #![allow(
     clippy::unwrap_used,
@@ -16,18 +17,25 @@
 
 mod support;
 
+#[cfg(unix)]
 use std::path::Path;
+#[cfg(unix)]
 use std::process::Stdio;
 
+#[cfg(unix)]
 use serde_json::Value;
+use support::parse_envelope;
 #[cfg(unix)]
 use support::write_script;
+#[cfg(unix)]
 use support::{
-    BD_CACHE, BDC, FAKE_BD, Ran, TestRepo, copy_executable, envelope_json, hermetic, metadata,
-    parse_envelope, path_str, two_beads,
+    BD_CACHE, BDC, FAKE_BD, Ran, copy_executable, envelope_json, hermetic, metadata, path_str,
 };
+#[cfg(unix)]
+use support::{TestRepo, two_beads};
 
 /// A repository whose scope `phase-x` has been synced once.
+#[cfg(unix)]
 fn synced() -> TestRepo {
     let repo = TestRepo::new(&two_beads());
     let (exit, v) = repo.json(&["cache", "refresh", "scopes", "x"]);
@@ -35,6 +43,7 @@ fn synced() -> TestRepo {
     repo
 }
 
+#[cfg(unix)]
 fn code(v: &Value) -> &str {
     v["error"]["code"].as_str().unwrap_or("")
 }
@@ -42,6 +51,7 @@ fn code(v: &Value) -> &str {
 // ---- acceptance 2: exit codes, one JSON document --------------------------------
 
 /// Exit 0 is `ok: true`, and stdout is exactly one envelope.
+#[cfg(unix)]
 #[test]
 fn exit_0_is_ok_true() {
     let repo = synced();
@@ -60,6 +70,7 @@ fn exit_0_is_ok_true() {
 
 /// Exit 3 is any typed error other than `USAGE`, with the code the decoder or
 /// the cache decides.
+#[cfg(unix)]
 #[test]
 fn exit_3_is_any_other_typed_error() {
     let repo = synced();
@@ -130,6 +141,7 @@ fn exit_3_is_any_other_typed_error() {
 /// Exit 2 is `USAGE`, for the shape of argv only: an unknown flag, an
 /// abbreviated option, `--input` mixed with flags, a bare `cache refresh`, an
 /// unknown command, a missing argument.
+#[cfg(unix)]
 #[test]
 fn exit_2_is_usage_for_the_shape_of_argv_only() {
     let repo = synced();
@@ -182,6 +194,7 @@ fn exit_2_is_usage_for_the_shape_of_argv_only() {
 
 /// `--limit +5` is refused exactly as `--input {"limit": "+5"}` is: the CLI
 /// hands the decoder the same value (QA minor on 254317c).
+#[cfg(unix)]
 #[test]
 fn a_signed_integer_flag_is_refused_as_through_input() {
     let repo = synced();
@@ -200,6 +213,7 @@ fn a_signed_integer_flag_is_refused_as_through_input() {
 }
 
 /// `USAGE` is JSON even with `--format text` (contract §8).
+#[cfg(unix)]
 #[test]
 fn usage_is_json_even_with_format_text() {
     let repo = synced();
@@ -212,6 +226,7 @@ fn usage_is_json_even_with_format_text() {
 /// The planted negatives of acceptance 2, on the checks themselves: an error
 /// printed on stderr only leaves stdout unparseable, and the exit check
 /// tells exit 1 from exit 2.
+#[cfg(unix)]
 #[test]
 fn an_error_on_stderr_only_or_a_wrong_exit_fails_the_checks() {
     let stderr_only = Ran {
@@ -226,6 +241,7 @@ fn an_error_on_stderr_only_or_a_wrong_exit_fails_the_checks() {
 }
 
 /// `--input FILE|-` gives the request as is.
+#[cfg(unix)]
 #[test]
 fn input_gives_the_whole_request_from_a_file_or_stdin() {
     let repo = synced();
@@ -271,6 +287,7 @@ fn input_gives_the_whole_request_from_a_file_or_stdin() {
 }
 
 /// A caught panic is `BD_CACHE.INTERNAL`, exit 3, still one envelope.
+#[cfg(unix)]
 #[test]
 fn a_caught_panic_is_internal_with_exit_3() {
     let repo = synced();
@@ -293,6 +310,7 @@ fn a_caught_panic_is_internal_with_exit_3() {
 // ---- --format text, logs, both binaries -----------------------------------------
 
 /// `--format text` renders the same data for a person, with the same exits.
+#[cfg(unix)]
 #[test]
 fn format_text_renders_the_data_for_a_person() {
     let repo = synced();
@@ -333,6 +351,7 @@ fn format_text_renders_the_data_for_a_person() {
 
 /// The log goes to stderr at `-v` / `-q` / `BD_CACHE__LOG`; the flag wins over
 /// the env; stdout never changes.
+#[cfg(unix)]
 #[test]
 fn logs_go_to_stderr_and_never_change_stdout() {
     let repo = synced();
@@ -369,6 +388,7 @@ fn logs_go_to_stderr_and_never_change_stdout() {
 }
 
 /// `bd-cache` and `bdc` give identical output for a real command (REQ-BDC-0805).
+#[cfg(unix)]
 #[test]
 fn both_binaries_give_identical_output_for_a_command() {
     let repo = synced();
@@ -398,6 +418,7 @@ fn both_binaries_give_identical_output_for_a_command() {
 // ---- acceptance 4: --help -------------------------------------------------------
 
 /// Piped, `--help` is the envelope with `{command, synopsis, arguments}`; exit 0.
+#[cfg(unix)]
 #[test]
 fn help_when_piped_is_the_envelope() {
     let repo = synced();
@@ -450,7 +471,7 @@ fn help_on_a_terminal_is_text() {
 }
 
 /// The planted negative of acceptance 4 on the check: text where the
-/// envelope is due fails the envelope parse.
+/// envelope is due fails the envelope parse. This does not start the daemon.
 #[test]
 fn text_help_where_the_envelope_is_due_fails_the_parse() {
     let text = bd_cache_cli::run_with(
@@ -482,11 +503,13 @@ fn under_pty(argv: &[&str]) -> Ran {
 
 // ---- acceptance 3: configuration ------------------------------------------------
 
+#[cfg(unix)]
 fn write_toml(repo: &TestRepo, text: &str) {
     std::fs::write(repo.root().join(".beads").join("bd-cache.toml"), text).unwrap();
 }
 
 /// The cache file `context` reports.
+#[cfg(unix)]
 fn cache_path_of(repo: &TestRepo, args: &[&str], envs: &[(&str, &str)]) -> String {
     let root = repo.root();
     let mut full = vec!["--repo", path_str(&root), "--bd", FAKE_BD];
@@ -502,6 +525,7 @@ fn cache_path_of(repo: &TestRepo, args: &[&str], envs: &[(&str, &str)]) -> Strin
 
 /// One key set in TOML, env and flag: the flag wins, then the env, then the
 /// TOML, then the default. A second key (`scopes`) follows the same rule.
+#[cfg(unix)]
 #[test]
 fn flag_beats_env_beats_toml_beats_default() {
     let repo = TestRepo::new(&two_beads());
@@ -579,6 +603,7 @@ fn marker_script(path: &Path, marker: &Path) {
 /// and the [`hermetic`] child has no `USERPROFILE` or `LOCALAPPDATA`, so there
 /// is no fallback directory either and no bd is found. The scope is a failed
 /// result (lead ruling S75).
+#[cfg(unix)]
 #[test]
 fn bd_is_never_read_from_toml() {
     let repo = TestRepo::new(&two_beads());
@@ -733,6 +758,7 @@ fn the_users_path_beats_a_fallback_directory() {
 }
 
 /// No upward search: from a subdirectory, the parent's `.beads` is not found.
+#[cfg(unix)]
 #[test]
 fn a_subdirectory_does_not_find_the_parent_beads() {
     let repo = TestRepo::new(&two_beads());
@@ -758,6 +784,7 @@ fn a_subdirectory_does_not_find_the_parent_beads() {
 /// ADR-CLI-0004): a cache file of the same name in another directory of the
 /// repository changes nothing, and the cache opens at the store's default.
 /// Planted negative: `cache_path` naming that file opens it.
+#[cfg(unix)]
 #[test]
 fn a_cache_file_in_another_repository_directory_is_ignored_and_the_repository_opens_as_any_other() {
     let repo = TestRepo::new(&two_beads());
@@ -791,6 +818,7 @@ fn a_cache_file_in_another_repository_directory_is_ignored_and_the_repository_op
 }
 
 /// `metadata.json` is read from `$BEADS_DIR` when it is set.
+#[cfg(unix)]
 #[test]
 fn metadata_comes_from_beads_dir_when_set() {
     let repo = TestRepo::new(&two_beads());
@@ -802,4 +830,52 @@ fn metadata_comes_from_beads_dir_when_set() {
     .unwrap();
     let path = cache_path_of(&repo, &[], &[("BEADS_DIR", path_str(other.path()))]);
     assert!(path.ends_with("elsewhere.bd-cache.sqlite3"), "{path}");
+}
+
+/// A `BD_CACHE_DAEMON` that is not a file is `DAEMON.NOT_RUNNING` and opens no cache.
+#[cfg(unix)]
+#[test]
+fn a_missing_daemon_binary_is_not_running_and_opens_no_cache_file() {
+    let repo = TestRepo::new(&two_beads());
+    let root = repo.root();
+    let missing = root.join("no-such-daemon");
+    let (exit, value) = envelope_json(&repo.bdc_raw(
+        &root,
+        &[
+            "--repo",
+            path_str(&root),
+            "--bd",
+            FAKE_BD,
+            "cache",
+            "status",
+        ],
+        &[("BD_CACHE_DAEMON", path_str(&missing))],
+    ));
+    assert_eq!(exit, 3, "{value}");
+    assert_eq!(value["error"]["code"], "DAEMON.NOT_RUNNING");
+    assert_eq!(value["error"]["kind"], "unavailable");
+    assert_eq!(value["error"]["details"]["retryable"], true);
+    assert!(
+        !sqlite_under(&root),
+        "a missing daemon must not create a cache file"
+    );
+}
+
+#[cfg(unix)]
+fn sqlite_under(path: &Path) -> bool {
+    let mut pending = vec![path.to_path_buf()];
+    while let Some(dir) = pending.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                pending.push(path);
+            } else if path.extension().and_then(|ext| ext.to_str()) == Some("sqlite3") {
+                return true;
+            }
+        }
+    }
+    false
 }

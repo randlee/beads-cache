@@ -8,7 +8,7 @@
 use bd_cache_api::{ApiError, ErrorKind as ApiKind};
 use sc_command::{Envelope, ErrorKind, OpError};
 use sc_observability_types::ErrorCode;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 /// The envelope's `error` for an [`ApiError`].
 #[must_use]
@@ -35,18 +35,42 @@ pub(crate) fn envelope(result: &Result<Value, ApiError>) -> String {
         Ok(data) => Envelope::success(data.clone()),
         Err(e) => Envelope::failure(op_error(e)),
     };
-    line(&envelope)
+    match serde_json::to_string(&envelope) {
+        Ok(mut text) => {
+            text.push('\n');
+            text
+        }
+        Err(_) => direct(result),
+    }
 }
 
-/// The envelope as one line of JSON and a newline.
-fn line(envelope: &Envelope<Value>) -> String {
-    // An envelope of plain JSON values always serializes; the fallback is a valid
-    // failure envelope should that ever stop being true.
-    let mut line = serde_json::to_string(envelope).unwrap_or_else(|_| {
-        r#"{"version":"1","ok":false,"data":null,"error":{"kind":"internal","code":"BD_CACHE.INTERNAL","message":"the reply could not be serialized","details":{},"suggested_action":null}}"#.to_owned()
-    });
-    line.push('\n');
-    line
+fn direct(result: &Result<Value, ApiError>) -> String {
+    let value = match result {
+        Ok(data) => json!({"version": "1", "ok": true, "data": data, "error": null}),
+        Err(error) => json!({
+            "version": "1",
+            "ok": false,
+            "data": null,
+            "error": {
+                "kind": kind_name(error.kind()),
+                "code": error.code(),
+                "message": error.message(),
+                "details": error.details(),
+                "suggested_action": error.suggested_action(),
+            }
+        }),
+    };
+    format!("{value}\n")
+}
+
+fn kind_name(kind: ApiKind) -> &'static str {
+    match kind {
+        ApiKind::InvalidInput => "invalid_input",
+        ApiKind::NotFound => "not_found",
+        ApiKind::Unavailable => "unavailable",
+        ApiKind::Conflict => "conflict",
+        ApiKind::Internal => "internal",
+    }
 }
 
 #[cfg(test)]

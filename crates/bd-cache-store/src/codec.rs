@@ -191,7 +191,7 @@ pub(crate) const JOURNAL_COLUMNS: &str = journal_columns!();
 
 impl JournalRow {
     /// Reads the [`JOURNAL_COLUMNS`] of a result row.
-    pub(crate) fn from_sql(r: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+    pub(crate) fn from_sql(r: &crate::sql::Row) -> crate::sql::Result<Self> {
         Ok(Self {
             seq: r.get(0)?,
             idem_key: r.get(1)?,
