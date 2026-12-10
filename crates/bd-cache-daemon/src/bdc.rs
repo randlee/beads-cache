@@ -374,13 +374,13 @@ async fn tick(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiErr
     let body_stop = Arc::clone(&stop);
     let waiting =
         detach_task(async move { tick_body(&state, client_pid, body_leave, body_stop).await });
-    // A dropped wait is the handler cap or a dead client. The cap fires while
-    // the client is still alive; `kill -9` leaves no process. Only the second
-    // keeps the lease until it expires (REQ-BDC-0722).
+    // A dropped wait is the handler cap or a dead client. A pid that is already
+    // gone keeps the lease (REQ-BDC-0722). A pid that still looks alive is not
+    // stopped here: Linux can close the socket before `kill -9` is a zombie,
+    // and `stop` would shut the poll off before it recorded that death.
     let mut watch = ClientWatch {
         pid: client_pid,
         leave,
-        stop,
         armed: true,
     };
     let result = waiting.await;
@@ -420,21 +420,20 @@ async fn tick_body(
     ctx.holder_pid = client_pid.unwrap_or_else(std::process::id);
     ctx.lease_db = Some(state.inner.db.clone());
     ctx.client_gone = Arc::clone(&leave);
-    // The flag lives on this task. The handler cap sets `stop` while the
-    // client is alive, so it neither kills the hook nor marks the client gone.
-    // A client that is already dead sets the flag, and the lease stays until
-    // it expires.
+    // Set when this task ends, not when the handler is dropped. The handler
+    // cap must not cancel the tick, and it must not be what decides the
+    // client died: a still-alive client finishes and releases the lease.
     let _stop = StopWatch(Arc::clone(&stop));
     if let Some(pid) = client_pid {
         let leave = Arc::clone(&leave);
         let stop = Arc::clone(&stop);
         tokio::spawn(async move {
             loop {
-                if stop.load(Ordering::SeqCst) {
+                if client_is_gone(pid) {
+                    leave.store(true, Ordering::SeqCst);
                     break;
                 }
-                if client_is_gone(pid) && !stop.load(Ordering::SeqCst) {
-                    leave.store(true, Ordering::SeqCst);
+                if stop.load(Ordering::SeqCst) {
                     break;
                 }
                 tokio::time::sleep(std::time::Duration::from_millis(50)).await;
@@ -592,12 +591,12 @@ impl Drop for ClearTickKill<'_> {
 
 /// Notices a `kill -9` of the client while the detached tick is still running.
 ///
-/// The handler cap drops this wait too, but the client is still alive then, so
-/// that drop only stops the poll. A dead pid keeps the lease until `expires_at`.
+/// The handler cap drops this wait too. A pid that is already gone keeps the
+/// lease until `expires_at`. A pid that still looks alive is left to the poll:
+/// `stop` is the tick ending, not a report that the client is alive.
 struct ClientWatch {
     pid: Option<u32>,
     leave: Arc<AtomicBool>,
-    stop: Arc<AtomicBool>,
     armed: bool,
 }
 
@@ -608,8 +607,6 @@ impl Drop for ClientWatch {
         }
         if self.pid.is_some_and(client_is_gone) {
             self.leave.store(true, Ordering::SeqCst);
-        } else {
-            self.stop.store(true, Ordering::SeqCst);
         }
     }
 }
