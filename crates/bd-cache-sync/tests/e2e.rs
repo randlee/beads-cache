@@ -69,7 +69,11 @@ async fn an_outage_of_several_runs_through_the_real_store_and_cli() {
 #[tokio::test(flavor = "multi_thread")]
 async fn a_scheduled_run_with_a_slow_bd_ends_within_its_budget() {
     let repo = Repo::new().await;
-    repo.set(&every_minute(Some(1_000))).await.unwrap();
+    // The default reserve is 5000 ms, which does not fit in a 1000 ms budget
+    // (reserve is 0 to budget_ms - 1000). This run's budget is the bound.
+    let mut set = every_minute(Some(1_000));
+    set.hook_reserve_ms = Some(0);
+    repo.set(&set).await.unwrap();
     let started = std::time::Instant::now();
     repo.run_once().await.unwrap();
     assert!(started.elapsed() < std::time::Duration::from_secs(5));

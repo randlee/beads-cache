@@ -146,8 +146,8 @@ const UNDATED_SEQS_LOGGED: usize = 20;
 /// One `SqliteStore` is the process's one connection to its cache file
 /// (NFR-BDC-0007): opening the same file again in the same process, while a
 /// store on it is alive, is refused. The store is `Send + Sync`: its one
-/// connection sits behind the mutex it shares with its schedule view
-/// ([`CacheScheduleStore`](crate::CacheScheduleStore), ADR-BDC-0014), and each
+/// connection sits behind the mutex (ADR-BDC-0014). `CacheScheduleStore` left
+/// with the local sc-cron edge. Each
 /// call locks it for one statement or transaction. The `Cache` that owns it
 /// stays `!Sync` by its own marker (ADR-CORE-0001), whatever the store is; a
 /// test pins both. Every mutating method runs in one

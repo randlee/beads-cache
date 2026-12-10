@@ -124,12 +124,21 @@ fn row_json(row: Option<&sc_cron::Schedule>) -> Value {
     let Some(row) = row else {
         return Value::Null;
     };
+    let failed = row.last_error.is_some();
+    let outcome = if let Some(error) = &row.last_error {
+        Value::String(error.to_string())
+    } else if row.last_run_at.is_some() {
+        Value::String("ok".to_owned())
+    } else {
+        Value::Null
+    };
     json!({
         "name": row.name,
         "enabled": row.enabled,
         "expr": row.cron.as_str(),
         "next_run_at": serde_json::to_value(row.next_due_at).unwrap_or(Value::Null),
         "last_run_at": row.last_run_at.as_ref().map(|time| serde_json::to_value(time).unwrap_or(Value::Null)),
-        "outcome": row.last_error.as_ref().map(ToString::to_string),
+        "outcome": outcome,
+        "consecutive_failures": if failed { 1 } else { 0 },
     })
 }

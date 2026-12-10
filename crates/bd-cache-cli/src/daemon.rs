@@ -187,6 +187,7 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
     let socket = socket_path(settings);
     retire_previous(settings, &socket);
     if unix_connect(&socket) {
+        note_pid_file(&socket);
         return Ok(socket);
     }
     let _ = fs::remove_file(&socket);
@@ -211,17 +212,43 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
         .env_clear()
         .envs(forwarded_env(settings))
         .envs(bd_on_path(&home, settings))
-        .env("HOME", &home)
-        .env("XDG_RUNTIME_DIR", &home)
+        .env("XDG_RUNTIME_DIR", &home);
+    // A client's HOME is what hook and Python children keep. The daemon's
+    // own directory is only the fallback when the client has none.
+    if std::env::var_os("HOME").is_none() {
+        child.env("HOME", &home);
+    }
+    child
+        .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
+    // posix_spawn keeps every descriptor the client still has open. One of
+    // those is the pipe `bdc`'s parent is reading, so that parent never sees
+    // EOF. Drop them after stdio is in place.
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        // SAFETY: `pre_exec` runs in the forked child, before `exec`.
+        // `close` is async-signal-safe; a descriptor that is not open returns
+        // EBADF and is ignored.
+        unsafe {
+            child.pre_exec(|| {
+                for fd in 3..1024 {
+                    rustix::io::close(fd);
+                }
+                Ok(())
+            });
+        }
+    }
     let mut child = child.spawn().map_err(|error| {
         not_running(format!(
             "the daemon could not be started from {}: {error}",
             binary.display()
         ))
     })?;
-    let pid = child.id().to_string();
+    let pid = child.id();
+    crate::commands::signal::remember_daemon(pid);
+    let pid = pid.to_string();
     let _ = fs::write(pid_path(&socket), &pid);
     let _ = fs::write(settings.repo.join(".beads").join("bd-cache.pid"), &pid);
     let stdout = child.stdout.take();
@@ -351,11 +378,28 @@ fn generation(settings: &Settings) -> u64 {
     };
     let toml = fs::read(beads.join("bd-cache.toml")).unwrap_or_default();
     fnv(&format!(
-        "{}|{}|{overlay}|{}",
+        "{}|{}|{overlay}|{}|{}",
         settings.repo.display(),
         settings.bd,
-        fnv_bytes(&toml)
+        fnv_bytes(&toml),
+        env_fingerprint()
     ))
+}
+
+/// The client environment the daemon's children read. A later command that
+/// adds a variable starts a new daemon, because the one already running
+/// cannot see that variable.
+fn env_fingerprint() -> u64 {
+    let mut pairs: Vec<(String, String)> = std::env::vars().collect();
+    pairs.sort();
+    let mut hash = 0xcbf2_9ce4_8422_2325_u64;
+    for (key, value) in pairs {
+        hash ^= fnv_bytes(key.as_bytes());
+        hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
+        hash ^= fnv_bytes(value.as_bytes());
+        hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    hash
 }
 
 /// A new generation gets its own socket. The previous daemon for this
@@ -371,15 +415,11 @@ fn retire_previous(settings: &Settings, socket: &Path) {
     if let Ok(pid) = fs::read_to_string(beads.join("bd-cache.pid"))
         && let Ok(pid) = pid.trim().parse::<u32>()
     {
-        let _ = Command::new("kill").arg(pid.to_string()).status();
+        // `kill` is not on a PATH of `:/usr/bin`. Signal the pid directly.
+        crate::commands::signal::terminate_pid(pid);
         let started = Instant::now();
         while started.elapsed() < Duration::from_secs(2) {
-            let alive = Command::new("kill")
-                .arg("-0")
-                .arg(pid.to_string())
-                .status()
-                .is_ok_and(|status| status.success());
-            if !alive {
+            if !crate::commands::signal::pid_alive(pid) {
                 break;
             }
             std::thread::sleep(Duration::from_millis(20));
@@ -396,6 +436,14 @@ fn fnv_bytes(bytes: &[u8]) -> u64 {
         hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
     }
     hash
+}
+
+fn note_pid_file(socket: &Path) {
+    if let Ok(text) = fs::read_to_string(pid_path(socket))
+        && let Ok(pid) = text.trim().parse::<u32>()
+    {
+        crate::commands::signal::remember_daemon(pid);
+    }
 }
 
 fn pid_path(socket: &Path) -> PathBuf {

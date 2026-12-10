@@ -75,10 +75,21 @@ impl Invoker for SchedulerInvoker {
             linked.cancel();
         }
         let mut invocation = std::pin::pin!(self.inner.invoke(job, input, env, linked.clone()));
-        // The sync jobs open SQLite on the calling thread. `block_in_place`
-        // lets that blocking call run on the multi-thread runtime.
-        let polled =
-            std::future::poll_fn(|cx| tokio::task::block_in_place(|| invocation.as_mut().poll(cx)));
+        // The sync jobs open SQLite on the calling thread. A multi-thread
+        // worker may `block_in_place`. A current-thread runtime cannot; tests
+        // that use one poll the job directly.
+        let polled = std::future::poll_fn(|cx| {
+            let multithreaded = tokio::runtime::Handle::try_current()
+                .ok()
+                .is_some_and(|handle| {
+                    handle.runtime_flavor() == tokio::runtime::RuntimeFlavor::MultiThread
+                });
+            if multithreaded {
+                tokio::task::block_in_place(|| invocation.as_mut().poll(cx))
+            } else {
+                invocation.as_mut().poll(cx)
+            }
+        });
         tokio::select! {
             result = polled => result,
             () = self.parent.cancelled() => {
@@ -895,7 +906,7 @@ mod tests {
         assert!(error.message.contains("Cancelled"), "{}", error.message);
     }
 
-    #[tokio::test]
+    #[tokio::test(flavor = "multi_thread")]
     async fn default_generated_cron_runs_process_and_monty_and_logs_without_storing_output() {
         let logger = Arc::new(EventLog::new());
         let shared_logger: SharedCanonicalLog = logger.clone();
@@ -993,7 +1004,7 @@ mod tests {
         let root = tempfile::tempdir().expect("temp dir");
         let path = root.path().join("cache.sqlite3");
         let store = bd_cache_store::SqliteStore::open_fresh(&path).expect("cache file");
-        let runtime = tokio::runtime::Builder::new_current_thread()
+        let runtime = tokio::runtime::Builder::new_multi_thread()
             .enable_all()
             .build()
             .expect("runtime");
@@ -1069,7 +1080,7 @@ mod tests {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        let runtime = tokio::runtime::Builder::new_current_thread()
+        let runtime = tokio::runtime::Builder::new_multi_thread()
             .enable_all()
             .build()
             .expect("runtime");

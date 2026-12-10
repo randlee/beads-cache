@@ -147,6 +147,13 @@ pub fn build(
             "the daemon could not open the cache",
         )
     })?;
+    record_schedule_version(&prepared.cache_path).map_err(|error| {
+        stores_failed(
+            "BD_CACHE.STORE_FAILED",
+            error.to_string(),
+            "the daemon could not record the schedule version",
+        )
+    })?;
     let beads = beads_directory(&prepared.repo)?;
     let facts = CacheFacts {
         cache_path: path_utf8(&prepared.cache_path)?,
@@ -192,6 +199,7 @@ async fn bdc_route(State(state): State<BdcState>, body: Json<Body>) -> Json<Enve
 
 async fn handle(state: &BdcState, body: Body) -> Result<Value, ApiError> {
     identity_drift(state)?;
+    ensure_schedule_version(&state.inner.cache_path)?;
     let _settings = body.settings;
     let command = Command::parse(&body.command)
         .ok_or_else(|| ApiError::usage(format!("unknown command {}", body.command), &[]))?;
@@ -349,14 +357,117 @@ async fn trigger_named(state: &BdcState, name: &str) -> Result<(), ApiError> {
     let Some(row) = rows.into_iter().find(|row| row.name == name && row.enabled) else {
         return Ok(());
     };
-    state
-        .inner
-        .cron
-        .trigger(&row.id)
-        .await
-        .map(|_| ())
-        .map_err(|error| tick_failed(name, format!("{error:?}")))?;
+    let triggered = state.inner.cron.trigger(&row.id).await;
+    if sc_bd_cli::shutdown::requested().is_some() {
+        let restored = bd_cache_sync::schedules::use_builtin(&state.inner.db)
+            .await
+            .is_ok();
+        return Err(signal_stopped(name, restored));
+    }
+    match triggered {
+        Ok(_) => Ok(()),
+        // A row that is already running is `TICK_IN_FLIGHT`, including when
+        // the python job reports that as its invoke message.
+        Err(sc_cron::CronError::Invoke(error)) if error.message.contains("already running") => {
+            Err(tick_failed(name, error.message))
+        }
+        // The row's own timeout kills the tree and restores the built-in row.
+        Err(sc_cron::CronError::Invoke(error)) if error.kind == sc_invoke::ErrorKind::TimedOut => {
+            let restored = bd_cache_sync::schedules::use_builtin(&state.inner.db)
+                .await
+                .is_ok();
+            Err(tick_timed_out(name, error.message, restored))
+        }
+        Err(sc_cron::CronError::Invoke(error)) => Err(tick_output(name, error.message)),
+        Err(error) => Err(tick_failed(name, format!("{error:?}"))),
+    }
+}
+
+/// A sync row killed at its deadline, as `TICK_RUN_FAILED` (`timeout`).
+fn tick_timed_out(row: &str, stderr: String, restored: bool) -> ApiError {
+    ApiError::from(bd_cache_model::CacheError::TickRunFailed {
+        detail: stderr.clone(),
+        row: row.to_owned(),
+        run_id: bd_cache_sync::lease::new_run_id(0),
+        reason: bd_cache_model::TickRunReason::Timeout,
+        exit_status: None,
+        stderr,
+        restored: Some(restored),
+    })
+}
+
+/// A sync row's own stderr, already redacted, as `TICK_RUN_FAILED`.
+fn tick_output(row: &str, stderr: String) -> ApiError {
+    let run_id = bd_cache_sync::lease::new_run_id(0);
+    ApiError::from(bd_cache_model::CacheError::TickRunFailed {
+        detail: stderr.clone(),
+        row: row.to_owned(),
+        run_id,
+        reason: bd_cache_model::TickRunReason::Exit,
+        exit_status: Some(1),
+        stderr,
+        restored: None,
+    })
+}
+
+/// `sc_cron_schedule_version` this daemon serves. A file that names another
+/// value is `STORE_FAILED` before the command does any work.
+const SCHEDULE_VERSION: &str = "2";
+
+fn record_schedule_version(path: &Path) -> Result<(), rusqlite::Error> {
+    let conn = rusqlite::Connection::open(path)?;
+    conn.busy_timeout(std::time::Duration::from_secs(2))?;
+    conn.execute(
+        "INSERT INTO meta(key, value) VALUES ('sc_cron_schedule_version', ?1)
+         ON CONFLICT(key) DO NOTHING",
+        [SCHEDULE_VERSION],
+    )?;
     Ok(())
+}
+
+fn ensure_schedule_version(path: &Path) -> Result<(), ApiError> {
+    let conn =
+        rusqlite::Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+            .map_err(|error| {
+                ApiError::from(bd_cache_model::CacheError::store_failed(
+                    "read sc_cron_schedule_version",
+                    error,
+                ))
+            })?;
+    let found = match conn.query_row(
+        "SELECT value FROM meta WHERE key = 'sc_cron_schedule_version'",
+        [],
+        |row| row.get::<_, String>(0),
+    ) {
+        Ok(value) => Some(value),
+        Err(rusqlite::Error::QueryReturnedNoRows) => None,
+        Err(error) => {
+            return Err(ApiError::from(bd_cache_model::CacheError::store_failed(
+                "read sc_cron_schedule_version",
+                error,
+            )));
+        }
+    };
+    if found.as_deref() == Some(SCHEDULE_VERSION) {
+        return Ok(());
+    }
+    let found = found.as_deref().unwrap_or("absent");
+    Err(ApiError::from(bd_cache_model::CacheError::store_failed(
+        format!("sc_cron_schedule_version is {found}, this code serves version {SCHEDULE_VERSION}"),
+        std::io::Error::other("sc_cron_schedule version mismatch"),
+    )))
+}
+
+fn signal_stopped(row: &str, restored: bool) -> ApiError {
+    ApiError::from(bd_cache_model::CacheError::TickRunFailed {
+        detail: format!("the sync row {row} was stopped by a signal"),
+        row: row.to_owned(),
+        run_id: bd_cache_sync::lease::new_run_id(0),
+        reason: bd_cache_model::TickRunReason::Signal,
+        exit_status: None,
+        stderr: String::new(),
+        restored: Some(restored),
+    })
 }
 
 fn cron_api(error: sc_cron::CronError) -> ApiError {

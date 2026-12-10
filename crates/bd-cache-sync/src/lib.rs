@@ -10,6 +10,8 @@
     clippy::expect_used,
     clippy::panic,
     clippy::indexing_slicing,
+    rustdoc::private_intra_doc_links,
+    rustdoc::broken_intra_doc_links,
     reason = "folded from the app scaffold; the 0.5 sync modules keep their existing style"
 )]
 

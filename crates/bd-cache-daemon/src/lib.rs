@@ -11,6 +11,8 @@
     clippy::panic,
     clippy::indexing_slicing,
     clippy::clone_on_ref_ptr,
+    rustdoc::private_intra_doc_links,
+    rustdoc::broken_intra_doc_links,
     reason = "folded from the app scaffold daemon"
 )]
 

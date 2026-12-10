@@ -70,6 +70,11 @@ async fn main() -> ExitCode {
             return startup_exit(err.code(), &err, err.recovery());
         }
     };
+    // The cache's `bd` children run here. A signal to this process has to set
+    // the same shutdown flag `bdc` used to set when it spawned `bd` itself,
+    // or a hanging `bd` outlives the client that was stopped.
+    #[cfg(unix)]
+    stop_bd_on_signal().await;
     let result = daemon::composition::run(&config, &transport_name, &observability).await;
     // `run` has joined both library users and dropped every injected handle.
     match daemon::agent_error::finish(result, observability.shutdown()) {
@@ -79,6 +84,35 @@ async fn main() -> ExitCode {
             ExitCode::from(1)
         }
     }
+}
+
+/// Asks every bounded `bd` call in this process to stop when a signal arrives.
+///
+/// `sc-runtime` also listens, and then drains the server. This task only stores
+/// the flag those calls already poll, so their process groups are killed
+/// during that drain instead of sleeping out the client's deadline.
+#[cfg(unix)]
+async fn stop_bd_on_signal() {
+    use tokio::signal::unix::{SignalKind, signal};
+    let Ok(mut terminate) = signal(SignalKind::terminate()) else {
+        return;
+    };
+    let Ok(mut interrupt) = signal(SignalKind::interrupt()) else {
+        return;
+    };
+    let Ok(mut hangup) = signal(SignalKind::hangup()) else {
+        return;
+    };
+    tokio::spawn(async move {
+        loop {
+            let received = tokio::select! {
+                _ = terminate.recv() => 15,
+                _ = interrupt.recv() => 2,
+                _ = hangup.recv() => 1,
+            };
+            sc_bd_cli::shutdown::request(received);
+        }
+    });
 }
 
 fn log_root(

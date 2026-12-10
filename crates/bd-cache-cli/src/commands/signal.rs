@@ -14,7 +14,9 @@
 //! 3. every bounded `bd` call is asked to stop ([`sc_bd_cli::shutdown::request`]:
 //!    a running child's process group is killed and reaped exactly as on a
 //!    timeout, and the project locks are released by the call's normal
-//!    return) — at once for every command but `cache cron run`, which defers
+//!    return). The daemon this process started gets the same signal, because
+//!    those calls run there — at once for every command but `cache cron run`,
+//!    which defers
 //!    it ([`Signals::defer_bd_kill`]): its runs in flight, their bd calls
 //!    included, get up to `--shutdown-timeout-ms`, and only when that expires
 //!    are the bd calls stopped ([`Signals::kill_bd`]) and the trees killed
@@ -32,7 +34,7 @@
 //! Ctrl-Break itself ([`console_stop`]), recorded as `SIGINT` (exit 130).
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU32, Ordering};
 
 #[cfg(windows)]
 use sc_beads::logging::tracing;
@@ -137,8 +139,66 @@ impl Signals {
     }
 
     /// Asks every bounded `bd` call to stop, as the first signal would.
+    ///
+    /// The calls run in the daemon, so that process is signaled too.
     pub(crate) fn kill_bd(&self) {
         sc_bd_cli::shutdown::request(self.first().unwrap_or(SIGTERM));
+        signal_daemon();
+    }
+}
+
+/// The daemon `bdc` started or reused for this process. `0` means none.
+static DAEMON_PID: AtomicU32 = AtomicU32::new(0);
+
+/// Remembers `pid` so a later signal can stop the `bd` calls it is running.
+pub(crate) fn remember_daemon(pid: u32) {
+    if pid != 0 {
+        DAEMON_PID.store(pid, Ordering::SeqCst);
+    }
+}
+
+/// Sends `SIGTERM` to the remembered daemon. Its own handler stops its `bd` groups.
+fn signal_daemon() {
+    let pid = DAEMON_PID.load(Ordering::SeqCst);
+    if pid == 0 {
+        return;
+    }
+    terminate_pid(pid);
+}
+
+/// Sends `SIGTERM` to `pid` without searching `PATH`.
+///
+/// A client whose `PATH` is `:/usr/bin` has no `kill` binary. Retirement and
+/// the signal handler still have to reach the daemon that holds the instance lock.
+pub(crate) fn terminate_pid(pid: u32) {
+    #[cfg(unix)]
+    {
+        let Ok(raw) = i32::try_from(pid) else {
+            return;
+        };
+        let Some(pid) = rustix::process::Pid::from_raw(raw) else {
+            return;
+        };
+        let _ = rustix::process::kill_process(pid, rustix::process::Signal::TERM);
+    }
+}
+
+/// Whether `pid` exists. A missing process is not alive.
+pub(crate) fn pid_alive(pid: u32) -> bool {
+    #[cfg(unix)]
+    {
+        let Ok(raw) = i32::try_from(pid) else {
+            return false;
+        };
+        let Some(pid) = rustix::process::Pid::from_raw(raw) else {
+            return false;
+        };
+        rustix::process::test_kill_process(pid).is_ok()
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = pid;
+        false
     }
 }
 
@@ -277,9 +337,9 @@ mod tests {
 /// TERM-ignoring grandchild, gets `SIGTERM`; the grandchild is gone and bdc
 /// exits 143 with one envelope on stdout.
 ///
-/// It runs the `bdc` binary next to this test's directory (`target/<profile>/`),
-/// which `cargo test` builds whenever the package's integration tests are part
-/// of the run (`cargo test --workspace`, `cargo test -p bd-cache-cli`).
+/// It runs the `bdc` binary from this build, and points it at the
+/// `bd-cache-daemon` binary from the same build. `cargo test --workspace`
+/// and `cargo test -p bd-cache-cli` both compile those binaries.
 #[cfg(all(test, unix))]
 mod process_tests {
     #![allow(
@@ -296,17 +356,59 @@ mod process_tests {
     /// How long the test waits for a pid file or an exit at most.
     const WAIT: Duration = Duration::from_secs(20);
 
-    /// The `bdc` binary of this build.
-    fn bdc() -> PathBuf {
+    /// A binary `cargo build` installs at `target/<profile>/<name>`.
+    ///
+    /// `cargo test` leaves that executable under `deps/` (hyphens become
+    /// underscores) beside test harnesses that share the prefix. The harness
+    /// `--help` names `--test-threads`; the product binary does not.
+    fn profile_bin(name: &str) -> PathBuf {
         let exe = std::env::current_exe().unwrap();
         let profile = exe.parent().and_then(Path::parent).unwrap();
-        let bdc = profile.join("bdc");
-        assert!(
-            bdc.is_file(),
-            "{} is missing: run the test through `cargo test -p bd-cache-cli`, which builds it",
-            bdc.display()
-        );
-        bdc
+        let installed = profile.join(name);
+        if installed.is_file() {
+            return installed;
+        }
+        let prefix = format!("{}-", name.replace('-', "_"));
+        let deps = profile.join("deps");
+        let mut found = std::fs::read_dir(&deps)
+            .unwrap()
+            .filter_map(Result::ok)
+            .map(|entry| entry.path())
+            .filter(|path| {
+                path.file_name()
+                    .and_then(|file| file.to_str())
+                    .is_some_and(|file| file.starts_with(&prefix) && !file.contains('.'))
+                    && !test_harness(path)
+            })
+            .collect::<Vec<_>>();
+        found.sort_by_key(|path| {
+            std::fs::metadata(path)
+                .and_then(|meta| meta.modified())
+                .ok()
+        });
+        let Some(path) = found.pop() else {
+            panic!(
+                "{} is missing, and no {name} executable is in {}",
+                installed.display(),
+                deps.display()
+            );
+        };
+        path
+    }
+
+    /// Whether `path --help` is a Rust test harness, not the product binary.
+    fn test_harness(path: &Path) -> bool {
+        Command::new(path)
+            .arg("--help")
+            .output()
+            .is_ok_and(|output| {
+                let text = format!(
+                    "{}{}",
+                    String::from_utf8_lossy(&output.stdout),
+                    String::from_utf8_lossy(&output.stderr)
+                );
+                text.contains("--test-threads")
+            })
     }
 
     /// The pid a script wrote whole to `path`, waited for up to [`WAIT`].
@@ -376,7 +478,7 @@ mod process_tests {
             use std::os::unix::fs::PermissionsExt as _;
             std::fs::set_permissions(&bd, std::fs::Permissions::from_mode(0o755)).unwrap();
         }
-        let mut bdc = Command::new(bdc())
+        let mut bdc = Command::new(profile_bin("bdc"))
             .args([
                 "--repo",
                 repo.to_str().unwrap(),
@@ -387,6 +489,7 @@ mod process_tests {
             .env_clear()
             .env("PATH", "/usr/bin:/bin")
             .env("TMPDIR", std::env::temp_dir())
+            .env("BD_CACHE_DAEMON", profile_bin("bd-cache-daemon"))
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())

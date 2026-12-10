@@ -154,6 +154,7 @@ dependencies = [
  "clap",
  "reqwest",
  "rusqlite",
+ "rustix",
  "sc-bd-cli",
  "sc-beads",
  "sc-command",

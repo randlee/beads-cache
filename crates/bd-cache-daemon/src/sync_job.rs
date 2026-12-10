@@ -162,20 +162,26 @@ impl Invoker for CachePythonJob {
                 "cache-python was given a built-in payload; the row was not run",
             ));
         };
-        match bd_cache_sync::python_job::run(&self.store, &self.path, &payload, job.timeout)
-            .await
-            .map_err(invoke_failed)?
-        {
+        let finished =
+            bd_cache_sync::python_job::run(&self.store, &self.path, &payload, job.timeout)
+                .await
+                .map_err(invoke_failed)?;
+        let stderr = if finished.stderr.is_empty() {
+            format!("the python sync row for {} exited", self.path.display())
+        } else {
+            finished.stderr
+        };
+        match finished.status {
             None => Err(InvokeError {
                 kind: InvokeErrorKind::TimedOut,
-                message: "the python sync row was killed at its deadline".into(),
+                message: stderr,
             }),
             Some(status) if status.success() => Ok(vec![json!({"exit": 0})]),
             Some(status) => Err(InvokeError {
                 kind: InvokeErrorKind::Exited {
                     code: status.code(),
                 },
-                message: format!("the python sync row for {} exited", self.path.display()),
+                message: stderr,
             }),
         }
     }

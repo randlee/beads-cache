@@ -6,6 +6,7 @@
 //! and the tick lease between those two events.
 
 use std::ffi::OsString;
+use std::future::Future;
 use std::path::Path;
 use std::process::ExitStatus;
 use std::time::Duration;
@@ -20,11 +21,20 @@ use serde_json::{Value, json};
 use super::lease::{LeaseTaken, TickLease, new_run_id};
 use super::payload::PythonPayload;
 use super::process::{ChildSpec, TempCwd, supervise};
+use super::text::Redactor;
 use super::trust::TrustedCacheFile;
+
+/// What one Python sync invocation left behind.
+pub struct PythonRun {
+    /// The tick process status, or `None` when the run was killed.
+    pub status: Option<ExitStatus>,
+    /// Stderr of the events that ran, redacted and cut to 8 KiB.
+    pub stderr: String,
+}
 
 const HOOK_PROTOCOL: &str = "sc-cron.hook.v1";
 
-/// Spawns `interpreter -m module` for `cron.stop`, takes the tick lease, then
+/// Spawns `interpreter -I -m module` for `cron.stop`, takes the tick lease, then
 /// spawns `cron.tick`.
 ///
 /// `Ok(None)` is an actual kill at the deadline. A wait or read failure is
@@ -39,7 +49,7 @@ pub async fn run(
     cache_path: &Path,
     payload: &PythonPayload,
     timeout: Duration,
-) -> Result<Option<ExitStatus>, CacheError> {
+) -> Result<PythonRun, CacheError> {
     let clock = SystemClock;
     let run_id = new_run_id(clock.now_utc().unix().saturating_mul(1000));
     let repo_root = cache_path.parent().unwrap_or(Path::new("."));
@@ -55,7 +65,8 @@ pub async fn run(
     TrustedCacheFile::check(cache_path).map_err(|error| {
         CacheError::store_failed("trust the cache file before cron.stop", error)
     })?;
-    let stop = spawn_event(
+    let redactor = Redactor::of(payload.env().names());
+    let (stop, stop_err) = spawn_event(
         payload,
         cache_path,
         "cron.stop",
@@ -65,10 +76,16 @@ pub async fn run(
     )
     .await?;
     let Some(stop) = stop else {
-        return Ok(None);
+        return Ok(PythonRun {
+            status: None,
+            stderr: redactor.stderr(&stop_err),
+        });
     };
     if !stop.success() {
-        return Ok(Some(stop));
+        return Ok(PythonRun {
+            status: Some(stop),
+            stderr: redactor.stderr(&stop_err),
+        });
     }
     let backend = BdCli::new_with_clock("bd", std::sync::Arc::new(ProjectLocks::new()), {
         let clock: std::sync::Arc<dyn Clock> = std::sync::Arc::new(SystemClock);
@@ -129,7 +146,11 @@ pub async fn run(
     tokio::task::spawn_blocking(move || drop(lease))
         .await
         .map_err(|error| CacheError::store_failed("release the python tick lease", error))?;
-    tick
+    let (status, tick_err) = tick?;
+    Ok(PythonRun {
+        status,
+        stderr: redactor.stderr(&format!("{stop_err}{tick_err}")),
+    })
 }
 
 async fn spawn_event(
@@ -139,7 +160,7 @@ async fn spawn_event(
     body: &Value,
     deadline: &str,
     timeout: Duration,
-) -> Result<Option<ExitStatus>, CacheError> {
+) -> Result<(Option<ExitStatus>, String), CacheError> {
     let cwd = TempCwd::new().map_err(|error| {
         CacheError::store_failed("create the python sync working directory", error)
     })?;
@@ -161,6 +182,7 @@ async fn spawn_event(
     let spec = ChildSpec {
         program: payload.interpreter().path(),
         args: vec![
+            OsString::from("-I"),
             OsString::from("-m"),
             OsString::from(payload.interpreter().module()),
         ],
@@ -168,13 +190,35 @@ async fn spawn_event(
         input: &input,
         env: payload.env().child_env(set),
     };
-    let captured = supervise(&spec, 8 * 1024, tokio::time::sleep(timeout))
+    // Read past 8 KiB so redaction runs on the whole stream, then the reply
+    // cut (not this pipe cap) is what makes stderr 8 KiB.
+    let captured = supervise(&spec, super::hook::MAX_HOOK_PIPE_BYTES, until_stop(timeout))
         .await
         .map_err(|error| CacheError::store_failed("run the python sync row", error))?;
     if event == "cron.stop" && captured.status.is_some_and(|status| status.success()) {
         continue_reply(&captured.stdout.bytes)?;
     }
-    Ok(captured.status)
+    Ok((
+        captured.status,
+        String::from_utf8_lossy(&captured.stderr.bytes).into_owned(),
+    ))
+}
+
+/// Completes at `timeout`, or sooner when this process was asked to stop.
+fn until_stop(timeout: Duration) -> impl Future<Output = ()> {
+    let deadline = tokio::time::sleep(timeout);
+    async move {
+        tokio::pin!(deadline);
+        loop {
+            if sc_bd_cli::shutdown::requested().is_some() {
+                return;
+            }
+            tokio::select! {
+                () = &mut deadline => return,
+                () = tokio::time::sleep(Duration::from_millis(20)) => {}
+            }
+        }
+    }
 }
 
 fn continue_reply(stdout: &[u8]) -> Result<(), CacheError> {

@@ -22,6 +22,7 @@
 
 pub mod blocking;
 pub mod counting;
+pub mod hook_cron;
 pub mod real;
 pub mod repo;
 

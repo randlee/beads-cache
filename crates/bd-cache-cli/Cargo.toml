@@ -33,8 +33,10 @@ tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "ne
 toml.workspace = true
 
 # bdc stops its bd children on SIGTERM / SIGINT / SIGHUP (RSH-001, ADR-CLI-0005).
+# rustix signals a pid directly: a client PATH of `:/usr/bin` has no `kill`.
 [target.'cfg(unix)'.dependencies]
 signal-hook.workspace = true
+rustix = { workspace = true, features = ["std", "process"] }
 
 # `cron run` stops on Ctrl-C and Ctrl-Break (REQ-BDC-0730).
 [target.'cfg(windows)'.dependencies]
