@@ -818,7 +818,9 @@ Syncing a phase that is not configured registers it as an on-demand scope, so a 
 
 **Status:** Approved
 
-The cache is callable in process from Python (maturin / PyO3), with the verbs the first consumer uses today, so the first consumer can replace the baseline Python implementation without the `bdc` binary or sc-runtime.
+*Amended by sprint d-3:* Python calls the daemon over the Unix socket. The public verb names stay. This phase does not publish the wheel. The binding is not an in-process opener and does not need a local sc-runtime checkout.
+
+The cache is callable from Python (maturin / PyO3), with the verbs the first consumer uses today, so the first consumer can replace the baseline Python implementation without a published wheel.
 
 **Source:** user, 2026-10-24 (the first consumer already provides tokio and cron; the bindings need nothing from sc-runtime)
 

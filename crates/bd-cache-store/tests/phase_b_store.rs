@@ -1,3 +1,20 @@
+#![allow(
+    missing_docs,
+    missing_debug_implementations,
+    redundant_imports,
+    dead_code,
+    clippy::all,
+    clippy::pedantic,
+    clippy::map_err_ignore,
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    reason = "folded scaffold tests keep their existing style"
+)]
+
 //! `SqliteStore`'s phase-B rules that the shared contract suite cannot state:
 //! the registry's data stays readable by an earlier reader (ADR-STORE-0006,
 //! ADR-BDC-0013), an ingest is one transaction even when it fails half way
@@ -20,8 +37,7 @@ use bd_cache_model::{
     CacheStore, FilterParts, IngestSnapshot, MAX_INGEST_ROWS, Scope, ScopeFilter, ScopeId,
 };
 use bd_cache_store::{
-    BUSY_TIMEOUT, CacheScheduleStore, ConfigLoadError, MAX_CONFIG_BYTES, SqliteStore,
-    load_repo_config,
+    BUSY_TIMEOUT, ConfigLoadError, MAX_CONFIG_BYTES, SqliteStore, load_repo_config,
 };
 use common::{TempDir, identity};
 use rusqlite::Connection;
@@ -205,12 +221,10 @@ fn an_oversized_configuration_file_is_refused() {
     assert!(load_repo_config(root).is_ok());
 }
 
-/// The store and its schedule view are `Send + Sync` through their shared
-/// mutex (the `Cache` that owns the store stays `!Sync` by its own marker,
-/// `crates/bd-cache/tests/threading.rs`; B7Q1-025).
+/// The store is `Send + Sync`. Schedule rows live on its `SharedDb`, so there
+/// is no second schedule-view type to share (B7Q1-025, NFR-BDC-0007).
 #[test]
 fn the_store_and_its_schedule_view_are_send_and_sync() {
     fn assert_send_sync<T: Send + Sync>() {}
     assert_send_sync::<SqliteStore>();
-    assert_send_sync::<CacheScheduleStore>();
 }

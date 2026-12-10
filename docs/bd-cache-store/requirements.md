@@ -192,7 +192,7 @@ run is the consumer's own test against the published wheel.*
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24); amended by ADR-BDC-0013 (sprint b-7: the loader also reads the `[[scope]]` tables, and a `scopes` entry is a `ConfigLoadError` only when it is not a valid `ScopeName`; a valid entry is a phase-a scope)
 
-*Amended by sprint d-2:* `load_repo_config` is not the reader. The daemon reads `.beads/bd-cache.toml` and `metadata.json` with `FileSource` layers. d-3's dependents stop calling `load_repo_config`.
+*Amended by sprint d-2 and applied in sprint d-3:* `load_repo_config` is not the reader. The daemon reads `.beads/bd-cache.toml` and `metadata.json` with `FileSource` layers. Dependents stop calling `load_repo_config`.
 
 `load_repo_config(repo_root)` reads `<repo_root>/.beads/bd-cache.toml` into
 a-1's `RepoConfig`: a missing file is the default; an unreadable file,

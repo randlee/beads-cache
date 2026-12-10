@@ -1,3 +1,7 @@
+#![expect(
+    dead_code,
+    reason = "ported payload types; the front end in d-3 is what constructs them"
+)]
 //! The sync rows' names and payloads, and the interpreter check (ADR-SYNC-0008, REQ-BDC-0720, 0724).
 //!
 //! Two sc-cron rows, [`BUILTIN_ROW`] and [`PYTHON_ROW`], at most one of each
@@ -9,47 +13,71 @@
 //! value is built), so a payload can always be stored as JSON.
 
 use std::path::{Path, PathBuf};
-use std::sync::LazyLock;
 use std::time::Duration;
 
+use super::process::{ChildEnv, ChildSpec, TempCwd, supervise};
 use bd_cache_model::{CacheError, ScheduleReason, TickBudget};
-use sc_cron::process::{ChildEnv, ChildSpec, TempCwd, supervise};
-use sc_cron::{PythonHook, RunTimeout, ScheduleName};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
-use crate::text::cut;
+use super::text::cut;
 
 #[doc(inline)]
 pub use bd_cache_model::{BUILTIN_ROW, PYTHON_ROW, SyncRow};
 
-/// A row's literal as sc-cron's [`ScheduleName`]: the one place the two row
-/// names are checked.
-#[expect(
-    clippy::expect_used,
-    reason = "the two row names are short literals without whitespace or control \
-              characters, so sc-cron cannot refuse them; the unit test below builds both"
-)]
-fn named(literal: &'static str) -> ScheduleName {
-    ScheduleName::new(literal).expect("a row name is a valid sc-cron schedule name")
+/// The stored row name. It is a string on `NewSchedule`, not a 0.2 schedule name.
+pub(crate) fn schedule_name(row: SyncRow) -> &'static str {
+    row.as_str()
 }
 
-/// [`BUILTIN_ROW`] as sc-cron's name, built once.
-static BUILTIN_NAME: LazyLock<ScheduleName> = LazyLock::new(|| named(BUILTIN_ROW));
+/// The sc-cron job kind for `row`. One constructor owns both names.
+pub fn job_kind(row: SyncRow) -> sc_invoke::JobKind {
+    let name = match row {
+        SyncRow::Builtin => "cache-builtin",
+        SyncRow::Python => "cache-python",
+    };
+    sc_invoke::JobKind::new(name).expect("sync job kind")
+}
 
-/// [`PYTHON_ROW`] as sc-cron's name, built once.
-static PYTHON_NAME: LazyLock<ScheduleName> = LazyLock::new(|| named(PYTHON_ROW));
+/// Interpreter plus dotted module. This is not a `PythonHook` type.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct ModuleTarget {
+    interpreter: PathBuf,
+    module: String,
+}
 
-/// The row's name as sc-cron's [`ScheduleName`], built once ([`SyncRow`] is
-/// `bd-cache-model`'s, which knows no sc-cron).
-///
-/// Infallible: the two names are literals sc-cron accepts (`named`).
-pub(crate) fn schedule_name(row: SyncRow) -> ScheduleName {
-    match row {
-        SyncRow::Builtin => &*BUILTIN_NAME,
-        SyncRow::Python => &*PYTHON_NAME,
+impl ModuleTarget {
+    fn new(interpreter: &Path, module: &str) -> Result<Self, ()> {
+        if module.is_empty()
+            || module.len() > 256
+            || !module.split('.').all(super::identifier::is_identifier)
+        {
+            return Err(());
+        }
+        Ok(Self {
+            interpreter: interpreter.to_path_buf(),
+            module: module.to_owned(),
+        })
     }
-    .clone()
+
+    fn interpreter(&self) -> &Path {
+        &self.interpreter
+    }
+
+    fn module(&self) -> &str {
+        &self.module
+    }
+
+    fn with_env(self, env: ChildEnv) -> HookLaunch {
+        HookLaunch { target: self, env }
+    }
+}
+
+/// A launch of the module with a cleared environment.
+#[derive(Debug, Clone)]
+pub(crate) struct HookLaunch {
+    target: ModuleTarget,
+    env: ChildEnv,
 }
 
 /// The Python row's timeout when `--timeout-ms` is not given (REQ-BDC-0724).
@@ -147,11 +175,10 @@ fn utf8(field: Field, what: &str, path: &Path) -> Result<String, CacheError> {
 
 /// An absolute path to a regular executable file, with the module it runs.
 ///
-/// Built only by [`TrustedInterpreter::new`], which then calls
-/// [`PythonHook::new`], so the module rule has one parser (ADR-SYNC-0008).
+/// Built only by [`TrustedInterpreter::new`], which checks the dotted module.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TrustedInterpreter {
-    hook: PythonHook,
+    hook: ModuleTarget,
 }
 
 impl TrustedInterpreter {
@@ -169,7 +196,7 @@ impl TrustedInterpreter {
     /// # Examples
     ///
     /// ```
-    /// use bd_cache_sync::TrustedInterpreter;
+    /// use bd_cache_sync::payload::TrustedInterpreter;
     /// let e = TrustedInterpreter::new("python3", "pkg.sync").unwrap_err();
     /// assert_eq!(e.code(), "BD_CACHE.SCHEDULE_INVALID");
     /// ```
@@ -196,11 +223,11 @@ impl TrustedInterpreter {
                 ),
             ));
         }
-        let hook = PythonHook::new(path, module).map_err(|e| {
+        let hook = ModuleTarget::new(path, module).map_err(|()| {
             invalid(
                 module_field,
                 ScheduleReason::BadModule,
-                format!("{module:?} is not a dotted module name: {e}"),
+                format!("{module:?} is not a dotted module name"),
             )
         })?;
         Ok(Self { hook })
@@ -218,9 +245,9 @@ impl TrustedInterpreter {
         self.hook.module()
     }
 
-    /// sc-cron's hook for this interpreter and module, with `env`.
+    /// The interpreter and module with `env`, launched by the Rust spawn.
     #[must_use]
-    pub fn python_hook(&self, env: ChildEnv) -> PythonHook {
+    pub(crate) fn python_hook(&self, env: ChildEnv) -> HookLaunch {
         self.hook.clone().with_env(env)
     }
 
@@ -290,7 +317,7 @@ fn is_executable_file(path: &Path) -> bool {
 pub struct EnvNames(Vec<String>);
 
 impl EnvNames {
-    /// Checks each name ([`sc_cron::is_identifier`]); at most [`MAX_ENV_NAMES`];
+    /// Checks each name ([`super::identifier::is_identifier`]); at most [`MAX_ENV_NAMES`];
     /// duplicates dropped.
     ///
     /// # Errors
@@ -299,7 +326,7 @@ impl EnvNames {
     pub fn new(names: impl IntoIterator<Item = String>) -> Result<Self, CacheError> {
         let mut out: Vec<String> = Vec::new();
         for name in names {
-            if !sc_cron::is_identifier(&name) {
+            if !super::identifier::is_identifier(&name) {
                 return Err(invalid(
                     Field::Env,
                     ScheduleReason::OutOfRange,
@@ -368,7 +395,7 @@ impl PostSyncHook {
             )
         };
         let (module, function) = target.split_once(':').ok_or_else(bad)?;
-        if !sc_cron::is_identifier(function) {
+        if !super::identifier::is_identifier(function) {
             return Err(bad());
         }
         let interpreter = TrustedInterpreter::checked(interpreter, module, Field::PostSync)?;
@@ -420,7 +447,7 @@ pub struct PythonPayload {
     cache_path: PathBuf,
     beads_dir: Option<PathBuf>,
     env: EnvNames,
-    timeout: RunTimeout,
+    timeout: Duration,
 }
 
 impl PythonPayload {
@@ -451,8 +478,7 @@ impl PythonPayload {
         if !(MIN_PYTHON_TIMEOUT_MS..=MAX_PYTHON_TIMEOUT_MS).contains(&ms) {
             return Err(out_of_range());
         }
-        let timeout = RunTimeout::new(Duration::from_millis(ms))
-            .map_err(|_in_range_already| out_of_range())?;
+        let timeout = Duration::from_millis(ms);
         utf8(Field::Payload, "the cache file", &cache_path)?;
         if let Some(dir) = &beads_dir {
             utf8(Field::Payload, "the beads directory", dir)?;
@@ -475,14 +501,12 @@ impl PythonPayload {
     /// The cache file the row was written for. A run never trusts it: the
     /// trust check and the script's `BD_CACHE_PATH` use the file the worker
     /// actually opened (REQ-BDC-0723).
-    #[cfg(feature = "testing")]
     #[must_use]
     pub fn cache_path(&self) -> &Path {
         &self.cache_path
     }
 
     /// The beads directory, when one is set.
-    #[cfg(feature = "testing")]
     #[must_use]
     pub fn beads_dir(&self) -> Option<&Path> {
         self.beads_dir.as_deref()
@@ -496,7 +520,7 @@ impl PythonPayload {
 
     /// The row's timeout (also its sc-cron timeout).
     #[must_use]
-    pub fn timeout(&self) -> RunTimeout {
+    pub fn timeout(&self) -> Duration {
         self.timeout
     }
 
@@ -534,7 +558,7 @@ impl PythonPayload {
             "cache_path": self.cache_path.to_string_lossy(),
             "beads_dir": self.beads_dir.as_ref().map(|d| d.to_string_lossy()),
             "env": self.env.names(),
-            "timeout_ms": millis(self.timeout.get()),
+            "timeout_ms": millis(self.timeout),
         })
     }
 }
@@ -673,7 +697,7 @@ mod tests {
     fn both_row_names_are_valid_sc_cron_names() {
         for row in [super::SyncRow::Builtin, super::SyncRow::Python] {
             assert_eq!(
-                super::schedule_name(row).as_str().to_owned(),
+                super::schedule_name(row).to_owned(),
                 row.as_str().to_owned()
             );
             assert_eq!(super::SyncRow::of(row.as_str()), Some(row));
@@ -693,6 +717,18 @@ mod unix_tests {
     use std::os::unix::fs::PermissionsExt as _;
 
     use super::*;
+
+    fn test_script(path: &Path, contents: &str) {
+        let status = std::process::Command::new("/bin/sh")
+            .arg("-c")
+            .arg("printf '%s' \"$1\" > \"$2\" && chmod 755 \"$2\"")
+            .arg("sh")
+            .arg(contents)
+            .arg(path)
+            .status()
+            .unwrap();
+        assert!(status.success(), "cannot write {}", path.display());
+    }
 
     fn interpreter(dir: &Path) -> PathBuf {
         let path = dir.join("python");
@@ -825,7 +861,7 @@ mod unix_tests {
         let dir = tempfile::tempdir().unwrap();
         let python = dir.path().join("python");
         // A fake interpreter that exits 1 on -c (acceptance 2).
-        crate::test_script::write(&python, "#!/bin/sh\n[ \"$2\" = -c ] && exit 1\nexit 0\n");
+        test_script(&python, "#!/bin/sh\n[ \"$2\" = -c ] && exit 1\nexit 0\n");
         let t = TrustedInterpreter::new(&python, "m").unwrap();
         let e = t
             .check_import(EnvNames::default().child_env(vec![]))
@@ -843,7 +879,7 @@ mod unix_tests {
         );
         // Planted negative: one that exits 0 passes.
         let ok = dir.path().join("python-ok");
-        crate::test_script::write(&ok, "#!/bin/sh\nexit 0\n");
+        test_script(&ok, "#!/bin/sh\nexit 0\n");
         let t = TrustedInterpreter::new(&ok, "m").unwrap();
         assert!(
             t.check_import(EnvNames::default().child_env(vec![]))

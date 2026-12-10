@@ -1,3 +1,7 @@
+#![expect(
+    dead_code,
+    reason = "ported mode lock; the front end in d-3 is what holds it"
+)]
 //! The mode lock: every mode-changing command decides the rows' flags and
 //! writes them inside one exclusive section (REQ-BDC-0720, 0724; ADR-SYNC-0008
 //! as amended by sprint b-8).
@@ -25,7 +29,7 @@ use std::time::{Duration, Instant};
 
 use bd_cache_model::CacheError;
 
-use crate::run::blocking;
+use super::run::blocking;
 
 /// The longest a mode-changing command waits for the mode lock: far more
 /// than one read and one write take (each bounded by the store's busy
@@ -68,12 +72,29 @@ impl ModeLock {
     }
 }
 
-fn failed(path: &Path, what: &str, e: impl std::fmt::Display) -> CacheError {
-    CacheError::StoreFailed {
-        detail: format!("the sync mode lock {}: {what}: {e}", path.display()),
-        source: None,
+fn failed(
+    path: &Path,
+    what: &str,
+    error: impl std::error::Error + Send + Sync + 'static,
+) -> CacheError {
+    CacheError::store_failed(
+        format!("the sync mode lock {}: {what}", path.display()),
+        error,
+    )
+}
+
+#[derive(Debug)]
+struct LockStillHeld {
+    seconds: u64,
+}
+
+impl std::fmt::Display for LockStillHeld {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "still held after {}s", self.seconds)
     }
 }
+
+impl std::error::Error for LockStillHeld {}
 
 fn hold_within(path: &Path, wait: Duration) -> Result<ModeGuard, CacheError> {
     let file = OpenOptions::new()
@@ -97,7 +118,9 @@ fn hold_within(path: &Path, wait: Duration) -> Result<ModeGuard, CacheError> {
             return Err(failed(
                 path,
                 "another command holds it",
-                format!("still held after {} s", wait.as_secs()),
+                LockStillHeld {
+                    seconds: wait.as_secs(),
+                },
             ));
         }
         std::thread::sleep((until - now).min(RETRY));

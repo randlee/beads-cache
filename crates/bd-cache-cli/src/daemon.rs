@@ -190,9 +190,8 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
         return Ok(socket);
     }
     let _ = fs::remove_file(&socket);
-    let binary = daemon_binary().ok_or_else(|| {
-        not_running("the bd-cache-daemon binary was not found beside bdc or under app/target/debug")
-    })?;
+    let binary = daemon_binary()
+        .ok_or_else(|| not_running("the bd-cache-daemon binary was not found beside bdc"))?;
     if !binary.is_file() {
         return Err(not_running(format!(
             "the bd-cache-daemon binary was not found at {}",
@@ -420,11 +419,6 @@ fn daemon_binary() -> Option<PathBuf> {
         if debug.is_file() {
             return Some(debug);
         }
-    }
-    let from_manifest =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../app/target/debug/bd-cache-daemon");
-    if from_manifest.is_file() {
-        return Some(from_manifest);
     }
     Some(sibling)
 }

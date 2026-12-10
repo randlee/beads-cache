@@ -1,34 +1,29 @@
-//! `bd_cache_rs.Cache`: the Python handle over the concrete composition.
+//! `bd_cache_rs.Cache`: the Python handle over the daemon's Unix socket.
 //!
-//! Threading follows ADR-CORE-0001 and ADR-PY-0003: a `Cache` is `Send` but not
-//! `Sync`, so the handle keeps it behind a `Mutex` (the "behind their own
-//! mutex" option of ADR-CORE-0001). Any Python thread may use the handle; verbs
-//! run one at a time, and a thread that waits for the lock or for `bd` does so
-//! with the GIL released, so other Python threads keep going. Nothing panics on
-//! a cross-thread use. A verb that panics is caught in the slot: the connection is
-//! dropped and the handle closed at that moment, and that call and every later
-//! one raise `ClosedError` (no `PanicException` reaches Python).
+//! Threading follows ADR-CORE-0001 and ADR-PY-0003: verbs run one at a time
+//! behind the slot mutex. A verb that panics closes the handle. The handle
+//! does not open the cache file.
 
 use std::fmt;
 use std::path::PathBuf;
-use std::sync::Arc;
 use std::time::Duration;
 
-use bd_cache_api::{CacheFacts, Command, decode};
-use bd_cache_model::{CacheError as ModelError, DrainBudget, IdemKey, OPS, ScopeId, Seq};
+use bd_cache_api::{Command, decode};
+use bd_cache_model::{CacheError as ModelError, IdemKey, OPS, ScopeId};
 use pyo3::exceptions::{PyBaseException, PyOSError, PyValueError};
 use pyo3::prelude::*;
 use sc_bd_cli::argv::ALL_STATUSES;
-use sc_beads::{Actor, BeadId, Clock, Deadline};
+use sc_beads::{Actor, BeadId};
 use serde::Serialize;
+use serde_json::{Value, json};
 
-use crate::compose::{self, Composition, OpenError, OpenKind, Opened, Overrides};
+use crate::compose::{self, OpenError, OpenKind, Opened, Overrides};
 use crate::convert::to_py;
 use crate::convert::{json_text, positive_seconds, reply, seconds};
 use crate::error::{ClosedError, api_err, bad_argument, cache_err};
 use crate::slot::{NotRun, Slot};
 
-/// The cache of one repository: the SQLite store, the flock drain lock and the `bd` CLI.
+/// The cache of one repository, served by the daemon over a Unix socket.
 ///
 /// Open it with the repository root. `.beads/bd-cache.toml` supplies the
 /// settings; the keyword arguments override the file's keys. Opening starts no
@@ -52,46 +47,24 @@ pub(crate) struct PyCache {
 }
 
 pub(crate) struct Inner {
-    /// The cache, behind the mutex the sync runs share (`bd_cache_sync::SharedCache`):
-    /// the slot already serializes every verb, so this lock is never contended.
-    pub(crate) cache: bd_cache_sync::SharedCache<
-        bd_cache_store::SqliteStore,
-        bd_cache_store::FlockDrainLock,
-        sc_bd_cli::BdCli,
-    >,
-    /// The clock the cache and its backend share; every deadline is minted from it.
-    pub(crate) clock: Arc<dyn Clock>,
-    /// The cache file and `metadata.json` facts the api reports.
-    pub(crate) facts: CacheFacts,
-    /// The cache file's schedule table, or why it cannot serve (ADR-BDC-0014),
-    /// the real error kept with its source.
-    pub(crate) schedules: bd_cache_sync::ScheduleTable,
-    /// The files a sync run of this cache uses: the cache file, the beads
-    /// directory and the repository root.
-    pub(crate) files: bd_cache_sync::SyncFiles,
+    /// The daemon socket and the process-local claim.
+    opened: Opened,
 }
 
 impl Inner {
-    /// The one place the opened parts become the slot's value (production and tests).
+    /// The one place the opened parts become the slot's value.
     fn from_opened(opened: Opened) -> (Self, PathBuf) {
-        (
-            Self {
-                cache: Arc::new(std::sync::Mutex::new(opened.cache)),
-                clock: opened.clock,
-                facts: opened.facts,
-                schedules: opened.schedules,
-                files: opened.files,
-            },
-            opened.path,
-        )
+        let path = opened.cache_path.clone();
+        (Self { opened }, path)
     }
 
-    /// The cache; a lock a panicking verb poisoned is taken all the same,
-    /// since the slot closes the handle on a panic (ADR-PY-0003).
-    pub(crate) fn cache(&self) -> std::sync::MutexGuard<'_, Composition> {
-        self.cache
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    /// Posts `request` and returns the envelope's `data`.
+    pub(crate) fn post(
+        &self,
+        command: Command,
+        request: &Value,
+    ) -> Result<Value, bd_cache_api::ApiError> {
+        self.opened.post(command, request)
     }
 }
 
@@ -264,7 +237,11 @@ impl PyCache {
         let timeout = miss_timeout
             .map(|t| seconds("miss_timeout", t))
             .transpose()?;
-        self.call(py, move |c| c.cache().get(&id, timeout))
+        let mut request = json!({ "id": id.as_str() });
+        if let Some(timeout) = timeout {
+            request["miss_timeout_ms"] = json!(timeout.as_millis() as u64);
+        }
+        self.remote(py, Command::IssuesGet, request)
     }
 
     /// A fresh read of `ids` (one `bd list --id`, all statuses) under `timeout` seconds.
@@ -282,8 +259,12 @@ impl PyCache {
             .iter()
             .map(|i| bead_id(i))
             .collect::<PyResult<Vec<_>>>()?;
-        let timeout = seconds("timeout", timeout)?;
-        self.call(py, move |c| c.cache().refresh(&ids, timeout))
+        let _timeout = seconds("timeout", timeout)?;
+        self.remote(
+            py,
+            Command::CacheRefreshIssues,
+            json!({ "id": ids.iter().map(|id| id.as_str()).collect::<Vec<_>>() }),
+        )
     }
 
     /// Journals one write after validating it and checking its precondition.
@@ -319,14 +300,28 @@ impl PyCache {
             Some(p) if !p.is_none() => json_text(py, p)?,
             _ => String::new(),
         };
-        let pre = match bd_cache_model::parse_precondition(&pre_json) {
-            Ok(g) => g,
-            Err(e) => return Err(cache_err(py, &e)),
+        if bd_cache_model::parse_precondition(&pre_json).is_err() {
+            return Err(bad_argument(
+                "precondition",
+                "precondition is not valid JSON guards",
+            ));
+        }
+        let command = match op {
+            "close" => Command::IssuesClose,
+            "dep_add" => Command::DependenciesAdd,
+            _ => Command::IssuesUpdate,
         };
-        let op = op.to_owned();
-        self.call(py, move |c| {
-            c.cache().write(&id, &op, &args_json, pre, key, who)
-        })
+        self.remote(
+            py,
+            command,
+            json!({
+                "id": id.as_str(),
+                "args": args_json,
+                "precondition": pre_json,
+                "idempotency_key": key.as_str(),
+                "actor": who.as_str(),
+            }),
+        )
     }
 
     /// The cached rows of a known phase, newest overlay applied.
@@ -350,10 +345,11 @@ impl PyCache {
                 format!("{st:?} is not a bd status; use one of {ALL_STATUSES}"),
             ));
         }
-        self.call(py, move |c| {
-            let s = c.cache().legacy_scope(&s)?;
-            c.cache().list(&s, status.as_deref(), label.as_deref())
-        })
+        self.remote(
+            py,
+            Command::IssuesList,
+            json!({ "scope": s.to_string(), "status": status, "label": label }),
+        )
     }
 
     /// The phase's ready beads (REQ-BDC-0911, REQ-BDC-0912).
@@ -373,10 +369,14 @@ impl PyCache {
         let within = fresh_within
             .map(|t| seconds("fresh_within", t))
             .transpose()?;
-        self.call(py, move |c| {
-            let s = c.cache().legacy_scope(&s)?;
-            c.cache().ready(&s, within)
-        })
+        self.remote(
+            py,
+            Command::Ready,
+            json!({
+                "scope": s.to_string(),
+                "fresh_within_ms": within.map(|timeout| timeout.as_millis() as u64),
+            }),
+        )
     }
 
     /// Syncs `phase` (registering it on demand) within `timeout` seconds.
@@ -385,10 +385,11 @@ impl PyCache {
     fn sync<'py>(&self, py: Python<'py>, phase: &str, timeout: f64) -> PyResult<Bound<'py, PyAny>> {
         let s = scope(phase)?;
         let after = seconds("timeout", timeout)?;
-        self.call(py, move |c| {
-            let d = Deadline::after(c.clock.as_ref(), after);
-            c.cache().sync_legacy(&s, d)
-        })
+        self.remote(
+            py,
+            Command::CacheRefreshScopes,
+            json!({ "scope": s.to_string(), "timeout_ms": after.as_millis() as u64 }),
+        )
     }
 
     /// Applies pending writes in order (REQ-BDC-0402).
@@ -405,66 +406,79 @@ impl PyCache {
         crate::phase_b::refuse_in_run(py, "drain")?;
         let gate = seconds("start_gate_s", start_gate_s)?;
         let hard = seconds("hard_s", hard_s)?;
-        self.call(py, move |c| {
-            let budget = DrainBudget {
-                start_gate: Deadline::after(c.clock.as_ref(), gate),
-                hard: Deadline::after(c.clock.as_ref(), hard),
-            };
-            c.cache().drain(&budget)
-        })
+        self.remote(
+            py,
+            Command::CacheFlush,
+            json!({
+                "start_gate_ms": gate.as_millis() as u64,
+                "hard_ms": hard.as_millis() as u64,
+            }),
+        )
     }
 
     /// One journal entry by `seq`, in any state (REQ-BDC-0908).
     fn entry<'py>(&self, py: Python<'py>, seq: i64) -> PyResult<Bound<'py, PyAny>> {
-        self.call(py, move |c| c.cache().entry(Seq::new(seq)))
+        self.remote(py, Command::JournalGet, json!({ "seq": seq }))
     }
 
     /// Settles an escalated entry with the lead's `note`; returns `None`.
     fn resolve(&self, py: Python<'_>, seq: i64, note: &str, actor: &str) -> PyResult<()> {
         let who = parse_actor(actor)?;
-        let note = note.to_owned();
-        self.run(py, move |c| c.cache().resolve(Seq::new(seq), &note, who))
+        self.remote(
+            py,
+            Command::JournalResolve,
+            json!({ "seq": seq, "note": note, "actor": who.as_str() }),
+        )?;
+        Ok(())
     }
 
     /// Prunes a phase; returns `{scope, beads_deleted, out_of_scope_swept}`.
     fn prune<'py>(&self, py: Python<'py>, phase: &str) -> PyResult<Bound<'py, PyAny>> {
         let s = scope(phase)?;
-        self.call(py, move |c| {
-            let s = c.cache().legacy_scope(&s)?;
-            c.cache().prune(&s)
-        })
+        self.remote(py, Command::CacheEvict, json!({ "scope": s.to_string() }))
     }
 
     /// The store's status: `{meta, journal, phases, escalated, outage, stale}`.
     fn status<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
-        self.call(py, |c| c.cache().status())
+        self.remote(py, Command::CacheStatus, json!({}))
     }
 
     /// Escalated entries not yet announced, as journal-entry dicts.
     fn unannounced_escalations<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
-        self.call(py, |c| c.cache().unannounced_escalations())
+        self.remote(
+            py,
+            Command::JournalList,
+            json!({ "state": "escalated", "unannounced": true }),
+        )
     }
 
     /// Records that the escalation `seq` was announced; returns `None`.
     fn mark_announced(&self, py: Python<'_>, seq: i64) -> PyResult<()> {
-        self.run(py, move |c| c.cache().mark_announced(Seq::new(seq)))
+        self.remote(py, Command::JournalAnnounce, json!({ "seq": seq }))?;
+        Ok(())
     }
 
     /// The phase's last announced sync-failure cause, or `None`.
     fn sync_alert(&self, py: Python<'_>, phase: &str) -> PyResult<Option<String>> {
         let s = scope(phase)?;
-        self.run(py, move |c| c.cache().sync_alert(&s))
+        let data = self.remote(py, Command::CacheStatus, json!({ "scope": s.to_string() }))?;
+        Ok(data.extract::<Option<String>>().unwrap_or(None))
     }
 
     /// Sets the phase's sync-failure cause; `None` clears it. Returns `None`.
     fn set_sync_alert(&self, py: Python<'_>, phase: &str, cause: Option<String>) -> PyResult<()> {
         let s = scope(phase)?;
-        self.run(py, move |c| c.cache().set_sync_alert(&s, cause.as_deref()))
+        self.remote(
+            py,
+            Command::CacheStatus,
+            json!({ "scope": s.to_string(), "cause": cause }),
+        )?;
+        Ok(())
     }
 
     /// Open work for the stop rule: `{pending, escalated_unannounced}`.
     fn open_work<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
-        self.call(py, |c| c.cache().open_work())
+        self.remote(py, Command::CacheStatus, json!({ "open_work": true }))
     }
 
     /// The 0.2 namespaces: `cache.beads` and `cache.manage` (`api.rs`).
@@ -548,18 +562,20 @@ impl PyCache {
         if command == Command::CacheFlush {
             crate::phase_b::refuse_in_run(py, "manage.flush")?;
         }
-        let request = decode(command, request).map_err(|e| api_err(py, &e))?;
-        // `bd_cache_sync::execute_api`, as the CLI runs it: `manage.health()`
-        // gets the sync rows' state read now (ADR-BDC-0015 amendment 1).
-        let outcome = py.detach(|| {
-            self.inner.with(|i| {
-                bd_cache_sync::execute_api(&i.schedules, &mut i.cache(), &request, &i.facts)
-                    .map(|d| d.to_json())
-            })
-        });
-        match outcome {
+        decode(command, request).map_err(|e| api_err(py, &e))?;
+        self.remote(py, command, request.clone())
+    }
+
+    /// Posts `request` over the Unix socket and converts `data` to Python.
+    fn remote<'py>(
+        &self,
+        py: Python<'py>,
+        command: Command,
+        request: Value,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        match py.detach(|| self.inner.with(|inner| inner.post(command, &request))) {
             Ok(Ok(data)) => to_py(py, &data),
-            Ok(Err(e)) => Err(api_err(py, &e)),
+            Ok(Err(error)) => Err(api_err(py, &error)),
             Err(not_run) => Err(ClosedError::new_err(closed_message(&not_run))),
         }
     }
@@ -625,14 +641,13 @@ mod tests {
         dir
     }
 
-    /// The composition with `$BEADS_DIR` explicitly unset, so the ambient
-    /// environment of the test run cannot redirect the store (PE-FTQ-001).
-    fn open_unset(dir: &std::path::Path) -> Result<Opened, OpenError> {
-        compose::open_with(dir, "bd", None, Overrides::default(), Ok(None))
-    }
-
     fn inner(dir: &std::path::Path) -> Result<(Inner, PathBuf), OpenError> {
-        Ok(Inner::from_opened(open_unset(dir)?))
+        Ok(Inner::from_opened(compose::open(
+            dir,
+            "bd",
+            None,
+            Overrides::default(),
+        )?))
     }
 
     #[test]
@@ -659,13 +674,10 @@ mod tests {
         let slot = Slot::new(value);
         // The file is held while the handle lives.
         assert!(matches!(
-            open_unset(dir.path()),
+            compose::open(dir.path(), "bd", None, Overrides::default()),
             Err(OpenError::Cache(ModelError::StoreInUse { .. }))
         ));
-        let outcome = slot.with(|v| -> u32 {
-            let _ = &v.cache;
-            panic!("a verb panicked")
-        });
+        let outcome = slot.with(|_inner| -> u32 { panic!("a verb panicked") });
         assert_eq!(outcome, Err(NotRun::Panicked("a verb panicked".to_owned())));
         assert!(slot.is_closed());
         // The connection went with the panic: the same file opens again at once.

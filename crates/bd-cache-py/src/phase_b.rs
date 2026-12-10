@@ -8,30 +8,23 @@
 //! `bd_cache_api::decode` (the CLI's validation and codes). New scope
 //! arguments take scope names as written (ADR-BDC-0013).
 //!
-//! Every method runs on the handle's own `Cache` and connection, under its
-//! mutex and with the GIL released (ADR-PY-0003). `tick()`, `schedule_*` and
-//! `sync_use_*` run through `bd_cache_sync::execute` over the handle's
-//! `CacheScheduleStore` (ADR-BDC-0014), so the process opens no second
-//! connection and the CLI and this module give the same codes and details
-//! (only the suggested action is worded for Python). They build a
-//! current-thread tokio runtime on a helper thread the call spawns and
-//! joins, and drop it before returning: no runtime outlives the call, and a
-//! caller on an asyncio loop or inside a tokio runtime of its own never has
-//! one nested in its context. A Ctrl-C during the call stops it and is
-//! raised when it returns.
+//! Every method posts the original request JSON to the daemon over the Unix
+//! socket, under the handle mutex and with the GIL released (ADR-PY-0003).
+//! `tick`, `schedule_set`, `schedule_show`, `schedule_enable`,
+//! `schedule_disable`, `schedule_clear`, `sync_use_python`, and
+//! `sync_use_builtin` keep those names. A Ctrl-C during the call is raised
+//! when it returns.
 //!
 //! Inside a run (`python -m bd_cache_rs.run`, `bd_cache_rs.sync.main`),
 //! `drain`, `manage.flush`, `tick`, `schedule_*` and `sync_use_*` raise
 //! `CacheError` (`PRECONDITION`, `details.reason: "inside_run"`): the run's
 //! own lease and schedule are the caller's (ADR-SYNC-0008).
 
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use bd_cache_api::{ApiError, Command, Request, decode};
+use bd_cache_api::{ApiError, Command, decode};
 use bd_cache_model::{CacheError as ModelError, PreconditionReason};
-use bd_cache_sync::{FrontEnd, StopFlag, SystemSchedules};
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyTuple};
 use serde_json::{Map, Value};
@@ -71,7 +64,7 @@ pub(crate) fn refuse_in_run(py: Python<'_>, verb: &str) -> PyResult<()> {
         reason: PreconditionReason::InsideRun,
         source: None,
     };
-    Err(api_err(py, &FrontEnd::Python.api_error(&e)))
+    Err(api_err(py, &ApiError::from(&e)))
 }
 
 /// How often a front-end verb's caller checks for a Python signal
@@ -221,11 +214,13 @@ impl PyMethod {
         if !spec.command.is_front_end() {
             return cache.api_call(py, spec.command, &request);
         }
-        let req = decode(spec.command, &request).map_err(|e| api_err(py, &e))?;
+        decode(spec.command, &request).map_err(|e| api_err(py, &e))?;
         // Written only by the polling loop of `run_front_end`, on the calling
         // thread; read here once `run_api` has returned.
         let mut interrupt = None;
-        let value = cache.run_api(py, |inner| run_front_end(inner, &req, &mut interrupt));
+        let value = cache.run_api(py, |inner| {
+            run_front_end(inner, spec.command, &request, &mut interrupt)
+        });
         // A Ctrl-C during the call stopped it; it is raised once the call ended.
         if let Some(e) = interrupt {
             return Err(e);
@@ -268,57 +263,27 @@ fn request_of_call(
     Ok(Value::Object(map))
 }
 
-/// Runs a front-end verb through `bd_cache_sync::execute` on a helper thread
-/// with its own current-thread runtime, dropped before the call returns.
-///
-/// The calling thread (the GIL released) waits for it, checking for a
-/// Python signal every [`SIGNAL_POLL`]: a `KeyboardInterrupt` sets the run's
-/// stop flag (a tick stops between steps and kills its hook; `use-python`
-/// kills its script and restores) and is kept in `interrupt`, raised once
-/// the call has ended. A call is otherwise bounded by its run's budget or
-/// timeout (at most 610 s), while the handle's mutex is held (ADR-PY-0003).
+/// Posts one front-end verb. The calling thread checks for a Python signal
+/// every [`SIGNAL_POLL`] and raises it once the post returns.
 fn run_front_end(
     inner: &mut Inner,
-    req: &Request,
+    command: Command,
+    request: &Value,
     interrupt: &mut Option<PyErr>,
 ) -> Result<Value, ApiError> {
-    let store = inner
-        .schedules
-        .store()
-        .map_err(|e| FrontEnd::Python.api_error(&e))?;
-    let schedules = SystemSchedules::system(store, Arc::clone(&inner.cache), inner.files.clone());
-    let stop = StopFlag::new();
-    std::thread::scope(|s| {
-        let helper = s.spawn(|| {
-            let rt = tokio::runtime::Builder::new_current_thread()
-                .enable_all()
-                .build()
-                .map_err(|e| ApiError::internal(format!("cannot start a tokio runtime: {e}")))?;
-            let out = rt.block_on(bd_cache_sync::execute(
-                &schedules,
-                req,
-                &stop,
-                FrontEnd::Python,
-            ));
-            drop(rt);
-            out
-        });
+    let request = request.clone();
+    std::thread::scope(|scope| {
+        let helper = scope.spawn(|| inner.post(command, &request));
         while !helper.is_finished() {
             std::thread::sleep(SIGNAL_POLL);
-            // A closure: the method path is not general over `Python`'s lifetime.
-            #[expect(
-                clippy::redundant_closure_for_method_calls,
-                reason = "the method path is not general over the GIL token's lifetime"
-            )]
             let signalled = Python::attach(|py| py.check_signals());
-            if let Err(e) = signalled {
-                stop.stop();
-                *interrupt = Some(e);
+            if let Err(error) = signalled {
+                *interrupt = Some(error);
             }
         }
         helper
             .join()
-            .unwrap_or_else(|_| Err(ApiError::internal("the run's helper thread panicked")))
+            .unwrap_or_else(|_| Err(ApiError::internal("the daemon post panicked")))
     })
 }
 

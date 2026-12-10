@@ -15,6 +15,8 @@ Test files are under `crates/bd-cache-cli/tests/`; the shared harness is
 
 **Status:** Approved (lead ruling S60, bc-lead, 2026-10-25; phase B closed, 2026-10-25)
 
+*Amended by sprint d-3:* `sc-command` is crates.io 0.5.0, replacing the git dependency at sc-runtime tag `v0.1.0`. The three-OS build and the one-line version envelope stay.
+
 `bd-cache-cli` builds on ubuntu, macOS and Windows with sc-command taken as a
 git dependency at sc-runtime's stable tag `v0.1.0` (`ae3e10b`; it replaced
 `prerelease/v0.1.0`, `ba971c1`, whose crates are byte-identical, at the
@@ -106,6 +108,8 @@ two artifacts contain no `test-support` code. The crate is `publish = false`.
 
 **Status:** Approved (lead ruling S60, bc-lead, 2026-10-25; phase B closed, 2026-10-25); amended by ADR-BDC-0015
 
+*Amended by sprint d-3:* the CLI calls `decode` for every command, including cron. The daemon calls `execute` for front-end verbs other than `Request::CronRun`. `cron run --once` and a hurried `cron run` use the adapted cron route and do not call `execute`.
+
 Every command of contract §5.2 and §6 turns its argv into the command's JSON
 request, which goes to `bd_cache_api::decode` and then `execute`; `--input
 FILE|-` gives the request whole. `cache tick` runs `bd_cache_sync::tick`, each
@@ -140,6 +144,8 @@ given; `USAGE` is JSON even then. A caught panic is `BD_CACHE.INTERNAL`.
 ## REQ-CLI-0008: Configuration precedence and file locations
 
 **Status:** Approved (lead ruling S60, bc-lead, 2026-10-25; phase B closed, 2026-10-25); amended by ADR-BDC-0015
+
+*Amended by sprint d-3:* precedence stays flag, then `BD_CACHE__*` env, then `.beads/bd-cache.toml`, then the default. The CLI does not open that configuration through `load_repo_config` or `compose_with_config`. It sends the resolved settings to the daemon over the Unix socket.
 
 flag > `BD_CACHE__*` env > `.beads/bd-cache.toml` > default. `--bd` is never
 read from TOML (a `bd` key there is ignored with a warning); `--format` comes

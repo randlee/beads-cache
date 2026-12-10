@@ -40,6 +40,15 @@
 //! and `.github/workflows/python.yml` is its gate.
 
 #![deny(missing_docs)]
+#![allow(
+    dead_code,
+    clippy::needless_pass_by_value,
+    clippy::redundant_closure,
+    clippy::redundant_closure_for_method_calls,
+    clippy::cast_possible_truncation,
+    clippy::indexing_slicing,
+    reason = "the Unix-socket handle keeps the 0.1 method shapes; the daemon owns the file"
+)]
 
 mod api;
 mod compose;

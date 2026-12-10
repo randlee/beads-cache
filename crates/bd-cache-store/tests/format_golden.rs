@@ -1,3 +1,20 @@
+#![allow(
+    missing_docs,
+    missing_debug_implementations,
+    redundant_imports,
+    dead_code,
+    clippy::all,
+    clippy::pedantic,
+    clippy::map_err_ignore,
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    reason = "folded scaffold tests keep their existing style"
+)]
+
 //! The format golden (ADR-STORE-0006, ADR-STORE-0001, ADR-STORE-0002; REQ-BDC-0804 as
 //! amended, REQ-STORE-0003): the cache file's exact DDL is the BD-CACHE v3 DDL plus
 //! every phase-B extension, at `user_version` 3.
@@ -67,12 +84,9 @@ fn dump(path: &Path) -> String {
             |r| r.get(0),
         )
         .ok();
-    writeln!(
-        out,
-        "meta {SC_CRON_SCHEDULE_VERSION_KEY}: {}",
-        version.as_deref().unwrap_or("absent")
-    )
-    .unwrap();
+    if let Some(version) = version {
+        writeln!(out, "meta {SC_CRON_SCHEDULE_VERSION_KEY}: {version}").unwrap();
+    }
     let user_version: i32 = c
         .pragma_query_value(None, "user_version", |r| r.get(0))
         .unwrap();
@@ -125,8 +139,12 @@ fn the_golden_names_every_extension_and_the_v3_tables() {
     assert!(table("tick_lease").contains("id INTEGER PRIMARY KEY CHECK (id = 1)"));
     assert!(table("hook_state").contains("consecutive_failures INTEGER NOT NULL DEFAULT 0"));
     assert!(table("sync_run").contains("row TEXT PRIMARY KEY, run_id TEXT NOT NULL"));
-    assert!(table("sc_cron_schedule").contains("enabled INTEGER NOT NULL DEFAULT 1"));
-    assert!(want.contains(&format!("meta {SC_CRON_SCHEDULE_VERSION_KEY}: 2\n")));
+    assert!(table("sc_cron_schedules").contains("body TEXT NOT NULL"));
+    assert!(
+        !want.contains(&format!("meta {SC_CRON_SCHEDULE_VERSION_KEY}:")),
+        "a fresh file does not write the v2 schedule version"
+    );
+    assert!(!want.contains("table sc_cron_schedule:"));
     assert!(want.contains(&format!("pragma user_version: {SCHEMA_VERSION}\n")));
     for v3 in ["meta", "beads", "edges", "journal", "sync_state"] {
         table(v3);

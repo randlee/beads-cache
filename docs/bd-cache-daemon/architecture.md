@@ -2,7 +2,7 @@
 
 The daemon is the only process that opens the cache file (ADR-BDC-0017). `bdc` and `bd-cache` do not open SQLite. They start the daemon on first use and post the original request JSON. The daemon calls `bd_cache_api::decode`. It does not accept an already-decoded `Request`.
 
-The package currently builds as `app/crates/daemon` (`bd-cache-daemon`). The sprint fold moves that package to `crates/bd-cache-daemon` and deletes `app/`. This document is the crate-level record. It does not add a `REQ-BDC` id and it is not `docs/bd-cache-daemon/requirements.md`. The requirement trace is the existing ids named in ADR-BDC-0017.
+The package is `crates/bd-cache-daemon` (`bd-cache-daemon`). Sprint d-3 moved it out of `app/crates/daemon` and deleted `app/`. This document is the crate-level record. It does not add a `REQ-BDC` id and it is not `docs/bd-cache-daemon/requirements.md`. The requirement trace is the existing ids named in ADR-BDC-0017.
 
 ## Transport
 

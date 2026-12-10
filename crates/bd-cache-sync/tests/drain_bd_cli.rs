@@ -1,3 +1,20 @@
+#![allow(
+    missing_docs,
+    missing_debug_implementations,
+    redundant_imports,
+    dead_code,
+    clippy::all,
+    clippy::pedantic,
+    clippy::map_err_ignore,
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    reason = "folded scaffold tests keep their existing style"
+)]
+
 //! The drain over the real `BdCli` mapping (`sc-bd-cli` over its `FakeBd`): a
 //! write the CLI layer finds no bead for escalates `NOT_FOUND` (PE-RBP-F013).
 //!

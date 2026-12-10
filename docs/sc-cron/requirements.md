@@ -1,6 +1,6 @@
 # sc-cron Requirements
 
-Status: REQ-CRON-0001..0012 are Approved (lead ruling 2026-10-24, a-3 QA-2).
+Status: REQ-CRON-0001 through REQ-CRON-0012 and REQ-CRON-0016 are superseded (sprint d-3). They name the local 0.2.0 API (`ScheduleSpec`, `Scheduler`, `SqliteScheduleStore`, generation fencing, jitter, missed-tick replay, `TargetResolver`, and the crate's own SQLite file), which registry `sc-cron` 0.5.0 does not keep. REQ-CRON-0015, REQ-CRON-0017, and REQ-CRON-0018 stay as amended. REQ-CRON-0013 and REQ-CRON-0014 stay as amended by d-2.
 REQ-CRON-0013..0015 are Approved (Rand's rulings, 2026-10-25); b-6 also amends REQ-CRON-0001,
 0002, 0005, 0006, 0007, 0009 and 0011, marked in each.
 
@@ -266,7 +266,7 @@ REQ-CRON-0010 (time is injected), REQ-CRON-0011
 
 ## REQ-CRON-0016: A hook target per schedule row
 
-**Status:** Approved (Rand, 2026-10-26); implemented by sprint b-8
+**Status:** Superseded (sprint d-3). Registry `sc-cron` 0.5.0 does not keep `TargetResolver`. Was Approved (Rand, 2026-10-26); implemented by sprint b-8.
 
 `Scheduler::spawn_worker_with(resolver)` takes a `TargetResolver` (ADR-CRON-0009) that maps each
 schedule row to its `HookTarget`, a Rust `Job` or a Python module (`<interpreter> -I -m

@@ -1,3 +1,20 @@
+#![allow(
+    missing_docs,
+    missing_debug_implementations,
+    redundant_imports,
+    dead_code,
+    clippy::all,
+    clippy::pedantic,
+    clippy::map_err_ignore,
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    reason = "folded scaffold tests keep their existing style"
+)]
+
 //! The post-sync hook (REQ-BDC-0723, 0727, 0728; ADR-SYNC-0008) through the
 //! built-in run, with a stub interpreter (a shell script) in place of
 //! `python -I -m bd_cache_rs.run`. Unix: the stub is a shell script. The
@@ -6,10 +23,6 @@
 //! `crates/bd-cache-cli/tests/windows.rs`, run by CI's windows-latest job.
 
 #![cfg(unix)]
-#![expect(
-    clippy::unwrap_used,
-    reason = "test code: a failed unwrap is a test failure"
-)]
 
 mod common;
 
@@ -101,7 +114,7 @@ async fn the_hook_gets_every_result_in_one_request_from_an_isolated_child() {
     }
     assert!(names.contains("BD_CACHE_PATH") && names.contains("BEADS_DIR"));
     let cwd = stub.read("cwd");
-    assert!(cwd.contains("sc-cron-child-"), "a private temp cwd: {cwd}");
+    assert!(cwd.contains("bd-cache-child-"), "a private temp cwd: {cwd}");
     assert!(
         !std::path::Path::new(cwd.trim()).exists(),
         "removed after the call"

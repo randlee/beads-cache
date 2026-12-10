@@ -18,18 +18,18 @@ use std::ffi::OsString;
 use std::path::Path;
 use std::time::Duration;
 
+use super::process::{ChildSpec, TempCwd, supervise};
 use bd_cache_model::{
     CacheError, EscalationPage, FailingSince, JournalEntry, PendingSummary, RunId, ScopeId, Seq,
     TickRunReason,
 };
 use sc_beads::Timestamp;
-use sc_cron::process::{ChildSpec, TempCwd, supervise};
 use serde::Serialize;
 use serde_json::{Value, json};
 
-use crate::payload::{BUILTIN_ROW, PostSyncHook};
-use crate::text::{MAX_KEPT_STDERR_BYTES, Redactor, cut};
-use crate::trust::TrustedCacheFile;
+use super::payload::{BUILTIN_ROW, PostSyncHook};
+use super::text::{MAX_KEPT_STDERR_BYTES, Redactor, cut};
+use super::trust::TrustedCacheFile;
 
 /// The `protocol` member of the hook's request and of `bd_cache_rs.run`'s answer.
 pub const RUN_PROTOCOL: &str = "bd-cache.run.v1";
@@ -361,7 +361,7 @@ pub(crate) async fn run_hook(
 
 /// What one finished (or killed) hook process means (REQ-BDC-0723, 0729).
 fn judge(
-    captured: &sc_cron::process::Captured,
+    captured: &super::process::Captured,
     cut_by: Option<Cut>,
     redactor: &Redactor,
     run_id: &RunId,
