@@ -165,13 +165,25 @@ pub(crate) fn remember_daemon(pid: u32) {
     }
 }
 
-/// Sends `SIGTERM` to the remembered daemon. Its own handler stops its `bd` groups.
+/// Stops the remembered daemon the way a Unix `SIGTERM` does.
+///
+/// Unix sends `SIGTERM`. Windows sends Ctrl-Break to the daemon's process
+/// group (the daemon is started with `CREATE_NEW_PROCESS_GROUP`, so its pid
+/// is that group's id). The daemon's handler sets the shutdown flag; the
+/// in-flight hook is killed and `TickLease::release` deletes the holder
+/// before this process exits. `TerminateProcess` skips that release, so it
+/// is only the fallback when the console event cannot be delivered.
 pub(crate) fn signal_daemon() {
     let pid = DAEMON_PID.load(Ordering::SeqCst);
     if pid == 0 {
         return;
     }
+    #[cfg(unix)]
     terminate_pid(pid);
+    #[cfg(windows)]
+    if !windows_process::ctrl_break(pid) {
+        terminate_pid(pid);
+    }
 }
 
 /// Sends `SIGKILL` to `pid` without searching `PATH`.
@@ -257,6 +269,18 @@ mod windows_process {
     const STILL_ACTIVE: u32 = 259;
     /// `OpenProcess` failed because the process exists and this caller may not open it.
     const ERROR_ACCESS_DENIED: i32 = 5;
+
+    /// Ctrl-Break for `pid`'s process group. `false` when it was not delivered.
+    pub(super) fn ctrl_break(pid: u32) -> bool {
+        use windows_sys::Win32::System::Console::{CTRL_BREAK_EVENT, GenerateConsoleCtrlEvent};
+        if pid == 0 || pid == std::process::id() {
+            return false;
+        }
+        // SAFETY: both arguments are integers. `pid` is the process-group id
+        // of a daemon started with `CREATE_NEW_PROCESS_GROUP`. The call writes
+        // no caller memory. A zero return means the group was not signaled.
+        unsafe { GenerateConsoleCtrlEvent(CTRL_BREAK_EVENT, pid) != 0 }
+    }
 
     pub(super) fn terminate(pid: u32) {
         if pid == 0 || pid == std::process::id() {

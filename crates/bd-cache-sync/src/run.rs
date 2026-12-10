@@ -411,6 +411,10 @@ where
             () = tokio::time::sleep(left) => Cut::Deadline,
             () = test_cut.wait() => Cut::Deadline,
             () = kill.wait() => Cut::Kill,
+            // `SIGTERM` and Ctrl-Break set the process flag, not this run's
+            // kill flag. The cut is the same: the hook's tree dies, then
+            // `finish` calls `TickLease::release`.
+            () = process_shutdown() => Cut::Kill,
         }
     };
     Some(
@@ -424,6 +428,21 @@ where
         )
         .await,
     )
+}
+
+/// Completes when this process was asked to stop (`SIGTERM` or Ctrl-Break).
+///
+/// The cron hook's kill flag is local to the run. The daemon's handler stores
+/// the request on [`sc_bd_cli::shutdown`], and that is what ends the hook so
+/// [`TickLease::release`](crate::lease::TickLease::release) can delete the holder
+/// before the process exits.
+async fn process_shutdown() {
+    loop {
+        if sc_bd_cli::shutdown::requested().is_some() {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
 }
 
 /// The committed lease row, read through the shared reader pool.

@@ -370,6 +370,13 @@ async fn ensure_daemon(settings: &Settings) -> Result<Link, PostError> {
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
+    // Ctrl-Break is addressed to a process group. This pid is that group's id,
+    // so a later Ctrl-Break stops this daemon without `TerminateProcess`.
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        child.creation_flags(windows_sys::Win32::System::Threading::CREATE_NEW_PROCESS_GROUP);
+    }
     // posix_spawn keeps every descriptor the client still has open. One of
     // those is the pipe `bdc`'s parent is reading, so that parent never sees
     // EOF. Drop them after stdio is in place. Windows `CreateProcess` inherits

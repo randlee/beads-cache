@@ -85,8 +85,10 @@ async fn main() -> ExitCode {
     };
     // The cache's `bd` children run here. A signal to this process has to set
     // the same shutdown flag `bdc` used to set when it spawned `bd` itself,
-    // or a hanging `bd` outlives the client that was stopped.
-    #[cfg(unix)]
+    // or a hanging `bd` outlives the client that was stopped. On Windows the
+    // signal is Ctrl-Break: `TerminateProcess` would skip the flag, the hook
+    // would not return, and its tick lease would stay until `expires_at`.
+    #[cfg(any(unix, windows))]
     stop_bd_on_signal().await;
     let result = daemon::composition::run(&config, &transport_name, &observability).await;
     // `run` has joined both library users and dropped every injected handle.
@@ -131,6 +133,43 @@ async fn stop_bd_on_signal() {
                 _ = hangup.recv() => 1,
             };
             sc_bd_cli::shutdown::request(received);
+        }
+    });
+}
+
+/// Asks every bounded `bd` call in this process to stop on Ctrl-C or Ctrl-Break.
+///
+/// Same flag as the Unix handler. The in-flight hook watches it, kills its
+/// job, and `TickLease::release` deletes the holder while this process is
+/// still alive.
+#[cfg(windows)]
+async fn stop_bd_on_signal() {
+    tokio::spawn(async move {
+        let mut ctrl_c = tokio::signal::windows::ctrl_c().ok();
+        let mut ctrl_break = tokio::signal::windows::ctrl_break().ok();
+        loop {
+            let ctrl_c = async {
+                match ctrl_c.as_mut() {
+                    Some(signal) => {
+                        signal.recv().await;
+                    }
+                    None => std::future::pending().await,
+                }
+            };
+            let ctrl_break = async {
+                match ctrl_break.as_mut() {
+                    Some(signal) => {
+                        signal.recv().await;
+                    }
+                    None => std::future::pending().await,
+                }
+            };
+            tokio::select! {
+                () = ctrl_c => {}
+                () = ctrl_break => {}
+            }
+            // SIGINT (2): Ctrl-C and Ctrl-Break, the number `bdc` records.
+            sc_bd_cli::shutdown::request(2);
         }
     });
 }
