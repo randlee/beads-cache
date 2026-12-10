@@ -1,11 +1,14 @@
 //! Synchronous SQL over one [`SharedDb`](sc_runtime_db_sqlite::SharedDb).
 //!
 //! The cache store's statements stay in their original shape. Writes and an
-//! open transaction run on the scaffold database's writer. A file's autocommit
-//! `SELECT` runs on one read-only connection: the published 0.5.0 reader pool
-//! only accepts a `StorageRow` select, and its writer transaction is always
-//! `BEGIN IMMEDIATE`, which would make a journal check wait on a lock held
-//! elsewhere (ADR-STORE-0004). `PRAGMA` is applied through `apply_schema`.
+//! open transaction run on the scaffold database's writer. An autocommit read
+//! runs on a pooled reader inside `BEGIN DEFERRED`, awaited with
+//! [`SharedDb::read_snapshot_async`](sc_runtime_db_sqlite::SharedDb::read_snapshot_async)
+//! on this connection's runtime. That reader accepts the store's SQL
+//! (`INDEXED BY`, `unixepoch`, `EXISTS`, `UNION ALL`) and does not take the
+//! writer's reserved lock (ADR-STORE-0004). The sync `read_snapshot` is not
+//! called: it would block the caller, including a Tokio worker, until a pool
+//! slot is free. `PRAGMA` is applied through `apply_schema`.
 
 #![expect(
     dead_code,
@@ -24,6 +27,7 @@ use std::mem::ManuallyDrop;
 use std::pin::Pin;
 use std::sync::{Arc, Mutex};
 
+use sc_runtime_db_sqlite::sync::SqlReader as SyncSqlReader;
 use sc_runtime_db_sqlite::{SharedDb, SqlReader, SqlWriter};
 use sc_storage::{
     Filter, Query, Reader, StorageError, StorageErrorKind, StorageRow, StorageValue, Transactional,
@@ -157,105 +161,6 @@ fn storage_error(error: StorageError) -> Error {
     }
 }
 
-fn rusqlite_failure(error: rusqlite::Error) -> Error {
-    let extended_code = match &error {
-        rusqlite::Error::SqliteFailure(code, _) => code.extended_code,
-        _ => ffi::SQLITE_ERROR,
-    };
-    Error::SqliteFailure {
-        code: Failure { extended_code },
-        message: Some(error.to_string()),
-        kind: None,
-        storage_code: None,
-        source: Some(Arc::new(error)),
-    }
-}
-
-/// Opens the file read-only. `SharedDb::new` has already created it and set WAL.
-///
-/// The published reader pool cannot run the store's raw SQL (`INDEXED BY`,
-/// `unixepoch`, `EXISTS`, `UNION ALL`). A writer transaction is `BEGIN
-/// IMMEDIATE` and would wait on a lock another connection holds. This
-/// connection is `query_only`, so an autocommit `SELECT` takes a shared lock
-/// and returns while that writer keeps the reserved lock (ADR-STORE-0004).
-fn open_file_reads(path: &std::path::Path) -> Result<rusqlite::Connection> {
-    let conn =
-        rusqlite::Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
-            .map_err(rusqlite_failure)?;
-    conn.pragma_update(None, "query_only", 1)
-        .map_err(rusqlite_failure)?;
-    conn.busy_timeout(std::time::Duration::from_millis(5_000))
-        .map_err(rusqlite_failure)?;
-    Ok(conn)
-}
-
-struct Bound<'a>(&'a StorageValue);
-
-impl rusqlite::ToSql for Bound<'_> {
-    fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
-        use rusqlite::types::{ToSqlOutput, Value, ValueRef};
-        Ok(match self.0 {
-            StorageValue::Null => ToSqlOutput::Owned(Value::Null),
-            StorageValue::Integer(n) => ToSqlOutput::Owned(Value::Integer(*n)),
-            StorageValue::Real(n) => ToSqlOutput::Owned(Value::Real(*n)),
-            StorageValue::Text(text) => ToSqlOutput::Borrowed(ValueRef::Text(text.as_bytes())),
-            StorageValue::Blob(bytes) => ToSqlOutput::Borrowed(ValueRef::Blob(bytes)),
-            _ => {
-                return Err(rusqlite::Error::ToSqlConversionFailure(Box::new(
-                    std::io::Error::other("unsupported storage value"),
-                )));
-            }
-        })
-    }
-}
-
-fn storage_from_ref(value: rusqlite::types::ValueRef<'_>) -> Result<StorageValue> {
-    use rusqlite::types::ValueRef;
-    Ok(match value {
-        ValueRef::Null => StorageValue::Null,
-        ValueRef::Integer(n) => StorageValue::Integer(n),
-        ValueRef::Real(n) => StorageValue::Real(n),
-        ValueRef::Text(bytes) => StorageValue::Text(
-            std::str::from_utf8(bytes)
-                .map_err(|error| Error::FromSqlConversionFailure(0, error.to_string()))?
-                .to_owned(),
-        ),
-        ValueRef::Blob(bytes) => StorageValue::Blob(bytes.to_vec()),
-    })
-}
-
-/// Runs one committed read. The borrow of `conn` ends when this returns; it
-/// is not held across a worker wait.
-fn read_committed(
-    conn: &rusqlite::Connection,
-    sql: &str,
-    params: &[StorageValue],
-) -> Result<ExecOut> {
-    let mut statement = conn.prepare_cached(sql).map_err(rusqlite_failure)?;
-    let width = statement.column_count();
-    let bound = params.iter().map(Bound).collect::<Vec<_>>();
-    let mut rows = statement
-        .query(rusqlite::params_from_iter(bound.iter()))
-        .map_err(rusqlite_failure)?;
-    let mut out = Vec::new();
-    loop {
-        let Some(row) = rows.next().map_err(rusqlite_failure)? else {
-            break;
-        };
-        let mut values = Vec::with_capacity(width);
-        for index in 0..width {
-            let value = storage_from_ref(row.get_ref(index).map_err(rusqlite_failure)?)?;
-            values.push(value);
-        }
-        out.push(values);
-    }
-    Ok(ExecOut {
-        changes: 0,
-        rows: out,
-        rowid: 0,
-    })
-}
-
 fn sqlite_phrase(message: &str) -> String {
     let rest = message
         .split_once("DBSQ.SQLITE: ")
@@ -279,6 +184,12 @@ fn off_worker<T>(wait: impl FnOnce() -> T) -> T {
     }
     tokio::task::block_in_place(wait)
 }
+
+/// The reader pool's default request deadline (`SharedReadPoolConfig`).
+///
+/// Waiting for a slot is part of [`Connection::read_snapshot`], which awaits
+/// `read_snapshot_async` on this connection's runtime.
+const READER_REQUEST_DEADLINE: std::time::Duration = std::time::Duration::from_secs(10);
 
 /// Runs `fut` on `runtime`.
 ///
@@ -553,6 +464,11 @@ pub struct Row {
 }
 
 impl Row {
+    /// A row already produced by a snapshot query.
+    pub(crate) fn from_values(values: Vec<StorageValue>) -> Self {
+        Self { values }
+    }
+
     /// Column `idx` as `T`.
     ///
     /// # Errors
@@ -655,7 +571,6 @@ struct Session {
 /// holds the `Copy` counters (`user_version`, the busy timeout, and the
 /// journal mode requested for this file). `journal_mode` is a `RefCell`
 /// because the mode string is not `Copy`; it is also dropped before any wait.
-/// `file_reads` is set at open and queried by `&self`, so it is not a `RefCell`.
 pub struct Connection {
     db: SharedDb,
     /// Taken in `Drop`. There is no `Option`: the runtime exists until then.
@@ -668,10 +583,6 @@ pub struct Connection {
     /// already sets WAL for a file and the in-memory opener uses `memory`.
     /// The published reader pool has no public `PRAGMA` read.
     journal_mode: RefCell<String>,
-    /// Read-only autocommit statements for a file. Absent for an in-memory
-    /// database and for an adopted shared database, which have no separate
-    /// file this connection may open. Those reads use the writer transaction.
-    file_reads: Option<rusqlite::Connection>,
 }
 
 impl fmt::Debug for Connection {
@@ -698,8 +609,7 @@ impl Connection {
             sc_runtime_db_sqlite::SharedReadPoolConfig::default(),
         )
         .map_err(storage_error)?;
-        let reads = open_file_reads(path)?;
-        Self::from_shared_with_journal(db, "wal", Some(reads))
+        Self::from_shared_with_journal(db, "wal")
     }
 
     /// Opens a private in-memory database.
@@ -710,7 +620,7 @@ impl Connection {
     pub fn open_in_memory() -> Result<Self> {
         let db = SharedDb::open_in_memory_with_observability(Arc::new(crate::LogSqlite))
             .map_err(storage_error)?;
-        Self::from_shared_with_journal(db, "memory", None)
+        Self::from_shared_with_journal(db, "memory")
     }
 
     /// Adopts an already-open shared database. No second file is opened.
@@ -722,14 +632,10 @@ impl Connection {
     ///
     /// Returns an error when the worker runtime cannot start.
     pub fn from_shared(db: SharedDb) -> Result<Self> {
-        Self::from_shared_with_journal(db, "wal", None)
+        Self::from_shared_with_journal(db, "wal")
     }
 
-    fn from_shared_with_journal(
-        db: SharedDb,
-        journal_mode: &str,
-        file_reads: Option<rusqlite::Connection>,
-    ) -> Result<Self> {
+    fn from_shared_with_journal(db: SharedDb, journal_mode: &str) -> Result<Self> {
         let runtime = std::thread::scope(|scope| {
             scope
                 .spawn(|| {
@@ -753,7 +659,6 @@ impl Connection {
             busy_timeout_ms: Cell::new(5_000),
             pending_user_version: Cell::new(None),
             journal_mode: RefCell::new(journal_mode.to_owned()),
-            file_reads,
         })
     }
 
@@ -787,7 +692,10 @@ impl Connection {
         self.user_version.set(version);
     }
 
-    /// Sets the writer busy timeout and remembers it for later reads.
+    /// Sets the writer busy timeout and remembers it for later pragma reads.
+    ///
+    /// Pooled readers keep the timeout the shared database opened them with.
+    /// This connection does not hold a second read connection.
     ///
     /// # Errors
     ///
@@ -800,9 +708,6 @@ impl Connection {
             ))
         })?;
         self.busy_timeout_ms.set(ms);
-        if let Some(reads) = &self.file_reads {
-            reads.busy_timeout(timeout).map_err(rusqlite_failure)?;
-        }
         if self.active.borrow().is_some() {
             return Ok(());
         }
@@ -1063,15 +968,50 @@ impl Connection {
         })
     }
 
+    /// Runs `work` inside one deferred read snapshot on a pooled reader.
+    ///
+    /// Several statements in `work` see one snapshot. `work` must not issue
+    /// `BEGIN`, `COMMIT`, or `ROLLBACK`, and it is not given a
+    /// [`rusqlite::Connection`](rusqlite::Connection). The pool wait is
+    /// awaited on this connection's runtime via `read_snapshot_async`. The
+    /// sync `read_snapshot` is not used, so a Tokio worker is not blocked
+    /// waiting for a pool slot.
+    ///
+    /// # Errors
+    ///
+    /// Returns the closure's storage error, or the error of beginning or
+    /// committing the snapshot.
+    pub(crate) fn read_snapshot<T, F>(&self, work: F) -> Result<T>
+    where
+        T: Send + 'static,
+        F: FnOnce(&mut dyn SyncSqlReader) -> std::result::Result<T, StorageError> + Send + 'static,
+    {
+        let db = self.db.clone();
+        drive(self.runtime(), async move {
+            db.read_snapshot_async(READER_REQUEST_DEADLINE, work)
+                .await
+                .map_err(storage_error)
+        })
+    }
+
+    fn read_on_pool(&self, sql: &str, params: Vec<StorageValue>) -> Result<ExecOut> {
+        let sql: Arc<str> = Arc::from(sql);
+        let params: Arc<[StorageValue]> = Arc::from(params);
+        let rows = self.read_snapshot(move |reader| reader.query(sql.as_ref(), params.as_ref()))?;
+        Ok(ExecOut {
+            changes: 0,
+            rows,
+            rowid: 0,
+        })
+    }
+
     fn autocommit(&self, sql: &str, params: Vec<StorageValue>) -> Result<ExecOut> {
-        // A file's autocommit read must not take the reserved lock. The
-        // published pool cannot run this SQL, so it uses the query-only
-        // connection opened with the file. An open transaction is handled
-        // before `autocommit` and stays on the writer.
-        if is_read(sql)
-            && let Some(reads) = &self.file_reads
-        {
-            return read_committed(reads, sql, &params);
+        // A read must not take the writer's reserved lock. An open
+        // transaction is handled before `autocommit` and stays on the writer.
+        // One statement is its own snapshot; callers that need several
+        // statements to agree use [`Connection::read_snapshot`].
+        if is_read(sql) {
+            return self.read_on_pool(sql, params);
         }
         // The writer transaction may retry. The statement text and parameters
         // stay in these arcs; a retry clones the pointer, not the bytes.

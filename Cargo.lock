@@ -1746,9 +1746,9 @@ dependencies = [
 
 [[package]]
 name = "sc-record-attr"
-version = "0.5.0"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed17156dc15e424eea56783ef6f74ac85d187268592334ecfde17db877e4bb37"
+checksum = "772b428d70d33122656ea59f4d9c4a911c92db2cd2eba1f2152d754eaf4724d2"
 
 [[package]]
 name = "sc-runtime"
@@ -1771,9 +1771,9 @@ dependencies = [
 
 [[package]]
 name = "sc-runtime-db-sqlite"
-version = "0.5.0"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7a96f34f901ef8ab8503a8498a4f2ef6b284b6e5f809f8019efdbd06eac994ec"
+checksum = "6442fc40dd0c68c601c95a8e5af0a24831af2e70c23954b1152984c452e68061"
 dependencies = [
  "async-trait",
  "futures",
@@ -1786,9 +1786,9 @@ dependencies = [
 
 [[package]]
 name = "sc-storage"
-version = "0.5.0"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc98d47821209b55f232c3b1ba8fdfbd49faf6838774907f026bce28bd1f1702"
+checksum = "69aaf5e2f164585fabe00146409ca39090e9b0bff541aa7a46002a8549b38257"
 dependencies = [
  "async-trait",
  "futures",
