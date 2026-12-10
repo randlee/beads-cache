@@ -3,6 +3,20 @@
 //!
 //! A start that never accepts the socket is `DAEMON.NOT_RUNNING` (kind
 //! `unavailable`, retryable, exit 3). That outcome is not an [`ApiError`].
+//!
+//! On Windows the socket is not available, so `post` returns that error and
+//! the Unix client below is not called.
+#![cfg_attr(
+    not(unix),
+    allow(
+        dead_code,
+        unused_variables,
+        unused_mut,
+        unreachable_code,
+        clippy::unused_async,
+        reason = "Windows has no Unix socket; post returns DAEMON.NOT_RUNNING and these helpers stay for the Unix client"
+    )
+)]
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -50,7 +64,7 @@ pub(crate) fn post(
     #[cfg(not(unix))]
     {
         let _ = (command, request, settings);
-        return Err(transport_unavailable());
+        Err(transport_unavailable())
     }
     #[cfg(unix)]
     {
@@ -75,7 +89,7 @@ pub(crate) fn cron_until_signal(
     #[cfg(not(unix))]
     {
         let _ = (command, request, settings, signals, shutdown_timeout);
-        return Err(transport_unavailable());
+        Err(transport_unavailable())
     }
     #[cfg(unix)]
     {
@@ -158,7 +172,7 @@ async fn post_on(
     #[cfg(not(unix))]
     {
         let _ = (socket, command, request, settings, timeout);
-        return Err(transport_unavailable());
+        Err(transport_unavailable())
     }
     #[cfg(unix)]
     {
@@ -386,17 +400,20 @@ fn bd_on_path(home: &Path, settings: &Settings) -> Result<BTreeMap<String, Strin
     #[cfg(not(unix))]
     {
         let _ = &link;
-        return Err(not_running(format!(
+        Err(not_running(format!(
             "--bd {} cannot be linked on this operating system",
             bd.display()
-        )));
+        )))
     }
-    let rest = match std::env::var_os("PATH") {
-        Some(path) => path.to_string_lossy().into_owned(),
-        None => "/usr/bin:/bin".to_owned(),
-    };
-    env.insert("PATH".to_owned(), format!("{}:{rest}", bin.display()));
-    Ok(env)
+    #[cfg(unix)]
+    {
+        let rest = match std::env::var_os("PATH") {
+            Some(path) => path.to_string_lossy().into_owned(),
+            None => "/usr/bin:/bin".to_owned(),
+        };
+        env.insert("PATH".to_owned(), format!("{}:{rest}", bin.display()));
+        Ok(env)
+    }
 }
 
 fn forwarded_env(settings: &Settings) -> Result<BTreeMap<String, String>, PostError> {

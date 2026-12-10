@@ -132,10 +132,10 @@ pub fn daemon_runtime_dir() -> PathBuf {
     }
     #[cfg(windows)]
     {
-        return std::env::var_os("LOCALAPPDATA")
+        std::env::var_os("LOCALAPPDATA")
             .map(|dir| PathBuf::from(dir).join("bd-cache").join("run"))
             .or_else(|| std::env::var_os("TEMP").map(PathBuf::from))
-            .unwrap_or_else(std::env::temp_dir);
+            .unwrap_or_else(std::env::temp_dir)
     }
     #[cfg(not(windows))]
     {
@@ -146,6 +146,7 @@ pub fn daemon_runtime_dir() -> PathBuf {
 const FNV_OFFSET: u64 = 0xcbf2_9ce4_8422_2325;
 const FNV_PRIME: u64 = 0x0000_0100_0000_01b3;
 /// `sun_path` is 104 bytes on Darwin, including the trailing NUL.
+#[cfg(not(windows))]
 const SUN_LEN: usize = 104;
 
 fn generation(parts: &SocketParts<'_>) -> u64 {

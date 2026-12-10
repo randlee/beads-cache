@@ -18,6 +18,13 @@
 //! The CLI does not read `.beads/bd-cache.toml` or `metadata.json`. It sends
 //! the flag and `BD_CACHE__*` overlay. The daemon reads those files with
 //! `FileSource`.
+#![cfg_attr(
+    not(unix),
+    allow(
+        dead_code,
+        reason = "settings are read by the Unix socket client; Windows returns before that"
+    )
+)]
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;

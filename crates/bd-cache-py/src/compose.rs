@@ -7,11 +7,15 @@
 
 use std::collections::BTreeSet;
 use std::fmt;
+#[cfg(unix)]
 use std::fs::File;
 use std::path::{Path, PathBuf};
+#[cfg(unix)]
 use std::process::{Command as ProcessCommand, Stdio};
 use std::sync::Mutex;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+#[cfg(unix)]
+use std::time::Instant;
 
 use bd_cache_api::{Command, SocketParts, canonical_json, classify_code, daemon_socket_path};
 use bd_cache_model::{CacheError, ConfigOrigin, ScopeId};
@@ -505,10 +509,10 @@ fn ensure_daemon(
     #[cfg(not(unix))]
     {
         let _ = (repo, bd, socket, overlay, project_dir, beads_dir);
-        return Err(
+        Err(
             "DAEMON.NOT_RUNNING the cache daemon listens on a Unix socket, which this operating system does not provide — run bd-cache on an operating system with Unix sockets"
                 .to_owned(),
-        );
+        )
     }
     #[cfg(unix)]
     {
@@ -665,13 +669,13 @@ fn post_on(socket: &Path, body: &Value) -> Result<Value, bd_cache_api::ApiError>
     #[cfg(not(unix))]
     {
         let _ = (socket, body);
-        return Err(bd_cache_api::ApiError::from_envelope(
+        Err(bd_cache_api::ApiError::from_envelope(
             Some("unavailable"),
             "DAEMON.NOT_RUNNING",
             "the cache daemon listens on a Unix socket, which this operating system does not provide",
             Map::new(),
             Some("run bd-cache on an operating system with Unix sockets".to_owned()),
-        ));
+        ))
     }
     #[cfg(unix)]
     {

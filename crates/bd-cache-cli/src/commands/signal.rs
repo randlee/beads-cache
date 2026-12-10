@@ -1,4 +1,12 @@
 //! bdc's handling of `SIGTERM`, `SIGINT` and `SIGHUP` (RSH-001, ADR-CLI-0005),
+#![cfg_attr(
+    not(unix),
+    allow(
+        dead_code,
+        unused_variables,
+        reason = "signal delivery to a daemon pid is the Unix client's; Windows has no socket daemon to signal"
+    )
+)]
 //! and of Ctrl-C and Ctrl-Break for `cron run` on Windows (REQ-BDC-0730).
 //!
 //! Every `bd` child leads its own process group, so a signal sent to bdc (or to
@@ -201,6 +209,10 @@ pub(crate) fn terminate_pid(pid: u32) {
             return;
         };
         let _ = rustix::process::kill_process(pid, rustix::process::Signal::TERM);
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = pid;
     }
 }
 
