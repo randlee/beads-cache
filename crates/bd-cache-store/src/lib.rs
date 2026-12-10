@@ -126,7 +126,7 @@ pub(crate) struct LogSqlite;
 
 impl SqliteObservability for LogSqlite {
     fn emit(&self, event: SqliteObservabilityEvent) -> Result<(), StorageError> {
-        tracing::warn!(
+        sc_beads::logging::tracing::warn!(
             action = event.action,
             outcome = event.outcome.as_str(),
             message = %event.message,

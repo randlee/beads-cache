@@ -15,12 +15,12 @@ sc-beads.workspace = true
 serde_json.workspace = true
 sc-storage.workspace = true
 sc-runtime-db-sqlite.workspace = true
-rusqlite = { workspace = true, features = ["bundled", "functions", "trace"] }
+rusqlite = { workspace = true, features = ["bundled"] }
 fs4.workspace = true
-tracing.workspace = true
 tokio = { workspace = true, features = ["fs", "sync", "rt-multi-thread", "time"] }
 
 [dev-dependencies]
+rusqlite = { workspace = true, features = ["functions", "trace"] }
 tempfile.workspace = true
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
 sc-storage.workspace = true
