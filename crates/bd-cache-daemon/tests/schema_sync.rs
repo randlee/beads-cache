@@ -87,14 +87,26 @@ fn assert_invalid(err: &CacheError) {
 }
 
 fn interpreter(dir: &Path) -> std::path::PathBuf {
-    let path = dir.join("python-stub");
-    std::fs::write(&path, "#!/bin/sh\nexit 0\n").unwrap();
-    #[cfg(unix)]
+    // CreateProcess runs this path directly. A `#!/bin/sh` file is not a Win32
+    // image, so the import check fails before Python would. The Unix stub is
+    // unchanged. Cargo's env var keeps the bin name's hyphens, as the other
+    // integration tests do (`CARGO_BIN_EXE_bd-cache-daemon`).
+    #[cfg(windows)]
     {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let _ = dir;
+        return std::path::PathBuf::from(env!("CARGO_BIN_EXE_bd-cache-import-ok"));
     }
-    path
+    #[cfg(not(windows))]
+    {
+        let path = dir.join("python-stub");
+        std::fs::write(&path, "#!/bin/sh\nexit 0\n").unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        path
+    }
 }
 
 fn runtime() -> tokio::runtime::Runtime {

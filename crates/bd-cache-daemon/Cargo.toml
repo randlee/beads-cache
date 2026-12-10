@@ -57,6 +57,14 @@ rustix = { workspace = true, features = ["std", "process"] }
 name = "bd-cache-daemon"
 path = "src/main.rs"
 
+# Windows `CreateProcess` rejects a shell script (os error 193). Schedule tests
+# pass this executable as `--python`. Unix tests keep the shell stub.
+# Integration tests see it as `CARGO_BIN_EXE_bd-cache-import-ok`.
+[[bin]]
+name = "bd-cache-import-ok"
+path = "src/bin/bd-cache-import-ok.rs"
+doc = false
+
 [dev-dependencies]
 bd-cache-api.workspace = true
 bd-cache = { workspace = true, features = ["testing"] }
