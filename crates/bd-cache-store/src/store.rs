@@ -1901,8 +1901,9 @@ impl Session<'_> {
     /// The transaction holds the connection's mutex and the file's write lock
     /// for the whole snapshot: up to [`MAX_INGEST_ROWS`](bd_cache_model::MAX_INGEST_ROWS) row upserts, their
     /// memberships and the ready base. Encoding the snapshot happens before
-    /// `BEGIN IMMEDIATE`. `tests/phase_b_store.rs` times the lock hold, from
-    /// that begin until the transaction is dropped, against [`BUSY_TIMEOUT`].
+    /// `BEGIN IMMEDIATE`. `tests/phase_b_store.rs` runs that ingest on every
+    /// build. A release build times the lock hold, from that begin until the
+    /// transaction is dropped, against half of [`BUSY_TIMEOUT`].
     /// That hold is the most other writers (another process,
     /// `CacheScheduleStore` on this connection) wait, so the default busy
     /// wait suffices and no longer one is set for this call.

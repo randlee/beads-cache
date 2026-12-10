@@ -18,8 +18,9 @@
 //! `SqliteStore`'s phase-B rules that the shared contract suite cannot state:
 //! the registry's data stays readable by an earlier reader (ADR-STORE-0006,
 //! ADR-BDC-0013), an ingest is one transaction even when it fails half way
-//! (REQ-BDC-0008, REQ-BDC-0726), a full-size ingest holds the write lock well
-//! under `BUSY_TIMEOUT`, an oversized configuration file is refused, and the
+//! (REQ-BDC-0008, REQ-BDC-0726), a full-size ingest commits on every build and
+//! a release build holds the write lock under half of `BUSY_TIMEOUT`, an
+//! oversized configuration file is refused, and the
 //! store's auto traits (ADR-CORE-0001 as the store sees it).
 #![allow(
     clippy::unwrap_used,
@@ -35,9 +36,7 @@ use std::path::PathBuf;
 use bd_cache_model::{
     CacheStore, FilterParts, IngestSnapshot, MAX_INGEST_ROWS, Scope, ScopeFilter, ScopeId,
 };
-use bd_cache_store::{
-    BUSY_TIMEOUT, ConfigLoadError, MAX_CONFIG_BYTES, SqliteStore, load_repo_config,
-};
+use bd_cache_store::{ConfigLoadError, MAX_CONFIG_BYTES, SqliteStore, load_repo_config};
 use common::{TempDir, identity};
 use rusqlite::Connection;
 use sc_beads::Timestamp;
@@ -168,17 +167,12 @@ fn an_ingest_that_fails_mid_transaction_leaves_nothing_behind() {
     assert_eq!(store.members(&lane().id).unwrap().len(), 3);
 }
 
-/// A full-size ingest (`MAX_INGEST_ROWS` rows) holds the connection's mutex
-/// and the write lock for one transaction; it stays well under
-/// `BUSY_TIMEOUT`, the most another writer waits (B7Q1-050). A release build
-/// is held to half of `BUSY_TIMEOUT`. A debug build is several times slower
-/// and runs on shared CI runners, so it is held to four times `BUSY_TIMEOUT`:
-/// a gross-regression bound with real headroom, so CI's debug run still
-/// executes an assertion on the timing.
-///
-/// The clock is the write lock (`BEGIN IMMEDIATE` until the transaction is
-/// dropped). Encoding the snapshot, and time the runner spends before the
-/// lock is taken, are not part of the hold other writers wait on.
+/// A full-size ingest (`MAX_INGEST_ROWS` rows) is one transaction
+/// (B7Q1-050). The debug CI job checks that the full ingest commits. The
+/// release job checks the lock-hold bound: from `BEGIN IMMEDIATE` until the
+/// transaction is dropped, against half of `BUSY_TIMEOUT` (the most another
+/// writer waits). Encoding the snapshot happens before the lock. Debug does
+/// not compare the hold to a looser number.
 #[test]
 fn a_full_size_ingest_holds_the_write_lock_well_under_the_busy_timeout() {
     let tmp = TempDir::new("big");
@@ -191,18 +185,17 @@ fn a_full_size_ingest_holds_the_write_lock_well_under_the_busy_timeout() {
     store
         .ingest_scope(&lane().id, &snap, &[], &at(), None)
         .unwrap();
-    let took = bd_cache_store::last_ingest_lock_hold()
-        .expect("the ingest recorded how long it held the write lock");
-    eprintln!(
-        "a {MAX_INGEST_ROWS}-row ingest held the write lock for {took:?} (BUSY_TIMEOUT {BUSY_TIMEOUT:?})"
-    );
     assert_eq!(store.members(&lane().id).unwrap().len(), MAX_INGEST_ROWS);
-    let bound = if cfg!(debug_assertions) {
-        BUSY_TIMEOUT * 4
-    } else {
-        BUSY_TIMEOUT / 2
-    };
-    assert!(took < bound, "{took:?} is not under {bound:?}");
+    #[cfg(not(debug_assertions))]
+    {
+        let took = bd_cache_store::last_ingest_lock_hold()
+            .expect("the ingest recorded how long it held the write lock");
+        let bound = bd_cache_store::BUSY_TIMEOUT / 2;
+        eprintln!(
+            "a {MAX_INGEST_ROWS}-row ingest held the write lock for {took:?} (bound {bound:?})"
+        );
+        assert!(took < bound, "{took:?} is not under {bound:?}");
+    }
 }
 
 /// `.beads/bd-cache.toml` is read through a bounded reader: a file over
