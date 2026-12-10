@@ -13,7 +13,8 @@ use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
 use bd_cache_api::{
-    ApiError, Command as ApiCommand, SocketParts, canonical_json, classify_code, daemon_socket_path,
+    ApiError, Command as ApiCommand, SocketParts, canonical_json, classify_code,
+    daemon_executable_name, daemon_socket_path,
 };
 #[cfg(windows)]
 use bd_cache_api::{daemon_endpoint_file, loopback_endpoint};
@@ -731,12 +732,12 @@ fn daemon_binary() -> Option<PathBuf> {
     }
     let current = std::env::current_exe().ok()?;
     let parent = current.parent()?;
-    let sibling = parent.join("bd-cache-daemon");
+    let sibling = parent.join(daemon_executable_name());
     if sibling.is_file() {
         return Some(sibling);
     }
     if let Some(grand) = parent.parent() {
-        let debug = grand.join("bd-cache-daemon");
+        let debug = grand.join(daemon_executable_name());
         if debug.is_file() {
             return Some(debug);
         }

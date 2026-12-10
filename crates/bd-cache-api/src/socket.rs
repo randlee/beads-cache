@@ -123,6 +123,18 @@ pub fn daemon_socket_path(parts: &SocketParts<'_>) -> PathBuf {
     daemon_runtime_dir().join(format!("bdc-{}.sock", generation(parts)))
 }
 
+/// The daemon binary's file name on this platform.
+///
+/// Unix is `bd-cache-daemon`. Windows is `bd-cache-daemon.exe`.
+#[must_use]
+pub const fn daemon_executable_name() -> &'static str {
+    if cfg!(windows) {
+        "bd-cache-daemon.exe"
+    } else {
+        "bd-cache-daemon"
+    }
+}
+
 /// The file beside the generation socket where Windows writes `127.0.0.1:<port>`.
 ///
 /// The name is the socket path with `.endpoint` appended, the same way the CLI
@@ -294,5 +306,14 @@ mod tests {
         );
         assert!(loopback_endpoint("0.0.0.0:9").is_none());
         assert!(loopback_endpoint("[::1]:9").is_none());
+    }
+
+    #[test]
+    fn the_daemon_executable_uses_the_platform_name() {
+        let name = daemon_executable_name();
+        #[cfg(unix)]
+        assert_eq!(name, "bd-cache-daemon");
+        #[cfg(windows)]
+        assert_eq!(name, "bd-cache-daemon.exe");
     }
 }

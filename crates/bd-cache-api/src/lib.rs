@@ -119,8 +119,8 @@ pub use page::{Cursor, ListSort};
 #[doc(inline)]
 pub use request::{Command, Request};
 pub use socket::{
-    SocketParts, canonical_json, daemon_endpoint_file, daemon_runtime_dir, daemon_socket_path,
-    env_fingerprint, loopback_endpoint,
+    SocketParts, canonical_json, daemon_endpoint_file, daemon_executable_name, daemon_runtime_dir,
+    daemon_socket_path, env_fingerprint, loopback_endpoint,
 };
 #[doc(inline)]
 pub use v0::{entry_args, patch_args};

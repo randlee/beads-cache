@@ -18,8 +18,8 @@ use std::time::Duration;
 use std::time::Instant;
 
 use bd_cache_api::{
-    Command, SettingsOverlay, SocketParts, canonical_json, classify_code, daemon_socket_path,
-    millis_of,
+    Command, SettingsOverlay, SocketParts, canonical_json, classify_code, daemon_executable_name,
+    daemon_socket_path, millis_of,
 };
 #[cfg(windows)]
 use bd_cache_api::{daemon_endpoint_file, loopback_endpoint};
@@ -629,12 +629,12 @@ fn built_for_tests() -> Option<PathBuf> {
 fn daemon_beside_exe() -> Option<PathBuf> {
     let current = std::env::current_exe().ok()?;
     let parent = current.parent()?;
-    let sibling = parent.join("bd-cache-daemon");
+    let sibling = parent.join(daemon_executable_name());
     if sibling.is_file() {
         return Some(sibling);
     }
     parent.parent().and_then(|grand| {
-        let debug = grand.join("bd-cache-daemon");
+        let debug = grand.join(daemon_executable_name());
         debug.is_file().then_some(debug)
     })
 }
@@ -724,8 +724,11 @@ fn http_target(socket: &Path) -> Result<(reqwest::Client, String), bd_cache_api:
     }
     #[cfg(windows)]
     {
-        let text = std::fs::read_to_string(daemon_endpoint_file(socket))
-            .map_err(|_| daemon_unavailable("the daemon did not publish its loopback endpoint"))?;
+        let text = std::fs::read_to_string(daemon_endpoint_file(socket)).map_err(|error| {
+            daemon_unavailable(format!(
+                "the daemon did not publish its loopback endpoint: {error}"
+            ))
+        })?;
         let addr = loopback_endpoint(&text)
             .ok_or_else(|| daemon_unavailable("the published endpoint is not 127.0.0.1"))?;
         let client = reqwest::Client::builder()
