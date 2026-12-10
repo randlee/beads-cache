@@ -621,7 +621,9 @@ impl Drop for StopWatch {
 }
 
 /// Whether `pid` has exited. A zombie counts: the process is dead, and its
-/// parent may not have reaped it yet (REQ-BDC-0722).
+/// parent may not have reaped it yet (REQ-BDC-0722). On Windows an exit code
+/// other than `STILL_ACTIVE` is that same fact. `pid` 0 is not a process, so
+/// it is not gone, matching a Unix pid that cannot be represented.
 fn client_is_gone(pid: u32) -> bool {
     #[cfg(unix)]
     {
@@ -637,11 +639,53 @@ fn client_is_gone(pid: u32) -> bool {
             Err(_) => false,
         }
     }
-    #[cfg(not(unix))]
+    #[cfg(windows)]
+    {
+        windows_client_is_gone(pid)
+    }
+    #[cfg(not(any(unix, windows)))]
     {
         let _ = pid;
         false
     }
+}
+
+/// `OpenProcess` plus `GetExitCodeProcess`, the same reading as the CLI's
+/// recorded-pid check. Access denied means the process exists. Any other
+/// open failure, including not found, means the pid is gone.
+#[cfg(windows)]
+fn windows_client_is_gone(pid: u32) -> bool {
+    use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+
+    use windows_sys::Win32::System::Threading::{
+        GetExitCodeProcess, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
+    };
+
+    /// `GetExitCodeProcess` returns this while the process has not exited.
+    const STILL_ACTIVE: u32 = 259;
+    /// `OpenProcess` failed because the process exists and this caller may not open it.
+    const ERROR_ACCESS_DENIED: i32 = 5;
+
+    // Not a process id. Unix `Pid::from_raw(0)` is `None`, and that path
+    // reports the pid as not gone.
+    if pid == 0 {
+        return false;
+    }
+    // SAFETY: `OpenProcess` reads no caller memory. A null handle is failure
+    // and is not closed. A non-null handle is owned by the `OwnedHandle` below.
+    let raw = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
+    if raw.is_null() {
+        let error = std::io::Error::last_os_error();
+        return error.raw_os_error() != Some(ERROR_ACCESS_DENIED);
+    }
+    // SAFETY: `OpenProcess` just returned this handle and no other owner has it.
+    let handle = unsafe { OwnedHandle::from_raw_handle(raw) };
+    let mut code = 0u32;
+    // SAFETY: `handle` is a live process handle this function owns. `code` is
+    // a writable `u32` that outlives the call. A failed query does not prove
+    // the process has exited.
+    let ok = unsafe { GetExitCodeProcess(handle.as_raw_handle(), &raw mut code) };
+    ok != 0 && code != STILL_ACTIVE
 }
 
 /// Whether `pid` is a zombie. `kill(pid, 0)` still succeeds for one.
@@ -1379,6 +1423,14 @@ mod tests {
         assert!(super::client_is_gone(pid), "a zombie is gone");
         let _ = child.wait();
         assert!(super::client_is_gone(pid), "a reaped process is gone");
+        assert!(!super::client_is_gone(std::process::id()));
+    }
+
+    /// `pid` 0 is not a client, and this process has not exited. Neither keeps
+    /// a tick lease. This does not open or kill any other process.
+    #[test]
+    fn this_process_and_pid_zero_are_not_gone() {
+        assert!(!super::client_is_gone(0));
         assert!(!super::client_is_gone(std::process::id()));
     }
 }

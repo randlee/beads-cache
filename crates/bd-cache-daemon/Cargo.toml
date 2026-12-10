@@ -53,6 +53,14 @@ utoipa-axum.workspace = true
 [target.'cfg(unix)'.dependencies]
 rustix = { workspace = true, features = ["std", "process"] }
 
+# Whether a tick's client pid has exited (REQ-BDC-0722). Same calls as the CLI's
+# recorded-pid check: OpenProcess and GetExitCodeProcess.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+] }
+
 [[bin]]
 name = "bd-cache-daemon"
 path = "src/main.rs"

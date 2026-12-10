@@ -207,6 +207,7 @@ dependencies = [
  "tracing",
  "utoipa",
  "utoipa-axum",
+ "windows-sys",
 ]
 
 [[package]]
