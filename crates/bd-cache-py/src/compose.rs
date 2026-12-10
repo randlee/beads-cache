@@ -486,6 +486,24 @@ fn overlay_json(overrides: &Overrides) -> Value {
     .to_value()
 }
 
+/// `default.json` plus `instance_root` under the daemon home.
+///
+/// The path is `<home>/bd-cache`, which is what Unix gets from
+/// `XDG_RUNTIME_DIR=<home>`. Windows then does not need `LOCALAPPDATA`.
+fn daemon_config(home: &Path) -> Result<String, String> {
+    let mut config: Value =
+        serde_json::from_str(DAEMON_CONFIG).map_err(|error| error.to_string())?;
+    let Some(object) = config.as_object_mut() else {
+        return Err("the daemon config is not a JSON object".to_owned());
+    };
+    let root = home.join("bd-cache");
+    object.insert(
+        "instance_root".to_owned(),
+        Value::String(root.to_string_lossy().into_owned()),
+    );
+    serde_json::to_string_pretty(&config).map_err(|error| error.to_string())
+}
+
 fn daemon_home(repo: &Path, socket: &Path) -> PathBuf {
     let name = socket.file_name().unwrap_or(std::ffi::OsStr::new("daemon"));
     repo.join(".beads").join("bd-cache-daemon").join(name)
@@ -519,8 +537,11 @@ fn ensure_daemon(
     })?;
     let home = daemon_home(repo, socket);
     std::fs::create_dir_all(home.join("config")).map_err(|error| error.to_string())?;
-    std::fs::write(home.join("config").join("default.json"), DAEMON_CONFIG)
-        .map_err(|error| error.to_string())?;
+    std::fs::write(
+        home.join("config").join("default.json"),
+        daemon_config(&home)?,
+    )
+    .map_err(|error| error.to_string())?;
     let stderr_path = home.join("startup.err");
     let stderr = File::create(&stderr_path).map_err(|error| error.to_string())?;
     let mut child = ProcessCommand::new(&binary);
@@ -857,5 +878,19 @@ mod startup_line_tests {
             "DAEMON.NOT_RUNNING the cache daemon listens on a Unix socket, which this operating system does not provide",
         );
         assert_eq!(startup_cache(&plain).code(), "BD_CACHE.BD_UNAVAILABLE");
+    }
+
+    #[test]
+    fn the_daemon_config_names_an_instance_root_under_its_home() -> Result<(), String> {
+        let home = std::path::Path::new("/tmp/daemon-home");
+        let text = super::daemon_config(home)?;
+        let value: serde_json::Value =
+            serde_json::from_str(&text).map_err(|error| error.to_string())?;
+        let written = value
+            .get("instance_root")
+            .and_then(serde_json::Value::as_str)
+            .ok_or("instance_root was not written")?;
+        assert_eq!(std::path::Path::new(written), home.join("bd-cache"));
+        Ok(())
     }
 }

@@ -343,12 +343,7 @@ async fn ensure_daemon(settings: &Settings) -> Result<Link, PostError> {
             format!("the daemon home could not be created: {error}"),
         )
     })?;
-    fs::write(home.join("config").join("default.json"), DEFAULT_CONFIG).map_err(|error| {
-        start_failed(
-            StartCause::UnwritableHome,
-            format!("the daemon config could not be written: {error}"),
-        )
-    })?;
+    write_daemon_config(&home)?;
     let mut child = Command::new(&binary);
     child
         .arg("--endpoint")
@@ -648,6 +643,45 @@ fn path_rest() -> String {
             })
             .unwrap_or_default()
     }
+}
+
+/// Writes the daemon's `config/default.json`, including `instance_root`.
+///
+/// sc-transport otherwise asks for `LOCALAPPDATA` on Windows and for
+/// `XDG_RUNTIME_DIR` or `HOME` on Unix. The CLI already uses `home` as that
+/// runtime base (`XDG_RUNTIME_DIR`), so the instance root is `<home>/bd-cache`,
+/// the same path the Unix default builds. The daemon does not need the
+/// caller's profile variables.
+fn write_daemon_config(home: &Path) -> Result<(), PostError> {
+    let mut config: Value = serde_json::from_str(DEFAULT_CONFIG).map_err(|error| {
+        start_failed(
+            StartCause::UnwritableHome,
+            format!("the daemon config could not be read: {error}"),
+        )
+    })?;
+    let Some(object) = config.as_object_mut() else {
+        return Err(start_failed(
+            StartCause::UnwritableHome,
+            "the daemon config is not a JSON object",
+        ));
+    };
+    let root = home.join("bd-cache");
+    object.insert(
+        "instance_root".to_owned(),
+        Value::String(root.to_string_lossy().into_owned()),
+    );
+    let text = serde_json::to_string_pretty(&config).map_err(|error| {
+        start_failed(
+            StartCause::UnwritableHome,
+            format!("the daemon config could not be encoded: {error}"),
+        )
+    })?;
+    fs::write(home.join("config").join("default.json"), text).map_err(|error| {
+        start_failed(
+            StartCause::UnwritableHome,
+            format!("the daemon config could not be written: {error}"),
+        )
+    })
 }
 
 fn forwarded_env(settings: &Settings) -> BTreeMap<String, String> {
@@ -1107,6 +1141,29 @@ mod tests {
             let copied = std::fs::read(&placed).map_err(|error| error.to_string())?;
             assert_eq!(copied, b"the chosen bd");
         }
+        Ok(())
+    }
+
+    /// The spawned daemon gets an instance root under its home, so it does not
+    /// need `LOCALAPPDATA` or `HOME`.
+    #[test]
+    fn the_daemon_config_names_an_instance_root_under_its_home() -> Result<(), String> {
+        let root = tempfile::tempdir().map_err(|error| error.to_string())?;
+        let home = root.path().join("daemon-home");
+        std::fs::create_dir_all(home.join("config")).map_err(|error| error.to_string())?;
+        write_daemon_config(&home).map_err(|error| format!("{error:?}"))?;
+        let text = std::fs::read_to_string(home.join("config").join("default.json"))
+            .map_err(|error| error.to_string())?;
+        let value: Value = serde_json::from_str(&text).map_err(|error| error.to_string())?;
+        let written = value
+            .get("instance_root")
+            .and_then(Value::as_str)
+            .ok_or("instance_root was not written")?;
+        assert_eq!(Path::new(written), home.join("bd-cache"));
+        assert_eq!(
+            value.get("database").and_then(Value::as_str),
+            Some("application.db")
+        );
         Ok(())
     }
 }
