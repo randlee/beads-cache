@@ -152,6 +152,7 @@ dependencies = [
  "bd-cache-cli",
  "bd-cache-model",
  "clap",
+ "libc",
  "reqwest",
  "rusqlite",
  "rustix",

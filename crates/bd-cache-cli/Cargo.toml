@@ -38,6 +38,7 @@ toml.workspace = true
 [target.'cfg(unix)'.dependencies]
 signal-hook.workspace = true
 rustix = { workspace = true, features = ["std", "process"] }
+libc.workspace = true
 
 # `cron run` stops on Ctrl-C and Ctrl-Break (REQ-BDC-0730).
 [target.'cfg(windows)'.dependencies]

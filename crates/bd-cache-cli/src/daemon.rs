@@ -342,12 +342,17 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
     {
         use std::os::unix::process::CommandExt;
         // SAFETY: `pre_exec` runs in the forked child, before `exec`.
-        // `close` is async-signal-safe; a descriptor that is not open returns
-        // EBADF and is ignored.
+        // `fcntl(F_GETFD)` and `close` are async-signal-safe and allocate
+        // nothing. `rustix::io::close` on the linux_raw backend debug-asserts
+        // that `close` returned 0. A descriptor that is not open returns
+        // EBADF, which is in `-4095..0`, and that assert aborts the child
+        // before `exec`. Probe first and close only a descriptor that is open.
         unsafe {
             child.pre_exec(|| {
                 for fd in 3..1024 {
-                    rustix::io::close(fd);
+                    if libc::fcntl(fd, libc::F_GETFD) >= 0 {
+                        rustix::io::close(fd);
+                    }
                 }
                 Ok(())
             });
