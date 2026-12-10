@@ -99,6 +99,8 @@ pub async fn run(
             &mut guard,
             run_for_take,
             Deadline::after(&clock, timeout),
+            std::process::id(),
+            std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false)),
         )? {
             LeaseTaken::Taken(lease) => Ok(lease),
             LeaseTaken::Held(_) => Err(CacheError::store_failed(

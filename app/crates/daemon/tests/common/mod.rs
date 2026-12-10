@@ -166,6 +166,8 @@ impl World {
             kill: stop.clone(),
             stop,
             expire: StopFlag::new(),
+            holder_pid: std::process::id(),
+            client_gone: std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false)),
         }
     }
 }

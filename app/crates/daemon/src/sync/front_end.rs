@@ -128,7 +128,7 @@ fn row_json(row: Option<&sc_cron::Schedule>) -> Value {
         "name": row.name,
         "enabled": row.enabled,
         "expr": row.cron.as_str(),
-        "next_run_at": serde_json::to_value(&row.next_due_at).unwrap_or(Value::Null),
+        "next_run_at": serde_json::to_value(row.next_due_at).unwrap_or(Value::Null),
         "last_run_at": row.last_run_at.as_ref().map(|time| serde_json::to_value(time).unwrap_or(Value::Null)),
         "outcome": row.last_error.as_ref().map(ToString::to_string),
     })

@@ -173,9 +173,10 @@ impl World {
         let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
         if !output.stderr.is_empty() {
             let stderr = String::from_utf8_lossy(&output.stderr);
-            if exit != 0 && stdout.trim().is_empty() {
-                panic!("bdc exit {exit}: {stderr}");
-            }
+            assert!(
+                exit == 0 || !stdout.trim().is_empty(),
+                "bdc exit {exit}: {stderr}"
+            );
         }
         self.reload();
         (exit, stdout)

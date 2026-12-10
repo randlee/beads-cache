@@ -79,7 +79,12 @@ pub(crate) enum Failure {
 ///
 /// The decoder's errors, then a daemon the CLI could not reach, then the
 /// command's own error as the daemon reported it.
-pub(crate) fn run(command: Command, request: &Value, ctx: Context<'_>) -> Result<Value, Failure> {
+pub(crate) fn run(command: Command, request: &Value, ctx: &Context<'_>) -> Result<Value, Failure> {
+    // The daemon keeps time. The field stays so callers still pass a clock.
+    #[allow(
+        clippy::no_effect_underscore_binding,
+        reason = "Context.clock is part of the command signature and is not read here"
+    )]
     let _clock = &ctx.clock;
     let mut request = request.clone();
     if ctx.ingest_stdin {

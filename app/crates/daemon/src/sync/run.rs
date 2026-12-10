@@ -28,7 +28,8 @@
 //! so an aborted run drops the hook's supervisor and kills its process tree,
 //! and the lease guard's drop releases the lease.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -81,6 +82,12 @@ pub struct RunContext {
     /// short wall-clock budget against the hook's start.
     #[doc(hidden)]
     pub expire: StopFlag,
+    /// Process id written into the lease. An on-demand tick uses the client
+    /// `bdc` pid, so a second process reports that holder (REQ-BDC-0722).
+    pub holder_pid: u32,
+    /// Set when the client that started this run has gone. The lease is then
+    /// left until `expires_at` instead of being deleted when `bd` returns.
+    pub client_gone: Arc<AtomicBool>,
 }
 
 impl RunContext {
@@ -98,6 +105,8 @@ impl RunContext {
             kill: stop.clone(),
             stop,
             expire: StopFlag::new(),
+            holder_pid: std::process::id(),
+            client_gone: Arc::new(AtomicBool::new(false)),
         }
     }
 }
@@ -363,6 +372,34 @@ where
     )
 }
 
+/// The committed lease row, read without the cache mutex.
+///
+/// The holder of a tick keeps that mutex for the whole `bd` call. A second
+/// tick must still see the live row (REQ-BDC-0722), so it reads the file
+/// directly while the holder is blocked.
+fn read_committed_lease(path: &Path) -> Option<LeaseHolder> {
+    let conn = rusqlite::Connection::open(path).ok()?;
+    conn.busy_timeout(Duration::from_millis(200)).ok()?;
+    let (run_id, pid, host, expires_at): (String, i64, String, String) = conn
+        .query_row(
+            "SELECT run_id, pid, host, expires_at FROM tick_lease WHERE id = 1",
+            [],
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?)),
+        )
+        .ok()?;
+    let expires_at = Timestamp::parse(&expires_at).ok()?;
+    let now = sc_beads::SystemClock.now_utc().unix();
+    if expires_at.unix() <= now {
+        return None;
+    }
+    Some(LeaseHolder {
+        run_id: RunId::new(run_id).ok()?,
+        pid: u32::try_from(pid).ok()?,
+        host,
+        expires_at,
+    })
+}
+
 /// Steps 1 to 3 and the hook's request, with the cache's mutex held.
 fn prepare<S, L, B>(
     shared: &SharedCache<S, L, B>,
@@ -395,15 +432,29 @@ where
         reply.hook.status = HookStep::Skipped;
         Ok(Err(Box::new(reply)))
     };
+    // The holder is inside `bd` with the cache mutex. Read the committed row
+    // without waiting out the budget, so this tick reports that holder.
+    if shared.try_lock().is_err()
+        && let Some(holder) = read_committed_lease(&ctx.cache_path)
+    {
+        return skip(reply, Some(&holder));
+    }
     // A step sc-cron timed out may still hold the cache: wait at most the
     // run's budget for it, then skip as in flight.
     let Some(mut guard) = hold_within(shared, payload.budget.work())? else {
-        return skip(reply, None);
+        return skip(reply, read_committed_lease(&ctx.cache_path).as_ref());
     };
     let cache = &mut *guard;
     let clock = cache.clock();
     let budget = Budget::new(&*clock, &payload.budget);
-    let lease = match TickLease::take(shared, cache, run_id, budget.hook_deadline())? {
+    let lease = match TickLease::take(
+        shared,
+        cache,
+        run_id,
+        budget.hook_deadline(),
+        ctx.holder_pid,
+        Arc::clone(&ctx.client_gone),
+    )? {
         LeaseTaken::Held(holder) => return skip(reply, Some(&holder)),
         LeaseTaken::Taken(lease) => lease,
     };

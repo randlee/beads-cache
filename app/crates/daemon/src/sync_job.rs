@@ -113,6 +113,8 @@ impl Invoker for CacheBuiltinJob {
             stop: StopFlag::new(),
             kill: StopFlag::new(),
             expire: StopFlag::new(),
+            holder_pid: std::process::id(),
+            client_gone: Arc::new(std::sync::atomic::AtomicBool::new(false)),
         };
         let run_id = new_run_id(clock.now_utc().unix().saturating_mul(1000));
         let shown = run_id.as_str().to_owned();

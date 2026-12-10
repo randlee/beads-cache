@@ -40,8 +40,8 @@
 //! expiry. So it cannot deadlock. Every run of this crate releases
 //! explicitly while it holds the mutex.
 
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Mutex, MutexGuard, PoisonError, TryLockError};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError, TryLockError};
 use std::time::{Duration, Instant};
 
 use bd_cache::Cache;
@@ -180,6 +180,10 @@ pub struct TickLease {
     holder: LeaseHolder,
     took_over: Option<LeaseHolder>,
     released: bool,
+    /// Set when the client that asked for this run is gone. A `kill -9` of
+    /// that process must leave the row until `expires_at` (REQ-BDC-0722);
+    /// the daemon thread that is still inside `bd` must not delete it.
+    leave: Arc<AtomicBool>,
     fallback: Option<Fallback>,
 }
 
@@ -206,6 +210,8 @@ impl TickLease {
         cache: &mut Cache<S, L, B>,
         run_id: RunId,
         deadline: Deadline,
+        pid: u32,
+        leave: Arc<AtomicBool>,
     ) -> Result<LeaseTaken, CacheError>
     where
         S: CacheStore + 'static,
@@ -223,7 +229,7 @@ impl TickLease {
         })?;
         let holder = LeaseHolder {
             run_id,
-            pid: std::process::id(),
+            pid,
             host: host(),
             expires_at,
         };
@@ -237,6 +243,7 @@ impl TickLease {
             holder,
             took_over,
             released: false,
+            leave,
             fallback: Some(Box::new(move |run_id: RunId| {
                 let released = match fallback.try_lock() {
                     Ok(mut guard) => Some(guard.lease_release(&run_id)),
@@ -289,6 +296,14 @@ impl TickLease {
         cache: &mut Cache<S, L, B>,
     ) -> bool {
         self.released = true;
+        if self.leave.load(Ordering::SeqCst) {
+            self.fallback = None;
+            tracing::info!(
+                run_id = %self.run_id(),
+                "the tick client is gone; the lease is left until it expires"
+            );
+            return false;
+        }
         log_release(self.run_id(), cache.lease_release(self.run_id()))
     }
 }
@@ -311,7 +326,7 @@ pub(crate) fn log_release(run_id: &RunId, result: Result<bool, CacheError>) -> b
 
 impl Drop for TickLease {
     fn drop(&mut self) {
-        if self.released {
+        if self.released || self.leave.load(Ordering::SeqCst) {
             return;
         }
         let run_id = self.holder.run_id.clone();

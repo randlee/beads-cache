@@ -129,10 +129,10 @@ fn overlay_of(
     config: &RepoConfig,
 ) -> Map<String, Value> {
     let mut overlay = Map::new();
-    if flags.cache_path.is_some() || env_value(env, "CACHE_PATH").is_some() {
-        if let Some(path) = &config.cache_path {
-            overlay.insert("cache_path".to_owned(), json!(path));
-        }
+    if (flags.cache_path.is_some() || env_value(env, "CACHE_PATH").is_some())
+        && let Some(path) = &config.cache_path
+    {
+        overlay.insert("cache_path".to_owned(), json!(path));
     }
     if env_value(env, "SCOPES").is_some() {
         overlay.insert("scopes".to_owned(), json!(config.scopes));

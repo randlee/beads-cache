@@ -267,6 +267,18 @@ fn sqlite_phrase(message: &str) -> String {
         .to_owned()
 }
 
+/// Runs `wait` off a Tokio worker.
+///
+/// `blocking_send` and `blocking_recv` panic when called on a worker, including
+/// from a destructor when a request is cancelled. `block_in_place` moves that
+/// wait onto the blocking pool.
+fn off_worker<T>(wait: impl FnOnce() -> T) -> T {
+    if tokio::runtime::Handle::try_current().is_err() {
+        return wait();
+    }
+    tokio::task::block_in_place(wait)
+}
+
 /// Runs `fut` on `runtime`.
 ///
 /// A caller that is already on a Tokio worker cannot build or `block_on` a
@@ -1206,13 +1218,13 @@ impl Connection {
             .take()
             .ok_or_else(|| Error::Unsupported("no transaction is open".to_owned()))?;
         let (done_tx, done_rx) = oneshot::channel();
-        session
-            .cmd
-            .blocking_send(Cmd::Finish {
+        off_worker(|| {
+            session.cmd.blocking_send(Cmd::Finish {
                 commit,
                 done: done_tx,
             })
-            .map_err(|_| Error::Unsupported("the transaction task is gone".to_owned()))?;
+        })
+        .map_err(|_| Error::Unsupported("the transaction task is gone".to_owned()))?;
         drive(self.runtime(), done_rx).map_err(|_| {
             Error::Unsupported("the transaction task dropped the result".to_owned())
         })??;
@@ -1229,14 +1241,15 @@ impl Connection {
 impl Session {
     fn call(&self, sql: &str, params: Vec<StorageValue>) -> Result<ExecOut> {
         let (reply_tx, reply_rx) = oneshot::channel();
-        self.cmd
-            .blocking_send(Cmd::Exec {
+        off_worker(|| {
+            self.cmd.blocking_send(Cmd::Exec {
                 sql: sql.to_owned(),
                 params,
                 reply: reply_tx,
             })
-            .map_err(|_| Error::Unsupported("the transaction task is gone".to_owned()))?;
-        reply_rx.blocking_recv().map_err(|_| {
+        })
+        .map_err(|_| Error::Unsupported("the transaction task is gone".to_owned()))?;
+        off_worker(|| reply_rx.blocking_recv()).map_err(|_| {
             Error::Unsupported("the transaction task dropped a statement".to_owned())
         })?
     }

@@ -281,7 +281,8 @@ fn reported_text(body: &str) -> String {
     let message = error.get("message").and_then(Value::as_str).unwrap_or("");
     let mut out = format!("error: {code}: {message}\n");
     if let Some(action) = error.get("suggested_action").and_then(Value::as_str) {
-        out.push_str(&format!("suggested action: {action}\n"));
+        use std::fmt::Write as _;
+        let _ = writeln!(out, "suggested action: {action}");
     }
     out
 }
@@ -419,7 +420,7 @@ fn dispatch(
             );
         }
         test_panic(env);
-        commands::run(spec.command, &request, ctx)
+        commands::run(spec.command, &request, &ctx)
     });
     finish(&result, text)
 }

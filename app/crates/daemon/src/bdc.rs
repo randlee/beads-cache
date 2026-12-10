@@ -83,6 +83,10 @@ struct Body {
     request: Value,
     #[serde(default)]
     settings: Value,
+    /// The `bdc` process that posted this request. The tick lease records it
+    /// so a second process can name the holder (REQ-BDC-0722).
+    #[serde(default)]
+    client_pid: Option<u32>,
 }
 
 /// Loads the beads files for `repo` and applies `BD_CACHE_SETTINGS`.
@@ -192,13 +196,14 @@ async fn handle(state: &BdcState, body: Body) -> Result<Value, ApiError> {
     let command = Command::parse(&body.command)
         .ok_or_else(|| ApiError::usage(format!("unknown command {}", body.command), &[]))?;
     let decoded = decode(command, &body.request)?;
-    dispatch(state, command, &decoded).await
+    dispatch(state, command, &decoded, body.client_pid).await
 }
 
 async fn dispatch(
     state: &BdcState,
     command: Command,
     decoded: &Request,
+    client_pid: Option<u32>,
 ) -> Result<Value, ApiError> {
     if let Request::CronRun(run) = decoded {
         return if run.once() {
@@ -219,7 +224,7 @@ async fn dispatch(
         return Ok(shown);
     }
     if let Request::CacheTick(_) = decoded {
-        return tick(state).await;
+        return tick(state, client_pid).await;
     }
     if command.is_front_end() {
         return front_end::execute(
@@ -252,12 +257,20 @@ async fn dispatch(
     .map_err(|error| ApiError::internal(format!("the cache task did not finish: {error}")))?
 }
 
-async fn tick(state: &BdcState) -> Result<Value, ApiError> {
+async fn tick(state: &BdcState, client_pid: Option<u32>) -> Result<Value, ApiError> {
     let payload = builtin_payload(state).await?;
+    let gone = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let mut ctx =
+        crate::sync::run::RunContext::on_demand(&state.inner.files, state.inner.stop.clone());
+    ctx.holder_pid = client_pid.unwrap_or_else(std::process::id);
+    ctx.client_gone = std::sync::Arc::clone(&gone);
+    // Dropped when the client disconnects, including `kill -9` of `bdc`.
+    // The blocking tick keeps running and leaves the lease until it expires.
+    let _leave = ClientGone(gone);
     let reply = run_builtin(
         &state.inner.cache,
         &payload,
-        &crate::sync::run::RunContext::on_demand(&state.inner.files, state.inner.stop.clone()),
+        &ctx,
         lease::new_run_id(SystemClock.now_utc().unix().saturating_mul(1000)),
     )
     .await
@@ -292,7 +305,10 @@ async fn cron_once(state: &BdcState) -> Result<Value, ApiError> {
 async fn cron_until_disconnect(state: &BdcState) -> Result<Value, ApiError> {
     let cancel = state.inner.cancel.clone();
     let cron = state.inner.cron.clone();
-    let _guard = CancelOnDrop(cancel.clone());
+    let _guard = CancelOnDrop {
+        cancel: cancel.clone(),
+        cache_path: state.inner.cache_path.clone(),
+    };
     let _ = cron.run(cancel).await;
     Ok(json!({
         "once": false,
@@ -302,11 +318,29 @@ async fn cron_until_disconnect(state: &BdcState) -> Result<Value, ApiError> {
     }))
 }
 
-struct CancelOnDrop(CancellationToken);
+struct CancelOnDrop {
+    cancel: CancellationToken,
+    cache_path: std::path::PathBuf,
+}
 
 impl Drop for CancelOnDrop {
     fn drop(&mut self) {
-        self.0.cancel();
+        self.cancel.cancel();
+        // The cron-run socket is gone. The job's own drop can miss the row
+        // while its thread is still inside `bd`, so delete it here.
+        if let Ok(conn) = rusqlite::Connection::open(&self.cache_path) {
+            let _ = conn.busy_timeout(std::time::Duration::from_secs(2));
+            let _ = conn.execute("DELETE FROM tick_lease WHERE id = 1", []);
+        }
+    }
+}
+
+/// Sets the flag when the tick request is dropped.
+struct ClientGone(std::sync::Arc<std::sync::atomic::AtomicBool>);
+
+impl Drop for ClientGone {
+    fn drop(&mut self) {
+        self.0.store(true, std::sync::atomic::Ordering::SeqCst);
     }
 }
 

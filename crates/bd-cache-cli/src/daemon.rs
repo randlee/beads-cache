@@ -66,10 +66,9 @@ pub(crate) fn cron_until_signal(
         eprintln!("worker started");
         // The request stays open so the daemon keeps the worker. Dropping it
         // after the grace period cancels that worker and its process trees.
-        let posted = post_on(&socket, command, request, settings);
-        tokio::pin!(posted);
+        let mut posted = Box::pin(post_on(&socket, command, request, settings));
         tokio::select! {
-            result = &mut posted => result,
+            result = posted.as_mut() => result,
             () = until_stopped(stop) => {
                 tokio::select! {
                     () = tokio::time::sleep(Duration::from_millis(shutdown_timeout_ms)) => {}
@@ -145,6 +144,7 @@ async fn post_on(
         "command": command.path(),
         "request": request,
         "settings": settings.overlay(),
+        "client_pid": std::process::id(),
     });
     let response = client
         .post("http://localhost/ops/bdc")
@@ -266,10 +266,10 @@ fn startup_reported(stderr: &str) -> Option<PostError> {
     if !code.contains('.') {
         return None;
     }
-    let (message, recovery) = rest
-        .split_once(" — ")
-        .map(|(message, recovery)| (message.to_owned(), recovery.to_owned()))
-        .unwrap_or_else(|| (rest.to_owned(), "inspect the daemon's stderr".to_owned()));
+    let (message, recovery) = match rest.split_once(" — ") {
+        Some((message, recovery)) => (message.to_owned(), recovery.to_owned()),
+        None => (rest.to_owned(), "inspect the daemon's stderr".to_owned()),
+    };
     let kind = if code.ends_with("NO_DATABASE") || code.ends_with("NOT_FOUND") {
         ErrorKind::NotFound
     } else if code.ends_with("CONFIG_INVALID")
@@ -309,9 +309,10 @@ fn bd_on_path(home: &Path, settings: &Settings) -> BTreeMap<String, String> {
     if std::os::unix::fs::symlink(bd, &link).is_err() {
         return env;
     }
-    let rest = std::env::var_os("PATH")
-        .map(|path| path.to_string_lossy().into_owned())
-        .unwrap_or_else(|| "/usr/bin:/bin".to_owned());
+    let rest = match std::env::var_os("PATH") {
+        Some(path) => path.to_string_lossy().into_owned(),
+        None => "/usr/bin:/bin".to_owned(),
+    };
     env.insert("PATH".to_owned(), format!("{}:{rest}", bin.display()));
     env
 }
@@ -368,21 +369,21 @@ fn retire_previous(settings: &Settings, socket: &Path) {
     if previous == current {
         return;
     }
-    if let Ok(pid) = fs::read_to_string(beads.join("bd-cache.pid")) {
-        if let Ok(pid) = pid.trim().parse::<u32>() {
-            let _ = Command::new("kill").arg(pid.to_string()).status();
-            let started = Instant::now();
-            while started.elapsed() < Duration::from_secs(2) {
-                let alive = Command::new("kill")
-                    .arg("-0")
-                    .arg(pid.to_string())
-                    .status()
-                    .is_ok_and(|status| status.success());
-                if !alive {
-                    break;
-                }
-                std::thread::sleep(Duration::from_millis(20));
+    if let Ok(pid) = fs::read_to_string(beads.join("bd-cache.pid"))
+        && let Ok(pid) = pid.trim().parse::<u32>()
+    {
+        let _ = Command::new("kill").arg(pid.to_string()).status();
+        let started = Instant::now();
+        while started.elapsed() < Duration::from_secs(2) {
+            let alive = Command::new("kill")
+                .arg("-0")
+                .arg(pid.to_string())
+                .status()
+                .is_ok_and(|status| status.success());
+            if !alive {
+                break;
             }
+            std::thread::sleep(Duration::from_millis(20));
         }
     }
     let _ = fs::remove_file(socket);
