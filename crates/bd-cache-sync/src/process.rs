@@ -1,8 +1,10 @@
 //! Rust spawn for a hook or interpreter check.
 //!
 //! Registry sc-cron 0.5.0 does not export `process::supervise`. The child
-//! leads its own process group. Dropping the future, or the expiry future
-//! completing, kills that group.
+//! leads its own process group on Unix and a job object on Windows. Dropping
+//! the future, or the expiry future completing, kills that tree. On Windows
+//! the job also dies with this process, so a daemon stopped with
+//! `TerminateProcess` does not leave the hook or script behind.
 
 use std::ffi::OsString;
 use std::future::Future;
@@ -91,24 +93,43 @@ pub struct Captured {
 struct KillGuard {
     pid: u32,
     armed: bool,
+    /// Kept so the job outlives the child.
+    #[cfg(windows)]
+    tree: sc_bd_cli::process_tree::ProcessTree,
 }
 
 impl Drop for KillGuard {
     fn drop(&mut self) {
         if self.armed {
-            kill_tree(self.pid);
+            self.kill();
         }
     }
 }
 
-fn kill_tree(pid: u32) {
-    #[cfg(unix)]
-    {
-        let _ = sc_bd_cli::process_group::kill(pid);
+impl KillGuard {
+    /// Kills the process group (Unix) or the job (Windows).
+    fn kill(&self) {
+        #[cfg(unix)]
+        {
+            let _ = sc_bd_cli::process_group::kill(self.pid);
+        }
+        #[cfg(windows)]
+        {
+            let _ = self.pid;
+            self.tree.kill();
+        }
+        #[cfg(not(any(unix, windows)))]
+        {
+            let _ = self;
+        }
     }
-    #[cfg(not(unix))]
-    {
-        let _ = pid;
+
+    /// The child finished. Do not kill it, and on Windows do not kill a
+    /// process it left behind when the job handle closes.
+    fn disarm(&mut self) {
+        self.armed = false;
+        #[cfg(windows)]
+        self.tree.release();
     }
 }
 
@@ -131,7 +152,13 @@ fn read_capped(mut pipe: impl Read, cap: usize) -> io::Result<Capped> {
     Ok(Capped { bytes, truncated })
 }
 
-fn spawn_child(spec: &ChildSpec<'_>) -> io::Result<Child> {
+struct Spawned {
+    child: Child,
+    #[cfg(windows)]
+    tree: sc_bd_cli::process_tree::ProcessTree,
+}
+
+fn spawn_child(spec: &ChildSpec<'_>) -> io::Result<Spawned> {
     let mut command = Command::new(spec.program);
     command
         .args(&spec.args)
@@ -152,8 +179,21 @@ fn spawn_child(spec: &ChildSpec<'_>) -> io::Result<Child> {
     {
         use std::os::unix::process::CommandExt as _;
         command.process_group(0);
+        Ok(Spawned {
+            child: command.spawn()?,
+        })
     }
-    command.spawn()
+    #[cfg(windows)]
+    {
+        let (child, tree) = sc_bd_cli::process_tree::ProcessTree::spawn(&mut command)?;
+        Ok(Spawned { child, tree })
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        Ok(Spawned {
+            child: command.spawn()?,
+        })
+    }
 }
 
 /// Spawns `spec` and waits until it exits or `expiry` completes.
@@ -166,9 +206,18 @@ pub async fn supervise(
     cap: usize,
     expiry: impl Future<Output = ()>,
 ) -> io::Result<Captured> {
-    let mut child = spawn_child(spec)?;
+    let Spawned {
+        mut child,
+        #[cfg(windows)]
+        tree,
+    } = spawn_child(spec)?;
     let pid = child.id();
-    let mut guard = KillGuard { pid, armed: true };
+    let mut guard = KillGuard {
+        pid,
+        armed: true,
+        #[cfg(windows)]
+        tree,
+    };
     let mut stdin = child.stdin.take();
     let stdout = child.stdout.take();
     let stderr = child.stderr.take();
@@ -190,11 +239,15 @@ pub async fn supervise(
     tokio::pin!(wait_task);
     let status = tokio::select! {
         joined = &mut wait_task => {
-            guard.armed = false;
+            // A normal exit must not take a grandchild with it.
+            guard.disarm();
             Some(joined.map_err(io::Error::other)??)
         }
         () = &mut expiry => {
-            kill_tree(pid);
+            guard.kill();
+            // Leave kill-on-close set so a descendant still in the job dies
+            // when the guard is dropped, including if this process is then
+            // terminated outright.
             guard.armed = false;
             let _ = wait_task.await.map_err(io::Error::other)??;
             None
@@ -215,5 +268,92 @@ async fn join_capped(
     match task {
         Some(task) => task.await.map_err(io::Error::other)?,
         None => Ok(Capped::default()),
+    }
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use std::path::Path;
+    use std::time::{Duration, Instant};
+
+    use super::{ChildEnv, ChildSpec, supervise};
+
+    #[tokio::test]
+    async fn expiry_kills_the_child_and_its_grandchild() -> Result<(), String> {
+        let dir = tempfile::tempdir().map_err(|error| error.to_string())?;
+        let grandchild = dir.path().join("gc.pid");
+        let leader = dir.path().join("child.pid");
+        let script = format!(
+            "sleep 30 & echo $! > '{}'; echo $$ > '{}'; wait",
+            grandchild.display(),
+            leader.display()
+        );
+        let spec = ChildSpec {
+            program: Path::new("/bin/sh"),
+            args: vec!["-c".into(), script.into()],
+            cwd: dir.path(),
+            input: b"",
+            env: ChildEnv::Inherit,
+        };
+        let grandchild_file = grandchild.clone();
+        let leader_file = leader.clone();
+        let expiry = async move {
+            let until = Instant::now() + Duration::from_secs(10);
+            loop {
+                let both = std::fs::read_to_string(&grandchild_file)
+                    .ok()
+                    .is_some_and(|text| !text.trim().is_empty())
+                    && std::fs::read_to_string(&leader_file)
+                        .ok()
+                        .is_some_and(|text| !text.trim().is_empty());
+                if both || Instant::now() >= until {
+                    return;
+                }
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        };
+        let captured = supervise(&spec, 1024, expiry)
+            .await
+            .map_err(|error| error.to_string())?;
+        assert!(
+            captured.status.is_none(),
+            "the deadline did not kill the child"
+        );
+        let grandchild_pid = pid_file(&grandchild)?;
+        let leader_pid = pid_file(&leader)?;
+        let until = Instant::now() + Duration::from_secs(5);
+        loop {
+            let alive = [grandchild_pid, leader_pid]
+                .into_iter()
+                .any(|pid| process_runs(pid));
+            if !alive {
+                return Ok(());
+            }
+            if Instant::now() >= until {
+                return Err(format!(
+                    "these outlived the kill: child {leader_pid} grandchild {grandchild_pid}"
+                ));
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+    }
+
+    fn pid_file(path: &Path) -> Result<u32, String> {
+        std::fs::read_to_string(path)
+            .map_err(|error| error.to_string())?
+            .trim()
+            .parse()
+            .map_err(|error: std::num::ParseIntError| error.to_string())
+    }
+
+    fn process_runs(pid: u32) -> bool {
+        std::process::Command::new("ps")
+            .args(["-o", "stat=", "-p", &pid.to_string()])
+            .output()
+            .is_ok_and(|output| {
+                let stat = String::from_utf8_lossy(&output.stdout);
+                let stat = stat.trim();
+                !stat.is_empty() && !stat.starts_with('Z')
+            })
     }
 }

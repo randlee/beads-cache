@@ -211,9 +211,17 @@ fn cron_worker_cause(error: &sc_cron::CronError) -> String {
 }
 
 fn report_bound(endpoint: sc_transport::Endpoint) {
-    println!("{}", readiness_line(&endpoint));
+    // The CLI drops this process's stdout as soon as the socket exists, which
+    // can be before this line. `println!` panics on that broken pipe and the
+    // daemon dies before it serves the request that was just accepted.
+    write_readiness(&mut std::io::stdout(), &endpoint);
     publish_loopback(&endpoint);
-    let _ = std::io::stdout().flush();
+}
+
+/// Writes the bound endpoint. A closed stdout is ignored.
+fn write_readiness(out: &mut impl Write, endpoint: &sc_transport::Endpoint) {
+    let _ = writeln!(out, "{}", readiness_line(endpoint));
+    let _ = out.flush();
 }
 
 /// Writes `127.0.0.1:<port>` where the CLI and Python look, when this process
@@ -257,5 +265,25 @@ mod readiness_tests {
             readiness_line(&Endpoint::Uds("daemon.sock".into())),
             "listening on uds:daemon.sock"
         );
+    }
+
+    #[test]
+    fn a_closed_stdout_does_not_stop_the_readiness_line() {
+        struct Closed;
+        impl std::io::Write for Closed {
+            fn write(&mut self, _buf: &[u8]) -> std::io::Result<usize> {
+                Err(std::io::Error::new(
+                    std::io::ErrorKind::BrokenPipe,
+                    "closed",
+                ))
+            }
+            fn flush(&mut self) -> std::io::Result<()> {
+                Err(std::io::Error::new(
+                    std::io::ErrorKind::BrokenPipe,
+                    "closed",
+                ))
+            }
+        }
+        super::write_readiness(&mut Closed, &Endpoint::Uds("daemon.sock".into()));
     }
 }
