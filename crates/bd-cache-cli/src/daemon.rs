@@ -129,6 +129,11 @@ pub(crate) fn cron_until_signal(
     let stop = signals.stop().clone();
     let hurry = signals.hurry().clone();
     let result = rt.block_on(async {
+        // Ctrl-Break reaches this process. The handler records it as SIGINT
+        // so the wait below ends, the grace period runs, and the daemon is
+        // stopped. Without it the default handler kills this process first.
+        #[cfg(windows)]
+        let _console = crate::commands::signal::console_stop(signals);
         let link = ensure_daemon(settings).await?;
         eprintln!("worker started");
         // The scheduler runs on the daemon worker. This post only starts
@@ -367,7 +372,14 @@ async fn ensure_daemon(settings: &Settings) -> Result<Link, PostError> {
         .stderr(Stdio::piped());
     // posix_spawn keeps every descriptor the client still has open. One of
     // those is the pipe `bdc`'s parent is reading, so that parent never sees
-    // EOF. Drop them after stdio is in place.
+    // EOF. Drop them after stdio is in place. Windows `CreateProcess` inherits
+    // every handle whose inherit bit is set, including those same pipes.
+    // `Child::wait_with_output` reads both to EOF before it waits, so a daemon
+    // that stays up would leave that read with no completion. Clear the bit
+    // on the standard handles. The pipes created for this child stay
+    // inheritable; the parent's do not.
+    #[cfg(windows)]
+    stop_inheriting_stdio();
     #[cfg(unix)]
     {
         use std::os::unix::process::CommandExt;
@@ -407,6 +419,31 @@ async fn ensure_daemon(settings: &Settings) -> Result<Link, PostError> {
         return Err(error);
     }
     wait_for_link(socket, child).await
+}
+
+/// Clears the inherit bit on this process's standard handles.
+///
+/// `CreateProcess` copies every inheritable handle into the child. The
+/// parent's stdout and stderr are the pipes its own parent is reading.
+#[cfg(windows)]
+fn stop_inheriting_stdio() {
+    use std::os::windows::io::AsRawHandle;
+
+    use windows_sys::Win32::Foundation::{HANDLE_FLAG_INHERIT, SetHandleInformation};
+
+    for handle in [
+        std::io::stdin().as_raw_handle(),
+        std::io::stdout().as_raw_handle(),
+        std::io::stderr().as_raw_handle(),
+    ] {
+        if handle.is_null() {
+            continue;
+        }
+        // SAFETY: `handle` is one of this process's standard handles and was
+        // not skipped as null. The call only clears `HANDLE_FLAG_INHERIT`.
+        // It does not close the handle or read any caller memory.
+        let _ = unsafe { SetHandleInformation(handle, HANDLE_FLAG_INHERIT, 0) };
+    }
 }
 
 fn spawn_endpoint(socket: &Path) -> String {
@@ -1091,6 +1128,80 @@ mod tests {
             drop(child);
             Ok(pid)
         }
+    }
+
+    /// A child that outlives this process must not hold its stdout. The
+    /// parent's `wait_with_output` reads that pipe to EOF before it waits, so
+    /// an inherited handle never lets the read finish.
+    #[cfg(windows)]
+    #[test]
+    fn a_live_child_does_not_keep_stdout_open() -> Result<(), String> {
+        if std::env::var_os("BD_CACHE_INHERIT_PROBE").is_some() {
+            let pid_path =
+                std::env::var("BD_CACHE_INHERIT_PID").map_err(|error| error.to_string())?;
+            super::stop_inheriting_stdio();
+            let child = std::process::Command::new("ping")
+                .args(["-n", "30", "127.0.0.1"])
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .spawn()
+                .map_err(|error| error.to_string())?;
+            let pid = child.id();
+            if let Err(error) = std::fs::write(&pid_path, pid.to_string()) {
+                crate::commands::signal::kill_pid(pid);
+                return Err(error.to_string());
+            }
+            // Dropping `Child` does not stop the process. The parent checks
+            // that its stdout still closes while this sleeper is alive.
+            drop(child);
+            Ok(())
+        }
+
+        let dir = tempfile::tempdir().map_err(|error| error.to_string())?;
+        let pid_path = dir.path().join("pid");
+        let exe = std::env::current_exe().map_err(|error| error.to_string())?;
+        let child = std::process::Command::new(exe)
+            .arg("a_live_child_does_not_keep_stdout_open")
+            .env("BD_CACHE_INHERIT_PROBE", "1")
+            .env("BD_CACHE_INHERIT_PID", &pid_path)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .map_err(|error| error.to_string())?;
+        let probe = child.id();
+        let (sender, receiver) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let _ = sender.send(child.wait_with_output());
+        });
+        let waited = receiver.recv_timeout(Duration::from_secs(5));
+        if let Ok(text) = std::fs::read_to_string(&pid_path)
+            && let Ok(pid) = text.trim().parse::<u32>()
+        {
+            crate::commands::signal::kill_pid(pid);
+        }
+        let output = match waited {
+            Ok(output) => output.map_err(|error| error.to_string())?,
+            Err(error) => {
+                crate::commands::signal::kill_pid(probe);
+                let _ = receiver.recv_timeout(Duration::from_secs(2));
+                return Err(format!(
+                    "stdout stayed open while the child still ran: {error}"
+                ));
+            }
+        };
+        if !output.status.success() {
+            return Err(format!(
+                "probe exited {}: {}",
+                output.status,
+                String::from_utf8_lossy(&output.stderr)
+            ));
+        }
+        if !pid_path.is_file() {
+            return Err("the probe never started a child".to_owned());
+        }
+        Ok(())
     }
 
     /// An absolute `--bd` is the file the daemon will spawn: a symlink named

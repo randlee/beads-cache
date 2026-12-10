@@ -25,7 +25,7 @@
 //!   stops every bounded call (RSH-001).
 //! - [`process_group`] (Unix): the group kill and probe of a bounded child, made with
 //!   `kill(2)` itself rather than a `kill` program (RSH-002).
-//! - [`process_tree`] (Windows): the job object a child and its descendants run in.
+//! - On Windows, a child and its descendants run in a job object.
 //! - `testing` (feature `test-support`): `RecordingInvoker`, a scripted invoker that
 //!   spawns nothing and records every argv, and `FakeBd`, an invoker that behaves like
 //!   `bd` over `sc_beads::testing::FakeBackend`.
