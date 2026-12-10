@@ -2,6 +2,7 @@
 
 use std::cell::Cell;
 use std::collections::{BTreeMap, BTreeSet};
+use std::io::{Read, Seek, Write};
 use std::ops::{Deref, DerefMut};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
@@ -543,23 +544,206 @@ fn claim_path(canonical: &Path, at: Step<'_>) -> Result<Registration, CacheError
     })
 }
 
-/// Reads version, project, and the pre-migration schedule table, then closes
-/// the connection. A refusal happens before [`SharedDb`](sc_runtime_db_sqlite::SharedDb) opens the file.
-fn inspect_before_open(
+/// The first 100 bytes of a SQLite file, captured before [`SharedDb`](sc_runtime_db_sqlite::SharedDb) opens it.
+///
+/// Opening persists WAL. A refusal puts these bytes back and removes the WAL
+/// sidecars that open created. The reader pool cannot change `journal_mode`
+/// while it is connected, so the restore happens after that database is dropped.
+struct JournalHeader {
+    bytes: [u8; 100],
+    /// Byte 18 was 1: the file used a rollback journal, not WAL.
+    rollback: bool,
+}
+
+impl JournalHeader {
+    /// Reads the header. `Ok(None)` when the file is not a SQLite database.
+    fn read(path: &Path) -> std::io::Result<Option<Self>> {
+        let mut file = std::fs::File::open(path)?;
+        let mut bytes = [0u8; 100];
+        let read = file.read(&mut bytes)?;
+        if read < SQLITE_MAGIC.len() || bytes.get(..SQLITE_MAGIC.len()) != Some(SQLITE_MAGIC) {
+            return Ok(None);
+        }
+        if read < bytes.len() {
+            return Ok(None);
+        }
+        Ok(Some(Self {
+            rollback: bytes.get(18).copied() == Some(1),
+            bytes,
+        }))
+    }
+
+    /// Puts a rollback journal back and deletes the WAL sidecars from this open.
+    ///
+    /// A file that was already WAL is left alone: its sidecar is not one this
+    /// open may delete.
+    fn restore(&self, path: &Path) -> std::io::Result<()> {
+        if !self.rollback {
+            return Ok(());
+        }
+        {
+            let mut file = std::fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(path)?;
+            write_header_span(&mut file, 18, self.bytes.get(18..20))?;
+            write_header_span(&mut file, 24, self.bytes.get(24..28))?;
+            write_header_span(&mut file, 92, self.bytes.get(92..96))?;
+            file.sync_all()?;
+        }
+        for suffix in ["-wal", "-shm"] {
+            match std::fs::remove_file(sidecar_path(path, suffix)) {
+                Ok(()) => {}
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => return Err(error),
+            }
+        }
+        Ok(())
+    }
+}
+
+fn write_header_span(
+    file: &mut std::fs::File,
+    at: u64,
+    bytes: Option<&[u8]>,
+) -> std::io::Result<()> {
+    let Some(bytes) = bytes else {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "the sqlite header was short",
+        ));
+    };
+    file.seek(std::io::SeekFrom::Start(at))?;
+    file.write_all(bytes)?;
+    Ok(())
+}
+
+fn sidecar_path(path: &Path, suffix: &str) -> PathBuf {
+    let mut name = path.as_os_str().to_os_string();
+    name.push(suffix);
+    PathBuf::from(name)
+}
+
+const SQLITE_MAGIC: &[u8] = b"SQLite format 3\0";
+
+/// A file that already exists, classified without opening SQLite.
+enum ExistingFile {
+    /// Zero bytes. Open treats it as `user_version` 0 and may create the schema.
+    Empty,
+    /// A SQLite database. `header` is what a refusal restores.
+    Sqlite(JournalHeader),
+}
+
+/// Drops `conn` when this open created one, then puts a rollback journal back.
+///
+/// SharedDb has already persisted WAL by the time `open` returns an error or
+/// a later step fails. The connection is dropped first, matching an inspect
+/// refusal, so the header write is not blocked by the reader pool. An
+/// already-WAL file is left alone. A restore failure replaces `error`.
+fn restore_rollback(
+    conn: Option<Connection>,
+    header: Option<&JournalHeader>,
+    path: &Path,
+    error: CacheError,
+) -> CacheError {
+    drop(conn);
+    let Some(header) = header else {
+        return error;
+    };
+    match header.restore(path) {
+        Ok(()) => error,
+        Err(restore) => failed(step(path, "restore the journal mode"), restore),
+    }
+}
+
+fn classify_existing(path: &Path) -> Result<ExistingFile, CacheError> {
+    let at = |what| step(path, what);
+    let meta = std::fs::metadata(path).map_err(|error| failed(at("read the cache file"), error))?;
+    if meta.len() == 0 {
+        return Ok(ExistingFile::Empty);
+    }
+    match JournalHeader::read(path).map_err(|error| failed(at("read the cache file"), error))? {
+        Some(header) => Ok(ExistingFile::Sqlite(header)),
+        None => Err(failed(
+            at("read the cache file"),
+            std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "the file is not a SQLite database",
+            ),
+        )),
+    }
+}
+
+fn snapshot_query(
+    conn: &Connection,
+    sql: &str,
+    params: Vec<StorageValue>,
+) -> crate::sql::Result<Vec<Vec<StorageValue>>> {
+    let sql = sql.to_owned();
+    conn.read_snapshot(move |reader| reader.query(&sql, &params))
+}
+
+fn one_i64(rows: Vec<Vec<StorageValue>>) -> crate::sql::Result<i64> {
+    match rows.as_slice() {
+        [row] => match row.as_slice() {
+            [StorageValue::Integer(value)] => Ok(*value),
+            _ => Err(crate::sql::Error::Unsupported(
+                "expected an integer column".to_owned(),
+            )),
+        },
+        _ => Err(crate::sql::Error::Unsupported(
+            "expected one row".to_owned(),
+        )),
+    }
+}
+
+fn optional_text(rows: Vec<Vec<StorageValue>>) -> crate::sql::Result<Option<String>> {
+    match rows.as_slice() {
+        [] => Ok(None),
+        [row] => match row.as_slice() {
+            [StorageValue::Text(value)] => Ok(Some(value.clone())),
+            _ => Err(crate::sql::Error::Unsupported(
+                "expected a text column".to_owned(),
+            )),
+        },
+        _ => Err(crate::sql::Error::Unsupported(
+            "expected at most one row".to_owned(),
+        )),
+    }
+}
+
+fn text_column(row: &[StorageValue], index: usize) -> crate::sql::Result<String> {
+    match row.get(index) {
+        Some(StorageValue::Text(value)) => Ok(value.clone()),
+        _ => Err(crate::sql::Error::Unsupported(
+            "expected a text column".to_owned(),
+        )),
+    }
+}
+
+fn legacy_schedule_list(rows: &[Vec<StorageValue>]) -> crate::sql::Result<String> {
+    let mut listed = Vec::with_capacity(rows.len());
+    for row in rows {
+        listed.push(format!("{}={}", text_column(row, 0)?, text_column(row, 1)?));
+    }
+    Ok(listed.join(", "))
+}
+
+/// Reads version, the legacy schedule table, and `project_id` on `conn`'s reader pool.
+///
+/// Each read is one [`Connection::read_snapshot`] (`read_snapshot_async`). The
+/// closure does not `BEGIN`. This does not migrate and does not change `user_version`.
+fn inspect_on_shared(
+    conn: &Connection,
     path: &Path,
     identity: Option<&DatabaseIdentity>,
 ) -> Result<i32, CacheError> {
     let at = |what| step(path, what);
-    let meta = std::fs::metadata(path).map_err(|error| failed(at("read the cache file"), error))?;
-    if meta.len() == 0 {
-        return Ok(0);
-    }
-    let conn =
-        rusqlite::Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
-            .map_err(|error| failed(at("read the cache file"), error))?;
-    let version: i32 = conn
-        .query_row("PRAGMA user_version", (), |row| row.get(0))
-        .map_err(|error| failed(at("read user_version"), error))?;
+    let version = one_i64(
+        snapshot_query(conn, "PRAGMA user_version", Vec::new()).at(at("read user_version"))?,
+    )
+    .at(at("read user_version"))?;
+    let version = i32::try_from(version).map_err(|error| failed(at("read user_version"), error))?;
     if version != 0 && version != SCHEMA_VERSION {
         return Err(CacheError::SchemaVersion {
             detail: format!(
@@ -568,16 +752,23 @@ fn inspect_before_open(
             ),
         });
     }
-    let legacy: i64 = conn
-        .query_row(
+    let legacy = one_i64(
+        snapshot_query(
+            conn,
             "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sc_cron_schedule'",
-            (),
-            |row| row.get(0),
+            Vec::new(),
         )
-        .map_err(|error| failed(at("read sqlite_master"), error))?;
+        .at(at("read sqlite_master"))?,
+    )
+    .at(at("read sqlite_master"))?;
     if version == SCHEMA_VERSION && legacy > 0 {
-        let listed = legacy_schedule_rows(&conn)
-            .map_err(|error| failed(at("read sc_cron_schedule"), error))?;
+        let rows = snapshot_query(
+            conn,
+            "SELECT name, expr FROM sc_cron_schedule ORDER BY name",
+            Vec::new(),
+        )
+        .at(at("read sc_cron_schedule"))?;
+        let listed = legacy_schedule_list(&rows).at(at("read sc_cron_schedule"))?;
         return Err(CacheError::ScheduleInvalid {
             detail: format!(
                 "{} still has sc_cron_schedule ({listed}); migration is required and ordinary open does not migrate",
@@ -590,42 +781,28 @@ fn inspect_before_open(
     if version == SCHEMA_VERSION
         && let Some(identity) = identity
     {
-        match conn.query_row(
-            "SELECT value FROM meta WHERE key = 'project_id'",
-            (),
-            |row| row.get::<_, String>(0),
-        ) {
-            Ok(recorded) if recorded != identity.project_id.as_str() => {
-                return Err(CacheError::WrongDatabase {
-                    detail: format!(
-                        "{} belongs to project {recorded}, this workspace is {}",
-                        path.display(),
-                        identity.project_id
-                    ),
-                });
-            }
-            Ok(_) | Err(rusqlite::Error::QueryReturnedNoRows) => {}
-            Err(error) => return Err(failed(at("read project_id"), error)),
+        let recorded = optional_text(
+            snapshot_query(
+                conn,
+                "SELECT value FROM meta WHERE key = ?",
+                vec![StorageValue::Text(META_PROJECT_ID.to_owned())],
+            )
+            .at(at("read project_id"))?,
+        )
+        .at(at("read project_id"))?;
+        if let Some(recorded) = recorded
+            && recorded != identity.project_id.as_str()
+        {
+            return Err(CacheError::WrongDatabase {
+                detail: format!(
+                    "{} belongs to project {recorded}, this workspace is {}",
+                    path.display(),
+                    identity.project_id
+                ),
+            });
         }
     }
-    drop(conn);
     Ok(version)
-}
-
-fn legacy_schedule_rows(conn: &rusqlite::Connection) -> Result<String, rusqlite::Error> {
-    let mut statement = conn.prepare("SELECT name, expr FROM sc_cron_schedule ORDER BY name")?;
-    let rows = statement.query_map((), |row| {
-        Ok(format!(
-            "{}={}",
-            row.get::<_, String>(0)?,
-            row.get::<_, String>(1)?
-        ))
-    })?;
-    let mut listed = Vec::new();
-    for row in rows {
-        listed.push(row?);
-    }
-    Ok(listed.join(", "))
 }
 
 /// One migrated `sc_cron_schedules` row: the stored name and the schedule JSON body.
@@ -676,14 +853,19 @@ impl SqliteStore {
 
     /// Opens (creating when absent) the cache file at `path` for `identity`.
     ///
-    /// In order (ADR-STORE-0002): sets a 5 s busy timeout; then, in one
+    /// In order (ADR-STORE-0002): opens one `SharedDb` and reads `user_version`,
+    /// `sc_cron_schedule`, and `project_id` on its reader pool
+    /// ([`Connection::read_snapshot`], which awaits `read_snapshot_async`).
+    /// SharedDb persists WAL as it opens. A failure after that, including an
+    /// error from the open itself, drops the connection and puts a rollback
+    /// journal back, so the file is left as it was. An already-WAL file is not
+    /// rewritten. On success it sets a 5 s busy timeout and, in one
     /// transaction, checks `user_version` (0 is initialized to 3, 3 is
     /// opened, anything else refused), creates the v3 tables and the additive
     /// extensions when absent, records `dolt_database` and `project_id` on
     /// first open and checks `project_id` on every later one, and takes over
-    /// the membership of rows the v3 Python writer wrote; then sets WAL mode. A
-    /// refused file is left as it was, its journal mode included.
-    /// `user_version` is never changed from 3.
+    /// the membership of rows the v3 Python writer wrote; then sets WAL mode.
+    /// `user_version` is never changed from 3. Ordinary open does not migrate.
     ///
     /// # Errors
     ///
@@ -702,8 +884,8 @@ impl SqliteStore {
     ///
     /// The claim is held until the returned value drops. A second open of the
     /// same file in this process is `BD_CACHE.STORE_IN_USE`. This is the one
-    /// `SharedDb` for a repair or migration; the read-only probe that decided
-    /// the file still has `sc_cron_schedule` has already been closed.
+    /// `SharedDb` for a repair or migration. A legacy-table read, when there
+    /// was one, has already dropped its database.
     ///
     /// # Errors
     ///
@@ -721,6 +903,63 @@ impl SqliteStore {
             conn,
             _claim: claim,
         })
+    }
+
+    /// Opens `path` on one shared database, runs `probe`, then drops it.
+    ///
+    /// `probe` reads through [`Connection::read_snapshot`]. That is
+    /// `read_snapshot_async` on the reader pool, and its closure must not
+    /// `BEGIN`. SharedDb persists WAL as it opens. When the file was using a
+    /// rollback journal, this puts that header back and removes the WAL
+    /// sidecars after the connection is dropped, so the read does not rewrite
+    /// the file. A missing file is not created.
+    ///
+    /// # Errors
+    ///
+    /// `BD_CACHE.STORE_FAILED` when the file is missing, not SQLite, or `probe`
+    /// fails. `BD_CACHE.STORE_IN_USE` when this process already holds the file.
+    pub fn with_shared_read<T>(
+        path: &Path,
+        probe: impl FnOnce(&Connection) -> Result<T, CacheError>,
+    ) -> Result<T, CacheError> {
+        let at = |what| step(path, what);
+        if !path.is_file() {
+            return Err(CacheError::store_failed(
+                format!("read {}", path.display()),
+                std::io::Error::new(std::io::ErrorKind::NotFound, "the cache file is absent"),
+            ));
+        }
+        let header = match classify_existing(path)? {
+            ExistingFile::Empty => {
+                return Err(CacheError::store_failed(
+                    format!("read {}", path.display()),
+                    std::io::Error::new(
+                        std::io::ErrorKind::InvalidData,
+                        "the file is not a SQLite database",
+                    ),
+                ));
+            }
+            ExistingFile::Sqlite(header) => header,
+        };
+        let canonical = path
+            .canonicalize()
+            .map_err(|error| failed(at("resolve the cache file"), error))?;
+        let _claim = claim_path(&canonical, at("open"))?;
+        let result = match Connection::open(path) {
+            Ok(conn) => {
+                let result = probe(&conn);
+                drop(conn);
+                result
+            }
+            Err(error) => Err(CacheError::store_failed(
+                format!("open {}", path.display()),
+                error,
+            )),
+        };
+        if let Err(restore) = header.restore(path) {
+            return Err(failed(at("restore the journal mode"), restore));
+        }
+        result
     }
 
     /// Replaces one expression in `sc_cron_schedule` and does not migrate.
@@ -831,10 +1070,11 @@ impl SqliteStore {
 
     fn open_inner(path: &Path, identity: Option<&DatabaseIdentity>) -> Result<Self, CacheError> {
         let at = |what| step(path, what);
-        // A file this code will not serve is read and closed before SharedDb
-        // opens it, so journal mode stays whatever the file already had.
-        let known_version = if path.exists() {
-            Some(inspect_before_open(path, identity)?)
+        // SharedDb persists WAL inside its open, before this function hears
+        // about a later failure. Classify first and keep that header until
+        // this open has fully succeeded.
+        let existing = if path.is_file() {
+            Some(classify_existing(path)?)
         } else {
             None
         };
@@ -851,32 +1091,67 @@ impl SqliteStore {
             std::fs::create_dir_all(dir)
                 .map_err(|e| failed(at("create the cache directory"), e))?;
         }
-        let mut conn = Connection::open(path).at(at("open"))?;
-        if let Some(version) = known_version {
-            conn.set_known_user_version(version);
+        let (treat_as_empty, header) = match existing {
+            Some(ExistingFile::Empty) => (true, None),
+            Some(ExistingFile::Sqlite(header)) => (false, Some(header)),
+            None => (false, None),
+        };
+        let mut conn = match Connection::open(path).at(at("open")) {
+            Ok(conn) => conn,
+            Err(error) => return Err(restore_rollback(None, header.as_ref(), path, error)),
+        };
+        // `header` stays borrowed until the last failure path. Success drops
+        // it without restoring, so WAL from this open remains.
+        let give_up = |conn, error| restore_rollback(Some(conn), header.as_ref(), path, error);
+        if treat_as_empty {
+            conn.set_known_user_version(0);
+        } else if header.is_some() {
+            match inspect_on_shared(&conn, path, identity) {
+                Ok(version) => conn.set_known_user_version(version),
+                Err(error) => return Err(give_up(conn, error)),
+            }
         }
         let claim = match early_claim {
             Some(claim) => claim,
             None => {
-                let canonical = path
-                    .canonicalize()
-                    .map_err(|e| failed(at("resolve the cache file"), e))?;
-                claim_path(&canonical, at("open"))?
+                let canonical = match path.canonicalize() {
+                    Ok(canonical) => canonical,
+                    Err(error) => {
+                        return Err(give_up(conn, failed(at("resolve the cache file"), error)));
+                    }
+                };
+                match claim_path(&canonical, at("open")) {
+                    Ok(claim) => claim,
+                    Err(error) => return Err(give_up(conn, error)),
+                }
             }
         };
-        conn.busy_timeout(BUSY_TIMEOUT)
-            .at(at("set the busy timeout"))?;
-        // Version and identity are checked (and the schema created) before
-        // WAL is set, so a refused file is left exactly as it was, journal
-        // mode included.
-        let undatable = initialize(&mut conn, path, identity)?;
-        let mode: String = conn
+        if let Err(error) = conn
+            .busy_timeout(BUSY_TIMEOUT)
+            .at(at("set the busy timeout"))
+        {
+            return Err(give_up(conn, error));
+        }
+        // The pooled reads already accepted this file. The transaction creates
+        // the schema. `user_version` is never changed from 3.
+        let undatable = match initialize(&mut conn, path, identity) {
+            Ok(undatable) => undatable,
+            Err(error) => return Err(give_up(conn, error)),
+        };
+        let mode: String = match conn
             .pragma_update_and_check(None, "journal_mode", "WAL", |r| r.get(0))
-            .at(at("set WAL mode"))?;
+            .at(at("set WAL mode"))
+        {
+            Ok(mode) => mode,
+            Err(error) => return Err(give_up(conn, error)),
+        };
         if !mode.eq_ignore_ascii_case("wal") {
-            return Err(corrupt(
-                at("set WAL mode"),
-                format_args!("SQLite kept journal_mode {mode}"),
+            return Err(give_up(
+                conn,
+                corrupt(
+                    at("set WAL mode"),
+                    format_args!("SQLite kept journal_mode {mode}"),
+                ),
             ));
         }
         Ok(Self {
