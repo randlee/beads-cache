@@ -89,12 +89,16 @@ fn missing_scaffold_config_is_not_the_beads_file() {
         "daemon started without scaffold config"
     );
     let stderr = String::from_utf8_lossy(&output.stderr);
+    let scaffold = Path::new("config")
+        .join("default.json")
+        .display()
+        .to_string();
     assert!(
         stderr.contains("CFG.MISSING_DEFAULT"),
         "scaffold loader did not report the missing file: {stderr}"
     );
     assert!(
-        stderr.contains("config/default.json"),
+        stderr.contains(&scaffold),
         "missing-file report did not name the scaffold file: {stderr}"
     );
     assert!(
