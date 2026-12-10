@@ -555,13 +555,12 @@ fn unknown_outcome_envelope() -> String {
 
 /// Puts `--bd` on `PATH` as `bd`, so the daemon's sync jobs spawn the same binary.
 ///
-/// An absolute `--bd` that cannot be linked is `DAEMON.NOT_RUNNING`. The daemon
-/// does not fall back to a different `bd` on `PATH`.
+/// An absolute `--bd` is a symlink `bin/bd` on Unix and a file copy `bin/bd.exe`
+/// on Windows. That directory is first on `PATH` (`:` on Unix, `;` on Windows).
+/// A failure to place it is `DAEMON.NOT_RUNNING`. The daemon does not fall back
+/// to a different `bd` on `PATH`.
 fn bd_on_path(home: &Path, settings: &Settings) -> Result<BTreeMap<String, String>, PostError> {
-    #[cfg(unix)]
     let mut env = BTreeMap::new();
-    #[cfg(not(unix))]
-    let env = BTreeMap::new();
     let bd = Path::new(&settings.bd);
     if !bd.is_absolute() {
         return Ok(env);
@@ -576,38 +575,78 @@ fn bd_on_path(home: &Path, settings: &Settings) -> Result<BTreeMap<String, Strin
             ),
         )
     })?;
-    let link = bin.join("bd");
-    let _ = fs::remove_file(&link);
-    #[cfg(unix)]
-    std::os::unix::fs::symlink(bd, &link).map_err(|error| {
-        start_failed(
-            StartCause::UnwritableHome,
-            format!(
-                "--bd {} could not be linked at {}: {error}",
-                bd.display(),
-                link.display()
-            ),
-        )
-    })?;
-    #[cfg(not(unix))]
+    let placed = bin.join(placed_bd_name());
+    let _ = fs::remove_file(&placed);
+    place_absolute_bd(bd, &placed)?;
+    env.insert("PATH".to_owned(), path_with_bd_bin(&bin));
+    Ok(env)
+}
+
+/// `bd` on Unix, `bd.exe` on Windows. The daemon spawns `bd`; Windows resolves
+/// that name to the `.exe` file.
+fn placed_bd_name() -> &'static str {
+    #[cfg(windows)]
     {
-        let _ = &link;
-        Err(start_failed(
-            StartCause::SpawnFailed,
-            format!(
-                "--bd {} cannot be linked on this operating system",
-                bd.display()
-            ),
-        ))
+        "bd.exe"
     }
     #[cfg(unix)]
     {
-        let rest = match std::env::var_os("PATH") {
-            Some(path) => path.to_string_lossy().into_owned(),
-            None => "/usr/bin:/bin".to_owned(),
-        };
-        env.insert("PATH".to_owned(), format!("{}:{rest}", bin.display()));
-        Ok(env)
+        "bd"
+    }
+}
+
+fn place_absolute_bd(bd: &Path, placed: &Path) -> Result<(), PostError> {
+    #[cfg(unix)]
+    {
+        std::os::unix::fs::symlink(bd, placed).map_err(|error| {
+            start_failed(
+                StartCause::UnwritableHome,
+                format!(
+                    "--bd {} could not be linked at {}: {error}",
+                    bd.display(),
+                    placed.display()
+                ),
+            )
+        })
+    }
+    #[cfg(windows)]
+    {
+        // A new file, not a symlink. `fs::copy` creates the destination.
+        fs::copy(bd, placed).map(|_| ()).map_err(|error| {
+            start_failed(
+                StartCause::UnwritableHome,
+                format!(
+                    "--bd {} could not be copied to {}: {error}",
+                    bd.display(),
+                    placed.display()
+                ),
+            )
+        })
+    }
+}
+
+fn path_with_bd_bin(bin: &Path) -> String {
+    let sep = if cfg!(windows) { ';' } else { ':' };
+    format!("{}{sep}{}", bin.display(), path_rest())
+}
+
+fn path_rest() -> String {
+    if let Some(path) = std::env::var_os("PATH") {
+        return path.to_string_lossy().into_owned();
+    }
+    #[cfg(unix)]
+    {
+        "/usr/bin:/bin".to_owned()
+    }
+    #[cfg(windows)]
+    {
+        std::env::var_os("SYSTEMROOT")
+            .map(|root| {
+                let mut path = PathBuf::from(root);
+                path.push("System32");
+                path.to_string_lossy().into_owned()
+            })
+            .unwrap_or_default()
     }
 }
 
@@ -1018,5 +1057,56 @@ mod tests {
             drop(child);
             Ok(pid)
         }
+    }
+
+    /// An absolute `--bd` is the file the daemon will spawn: a symlink named
+    /// `bd` on Unix, a copy named `bd.exe` on Windows, and that directory is
+    /// first on `PATH`.
+    #[test]
+    fn an_absolute_bd_is_placed_first_on_path() -> Result<(), String> {
+        let root = tempfile::tempdir().map_err(|error| error.to_string())?;
+        let source = root.path().join("chosen-bd");
+        std::fs::write(&source, b"the chosen bd").map_err(|error| error.to_string())?;
+        let home = root.path().join("daemon-home");
+        std::fs::create_dir_all(&home).map_err(|error| error.to_string())?;
+        let settings = crate::config::resolve(
+            &crate::config::Flags {
+                repo: Some(root.path().display().to_string()),
+                bd: Some(source.display().to_string()),
+                ..crate::config::Flags::default()
+            },
+            &std::collections::BTreeMap::new(),
+        )
+        .map_err(|error| error.to_string())?;
+        let env = bd_on_path(&home, &settings).map_err(|error| format!("{error:?}"))?;
+        let bin = home.join("bin");
+        let sep = if cfg!(windows) { ';' } else { ':' };
+        let path = env.get("PATH").ok_or("PATH was not set")?;
+        let prefix = format!("{}{sep}", bin.display());
+        assert!(
+            path.starts_with(&prefix),
+            "the placed bd must come before any other PATH entry, got {path}"
+        );
+        let placed = bin.join(placed_bd_name());
+        #[cfg(unix)]
+        {
+            let target = std::fs::read_link(&placed).map_err(|error| error.to_string())?;
+            assert_eq!(target, source);
+            assert!(
+                std::fs::symlink_metadata(&placed)
+                    .map_err(|error| error.to_string())?
+                    .file_type()
+                    .is_symlink()
+            );
+        }
+        #[cfg(windows)]
+        {
+            let meta = std::fs::symlink_metadata(&placed).map_err(|error| error.to_string())?;
+            assert!(meta.is_file());
+            assert!(!meta.file_type().is_symlink());
+            let copied = std::fs::read(&placed).map_err(|error| error.to_string())?;
+            assert_eq!(copied, b"the chosen bd");
+        }
+        Ok(())
     }
 }
