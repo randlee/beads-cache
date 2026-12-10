@@ -89,21 +89,40 @@ fn missing_scaffold_config_is_not_the_beads_file() {
         "daemon started without scaffold config"
     );
     let stderr = String::from_utf8_lossy(&output.stderr);
+    let line = stderr
+        .lines()
+        .find(|line| line.starts_with("ENVELOPE "))
+        .unwrap_or_else(|| panic!("startup failure was not an envelope: {stderr}"));
+    let body = line
+        .strip_prefix("ENVELOPE ")
+        .unwrap_or_else(|| panic!("startup failure was not an envelope: {stderr}"));
+    let envelope: serde_json::Value = serde_json::from_str(body)
+        .unwrap_or_else(|error| panic!("envelope was not JSON: {error}: {stderr}"));
+    let code = envelope
+        .pointer("/error/code")
+        .and_then(serde_json::Value::as_str)
+        .unwrap_or("");
+    let message = envelope
+        .pointer("/error/message")
+        .and_then(serde_json::Value::as_str)
+        .unwrap_or("");
+    // JSON stores one backslash as two characters. The decoded message is the
+    // path the process printed, with this platform's separator.
     let scaffold = Path::new("config")
         .join("default.json")
         .display()
         .to_string();
-    assert!(
-        stderr.contains("CFG.MISSING_DEFAULT"),
+    assert_eq!(
+        code, "CFG.MISSING_DEFAULT",
         "scaffold loader did not report the missing file: {stderr}"
     );
     assert!(
-        stderr.contains(&scaffold),
-        "missing-file report did not name the scaffold file: {stderr}"
+        message.contains(&scaffold),
+        "missing-file report did not name the scaffold file: {message}"
     );
     assert!(
-        !stderr.contains("bd-cache.toml"),
-        "loader treated the beads file as scaffold config: {stderr}"
+        !message.contains("bd-cache.toml"),
+        "loader treated the beads file as scaffold config: {message}"
     );
     assert!(!root.path().join("widgets.db").exists());
 }
