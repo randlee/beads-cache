@@ -41,8 +41,13 @@ rustix = { workspace = true, features = ["std", "process"] }
 libc.workspace = true
 
 # `cron run` stops on Ctrl-C and Ctrl-Break (REQ-BDC-0730).
+# A new generation stops the previous daemon by its recorded pid.
 [target.'cfg(windows)'.dependencies]
 tokio = { workspace = true, features = ["rt-multi-thread", "signal"] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+] }
 
 [dev-dependencies]
 # Lets the integration tests use CARGO_BIN_EXE_fake-bd and the test doubles.

@@ -557,7 +557,10 @@ fn unknown_outcome_envelope() -> String {
 /// An absolute `--bd` that cannot be linked is `DAEMON.NOT_RUNNING`. The daemon
 /// does not fall back to a different `bd` on `PATH`.
 fn bd_on_path(home: &Path, settings: &Settings) -> Result<BTreeMap<String, String>, PostError> {
+    #[cfg(unix)]
     let mut env = BTreeMap::new();
+    #[cfg(not(unix))]
+    let env = BTreeMap::new();
     let bd = Path::new(&settings.bd);
     if !bd.is_absolute() {
         return Ok(env);
@@ -672,31 +675,40 @@ fn retire_previous(settings: &Settings, socket: &Path) {
     if let Ok(pid) = fs::read_to_string(beads.join("bd-cache.pid"))
         && let Ok(pid) = pid.trim().parse::<u32>()
     {
-        // `kill` is not on a PATH of `:/usr/bin`. Signal the pid directly.
-        crate::commands::signal::terminate_pid(pid);
-        // sc-runtime drains for 30s and then waits a 1s backstop. A replacement
-        // that starts sooner loses the instance lock to the daemon still exiting.
-        let started = Instant::now();
-        let bound = Duration::from_secs(31);
-        while started.elapsed() < bound {
+        // `kill` is not on a PATH of `:/usr/bin`. Stop the recorded pid and
+        // wait until it is gone before the new listener is bound.
+        stop_recorded_pid(pid);
+    }
+    let _ = fs::remove_file(socket);
+    let _ = fs::write(key_path, current);
+}
+
+/// Stops the daemon recorded for the previous generation.
+///
+/// Unix sends `SIGTERM`, waits out sc-runtime's 30s drain plus its 1s
+/// backstop, then `SIGKILL`. Windows calls `TerminateProcess` on that pid
+/// and uses the same wait, then tries once more if it is still alive. Either
+/// way the caller binds the next listener only after this returns.
+fn stop_recorded_pid(pid: u32) {
+    crate::commands::signal::terminate_pid(pid);
+    let started = Instant::now();
+    let bound = Duration::from_secs(31);
+    while started.elapsed() < bound {
+        if !crate::commands::signal::pid_alive(pid) {
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    if crate::commands::signal::pid_alive(pid) {
+        crate::commands::signal::kill_pid(pid);
+        let escalated = Instant::now();
+        while escalated.elapsed() < Duration::from_secs(2) {
             if !crate::commands::signal::pid_alive(pid) {
                 break;
             }
             std::thread::sleep(Duration::from_millis(20));
         }
-        if crate::commands::signal::pid_alive(pid) {
-            crate::commands::signal::kill_pid(pid);
-            let escalated = Instant::now();
-            while escalated.elapsed() < Duration::from_secs(2) {
-                if !crate::commands::signal::pid_alive(pid) {
-                    break;
-                }
-                std::thread::sleep(Duration::from_millis(20));
-            }
-        }
     }
-    let _ = fs::remove_file(socket);
-    let _ = fs::write(key_path, current);
 }
 
 fn note_pid_file(socket: &Path) {
@@ -880,6 +892,25 @@ mod tests {
         assert!(!retryable);
     }
 
+    /// The recorded pid is stopped, and the caller only continues once that
+    /// process is gone. Unix uses `SIGTERM` (then `SIGKILL` if it is still
+    /// there). Windows uses `TerminateProcess` inside the same wait.
+    #[test]
+    fn a_recorded_pid_is_gone_before_the_next_listener_would_bind() -> Result<(), String> {
+        let pid = spawn_detached_sleeper()?;
+        let _cleanup = KillIfLeft { pid };
+        assert!(
+            crate::commands::signal::pid_alive(pid),
+            "the recorded process should be running"
+        );
+        stop_recorded_pid(pid);
+        assert!(
+            !crate::commands::signal::pid_alive(pid),
+            "the recorded process should be gone before the next listener binds"
+        );
+        Ok(())
+    }
+
     /// `cfg(any(windows, all(test, debug_assertions)))` compiles the TCP client.
     /// This test is off when debug assertions are off, so the release latency
     /// job does not bind `127.0.0.1`.
@@ -941,5 +972,50 @@ mod tests {
         assert_eq!(data.get("posted").and_then(Value::as_bool), Some(true));
         serve.await.map_err(|error| error.to_string())??;
         Ok(())
+    }
+
+    /// Stops a sleeper the test spawned if `stop_recorded_pid` did not.
+    struct KillIfLeft {
+        pid: u32,
+    }
+
+    impl Drop for KillIfLeft {
+        fn drop(&mut self) {
+            if crate::commands::signal::pid_alive(self.pid) {
+                crate::commands::signal::kill_pid(self.pid);
+            }
+        }
+    }
+
+    fn spawn_detached_sleeper() -> Result<u32, String> {
+        #[cfg(unix)]
+        {
+            let output = std::process::Command::new("/bin/bash")
+                .args(["-c", "sleep 60 >/dev/null 2>&1 & disown; echo $!"])
+                .output()
+                .map_err(|error| error.to_string())?;
+            if !output.status.success() {
+                return Err(String::from_utf8_lossy(&output.stderr).into_owned());
+            }
+            String::from_utf8_lossy(&output.stdout)
+                .trim()
+                .parse::<u32>()
+                .map_err(|error| error.to_string())
+        }
+        #[cfg(windows)]
+        {
+            let child = std::process::Command::new("ping")
+                .args(["-n", "60", "127.0.0.1"])
+                .stdin(std::process::Stdio::null())
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null())
+                .spawn()
+                .map_err(|error| error.to_string())?;
+            let pid = child.id();
+            // Dropping `Child` does not stop the process. The retiring CLI is
+            // not the daemon's parent, so this test does not wait on it either.
+            drop(child);
+            Ok(pid)
+        }
     }
 }

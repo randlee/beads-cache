@@ -4,7 +4,7 @@
     allow(
         dead_code,
         unused_variables,
-        reason = "signal delivery to a daemon pid is the Unix client's; Windows has no socket daemon to signal"
+        reason = "Unix signal installation is unused on Windows; a recorded daemon pid is stopped with TerminateProcess"
     )
 )]
 //! and of Ctrl-C and Ctrl-Break for `cron run` on Windows (REQ-BDC-0730).
@@ -177,7 +177,9 @@ pub(crate) fn signal_daemon() {
 /// Sends `SIGKILL` to `pid` without searching `PATH`.
 ///
 /// Retirement uses this after the runtime drain bound, when `SIGTERM` left
-/// the previous daemon holding the instance lock.
+/// the previous daemon holding the instance lock. On Windows the hard stop
+/// is `TerminateProcess`, the same call as [`terminate_pid`]: a process that
+/// is still alive after the first call is tried once more.
 pub(crate) fn kill_pid(pid: u32) {
     #[cfg(unix)]
     {
@@ -189,9 +191,9 @@ pub(crate) fn kill_pid(pid: u32) {
         };
         let _ = rustix::process::kill_process(pid, rustix::process::Signal::KILL);
     }
-    #[cfg(not(unix))]
+    #[cfg(windows)]
     {
-        let _ = pid;
+        windows_process::terminate(pid);
     }
 }
 
@@ -199,6 +201,8 @@ pub(crate) fn kill_pid(pid: u32) {
 ///
 /// A client whose `PATH` is `:/usr/bin` has no `kill` binary. Retirement and
 /// the signal handler still have to reach the daemon that holds the instance lock.
+/// On Windows there is no `SIGTERM` for that daemon, so this is `TerminateProcess`
+/// on the recorded pid.
 pub(crate) fn terminate_pid(pid: u32) {
     #[cfg(unix)]
     {
@@ -210,13 +214,17 @@ pub(crate) fn terminate_pid(pid: u32) {
         };
         let _ = rustix::process::kill_process(pid, rustix::process::Signal::TERM);
     }
-    #[cfg(not(unix))]
+    #[cfg(windows)]
     {
-        let _ = pid;
+        windows_process::terminate(pid);
     }
 }
 
 /// Whether `pid` exists. A missing process is not alive.
+///
+/// On Windows a process that has exited is not alive. One that cannot be
+/// opened (`ERROR_ACCESS_DENIED`) is still treated as alive, so retirement
+/// does not bind a second daemon while the first one is up.
 pub(crate) fn pid_alive(pid: u32) -> bool {
     #[cfg(unix)]
     {
@@ -228,10 +236,65 @@ pub(crate) fn pid_alive(pid: u32) -> bool {
         };
         rustix::process::test_kill_process(pid).is_ok()
     }
-    #[cfg(not(unix))]
+    #[cfg(windows)]
     {
-        let _ = pid;
-        false
+        windows_process::alive(pid)
+    }
+}
+
+/// `TerminateProcess` / `GetExitCodeProcess` for the pid a previous generation
+/// wrote. Unix retirement does not use this module.
+#[cfg(windows)]
+mod windows_process {
+    use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+
+    use windows_sys::Win32::System::Threading::{
+        GetExitCodeProcess, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_TERMINATE,
+        TerminateProcess,
+    };
+
+    /// `GetExitCodeProcess` returns this while the process has not exited.
+    const STILL_ACTIVE: u32 = 259;
+    /// `OpenProcess` failed because the process exists and this caller may not open it.
+    const ERROR_ACCESS_DENIED: i32 = 5;
+
+    pub(super) fn terminate(pid: u32) {
+        if pid == 0 || pid == std::process::id() {
+            return;
+        }
+        let Ok(handle) = open_process(pid, PROCESS_TERMINATE) else {
+            return;
+        };
+        // SAFETY: `handle` is a live process handle this function owns. The call
+        // takes that handle and an exit code; it reads no caller memory.
+        let _ = unsafe { TerminateProcess(handle.as_raw_handle(), 1) };
+    }
+
+    pub(super) fn alive(pid: u32) -> bool {
+        if pid == 0 {
+            return false;
+        }
+        let handle = match open_process(pid, PROCESS_QUERY_LIMITED_INFORMATION) {
+            Ok(handle) => handle,
+            // The process exists and this caller may not open it.
+            Err(error) => return error.raw_os_error() == Some(ERROR_ACCESS_DENIED),
+        };
+        let mut code = 0u32;
+        // SAFETY: `handle` is a live process handle this function owns. `code`
+        // is a writable `u32` that outlives the call.
+        let ok = unsafe { GetExitCodeProcess(handle.as_raw_handle(), &raw mut code) };
+        ok == 0 || code == STILL_ACTIVE
+    }
+
+    fn open_process(pid: u32, access: u32) -> std::io::Result<OwnedHandle> {
+        // SAFETY: `OpenProcess` reads no caller memory. A null handle is failure
+        // and is not closed. A non-null handle is owned by the `OwnedHandle` below.
+        let raw = unsafe { OpenProcess(access, 0, pid) };
+        if raw.is_null() {
+            return Err(std::io::Error::last_os_error());
+        }
+        // SAFETY: `OpenProcess` just returned this handle and no other owner has it.
+        Ok(unsafe { OwnedHandle::from_raw_handle(raw) })
     }
 }
 
@@ -318,6 +381,33 @@ pub(crate) fn console_stop(signals: &Signals) -> tokio::task::JoinHandle<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// `TerminateProcess` on the recorded pid, then the process is gone.
+    /// The shared wait in `daemon::stop_recorded_pid` is what the Mac test runs.
+    #[cfg(windows)]
+    #[test]
+    fn terminate_process_stops_the_recorded_pid() -> Result<(), String> {
+        let mut child = std::process::Command::new("ping")
+            .args(["-n", "60", "127.0.0.1"])
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .map_err(|error| error.to_string())?;
+        let pid = child.id();
+        assert!(pid_alive(pid), "the recorded process should be running");
+        terminate_pid(pid);
+        let started = std::time::Instant::now();
+        while pid_alive(pid) && started.elapsed() < std::time::Duration::from_secs(2) {
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+        assert!(
+            !pid_alive(pid),
+            "TerminateProcess should stop the recorded pid"
+        );
+        let _ = child.wait().map_err(|error| error.to_string())?;
+        Ok(())
+    }
 
     #[test]
     fn the_exit_code_is_128_plus_the_signal() {
