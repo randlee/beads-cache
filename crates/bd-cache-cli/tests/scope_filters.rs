@@ -6,6 +6,10 @@
 //! each scope's members. The argv of a status criterion is pinned here too, where the
 //! model's filter and `sc-bd-cli`'s builders meet: bd is never sent the criterion
 //! (planted negative: pass `--status <criterion>`, and the argv test fails).
+//!
+//! The two sync tests start the daemon and run on Unix. Windows has no Unix
+//! socket, so `bdc` answers `DAEMON.NOT_RUNNING` there; `process.rs` asserts
+//! that envelope. The status-criterion argv test does not start the daemon.
 #![allow(
     clippy::unwrap_used,
     clippy::panic,
@@ -13,14 +17,19 @@
     reason = "test code: a failed unwrap or index is a test failure"
 )]
 
+#[cfg(unix)]
 mod support;
 
+#[cfg(unix)]
 use bd_cache_cli::scenario::Scenario;
 use bd_cache_model::{FilterParts, ScopeFilter};
 use sc_bd_cli::argv::{self, ALL_STATUSES};
+#[cfg(unix)]
 use serde_json::Value;
+#[cfg(unix)]
 use support::TestRepo;
 
+#[cfg(unix)]
 fn bead(id: &str, labels: &[&str], issue_type: &str) -> sc_beads::Bead {
     let mut b = sc_beads::testing::bead(id);
     b.labels = labels.iter().map(|l| (*l).to_owned()).collect();
@@ -28,6 +37,7 @@ fn bead(id: &str, labels: &[&str], issue_type: &str) -> sc_beads::Bead {
     b
 }
 
+#[cfg(unix)]
 fn repo() -> TestRepo {
     let mut scenario = Scenario::new("2026-10-23T10:00:00Z");
     scenario.rows = vec![
@@ -45,6 +55,7 @@ fn repo() -> TestRepo {
     repo
 }
 
+#[cfg(unix)]
 fn ok(repo: &TestRepo, args: &[&str]) -> Value {
     let (exit, v) = repo.json(args);
     assert_eq!(exit, 0, "{args:?}: {v}");
@@ -52,6 +63,7 @@ fn ok(repo: &TestRepo, args: &[&str]) -> Value {
     v["data"].clone()
 }
 
+#[cfg(unix)]
 fn ids(data: &Value) -> Vec<String> {
     data["items"]
         .as_array()
@@ -61,6 +73,7 @@ fn ids(data: &Value) -> Vec<String> {
         .collect()
 }
 
+#[cfg(unix)]
 #[test]
 fn sync_label_filter_scope_through_the_cli() {
     let repo = repo();
@@ -73,6 +86,7 @@ fn sync_label_filter_scope_through_the_cli() {
     assert_eq!(ids(&ready), ["a1", "a2"]);
 }
 
+#[cfg(unix)]
 #[test]
 fn sync_all_scope_through_the_cli() {
     let repo = repo();
