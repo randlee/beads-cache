@@ -981,7 +981,7 @@ impl Connection {
     ///
     /// Returns the closure's storage error, or the error of beginning or
     /// committing the snapshot.
-    pub(crate) fn read_snapshot<T, F>(&self, work: F) -> Result<T>
+    pub fn read_snapshot<T, F>(&self, work: F) -> Result<T>
     where
         T: Send + 'static,
         F: FnOnce(&mut dyn SyncSqlReader) -> std::result::Result<T, StorageError> + Send + 'static,

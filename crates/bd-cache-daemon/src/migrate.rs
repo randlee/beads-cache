@@ -1,8 +1,10 @@
 //! Explicit move of v2 `sc_cron_schedule` rows onto `sc_cron_schedules`.
 //!
-//! Ordinary open does not call this. A five-field expression fails before a
-//! shared database is opened, so the file is unchanged. The commit and a
-//! legacy expression replace run on the one handle the caller opened.
+//! Ordinary open does not call this. The legacy rows are read on the shared
+//! database's reader pool (`read_snapshot_async`). A rejected expression
+//! returns before the migration write, and that read puts a rollback journal
+//! back, so the file is unchanged. The commit runs on the one handle opened
+//! for the write.
 
 use std::path::Path;
 use std::str::FromStr;
@@ -14,9 +16,9 @@ use bd_cache_model::{CacheError, ScheduleReason, SyncRow};
 use bd_cache_store::{
     Connection, LegacyScheduleRow, SC_CRON_SCHEDULE_VERSION_KEY, SCHEMA_VERSION, SqliteStore,
 };
-use rusqlite::{OpenFlags, OptionalExtension};
 use sc_cron::{Cron, CronApp, CronExpr, NewSchedule, Schedule};
 use sc_invoke::{Env, InvokeError, Invoker, Job, Output};
+use sc_runtime_db_sqlite::sync::SqlReader as SyncSqlReader;
 use sc_runtime_db_sqlite::{SharedDb, SqlReader, SqliteObservability, SqliteObservabilityEvent};
 use sc_storage::{StorageError, StorageValue, Transactional};
 use serde_json::Value;
@@ -63,7 +65,8 @@ pub fn migrate_schedules(path: &Path) -> Result<(), CacheError> {
 
 /// Whether `path` still has the v2 `sc_cron_schedule` table.
 ///
-/// A missing file is `Ok(false)`. A read failure is returned.
+/// A missing file, and a zero-byte file SQLite has not written yet, are
+/// `Ok(false)`. A read failure is returned.
 ///
 /// # Errors
 ///
@@ -72,17 +75,24 @@ pub fn legacy_schedule_present(path: &Path) -> Result<bool, CacheError> {
     if !path.is_file() {
         return Ok(false);
     }
-    let conn = rusqlite::Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)
-        .map_err(|error| CacheError::store_failed("read sqlite_master", error))?;
-    let present = conn
-        .query_row(
-            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sc_cron_schedule'",
-            [],
-            |_| Ok(()),
-        )
-        .optional()
-        .map_err(|error| CacheError::store_failed("read sqlite_master", error))?;
-    Ok(present.is_some())
+    // SQLite leaves a new file at zero bytes until the first write. That file
+    // has no legacy table. Opening it here would initialize a database.
+    match std::fs::metadata(path) {
+        Ok(meta) if meta.len() == 0 => return Ok(false),
+        Ok(_) => {}
+        Err(error) => return Err(CacheError::store_failed("read sqlite_master", error)),
+    }
+    SqliteStore::with_shared_read(path, |conn| {
+        let rows = conn
+            .read_snapshot(|reader: &mut dyn SyncSqlReader| {
+                reader.query(
+                    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sc_cron_schedule'",
+                    &[],
+                )
+            })
+            .map_err(|error| CacheError::store_failed("read sqlite_master", error))?;
+        Ok(!rows.is_empty())
+    })
 }
 
 /// Replaces one stored expression on the already-open handle and does not migrate.
@@ -101,73 +111,85 @@ pub fn repair_schedule_expr(
 }
 
 fn read_legacy(path: &Path) -> Result<Vec<LegacyRow>, CacheError> {
-    let conn = rusqlite::Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)
-        .map_err(|error| CacheError::store_failed(format!("read {}", path.display()), error))?;
-    let version: i32 = conn
-        .query_row("PRAGMA user_version", [], |row| row.get(0))
-        .map_err(|error| {
-            CacheError::store_failed(format!("read user_version in {}", path.display()), error)
-        })?;
-    if version != 0 && version != SCHEMA_VERSION {
+    let loaded = SqliteStore::with_shared_read(path, |conn| load_legacy(conn, path))?;
+    if loaded.version != 0 && loaded.version != SCHEMA_VERSION {
         return Err(CacheError::SchemaVersion {
             detail: format!(
-                "{} is cache schema {version}, this code is {SCHEMA_VERSION}",
-                path.display()
+                "{} is cache schema {}, this code is {SCHEMA_VERSION}",
+                path.display(),
+                loaded.version
             ),
         });
     }
-    let has_legacy: i64 = conn
-        .query_row(
-            "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sc_cron_schedule'",
-            [],
-            |row| row.get(0),
-        )
-        .map_err(|error| {
-            CacheError::store_failed(format!("read sqlite_master in {}", path.display()), error)
-        })?;
-    if has_legacy == 0 {
+    if !loaded.has_table {
         return Err(missing_table(path));
     }
-    let recorded = match conn.query_row(
-        &format!("SELECT value FROM meta WHERE key = '{SC_CRON_SCHEDULE_VERSION_KEY}'"),
-        [],
-        |row| row.get::<_, String>(0),
-    ) {
-        Ok(value) => Some(value),
-        Err(rusqlite::Error::QueryReturnedNoRows) => None,
-        Err(error) => {
-            return Err(CacheError::store_failed(
-                format!("read {SC_CRON_SCHEDULE_VERSION_KEY} in {}", path.display()),
-                error,
-            ));
-        }
-    };
-    if recorded.as_deref() != Some(LEGACY_VERSION) {
-        return Err(wrong_version(path, recorded.as_deref()));
+    if loaded.recorded.as_deref() != Some(LEGACY_VERSION) {
+        return Err(wrong_version(path, loaded.recorded.as_deref()));
     }
-    let mut statement = conn
-        .prepare(
-            "SELECT name, expr, timeout_ms, payload, enabled FROM sc_cron_schedule
-             WHERE ended_at IS NULL ORDER BY name",
-        )
-        .map_err(|error| {
-            CacheError::store_failed(
-                format!("read sc_cron_schedule in {}", path.display()),
-                error,
+    Ok(loaded.rows)
+}
+
+struct LoadedLegacy {
+    version: i32,
+    has_table: bool,
+    recorded: Option<String>,
+    rows: Vec<LegacyRow>,
+}
+
+fn load_legacy(conn: &Connection, path: &Path) -> Result<LoadedLegacy, CacheError> {
+    let version = read_i32(
+        conn,
+        "PRAGMA user_version",
+        Vec::new(),
+        path,
+        "read user_version",
+    )?;
+    if version != 0 && version != SCHEMA_VERSION {
+        return Ok(LoadedLegacy {
+            version,
+            has_table: false,
+            recorded: None,
+            rows: Vec::new(),
+        });
+    }
+    let has_legacy = read_i64(
+        conn,
+        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sc_cron_schedule'",
+        Vec::new(),
+        path,
+        "read sqlite_master",
+    )?;
+    if has_legacy == 0 {
+        return Ok(LoadedLegacy {
+            version,
+            has_table: false,
+            recorded: None,
+            rows: Vec::new(),
+        });
+    }
+    let recorded = read_optional_text(
+        conn,
+        "SELECT value FROM meta WHERE key = ?",
+        vec![StorageValue::Text(SC_CRON_SCHEDULE_VERSION_KEY.to_owned())],
+        path,
+        &format!("read {SC_CRON_SCHEDULE_VERSION_KEY}"),
+    )?;
+    if recorded.as_deref() != Some(LEGACY_VERSION) {
+        return Ok(LoadedLegacy {
+            version,
+            has_table: true,
+            recorded,
+            rows: Vec::new(),
+        });
+    }
+    let table = conn
+        .read_snapshot(|reader: &mut dyn SyncSqlReader| {
+            reader.query(
+                "SELECT name, expr, timeout_ms, payload, enabled FROM sc_cron_schedule
+                 WHERE ended_at IS NULL ORDER BY name",
+                &[],
             )
-        })?;
-    let rows = statement
-        .query_map([], |row| {
-            let expr: String = row.get(1)?;
-            let cron = CronExpr::parse(&expr).ok();
-            Ok(LegacyRow {
-                name: row.get(0)?,
-                expr,
-                timeout_ms: row.get(2)?,
-                payload: row.get(3)?,
-                enabled: row.get::<_, i64>(4)? != 0,
-                cron,
-            })
         })
         .map_err(|error| {
             CacheError::store_failed(
@@ -175,12 +197,137 @@ fn read_legacy(path: &Path) -> Result<Vec<LegacyRow>, CacheError> {
                 error,
             )
         })?;
-    rows.collect::<Result<Vec<_>, _>>().map_err(|error| {
-        CacheError::store_failed(
-            format!("read sc_cron_schedule in {}", path.display()),
-            error,
-        )
+    let mut rows = Vec::with_capacity(table.len());
+    for row in table {
+        let name = text_cell(&row, 0).map_err(|error| {
+            CacheError::store_failed(
+                format!("read sc_cron_schedule in {}", path.display()),
+                error,
+            )
+        })?;
+        let expr = text_cell(&row, 1).map_err(|error| {
+            CacheError::store_failed(
+                format!("read sc_cron_schedule in {}", path.display()),
+                error,
+            )
+        })?;
+        let timeout_ms = i64_cell(&row, 2).map_err(|error| {
+            CacheError::store_failed(
+                format!("read sc_cron_schedule in {}", path.display()),
+                error,
+            )
+        })?;
+        let payload = text_cell(&row, 3).map_err(|error| {
+            CacheError::store_failed(
+                format!("read sc_cron_schedule in {}", path.display()),
+                error,
+            )
+        })?;
+        let enabled = i64_cell(&row, 4).map_err(|error| {
+            CacheError::store_failed(
+                format!("read sc_cron_schedule in {}", path.display()),
+                error,
+            )
+        })?;
+        rows.push(LegacyRow {
+            name,
+            expr: expr.clone(),
+            timeout_ms,
+            payload,
+            enabled: enabled != 0,
+            cron: CronExpr::parse(&expr).ok(),
+        });
+    }
+    Ok(LoadedLegacy {
+        version,
+        has_table: true,
+        recorded,
+        rows,
     })
+}
+
+fn read_i32(
+    conn: &Connection,
+    sql: &str,
+    params: Vec<StorageValue>,
+    path: &Path,
+    step: &str,
+) -> Result<i32, CacheError> {
+    let value = read_i64(conn, sql, params, path, step)?;
+    i32::try_from(value)
+        .map_err(|error| CacheError::store_failed(format!("{step} in {}", path.display()), error))
+}
+
+fn read_i64(
+    conn: &Connection,
+    sql: &str,
+    params: Vec<StorageValue>,
+    path: &Path,
+    step: &str,
+) -> Result<i64, CacheError> {
+    let rows = snapshot(conn, sql, params).map_err(|error| {
+        CacheError::store_failed(format!("{step} in {}", path.display()), error)
+    })?;
+    match rows.as_slice() {
+        [row] => i64_cell(row, 0).map_err(|error| {
+            CacheError::store_failed(format!("{step} in {}", path.display()), error)
+        }),
+        _ => Err(CacheError::store_failed(
+            format!("{step} in {}", path.display()),
+            std::io::Error::new(std::io::ErrorKind::InvalidData, "expected one row"),
+        )),
+    }
+}
+
+fn read_optional_text(
+    conn: &Connection,
+    sql: &str,
+    params: Vec<StorageValue>,
+    path: &Path,
+    step: &str,
+) -> Result<Option<String>, CacheError> {
+    let rows = snapshot(conn, sql, params).map_err(|error| {
+        CacheError::store_failed(format!("{step} in {}", path.display()), error)
+    })?;
+    match rows.as_slice() {
+        [] => Ok(None),
+        [row] => text_cell(row, 0).map(Some).map_err(|error| {
+            CacheError::store_failed(format!("{step} in {}", path.display()), error)
+        }),
+        _ => Err(CacheError::store_failed(
+            format!("{step} in {}", path.display()),
+            std::io::Error::new(std::io::ErrorKind::InvalidData, "expected at most one row"),
+        )),
+    }
+}
+
+fn snapshot(
+    conn: &Connection,
+    sql: &str,
+    params: Vec<StorageValue>,
+) -> Result<Vec<Vec<StorageValue>>, impl std::error::Error + Send + Sync + 'static> {
+    let sql = sql.to_owned();
+    conn.read_snapshot(move |reader: &mut dyn SyncSqlReader| reader.query(&sql, &params))
+}
+
+fn text_cell(row: &[StorageValue], index: usize) -> Result<String, std::io::Error> {
+    match row.get(index) {
+        Some(StorageValue::Text(value)) => Ok(value.clone()),
+        _ => Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "expected a text column",
+        )),
+    }
+}
+
+fn i64_cell(row: &[StorageValue], index: usize) -> Result<i64, std::io::Error> {
+    match row.get(index) {
+        Some(StorageValue::Integer(value)) => Ok(*value),
+        _ => Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "expected an integer column",
+        )),
+    }
 }
 
 fn rejected_expressions(rows: &[LegacyRow]) -> Vec<RejectedExpr> {

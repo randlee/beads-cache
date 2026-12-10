@@ -28,7 +28,7 @@ sc-bd-cli.workspace = true
 clap = { workspace = true, features = ["derive"] }
 sc-command = { workspace = true, features = ["server"] }
 sc-config = { workspace = true, features = ["toml"] }
-sc-runtime-db-sqlite.workspace = true
+sc-runtime-db-sqlite = { workspace = true, features = ["sync"] }
 sc-storage.workspace = true
 cron.workspace = true
 chrono = { workspace = true, features = ["serde"] }
