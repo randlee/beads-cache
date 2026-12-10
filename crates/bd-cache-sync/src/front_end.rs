@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use bd_cache_api::{ApiError, Request};
-use bd_cache_model::{BUILTIN_ROW, PYTHON_ROW};
+use bd_cache_model::SyncRow;
 use sc_cron::Cron;
 use sc_runtime_db_sqlite::SharedDb;
 use serde_json::{Value, json};
@@ -94,8 +94,8 @@ async fn show_json(cron: &Cron<SharedDb>) -> Result<Value, ApiError> {
             super::schedules::cron_failure(error),
         ))
     })?;
-    let builtin = rows.iter().find(|row| row.name == BUILTIN_ROW);
-    let python = rows.iter().find(|row| row.name == PYTHON_ROW);
+    let builtin = rows.iter().find(|row| SyncRow::Builtin.names(&row.name));
+    let python = rows.iter().find(|row| SyncRow::Python.names(&row.name));
     let mode = if python.is_some_and(|row| row.enabled) {
         "python"
     } else if builtin.is_some_and(|row| row.enabled) {
@@ -117,8 +117,8 @@ async fn show_json(cron: &Cron<SharedDb>) -> Result<Value, ApiError> {
         "enabled": enabled,
         "timeout_ms": timeout_ms,
         "rows": {
-            "builtin": row_json(builtin),
-            "python": row_json(python),
+            "builtin": row_json(builtin)?,
+            "python": row_json(python)?,
         },
         "hook": null,
         "lease": null,
@@ -127,9 +127,9 @@ async fn show_json(cron: &Cron<SharedDb>) -> Result<Value, ApiError> {
     }))
 }
 
-fn row_json(row: Option<&sc_cron::Schedule>) -> Value {
+fn row_json(row: Option<&sc_cron::Schedule>) -> Result<Value, ApiError> {
     let Some(row) = row else {
-        return Value::Null;
+        return Ok(Value::Null);
     };
     let failed = row.last_error.is_some();
     let outcome = if let Some(error) = &row.last_error {
@@ -139,14 +139,18 @@ fn row_json(row: Option<&sc_cron::Schedule>) -> Value {
     } else {
         Value::Null
     };
-    json!({
+    Ok(json!({
         "name": row.name,
         "enabled": row.enabled,
         "budget_ms": row.job.spec.get("budget_ms").cloned().unwrap_or(Value::Null),
         "expr": row.cron.as_str(),
-        "next_run_at": serde_json::to_value(row.next_due_at).unwrap_or(Value::Null),
-        "last_run_at": row.last_run_at.as_ref().map(|time| serde_json::to_value(time).unwrap_or(Value::Null)),
+        "next_run_at": row.next_due_at.to_rfc3339(),
+        "last_run_at": row.last_run_at.as_ref().map(chrono_stamp),
         "outcome": outcome,
         "consecutive_failures": if failed { 1 } else { 0 },
-    })
+    }))
+}
+
+fn chrono_stamp(time: &sc_cron::Timestamp) -> String {
+    time.to_rfc3339()
 }

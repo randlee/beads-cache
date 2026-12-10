@@ -30,7 +30,7 @@ use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::path::PathBuf;
 
-use bd_cache_api::ApiError;
+use bd_cache_api::{ApiError, SettingsOverlay};
 use bd_cache_model::RepoConfig;
 use serde_json::{Map, Value, json};
 
@@ -73,7 +73,7 @@ pub(crate) struct Settings {
     /// The repository root, absolute.
     pub(crate) repo: PathBuf,
     /// Flag and env overrides only. The daemon merges them onto the file.
-    pub(crate) overlay: Map<String, Value>,
+    pub(crate) overlay: SettingsOverlay,
     /// The bd binary.
     pub(crate) bd: String,
     /// `$BEADS_DIR` from the given environment.
@@ -83,8 +83,8 @@ pub(crate) struct Settings {
 impl Settings {
     /// The JSON object the daemon applies over the beads files.
     #[must_use]
-    pub(crate) fn overlay(&self) -> Map<String, Value> {
-        self.overlay.clone()
+    pub(crate) fn overlay(&self) -> &SettingsOverlay {
+        &self.overlay
     }
 }
 
@@ -134,29 +134,35 @@ fn overlay_of(
     flags: &Flags,
     env: &BTreeMap<String, String>,
     config: &RepoConfig,
-) -> Map<String, Value> {
-    let mut overlay = Map::new();
-    if (flags.cache_path.is_some() || env_value(env, "CACHE_PATH").is_some())
-        && let Some(path) = &config.cache_path
-    {
-        overlay.insert("cache_path".to_owned(), json!(path));
+) -> SettingsOverlay {
+    SettingsOverlay {
+        cache_path: if flags.cache_path.is_some() || env_value(env, "CACHE_PATH").is_some() {
+            config.cache_path.clone()
+        } else {
+            None
+        },
+        scopes: if env_value(env, "SCOPES").is_some() {
+            Some(config.scopes.clone())
+        } else {
+            None
+        },
+        call_timeout_s: if env_value(env, "CALL_TIMEOUT_S").is_some() {
+            config.call_timeout_s
+        } else {
+            None
+        },
+        call_timeout_ms: None,
+        miss_fill_timeout_ms: if env_value(env, "MISS_FILL_TIMEOUT_MS").is_some() {
+            config.miss_fill_timeout_ms
+        } else {
+            None
+        },
+        max_attempts: if env_value(env, "MAX_ATTEMPTS").is_some() {
+            config.max_attempts
+        } else {
+            None
+        },
     }
-    if env_value(env, "SCOPES").is_some() {
-        overlay.insert("scopes".to_owned(), json!(config.scopes));
-    }
-    if env_value(env, "CALL_TIMEOUT_S").is_some() {
-        overlay.insert("call_timeout_s".to_owned(), json!(config.call_timeout_s));
-    }
-    if env_value(env, "MISS_FILL_TIMEOUT_MS").is_some() {
-        overlay.insert(
-            "miss_fill_timeout_ms".to_owned(),
-            json!(config.miss_fill_timeout_ms),
-        );
-    }
-    if env_value(env, "MAX_ATTEMPTS").is_some() {
-        overlay.insert("max_attempts".to_owned(), json!(config.max_attempts));
-    }
-    overlay
 }
 
 /// `BD_CACHE__<key>`, when set.

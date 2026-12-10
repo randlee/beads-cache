@@ -17,7 +17,10 @@ use std::time::Duration;
 #[cfg(unix)]
 use std::time::Instant;
 
-use bd_cache_api::{Command, SocketParts, canonical_json, classify_code, daemon_socket_path};
+use bd_cache_api::{
+    Command, SettingsOverlay, SocketParts, canonical_json, classify_code, daemon_socket_path,
+    millis_of,
+};
 use bd_cache_model::{CacheError, ConfigOrigin, ScopeId};
 use serde_json::{Map, Value, json};
 
@@ -467,30 +470,18 @@ fn attach_or_start(
 }
 
 fn overlay_json(overrides: &Overrides) -> Value {
-    let mut map = serde_json::Map::new();
-    if let Some(path) = &overrides.cache_path {
-        map.insert("cache_path".to_owned(), json!(path));
+    SettingsOverlay {
+        cache_path: overrides.cache_path.clone(),
+        scopes: overrides
+            .scopes
+            .as_ref()
+            .map(|scopes| scopes.iter().map(ToString::to_string).collect()),
+        call_timeout_s: None,
+        call_timeout_ms: overrides.call_timeout.map(millis_of),
+        miss_fill_timeout_ms: overrides.miss_fill_timeout.map(millis_of),
+        max_attempts: overrides.max_attempts,
     }
-    if let Some(scopes) = &overrides.scopes {
-        map.insert(
-            "scopes".to_owned(),
-            json!(scopes.iter().map(ToString::to_string).collect::<Vec<_>>()),
-        );
-    }
-    if let Some(timeout) = overrides.call_timeout {
-        let millis = u64::try_from(timeout.as_millis()).unwrap_or(u64::MAX);
-        map.insert("call_timeout_ms".to_owned(), json!(millis));
-    }
-    if let Some(timeout) = overrides.miss_fill_timeout {
-        map.insert(
-            "miss_fill_timeout_ms".to_owned(),
-            json!(u64::try_from(timeout.as_millis()).unwrap_or(u64::MAX)),
-        );
-    }
-    if let Some(attempts) = overrides.max_attempts {
-        map.insert("max_attempts".to_owned(), json!(attempts));
-    }
-    Value::Object(map)
+    .to_value()
 }
 
 fn daemon_home(repo: &Path, socket: &Path) -> PathBuf {

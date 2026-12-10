@@ -671,3 +671,38 @@ impl From<&CacheError> for ApiError {
         out
     }
 }
+
+/// Codes this daemon emits. Callers pass the variant, not an open string.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum DaemonCode {
+    /// The cache file could not be opened or written.
+    StoreFailed,
+    /// `.beads/bd-cache.toml` or the settings overlay is refused.
+    ConfigInvalid,
+    /// The repository has no cache database.
+    NoDatabase,
+    /// The scheduler did not start.
+    CronStartup,
+    /// The cron worker returned an error.
+    CronWorkerFailed,
+    /// The cron worker task did not finish.
+    CronWorkerJoin,
+    /// Observability shutdown failed after the operation succeeded.
+    ObservabilityShutdown,
+}
+
+impl DaemonCode {
+    /// The stable wire code.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::StoreFailed => "BD_CACHE.STORE_FAILED",
+            Self::ConfigInvalid => "BD_CACHE.CONFIG_INVALID",
+            Self::NoDatabase => "BD_CACHE.NO_DATABASE",
+            Self::CronStartup => "CRON.STARTUP",
+            Self::CronWorkerFailed => "CRON.WORKER_FAILED",
+            Self::CronWorkerJoin => "CRON.WORKER_JOIN",
+            Self::ObservabilityShutdown => "DAEMON.OBSERVABILITY_SHUTDOWN",
+        }
+    }
+}

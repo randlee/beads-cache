@@ -17,7 +17,6 @@ pub(crate) mod tick;
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
-use std::time::Duration;
 
 use bd_cache_api::{ApiError, Command, Request, decode};
 use bd_cache_model::IngestSnapshot;
@@ -75,6 +74,8 @@ pub(crate) enum Failure {
         retryable: bool,
         /// What the caller can do.
         suggestion: String,
+        /// Which start step failed.
+        cause: daemon::StartCause,
     },
 }
 
@@ -107,7 +108,7 @@ pub(crate) fn run(command: Command, request: &Value, ctx: &Context<'_>) -> Resul
                 &request,
                 &settings,
                 ctx.signals,
-                Duration::from_millis(run.shutdown_timeout_ms()),
+                run.shutdown_timeout(),
             )
         }
     } else {
@@ -121,6 +122,7 @@ pub(crate) fn run(command: Command, request: &Value, ctx: &Context<'_>) -> Resul
             message: down.message,
             retryable: down.retryable,
             suggestion: down.suggestion,
+            cause: down.cause,
         }),
     }
 }

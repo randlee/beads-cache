@@ -30,7 +30,7 @@ use bd_cache_api::{
 use sc_command::{Envelope, ErrorKind, OpError};
 use sc_observability_types::ErrorCode;
 use sc_transport::CODE_DAEMON_NOT_RUNNING;
-use serde_json::{Map, Value, json};
+use serde_json::{Value, json};
 
 use crate::commands::signal::{Signals, StopFlag};
 use crate::config::Settings;
@@ -38,6 +38,57 @@ use crate::config::Settings;
 const LISTEN_TIMEOUT: Duration = Duration::from_secs(15);
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(600);
 const DEFAULT_CONFIG: &str = include_str!("daemon_default.json");
+
+/// Why the CLI did not get a finished reply from a running daemon.
+///
+/// Connect failures stay `DAEMON.NOT_RUNNING`. A failure after the request was
+/// sent is not retried: the work may already be running.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum StartCause {
+    /// `bd-cache-daemon` was not next to this binary.
+    MissingBinary,
+    /// The daemon home or a pid file could not be written.
+    UnwritableHome,
+    /// `spawn` failed.
+    SpawnFailed,
+    /// The process exited before the socket accepted a connection.
+    ExitedEarly,
+    /// The socket was not accepting when the start deadline passed.
+    StartTimeout,
+    /// The request was sent and the reply did not arrive.
+    RequestFailedAfterSend,
+    /// The socket could not be connected, or this OS has no Unix socket.
+    Connect,
+}
+
+impl StartCause {
+    /// The `details.cause` token.
+    #[must_use]
+    pub(crate) const fn as_str(self) -> &'static str {
+        match self {
+            Self::MissingBinary => "missing_binary",
+            Self::UnwritableHome => "unwritable_home",
+            Self::SpawnFailed => "spawn_failed",
+            Self::ExitedEarly => "exited_early",
+            Self::StartTimeout => "start_timeout",
+            Self::RequestFailedAfterSend => "request_failed_after_send",
+            Self::Connect => "connect",
+        }
+    }
+
+    fn suggestion(self) -> &'static str {
+        match self {
+            Self::RequestFailedAfterSend => {
+                "the request may already have run; check the cache before retrying"
+            }
+            Self::MissingBinary => "build bd-cache-daemon and leave it beside bdc",
+            Self::UnwritableHome => "make the daemon home and the pid file writable",
+            Self::SpawnFailed | Self::ExitedEarly | Self::StartTimeout | Self::Connect => {
+                "retry the command once the daemon can accept its Unix socket"
+            }
+        }
+    }
+}
 
 /// The CLI never reached a daemon on the Unix socket.
 #[derive(Debug)]
@@ -48,7 +99,12 @@ pub(crate) struct NotRunning {
     pub(crate) retryable: bool,
     /// What the caller can do.
     pub(crate) suggestion: String,
+    /// Which start step failed.
+    pub(crate) cause: StartCause,
 }
+
+/// sc-runtime's private handler cap. A one-shot that outlives it is still running.
+const RUNTIME_REQUEST_TIMEOUT: &str = "RUNTIME.REQUEST_TIMEOUT";
 
 /// Posts `request` and returns the envelope's `data`.
 ///
@@ -181,14 +237,15 @@ async fn post_on(
             builder = builder.timeout(timeout);
         }
         let client = builder.build().map_err(|error| {
-            not_running(format!(
-                "the Unix socket client could not be built: {error}"
-            ))
+            start_failed(
+                StartCause::Connect,
+                format!("the Unix socket client could not be built: {error}"),
+            )
         })?;
         let body = json!({
             "command": command.path(),
             "request": request,
-            "settings": settings.overlay(),
+            "settings": settings.overlay().to_value(),
             "client_pid": std::process::id(),
         });
         let response = client
@@ -201,34 +258,25 @@ async fn post_on(
                 if error.is_timeout() || (!error.is_connect() && error.is_request()) {
                     not_running_sent(message)
                 } else {
-                    not_running(message)
+                    start_failed(StartCause::Connect, message)
                 }
             })?;
         let text = response.text().await.map_err(|error| {
-            PostError::Api(ApiError::internal(format!(
-                "the daemon's reply could not be read: {error}"
-            )))
+            start_failed(
+                StartCause::RequestFailedAfterSend,
+                format!("the daemon's reply could not be read: {error}"),
+            )
         })?;
         let value: Value = serde_json::from_str(&text).map_err(|error| {
-            PostError::Api(ApiError::internal(format!(
-                "the daemon's reply was not an envelope: {error}"
-            )))
+            start_failed(
+                StartCause::RequestFailedAfterSend,
+                format!("the daemon's reply was not an envelope: {error}"),
+            )
         })?;
         if value.get("ok").and_then(Value::as_bool) == Some(true) {
             return Ok(value.get("data").cloned().unwrap_or(Value::Null));
         }
-        let code = value
-            .get("error")
-            .and_then(|error| error.get("code"))
-            .and_then(Value::as_str)
-            .unwrap_or("");
-        let (_, exit) = classify_code(code);
-        let body = if text.ends_with('\n') {
-            text
-        } else {
-            format!("{text}\n")
-        };
-        Err(PostError::Reported { exit, body })
+        Err(reported_reply(command, &text, &value))
     }
 }
 
@@ -240,26 +288,41 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
         return Ok(socket);
     }
     let _ = fs::remove_file(&socket);
-    let binary = daemon_binary()
-        .ok_or_else(|| not_running("the bd-cache-daemon binary was not found beside bdc"))?;
+    let binary = daemon_binary().ok_or_else(|| {
+        start_failed(
+            StartCause::MissingBinary,
+            "the bd-cache-daemon binary was not found beside bdc",
+        )
+    })?;
     if !binary.is_file() {
-        return Err(not_running(format!(
-            "the bd-cache-daemon binary was not found at {}",
-            binary.display()
-        )));
+        return Err(start_failed(
+            StartCause::MissingBinary,
+            format!(
+                "the bd-cache-daemon binary was not found at {}",
+                binary.display()
+            ),
+        ));
     }
     let home = daemon_home(&settings.repo, &socket);
-    fs::create_dir_all(home.join("config"))
-        .map_err(|error| not_running(format!("the daemon home could not be created: {error}")))?;
-    fs::write(home.join("config").join("default.json"), DEFAULT_CONFIG)
-        .map_err(|error| not_running(format!("the daemon config could not be written: {error}")))?;
+    fs::create_dir_all(home.join("config")).map_err(|error| {
+        start_failed(
+            StartCause::UnwritableHome,
+            format!("the daemon home could not be created: {error}"),
+        )
+    })?;
+    fs::write(home.join("config").join("default.json"), DEFAULT_CONFIG).map_err(|error| {
+        start_failed(
+            StartCause::UnwritableHome,
+            format!("the daemon config could not be written: {error}"),
+        )
+    })?;
     let mut child = Command::new(&binary);
     child
         .arg("--endpoint")
         .arg(format!("uds:{}", socket.display()))
         .current_dir(&home)
         .env_clear()
-        .envs(forwarded_env(settings)?)
+        .envs(forwarded_env(settings))
         .envs(bd_on_path(&home, settings)?)
         .env("XDG_RUNTIME_DIR", &home)
         .env("BD_CACHE_SOCKET", &socket);
@@ -291,16 +354,30 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
         }
     }
     let mut child = child.spawn().map_err(|error| {
-        not_running(format!(
-            "the daemon could not be started from {}: {error}",
-            binary.display()
-        ))
+        start_failed(
+            StartCause::SpawnFailed,
+            format!(
+                "the daemon could not be started from {}: {error}",
+                binary.display()
+            ),
+        )
     })?;
     let pid = child.id();
     crate::commands::signal::remember_daemon(pid);
     let pid = pid.to_string();
-    let _ = fs::write(pid_path(&socket), &pid);
-    let _ = fs::write(settings.repo.join(".beads").join("bd-cache.pid"), &pid);
+    if let Err(error) = write_pid(&pid_path(&socket), &pid)
+        .and_then(|()| write_pid(&settings.repo.join(".beads").join("bd-cache.pid"), &pid))
+    {
+        let _ = child.kill();
+        return Err(error);
+    }
+    wait_for_socket(socket, child).await
+}
+
+async fn wait_for_socket(
+    socket: PathBuf,
+    mut child: std::process::Child,
+) -> Result<PathBuf, PostError> {
     let stdout = child.stdout.take();
     let stderr = child.stderr.take();
     let started = Instant::now();
@@ -314,7 +391,10 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
             return Ok(socket);
         }
         if let Some(status) = child.try_wait().map_err(|error| {
-            not_running(format!("the daemon process could not be polled: {error}"))
+            start_failed(
+                StartCause::ExitedEarly,
+                format!("the daemon process could not be polled: {error}"),
+            )
         })? {
             if let Some(mut err) = stderr {
                 let _ = std::io::Read::read_to_string(&mut err, &mut stderr_text);
@@ -322,13 +402,17 @@ async fn ensure_daemon(settings: &Settings) -> Result<PathBuf, PostError> {
             if let Some(reported) = startup_reported(&stderr_text) {
                 return Err(reported);
             }
-            return Err(not_running(format!(
-                "the daemon exited {status} before accepting the Unix socket: {stderr_text}"
-            )));
+            return Err(start_failed(
+                StartCause::ExitedEarly,
+                format!(
+                    "the daemon exited {status} before accepting the Unix socket: {stderr_text}"
+                ),
+            ));
         }
         if started.elapsed() > LISTEN_TIMEOUT {
             let _ = child.kill();
-            return Err(not_running(
+            return Err(start_failed(
+                StartCause::StartTimeout,
                 "the daemon did not accept the Unix socket before the start deadline",
             ));
         }
@@ -340,34 +424,100 @@ fn startup_reported(stderr: &str) -> Option<PostError> {
     let line = stderr.lines().find(|line| !line.is_empty())?;
     if let Some(error) = line.strip_prefix("ENVELOPE ") {
         let value: Value = serde_json::from_str(error).ok()?;
-        let body = if error.ends_with('\n') {
-            error.to_owned()
-        } else {
-            format!("{error}\n")
-        };
         let code = value
             .pointer("/error/code")
             .and_then(Value::as_str)
             .unwrap_or("");
         let (_, exit) = classify_code(code);
+        let body = if error.ends_with('\n') {
+            error.to_owned()
+        } else {
+            format!("{error}\n")
+        };
         return Some(PostError::Reported { exit, body });
     }
-    let (code, rest) = line.split_once(' ')?;
+    let code = line.split_whitespace().next()?;
     if !code.contains('.') {
         return None;
     }
-    let (message, recovery) = match rest.split_once(" — ") {
-        Some((message, recovery)) => (message.to_owned(), recovery.to_owned()),
-        None => (rest.to_owned(), "inspect the daemon's stderr".to_owned()),
-    };
-    let (kind, _) = classify_code(code);
+    let message = line[code.len()..].trim();
+    let (kind, exit) = classify_code(code);
     let error = OpError::new(command_kind(kind), ErrorCode::new_owned(code), message)
-        .with_suggestion(recovery);
-    let body = serde_json::to_string(&Envelope::<Value>::failure(error)).ok()?;
-    Some(PostError::Reported {
-        exit: if code.ends_with("USAGE") { 2 } else { 3 },
-        body: format!("{body}\n"),
-    })
+        .with_suggestion("inspect the daemon's stderr");
+    let envelope = Envelope::<Value>::failure(error);
+    let body = match serde_json::to_string(&envelope) {
+        Ok(text) => format!("{text}\n"),
+        Err(_) => format!(
+            "{}\n",
+            json!({
+                "version": "1",
+                "ok": false,
+                "data": null,
+                "error": {
+                    "kind": kind_name(kind),
+                    "code": code,
+                    "message": message,
+                    "details": {},
+                    "suggested_action": "inspect the daemon's stderr",
+                }
+            })
+        ),
+    };
+    Some(PostError::Reported { exit, body })
+}
+
+fn reported_reply(command: ApiCommand, text: &str, value: &Value) -> PostError {
+    let code = value
+        .get("error")
+        .and_then(|error| error.get("code"))
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let (_, exit) = classify_code(code);
+    if code == RUNTIME_REQUEST_TIMEOUT && outlives_handler_cap(command) {
+        return PostError::Reported {
+            exit,
+            body: unknown_outcome_envelope(),
+        };
+    }
+    let body = if text.ends_with('\n') {
+        text.to_owned()
+    } else {
+        format!("{text}\n")
+    };
+    PostError::Reported { exit, body }
+}
+
+fn outlives_handler_cap(command: ApiCommand) -> bool {
+    matches!(command, ApiCommand::CronRun | ApiCommand::CacheTick)
+}
+
+/// The handler cap answered before the one-shot finished. The work continues.
+fn unknown_outcome_envelope() -> String {
+    format!(
+        "{}\n",
+        json!({
+            "version": "1",
+            "ok": false,
+            "data": null,
+            "error": {
+                "kind": "unavailable",
+                "code": RUNTIME_REQUEST_TIMEOUT,
+                "message": "the outcome is unknown and the work may still be running",
+                "details": {"outcome": "unknown", "still_running": true},
+                "suggested_action": "check the cache before retrying; the one-shot was not cancelled"
+            }
+        })
+    )
+}
+
+fn kind_name(kind: bd_cache_api::ErrorKind) -> &'static str {
+    match kind {
+        bd_cache_api::ErrorKind::InvalidInput => "invalid_input",
+        bd_cache_api::ErrorKind::NotFound => "not_found",
+        bd_cache_api::ErrorKind::Unavailable => "unavailable",
+        bd_cache_api::ErrorKind::Conflict => "conflict",
+        bd_cache_api::ErrorKind::Internal => "internal",
+    }
 }
 
 /// Puts `--bd` on `PATH` as `bd`, so the daemon's sync jobs spawn the same binary.
@@ -382,28 +532,37 @@ fn bd_on_path(home: &Path, settings: &Settings) -> Result<BTreeMap<String, Strin
     }
     let bin = home.join("bin");
     fs::create_dir_all(&bin).map_err(|error| {
-        not_running(format!(
-            "the directory for --bd could not be created at {}: {error}",
-            bin.display()
-        ))
+        start_failed(
+            StartCause::UnwritableHome,
+            format!(
+                "the directory for --bd could not be created at {}: {error}",
+                bin.display()
+            ),
+        )
     })?;
     let link = bin.join("bd");
     let _ = fs::remove_file(&link);
     #[cfg(unix)]
     std::os::unix::fs::symlink(bd, &link).map_err(|error| {
-        not_running(format!(
-            "--bd {} could not be linked at {}: {error}",
-            bd.display(),
-            link.display()
-        ))
+        start_failed(
+            StartCause::UnwritableHome,
+            format!(
+                "--bd {} could not be linked at {}: {error}",
+                bd.display(),
+                link.display()
+            ),
+        )
     })?;
     #[cfg(not(unix))]
     {
         let _ = &link;
-        Err(not_running(format!(
-            "--bd {} cannot be linked on this operating system",
-            bd.display()
-        )))
+        Err(start_failed(
+            StartCause::SpawnFailed,
+            format!(
+                "--bd {} cannot be linked on this operating system",
+                bd.display()
+            ),
+        ))
     }
     #[cfg(unix)]
     {
@@ -416,7 +575,7 @@ fn bd_on_path(home: &Path, settings: &Settings) -> Result<BTreeMap<String, Strin
     }
 }
 
-fn forwarded_env(settings: &Settings) -> Result<BTreeMap<String, String>, PostError> {
+fn forwarded_env(settings: &Settings) -> BTreeMap<String, String> {
     let mut env = BTreeMap::new();
     for (key, value) in std::env::vars() {
         if key.starts_with("BD_CACHE__") || key == "BD_CACHE_SETTINGS" || key == "BD_CACHE_REPO" {
@@ -429,13 +588,11 @@ fn forwarded_env(settings: &Settings) -> Result<BTreeMap<String, String>, PostEr
     }
     env.insert("BD_CACHE_REPO".to_owned(), path_text(&settings.repo));
     env.insert("BD_CACHE_BD".to_owned(), settings.bd.clone());
-    let overlay = serde_json::to_string(&Value::Object(settings.overlay())).map_err(|error| {
-        not_running(format!(
-            "the settings overlay could not be encoded: {error}"
-        ))
-    })?;
+    let overlay_value = settings.overlay().to_value();
+    let overlay =
+        serde_json::to_string(&overlay_value).unwrap_or_else(|_| overlay_value.to_string());
     env.insert("BD_CACHE_SETTINGS".to_owned(), overlay);
-    Ok(env)
+    env
 }
 
 fn daemon_home(repo: &Path, socket: &Path) -> PathBuf {
@@ -444,7 +601,7 @@ fn daemon_home(repo: &Path, socket: &Path) -> PathBuf {
 }
 
 fn socket_path(settings: &Settings) -> PathBuf {
-    let overlay = canonical_json(&Value::Object(settings.overlay()));
+    let overlay = canonical_json(&settings.overlay().to_value());
     let beads = match &settings.beads_dir_env {
         Some(dir) => PathBuf::from(dir),
         None => settings.repo.join(".beads"),
@@ -564,20 +721,40 @@ async fn until_stopped(flag: StopFlag) {
     }
 }
 
-fn not_running(message: impl Into<String>) -> PostError {
+fn write_pid(path: &Path, pid: &str) -> Result<(), PostError> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent).map_err(|error| {
+            start_failed(
+                StartCause::UnwritableHome,
+                format!(
+                    "the pid directory {} could not be created: {error}",
+                    parent.display()
+                ),
+            )
+        })?;
+    }
+    fs::write(path, pid).map_err(|error| {
+        start_failed(
+            StartCause::UnwritableHome,
+            format!(
+                "the pid file {} could not be written: {error}",
+                path.display()
+            ),
+        )
+    })
+}
+
+fn start_failed(cause: StartCause, message: impl Into<String>) -> PostError {
     PostError::NotRunning(NotRunning {
         message: message.into(),
-        retryable: true,
-        suggestion: "retry the command once the daemon can accept its Unix socket".to_owned(),
+        retryable: cause != StartCause::RequestFailedAfterSend,
+        suggestion: cause.suggestion().to_owned(),
+        cause,
     })
 }
 
 fn not_running_sent(message: impl Into<String>) -> PostError {
-    PostError::NotRunning(NotRunning {
-        message: message.into(),
-        retryable: false,
-        suggestion: "the request may already have run; check the cache before retrying".to_owned(),
-    })
+    start_failed(StartCause::RequestFailedAfterSend, message)
 }
 
 #[cfg(not(unix))]
@@ -588,6 +765,7 @@ fn transport_unavailable() -> PostError {
                 .to_owned(),
         retryable: false,
         suggestion: "run bdc on a system that provides Unix sockets".to_owned(),
+        cause: StartCause::Connect,
     })
 }
 
@@ -607,21 +785,88 @@ fn path_text(path: &Path) -> String {
 
 /// The envelope of a daemon the CLI never reached.
 #[must_use]
-pub(crate) fn not_running_envelope(message: &str, retryable: bool, suggestion: &str) -> String {
-    let mut details = Map::new();
-    details.insert("retryable".to_owned(), json!(retryable));
+pub(crate) fn not_running_envelope(
+    message: &str,
+    retryable: bool,
+    suggestion: &str,
+    cause: StartCause,
+) -> String {
+    let details = json!({"retryable": retryable, "cause": cause.as_str()});
     let error = OpError::new(
         ErrorKind::Unavailable,
         ErrorCode::new_owned(CODE_DAEMON_NOT_RUNNING),
         message,
     )
-    .with_details(Value::Object(details))
+    .with_details(details.clone())
     .with_suggestion(suggestion);
     let envelope = Envelope::<Value>::failure(error);
-    format!(
-        "{}\n",
-        serde_json::to_string(&envelope).unwrap_or_else(|_| {
-            "{\"version\":\"1\",\"ok\":false,\"data\":null,\"error\":{\"kind\":\"unavailable\",\"code\":\"DAEMON.NOT_RUNNING\",\"message\":\"the daemon is not running\",\"details\":{\"retryable\":true},\"suggested_action\":null}}".to_owned()
+    let text = serde_json::to_string(&envelope).unwrap_or_else(|_| {
+        json!({
+            "version": "1",
+            "ok": false,
+            "data": null,
+            "error": {
+                "kind": "unavailable",
+                "code": CODE_DAEMON_NOT_RUNNING,
+                "message": message,
+                "details": details,
+                "suggested_action": suggestion,
+            }
         })
-    )
+        .to_string()
+    });
+    format!("{text}\n")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn reported_body(error: PostError) -> String {
+        match error {
+            PostError::Reported { body, .. } => body,
+            PostError::Api(_) | PostError::NotRunning(_) => String::new(),
+        }
+    }
+
+    #[test]
+    fn a_capped_one_shot_says_the_outcome_is_unknown() {
+        let text =
+            r#"{"ok":false,"error":{"code":"RUNTIME.REQUEST_TIMEOUT","message":"deadline"}}"#;
+        let value = serde_json::from_str(text).unwrap_or(Value::Null);
+        let body = reported_body(reported_reply(ApiCommand::CacheTick, text, &value));
+        assert!(
+            body.contains("the outcome is unknown and the work may still be running"),
+            "{body}"
+        );
+        assert!(body.contains("\"still_running\":true"), "{body}");
+        let kept = reported_body(reported_reply(ApiCommand::IssuesGet, text, &value));
+        assert!(!kept.contains("outcome is unknown"), "{kept}");
+    }
+
+    #[test]
+    fn startup_exit_comes_from_classify_code() {
+        let usage = match startup_reported("CLI.USAGE the arguments were refused") {
+            Some(PostError::Reported { exit, .. }) => exit,
+            _ => -1,
+        };
+        assert_eq!(usage, 2);
+        let (exit, body) =
+            match startup_reported("BD_CACHE.NO_DATABASE the repository has no database") {
+                Some(PostError::Reported { exit, body }) => (exit, body),
+                _ => (-1, String::new()),
+            };
+        assert_eq!(exit, 3);
+        assert!(body.contains("BD_CACHE.NO_DATABASE"), "{body}");
+    }
+
+    #[test]
+    fn after_send_is_not_retried() {
+        let (cause, retryable) = match not_running_sent("the reply timed out") {
+            PostError::NotRunning(down) => (Some(down.cause), down.retryable),
+            PostError::Api(_) | PostError::Reported { .. } => (None, true),
+        };
+        assert_eq!(cause, Some(StartCause::RequestFailedAfterSend));
+        assert!(!retryable);
+    }
 }

@@ -14,8 +14,11 @@ use std::time::Instant;
 use axum::Json;
 use axum::extract::{DefaultBodyLimit, State};
 use bd_cache::Cache;
-use bd_cache_api::{ApiError, CacheFacts, Command, Request, decode, execute, execute_health};
-use bd_cache_model::BUILTIN_ROW;
+use bd_cache_api::{
+    ApiError, CacheFacts, Command, DaemonCode, Request, SettingsOverlay, decode, execute,
+    execute_health,
+};
+use bd_cache_model::{BUILTIN_ROW, SyncRow};
 use bd_cache_store::{FlockDrainLock, SCHEMA_VERSION, SqliteStore};
 use sc_bd_cli::{BdCli, ProjectLocks};
 use sc_beads::{Clock, ProjectRef, SystemClock, Timestamp};
@@ -75,22 +78,8 @@ pub struct Prepared {
     pub project_dir: PathBuf,
 }
 
-#[derive(Debug, Deserialize, Default)]
-struct Overlay {
-    #[serde(default)]
-    cache_path: Option<PathBuf>,
-    #[serde(default)]
-    scopes: Option<Vec<String>>,
-    #[serde(default)]
-    call_timeout_s: Option<u64>,
-    #[serde(default)]
-    miss_fill_timeout_ms: Option<u64>,
-    #[serde(default)]
-    max_attempts: Option<u32>,
-    /// Sub-second per-call cap, in milliseconds. Python sends this so a
-    /// fraction of a second is not truncated to a whole second.
-    #[serde(default)]
-    call_timeout_ms: Option<u64>,
+fn clock_run_id() -> bd_cache_model::RunId {
+    lease::new_run_id(SystemClock.now_utc().unix().saturating_mul(1000))
 }
 
 #[derive(Debug, Deserialize)]
@@ -148,7 +137,7 @@ pub fn build(
     let store =
         SqliteStore::from_shared(prepared.cache_path.clone(), db.clone()).map_err(|error| {
             stores_failed(
-                STORE_FAILED_CODE,
+                DaemonCode::StoreFailed,
                 error.to_string(),
                 "the daemon could not adopt the open cache file",
             )
@@ -169,7 +158,7 @@ pub fn build(
     )
     .map_err(|error| {
         stores_failed(
-            STORE_FAILED_CODE,
+            DaemonCode::StoreFailed,
             error.to_string(),
             "the daemon could not open the cache",
         )
@@ -180,7 +169,7 @@ pub fn build(
     )
     .map_err(|error| {
         stores_failed(
-            STORE_FAILED_CODE,
+            DaemonCode::StoreFailed,
             error.to_string(),
             "the daemon could not record the schedule version",
         )
@@ -282,7 +271,7 @@ async fn dispatch(
         )
         .await?;
         let _shown = shown;
-        return trigger_named(state, "bd-cache.sync.python").await;
+        return trigger_named(state, SyncRow::Python).await;
     }
     if let Request::CacheTick(_) = decoded {
         return tick(state, client_pid).await;
@@ -476,9 +465,13 @@ impl Drop for ClientGone {
     }
 }
 
-async fn trigger_named(state: &BdcState, name: &str) -> Result<Value, ApiError> {
+async fn trigger_named(state: &BdcState, row_kind: SyncRow) -> Result<Value, ApiError> {
+    let name = row_kind.as_str();
     let rows = state.inner.cron.list().await.map_err(cron_api)?;
-    let Some(row) = rows.into_iter().find(|row| row.name == name && row.enabled) else {
+    let Some(row) = rows
+        .into_iter()
+        .find(|row| row_kind.names(&row.name) && row.enabled)
+    else {
         return Ok(Value::Null);
     };
     let triggered = state.inner.cron.trigger(&row.id).await;
@@ -598,7 +591,7 @@ pub async fn check_schedule_version(db: &SharedDb) -> Result<(), sc_runtime::Run
         Ok(value) => value,
         Err(error) => {
             return Err(stores_failed(
-                STORE_FAILED_CODE,
+                DaemonCode::StoreFailed,
                 error,
                 "the daemon could not read sc_cron_schedule_version",
             ));
@@ -609,7 +602,7 @@ pub async fn check_schedule_version(db: &SharedDb) -> Result<(), sc_runtime::Run
     }
     let found = found.as_deref().unwrap_or("absent");
     Err(stores_failed(
-        STORE_FAILED_CODE,
+        DaemonCode::StoreFailed,
         format!("sc_cron_schedule_version is {found}, this code serves version {SCHEDULE_VERSION}"),
         "open a cache this daemon's schedule version can serve",
     ))
@@ -700,8 +693,7 @@ fn rows_failed(rows: Vec<Value>) -> ApiError {
         .and_then(|row| row.get("run_id"))
         .and_then(Value::as_str)
         .unwrap_or("");
-    let run_id = bd_cache_model::RunId::new(first_id.to_owned())
-        .unwrap_or_else(|_| bd_cache_sync::lease::new_run_id(1));
+    let run_id = bd_cache_model::RunId::new(first_id.to_owned()).unwrap_or_else(|_| clock_run_id());
     ApiError::from(bd_cache_model::CacheError::TickRunFailed {
         detail: format!("{} schedule rows failed", rows.len()),
         row: first_row,
@@ -721,7 +713,7 @@ fn run_id_of(message: &str) -> bd_cache_model::RunId {
         .and_then(|word| word.strip_prefix("run_id="));
     marked
         .and_then(|text| bd_cache_model::RunId::new(text.to_owned()).ok())
-        .unwrap_or_else(|| bd_cache_sync::lease::new_run_id(1))
+        .unwrap_or_else(clock_run_id)
 }
 
 async fn tick_in_flight(state: &BdcState, row: &str, detail: String) -> ApiError {
@@ -896,13 +888,14 @@ fn apply_overlay(
     if raw.trim().is_empty() {
         return Ok(None);
     }
-    let overlay: Overlay = serde_json::from_str(&raw).map_err(|error| {
+    let overlay: SettingsOverlay = serde_json::from_str(&raw).map_err(|error| {
         stores_failed(
-            CONFIG_INVALID_CODE,
+            DaemonCode::ConfigInvalid,
             error.to_string(),
             "BD_CACHE_SETTINGS must be the CLI's JSON overlay",
         )
     })?;
+    let call_timeout = overlay.call_timeout();
     if let Some(scopes) = overlay.scopes {
         loaded.config.scopes = scopes;
     }
@@ -925,7 +918,7 @@ fn apply_overlay(
     }
     loaded.config.validate().map_err(|error| {
         stores_failed(
-            CONFIG_INVALID_CODE,
+            DaemonCode::ConfigInvalid,
             error.to_string(),
             "fix the timeout or max_attempts named by the CLI overlay",
         )
@@ -936,14 +929,12 @@ fn apply_overlay(
         .map(|_| ())
         .map_err(|error| {
             stores_failed(
-                CONFIG_INVALID_CODE,
+                DaemonCode::ConfigInvalid,
                 error.to_string(),
                 "fix the scope named by the CLI overlay",
             )
         })?;
-    Ok(overlay
-        .call_timeout_ms
-        .map(std::time::Duration::from_millis))
+    Ok(call_timeout)
 }
 
 /// A metadata.json that no longer names the project this daemon opened is
@@ -1032,7 +1023,7 @@ impl Clock for FixedClock {
 fn beads_directory(repo: &Path) -> Result<PathBuf, sc_runtime::RuntimeError> {
     let override_dir = bd_cache_store::BeadsDirOverride::from_env().map_err(|error| {
         stores_failed(
-            CONFIG_INVALID_CODE,
+            DaemonCode::ConfigInvalid,
             error.to_string(),
             "fix BEADS_DIR or unset it",
         )
@@ -1043,34 +1034,29 @@ fn beads_directory(repo: &Path) -> Result<PathBuf, sc_runtime::RuntimeError> {
 fn beads_failed(error: BeadsLoadError) -> sc_runtime::RuntimeError {
     let (code, remediation) = match &error {
         BeadsLoadError::Identity(_) | BeadsLoadError::BeadsDir(_) => (
-            NO_DATABASE_CODE,
+            DaemonCode::NoDatabase,
             "run from the beads repository root (or set BEADS_DIR) after bd init",
         ),
         BeadsLoadError::Config(_) | BeadsLoadError::Toml { .. } => (
-            CONFIG_INVALID_CODE,
+            DaemonCode::ConfigInvalid,
             "fix .beads/bd-cache.toml or metadata.json",
         ),
     };
     stores_failed(code, error.to_string(), remediation)
 }
 
-pub(crate) const STORE_FAILED_CODE: &str = "BD_CACHE.STORE_FAILED";
-pub(crate) const CONFIG_INVALID_CODE: &str = "BD_CACHE.CONFIG_INVALID";
-pub(crate) const NO_DATABASE_CODE: &str = "BD_CACHE.NO_DATABASE";
-pub(crate) const CRON_STARTUP_CODE: &str = "CRON.STARTUP";
-
-fn stores_failed(
-    code: &'static str,
+pub(crate) fn stores_failed(
+    code: DaemonCode,
     message: impl Into<String>,
     remediation: impl Into<String>,
 ) -> sc_runtime::RuntimeError {
-    sc_runtime::RuntimeError::stores_failed(code, message, remediation, None)
+    sc_runtime::RuntimeError::stores_failed(code.as_str(), message, remediation, None)
 }
 
 fn path_utf8(path: &Path) -> Result<String, sc_runtime::RuntimeError> {
     path.to_str().map(str::to_owned).ok_or_else(|| {
         stores_failed(
-            CONFIG_INVALID_CODE,
+            DaemonCode::ConfigInvalid,
             format!("{} is not valid UTF-8", path.display()),
             "move the repository to a UTF-8 path",
         )

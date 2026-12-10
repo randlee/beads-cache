@@ -38,9 +38,7 @@ pub async fn sync_facts(cron: &Cron<SharedDb>) -> Result<SyncFacts, CacheError> 
         .map_err(|error| failed("list schedules", error))?;
     let sync: Vec<_> = rows
         .into_iter()
-        .filter(|row| {
-            row.name == bd_cache_model::BUILTIN_ROW || row.name == bd_cache_model::PYTHON_ROW
-        })
+        .filter(|row| SyncRow::of(&row.name).is_some())
         .collect();
     if sync.is_empty() {
         return Ok(SyncFacts {
@@ -54,13 +52,14 @@ pub async fn sync_facts(cron: &Cron<SharedDb>) -> Result<SyncFacts, CacheError> 
             hook_failures: None,
         });
     };
-    let kind = if enabled.name == bd_cache_model::PYTHON_ROW {
-        SyncRow::Python
-    } else {
-        SyncRow::Builtin
+    let Some(kind) = SyncRow::of(&enabled.name) else {
+        return Ok(SyncFacts {
+            rows: SyncRows::NoRows,
+            hook_failures: None,
+        });
     };
     let names_hook = sync.iter().any(|row| {
-        row.name == bd_cache_model::BUILTIN_ROW
+        SyncRow::Builtin.names(&row.name)
             && matches!(
                 SyncPayload::decode(&row.job.spec),
                 Ok(SyncPayload::Builtin(payload)) if payload.hook.is_some()

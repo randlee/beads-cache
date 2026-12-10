@@ -1,10 +1,13 @@
 //! Stable agent-facing process failures and shutdown result precedence.
 
+use bd_cache_api::DaemonCode;
+
 use crate::api_types;
 
-const OBSERVABILITY_SHUTDOWN: &str = "DAEMON.OBSERVABILITY_SHUTDOWN";
-
 /// Formats a secret-free cause with its stable code and recovery.
+///
+/// Library errors (sc-runtime, sc-transport) pass their own code. Codes this
+/// daemon chooses go through [`DaemonError::new`] and [`DaemonCode`].
 #[must_use]
 pub fn format_agent_error(code: &str, cause: impl std::fmt::Display, recovery: &str) -> String {
     api_types::agent_line(code, cause, recovery)
@@ -13,17 +16,47 @@ pub fn format_agent_error(code: &str, cause: impl std::fmt::Display, recovery: &
 /// Process failure with a stable code, cause, and recovery.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DaemonError {
-    code: &'static str,
+    code: OwnedCode,
     cause: String,
     recovery: String,
 }
 
+/// A code this daemon chose, or one a library already assigned.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum OwnedCode {
+    Daemon(DaemonCode),
+    Library(&'static str),
+}
+
+impl OwnedCode {
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::Daemon(code) => code.as_str(),
+            Self::Library(code) => code,
+        }
+    }
+}
+
 impl DaemonError {
-    /// Builds one agent-facing daemon failure.
+    /// Builds one agent-facing daemon failure from a code this daemon owns.
     #[must_use]
-    pub fn new(code: &'static str, cause: impl Into<String>, recovery: impl Into<String>) -> Self {
+    pub fn new(code: DaemonCode, cause: impl Into<String>, recovery: impl Into<String>) -> Self {
         Self {
-            code,
+            code: OwnedCode::Daemon(code),
+            cause: cause.into(),
+            recovery: recovery.into(),
+        }
+    }
+
+    /// A code owned by sc-runtime or sc-transport, not by this daemon.
+    #[must_use]
+    pub fn from_library(
+        code: &'static str,
+        cause: impl Into<String>,
+        recovery: impl Into<String>,
+    ) -> Self {
+        Self {
+            code: OwnedCode::Library(code),
             cause: cause.into(),
             recovery: recovery.into(),
         }
@@ -32,7 +65,7 @@ impl DaemonError {
     /// Stable code.
     #[must_use]
     pub fn code(&self) -> &str {
-        self.code
+        self.code.as_str()
     }
 
     /// What failed.
@@ -50,7 +83,11 @@ impl DaemonError {
 
 impl std::fmt::Display for DaemonError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        formatter.write_str(&format_agent_error(self.code, &self.cause, &self.recovery))
+        formatter.write_str(&format_agent_error(
+            self.code.as_str(),
+            &self.cause,
+            &self.recovery,
+        ))
     }
 }
 
@@ -63,7 +100,7 @@ pub fn runtime_error(error: &sc_runtime::RuntimeError) -> DaemonError {
         Some(cause) => format!("{}: {cause}", error.message()),
         None => error.message().to_owned(),
     };
-    DaemonError::new(error.code(), cause, error.remediation())
+    DaemonError::from_library(error.code(), cause, error.remediation())
 }
 
 /// Formats transport facts without embedding its Display code or recovery.
@@ -90,7 +127,7 @@ pub fn finish(
 ) -> Result<(), DaemonError> {
     let shutdown = shutdown.map_err(|cause| {
         DaemonError::new(
-            OBSERVABILITY_SHUTDOWN,
+            DaemonCode::ObservabilityShutdown,
             cause.to_string(),
             "inspect sink health and retry shutdown",
         )
@@ -164,7 +201,7 @@ mod tests {
 
     #[test]
     fn operation_remains_primary_and_shutdown_only_fails_success() {
-        let primary = DaemonError::new(
+        let primary = DaemonError::from_library(
             "RUNTIME.BIND_FAILED",
             "endpoint occupied",
             "read the cause and retry",

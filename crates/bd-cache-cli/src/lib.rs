@@ -282,16 +282,8 @@ fn reported_text(body: &str) -> String {
         .and_then(Value::as_str)
         .unwrap_or("BD_CACHE.INTERNAL");
     let message = error.get("message").and_then(Value::as_str).unwrap_or("");
-    let mut out = format!("error: {code}: {message}\n");
-    if let Some(retryable) = error.pointer("/details/retryable") {
-        use std::fmt::Write as _;
-        let _ = writeln!(out, "retryable: {retryable}");
-    }
-    if let Some(action) = error.get("suggested_action").and_then(Value::as_str) {
-        use std::fmt::Write as _;
-        let _ = writeln!(out, "suggested action: {action}");
-    }
-    out
+    let action = error.get("suggested_action").and_then(Value::as_str);
+    render::text::describe(code, message, action, error.get("details"))
 }
 
 /// The exit code and stdout of a result.
@@ -309,8 +301,9 @@ fn finish(result: &Result<Value, commands::Failure>, text: bool) -> (i32, String
             message,
             retryable,
             suggestion,
+            cause,
         }) => {
-            let body = daemon::not_running_envelope(message, *retryable, suggestion);
+            let body = daemon::not_running_envelope(message, *retryable, suggestion, *cause);
             if text {
                 return (EXIT_ERROR, reported_text(&body));
             }

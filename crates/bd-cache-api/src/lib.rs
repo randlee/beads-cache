@@ -94,6 +94,7 @@ mod decode;
 mod error;
 mod filter;
 mod ops;
+mod overlay;
 mod page;
 pub mod request;
 pub mod socket;
@@ -105,12 +106,14 @@ pub use data::Data;
 pub use decode::decode;
 #[doc(inline)]
 pub use error::{
-    ApiError, CODE_PREFIX, ERROR_TABLE, ErrorKind, ErrorSpec, Unsupported, classify_code, spec,
+    ApiError, CODE_PREFIX, DaemonCode, ERROR_TABLE, ErrorKind, ErrorSpec, Unsupported,
+    classify_code, spec,
 };
 #[doc(inline)]
 pub use ops::{
     CacheFacts, SyncFacts, SyncRowFacts, SyncRows, execute, execute_health, execute_legacy,
 };
+pub use overlay::{SettingsOverlay, duration_from_millis, duration_from_secs, millis_of};
 #[doc(inline)]
 pub use page::{Cursor, ListSort};
 #[doc(inline)]

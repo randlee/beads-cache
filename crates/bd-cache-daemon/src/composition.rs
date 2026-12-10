@@ -13,7 +13,11 @@ pub async fn run(
     observability: &crate::observability::Observability,
 ) -> Result<(), crate::agent_error::DaemonError> {
     let targets = crate::store_targets(config, transport_name).map_err(|error| {
-        crate::agent_error::DaemonError::new(error.code(), error.fact_text(), error.recovery())
+        crate::agent_error::DaemonError::from_library(
+            error.code(),
+            error.fact_text(),
+            error.recovery(),
+        )
     })?;
     #[cfg(feature = "cron")]
     let cron_config = config.cron.clone();
@@ -64,11 +68,10 @@ pub async fn run(
                     cache_path,
                 )
                 .map_err(|error| {
-                    sc_runtime::RuntimeError::stores_failed(
-                        crate::bdc::CRON_STARTUP_CODE,
+                    crate::bdc::stores_failed(
+                        bd_cache_api::DaemonCode::CronStartup,
                         error.to_string(),
                         "correct cron configuration and restart the daemon",
-                        None,
                     )
                 })?;
                 let cancel = opened.cancel.clone();
@@ -96,11 +99,10 @@ pub async fn run(
                         })
                         .await
                         .map_err(|error| {
-                            sc_runtime::RuntimeError::stores_failed(
-                                crate::bdc::STORE_FAILED_CODE,
+                            crate::bdc::stores_failed(
+                                bd_cache_api::DaemonCode::StoreFailed,
                                 error.to_string(),
                                 "the cache open task did not finish",
-                                None,
                             )
                         })??;
                         crate::bdc::check_schedule_version(&db_for_check).await?;
@@ -140,14 +142,14 @@ pub async fn run(
                         Ok(Ok(())) => {}
                         Ok(Err(error)) => {
                             cron_failure = Some(crate::agent_error::DaemonError::new(
-                                "CRON.WORKER_FAILED",
+                                bd_cache_api::DaemonCode::CronWorkerFailed,
                                 cron_worker_cause(&error),
                                 "inspect the cron worker error and restart the daemon",
                             ));
                         }
                         Err(error) => {
                             cron_failure = Some(crate::agent_error::DaemonError::new(
-                                "CRON.WORKER_JOIN",
+                                bd_cache_api::DaemonCode::CronWorkerJoin,
                                 error.to_string(),
                                 "restart the daemon; the cron worker task did not finish",
                             ));
