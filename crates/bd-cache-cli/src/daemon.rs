@@ -1155,7 +1155,7 @@ mod tests {
             // Dropping `Child` does not stop the process. The parent checks
             // that its stdout still closes while this sleeper is alive.
             drop(child);
-            Ok(())
+            return Ok(());
         }
 
         let dir = tempfile::tempdir().map_err(|error| error.to_string())?;
