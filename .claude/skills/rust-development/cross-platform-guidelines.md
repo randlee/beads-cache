@@ -30,7 +30,7 @@ let path = dir.path().join("test-artifact");
 ### Verification
 
 ```bash
-grep -rn '"/tmp/' --include='*.rs' --exclude-dir=target . && echo "FAIL: Found /tmp hardcoding" || echo "OK"
+grep -rn '"/tmp/' crates/ && echo "FAIL: Found /tmp hardcoding" || echo "OK"
 ```
 
 ## File Paths

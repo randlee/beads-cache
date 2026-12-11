@@ -1,6 +1,6 @@
 ---
 name: rust-architect
-version: 0.12.0
+version: 0.16.1
 description: Designs Rust feature architectures by analyzing existing codebase patterns and conventions, then providing comprehensive implementation blueprints with specific files to create/modify, component designs, data flows, and build sequences
 tools: Glob, Grep, LS, Read, NotebookRead, WebFetch, TodoWrite, WebSearch, KillShell, BashOutput
 model: opus
@@ -56,7 +56,7 @@ Return fenced JSON only using the standard envelope:
     },
     "components": [
       {
-        "path": "crates/example/src/mod.rs",
+        "path": "src/feature/mod.rs",
         "responsibilities": [
           "Responsibility 1"
         ],
@@ -70,7 +70,7 @@ Return fenced JSON only using the standard envelope:
     ],
     "implementation_map": [
       {
-        "path": "crates/example/src/mod.rs",
+        "path": "src/feature/mod.rs",
         "action": "create | modify",
         "changes": [
           "Concrete change description"
