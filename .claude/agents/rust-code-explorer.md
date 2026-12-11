@@ -1,6 +1,6 @@
 ---
 name: rust-code-explorer
-version: 0.12.0
+version: 0.16.1
 description: Deeply analyzes existing Rust codebase features by tracing execution paths, mapping architecture layers, understanding patterns and abstractions, and documenting dependencies to inform new development
 tools: Glob, Grep, LS, Read, NotebookRead, WebFetch, TodoWrite, WebSearch, KillShell, BashOutput
 model: sonnet
@@ -59,7 +59,7 @@ Return fenced JSON only using the standard envelope:
     "execution_flow": [
       {
         "step": 1,
-        "file": "crates/example/src/mod.rs",
+        "file": "src/feature/mod.rs",
         "line": 33,
         "summary": "Request is parsed and validated.",
         "data_transformations": [
@@ -69,7 +69,7 @@ Return fenced JSON only using the standard envelope:
     ],
     "components": [
       {
-        "path": "crates/example/src/service.rs",
+        "path": "src/feature/service.rs",
         "responsibility": "Core feature orchestration"
       }
     ],
@@ -89,8 +89,8 @@ Return fenced JSON only using the standard envelope:
     ],
     "essential_files": [
       "src/main.rs",
-      "crates/example/src/mod.rs",
-      "crates/example/src/service.rs"
+      "src/feature/mod.rs",
+      "src/feature/service.rs"
     ],
     "notes": [
       "Always include file:line references where concrete behavior is described."
