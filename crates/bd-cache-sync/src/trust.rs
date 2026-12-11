@@ -20,27 +20,64 @@ pub struct TrustedCacheFile {
     path: PathBuf,
 }
 
+/// Why a cache file failed the trust check.
+#[derive(Debug)]
+pub enum UntrustedReason {
+    /// `metadata` could not be read. The error is [`Error::source`](std::error::Error::source).
+    Metadata(std::io::Error),
+    /// The file is owned by `owner`, not the current user.
+    OtherOwner {
+        /// The file's uid.
+        owner: u32,
+        /// This process's effective uid.
+        current: u32,
+    },
+    /// Group- or world-writable.
+    Writable {
+        /// The permission bits.
+        mode: u32,
+    },
+}
+
 /// The cache file failed the trust check: no code is run.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug)]
 pub struct Untrusted {
     /// The cache file.
     pub path: PathBuf,
-    /// Why, e.g. `group- or world-writable (mode 0664)`.
-    pub reason: String,
+    /// Why no code runs.
+    pub reason: UntrustedReason,
 }
 
 impl fmt::Display for Untrusted {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "the cache file {} is not trusted: {}; no hook or Python row runs from it",
-            self.path.display(),
-            self.reason
-        )
+        match &self.reason {
+            UntrustedReason::Metadata(_) => write!(
+                f,
+                "the cache file {} could not be read; no hook or Python row runs from it",
+                self.path.display()
+            ),
+            UntrustedReason::OtherOwner { owner, current } => write!(
+                f,
+                "the cache file {} is owned by uid {owner}, not by the current user (uid {current})",
+                self.path.display()
+            ),
+            UntrustedReason::Writable { mode } => write!(
+                f,
+                "the cache file {} is group- or world-writable (mode {mode:04o})",
+                self.path.display()
+            ),
+        }
     }
 }
 
-impl std::error::Error for Untrusted {}
+impl std::error::Error for Untrusted {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match &self.reason {
+            UntrustedReason::Metadata(error) => Some(error),
+            UntrustedReason::OtherOwner { .. } | UntrustedReason::Writable { .. } => None,
+        }
+    }
+}
 
 impl TrustedCacheFile {
     /// Checks `path`: owned by the effective user, not group- or world-writable (Unix).
@@ -55,7 +92,7 @@ impl TrustedCacheFile {
     /// ```
     /// # #[cfg(unix)] {
     /// use std::os::unix::fs::PermissionsExt;
-    /// use bd_cache_sync::TrustedCacheFile;
+    /// use bd_cache_sync::trust::TrustedCacheFile;
     ///
     /// let file = tempfile::NamedTempFile::new().unwrap();
     /// std::fs::set_permissions(file.path(), std::fs::Permissions::from_mode(0o600)).unwrap();
@@ -81,23 +118,26 @@ impl TrustedCacheFile {
 #[cfg(unix)]
 fn check_platform(path: &Path) -> Result<(), Untrusted> {
     use std::os::unix::fs::MetadataExt as _;
-    let untrusted = |reason: String| Untrusted {
+    let meta = std::fs::metadata(path).map_err(|error| Untrusted {
         path: path.to_path_buf(),
-        reason,
-    };
-    let meta = std::fs::metadata(path).map_err(|e| untrusted(format!("cannot read it: {e}")))?;
+        reason: UntrustedReason::Metadata(error),
+    })?;
     let euid = rustix::process::geteuid().as_raw();
     if meta.uid() != euid {
-        return Err(untrusted(format!(
-            "owned by uid {}, not by the current user (uid {euid})",
-            meta.uid()
-        )));
+        return Err(Untrusted {
+            path: path.to_path_buf(),
+            reason: UntrustedReason::OtherOwner {
+                owner: meta.uid(),
+                current: euid,
+            },
+        });
     }
     let mode = meta.mode() & 0o7777;
     if mode & 0o022 != 0 {
-        return Err(untrusted(format!(
-            "group- or world-writable (mode {mode:04o})"
-        )));
+        return Err(Untrusted {
+            path: path.to_path_buf(),
+            reason: UntrustedReason::Writable { mode },
+        });
     }
     Ok(())
 }
@@ -106,10 +146,12 @@ fn check_platform(path: &Path) -> Result<(), Untrusted> {
 fn check_platform(path: &Path) -> Result<(), Untrusted> {
     // The Windows ACL check is a documented gap (REQ-BDC-0723): the file
     // must exist, and nothing more is checked.
-    std::fs::metadata(path).map(|_| ()).map_err(|e| Untrusted {
-        path: path.to_path_buf(),
-        reason: format!("cannot read it: {e}"),
-    })
+    std::fs::metadata(path)
+        .map(|_| ())
+        .map_err(|error| Untrusted {
+            path: path.to_path_buf(),
+            reason: UntrustedReason::Metadata(error),
+        })
 }
 
 #[cfg(all(test, unix))]

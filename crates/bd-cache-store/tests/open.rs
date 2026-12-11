@@ -1,3 +1,20 @@
+#![allow(
+    missing_docs,
+    missing_debug_implementations,
+    redundant_imports,
+    dead_code,
+    clippy::all,
+    clippy::pedantic,
+    clippy::map_err_ignore,
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    reason = "folded scaffold tests keep their existing style"
+)]
+
 //! Opening the file: settings, schema version, identity, one connection per process
 //! (REQ-BDC-0103, 0104, 0107; NFR-BDC-0007).
 #![allow(
@@ -214,7 +231,7 @@ fn v3_tables_are_unchanged_and_extensions_are_additive() {
         "tick_lease",
         "hook_state",
         "sync_run",
-        "sc_cron_schedule",
+        "sc_cron_schedules",
     ] {
         assert!(!names(table).is_empty(), "{table} exists");
     }
@@ -356,4 +373,99 @@ fn a_refused_file_keeps_its_journal_mode_version_and_data() {
     assert_eq!(err.code(), "BD_CACHE.SCHEMA_VERSION");
     assert_eq!(snapshot(&raw(&path)), before);
     assert_eq!(before.0, "delete", "the journal mode is untouched");
+}
+
+/// Schema creation fails after SharedDb has persisted WAL. The file was a
+/// rollback journal, so the failed open puts that header back.
+#[test]
+fn a_failed_initialize_keeps_a_rollback_journal() {
+    let tmp = TempDir::new("init-fails");
+    let path = file(&tmp);
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    {
+        let conn = raw(&path);
+        conn.execute_batch("CREATE TABLE beads (id TEXT PRIMARY KEY)")
+            .unwrap();
+        let mode: String = conn
+            .pragma_query_value(None, "journal_mode", |row| row.get(0))
+            .unwrap();
+        assert_eq!(mode, "delete");
+    }
+    let err = SqliteStore::open_at(&path, &identity()).unwrap_err();
+    assert_eq!(err.code(), "BD_CACHE.STORE_FAILED", "{err}");
+    let mode: String = raw(&path)
+        .pragma_query_value(None, "journal_mode", |row| row.get(0))
+        .unwrap();
+    assert_eq!(mode, "delete", "a failed open does not leave WAL");
+    let version: i32 = raw(&path)
+        .pragma_query_value(None, "user_version", |row| row.get(0))
+        .unwrap();
+    assert_eq!(version, 0);
+    for suffix in ["-wal", "-shm"] {
+        let mut sidecar = path.as_os_str().to_os_string();
+        sidecar.push(suffix);
+        assert!(
+            !std::path::Path::new(&sidecar).exists(),
+            "open left {suffix}"
+        );
+    }
+}
+
+/// A read uses the reader pool and returns while a writer transaction is open
+/// (NFR-BDC-0007). The second open of this file is still refused.
+#[test]
+fn a_read_does_not_wait_behind_a_writer() {
+    let tmp = TempDir::new("reader-pool");
+    let path = file(&tmp);
+    let store = SqliteStore::open_at(&path, &identity()).unwrap();
+    let second = SqliteStore::open_at(&path, &identity()).unwrap_err();
+    assert_eq!(second.code(), "BD_CACHE.STORE_IN_USE");
+    assert!(
+        second.detail().contains("NFR-BDC-0007"),
+        "{}",
+        second.detail()
+    );
+
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap();
+    runtime.block_on(async {
+        use sc_cron::Schedule;
+        use sc_storage::{Filter, Query, Reader, Transactional};
+        let db = store.database();
+        let (entered_tx, entered_rx) = tokio::sync::oneshot::channel();
+        let release = std::sync::Arc::new(tokio::sync::Notify::new());
+        let writer = db.clone();
+        let release_for_writer = std::sync::Arc::clone(&release);
+        let hold = tokio::spawn(async move {
+            let mut entered_tx = Some(entered_tx);
+            writer
+                .transaction(move |_tx| {
+                    let release_for_writer = std::sync::Arc::clone(&release_for_writer);
+                    let entered_tx = entered_tx.take();
+                    Box::pin(async move {
+                        if let Some(entered_tx) = entered_tx {
+                            let _ = entered_tx.send(());
+                        }
+                        release_for_writer.notified().await;
+                        Ok(())
+                    })
+                })
+                .await
+                .unwrap();
+        });
+        entered_rx.await.unwrap();
+        let started = std::time::Instant::now();
+        let rows = Reader::<Schedule>::select(&db, &Query::new(Filter::all()))
+            .await
+            .unwrap();
+        assert!(
+            started.elapsed() < std::time::Duration::from_millis(500),
+            "the read waited behind the writer"
+        );
+        assert!(rows.is_empty());
+        release.notify_waiters();
+        hold.await.unwrap();
+    });
 }

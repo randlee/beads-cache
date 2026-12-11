@@ -8,12 +8,12 @@ members = [
     "crates/bd-cache-api",
     "crates/bd-cache-cli",
     "crates/bd-cache-model",
+    "crates/bd-cache-daemon",
     "crates/bd-cache-py",
     "crates/bd-cache-store",
     "crates/bd-cache-sync",
     "crates/sc-bd-cli",
     "crates/sc-beads",
-    "crates/sc-cron",
 ]
 resolver = "3"
 
@@ -31,13 +31,14 @@ bd-cache = { path = "crates/bd-cache", version = "0.2.0" }
 bd-cache-api = { path = "crates/bd-cache-api", version = "0.2.0" }
 bd-cache-model = { path = "crates/bd-cache-model", version = "0.2.0" }
 bd-cache-store = { path = "crates/bd-cache-store", version = "0.2.0" }
+bd-cache-daemon = { path = "crates/bd-cache-daemon", version = "0.2.0" }
 bd-cache-sync = { path = "crates/bd-cache-sync", version = "0.2.0" }
 sc-bd-cli = { path = "crates/sc-bd-cli", version = "0.2.0" }
 sc-beads = { path = "crates/sc-beads", version = "0.2.0" }
-sc-cron = { path = "crates/sc-cron", version = "0.2.0" }
+sc-cron = { version = "0.5.0" }
 
 # third-party crates used in phase a
-rusqlite = { version = "0.41", features = ["bundled"] }   # NFR-BDC-0007: bundled SQLite
+rusqlite = { version = "0.43", features = ["bundled"] }   # NFR-BDC-0007: bundled SQLite; 0.43 matches registry sc-cron 0.5.0
 fs4 = "1.1"                                                # drain lock (flock), a-4
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -62,11 +63,22 @@ process-wrap = { version = "10", default-features = false, features = ["tokio1",
 # QA97R2-014): a safe call, no `unsafe`; already in Cargo.lock through tempfile.
 rustix = { version = "1.1.6", default-features = false }
 
-# phase b: the bdc CLI (sprint b-3a). sc-command is a git dependency on purpose:
-# it is not published to crates.io, so bd-cache-cli stays `publish = false`
-# (ADR-CLI-0001, docs/bd-cache-cli/architecture.md).
-sc-command = { git = "https://github.com/randlee/sc-runtime", tag = "v0.1.0" }
-sc-observability-types = "1.5"                             # ErrorCode, the type of an sc-command OpError code
+# crates.io sc-command 0.5.0 replaces the git pin on sc-runtime v0.1.0 (ADR-CLI-0001).
+sc-command = { version = "0.5.0" }
+sc-config = { version = "0.5.0" }
+sc-runtime = { version = "0.5.0" }
+sc-storage = { version = "0.5.0" }
+sc-runtime-db-sqlite = { version = "0.5.2" }
+sc-invoke = { version = "0.5.0" }
+monty-invoke = { version = "0.5.0" }
+monty-types = "=1.6.0"
+sc-observability = { version = "=1.5.0" }
+sc-observability-types = "=1.5.0"
+sc-transport = { version = "0.5.0" }
+tokio-util = { version = "0.7", features = ["rt"] }
+axum = { version = "0.8.9", features = ["http1", "json", "tokio"] }
+utoipa = "=6.0.0"
+utoipa-axum = "=0.3.0"
 clap = { version = "4", default-features = false, features = ["std", "error-context", "suggestions", "usage"] }
 
 # phase b, phase-end fix RSH-001: bdc's SIGTERM / SIGINT / SIGHUP handling

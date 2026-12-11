@@ -1,0 +1,14 @@
+{
+  "database": "application.db",
+  "logging": {
+    "enableConsoleSink": true,
+    "enableFileSink": false
+  },
+  "cron": {
+    "max_schedule_rows": 10,
+    "log_level": "all",
+    "environment": {
+      "allow_process": ["PATH", "HOME"]
+    }
+  }
+}

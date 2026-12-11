@@ -30,6 +30,8 @@ harness. Sprint b-3a shipped the skeleton; sprint b-3 adds the commands over
 
 **Status:** Approved (lead ruling S60, bc-lead, 2026-10-25; phase B closed, 2026-10-25)
 
+*Noted by sprint d-3 (ADR-BDC-0017, not a new approval):* sc-command is crates.io 0.5.0, not a git tag. `publish = false` stays because `bd-cache` and `bdc` are binaries.
+
 Context: the CLI replies in sc-command's `Envelope` (contract §4, ADR-BDC-0009).
 sc-command is in randlee/sc-runtime and is not published to crates.io; a crate
 with a git dependency cannot be published. The three crates that are published

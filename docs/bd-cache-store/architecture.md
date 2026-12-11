@@ -13,6 +13,8 @@ cache file, ADR-BDC-0014), rusqlite (bundled, NFR-BDC-0007), fs4 (the drain lock
 [`../architecture.md`](../architecture.md) lists them; ADR-STORE-0005, amended by
 ADR-BDC-0014, records them with the test-only features.
 
+Sprint d-2, citing ADR-BDC-0017: the live schedule table is `sc_cron_schedules` on the daemon's one `SharedDb`. `user_version` stays 3. Ordinary open of a `user_version` 3 file that still has `sc_cron_schedule` fails `BD_CACHE.SCHEDULE_INVALID` until an explicit migration. The root `CacheScheduleStore` stays until d-3; it is not the daemon opener.
+
 | Module | Contents |
 |---|---|
 | `location` | `DoltDatabase`, `ProjectId`, `DatabaseIdentity` (`.beads/metadata.json`, `$BEADS_DIR` aware), `BeadsDirOverride` and `BeadsDirError` (the one validated `$BEADS_DIR`, S49), `CacheLocation`, `beads_dir`, `load_repo_config` and `ConfigLoadError` |
@@ -547,6 +549,8 @@ dating, the plans and SQL work (VM steps), the undatable-entry warning and the h
 ## ADR-STORE-0005: Dependencies and test-only features
 
 **Status:** Approved (lead ruling S32, bc-lead, 2026-10-24); revised for QA6-002/QA6-003 (fix-a-7-8); tempfile for doctests (QA7-005, fix-a-7-10). Amended by ADR-BDC-0014 (sprint b-7): the runtime dependency `sc-cron`. Amended in sprint b-7 (fix round 1, B7Q1-006): the dev-dependency feature rusqlite `trace`.
+
+*Noted by sprint d-3 (ADR-BDC-0017, not a new approval):* `sc-cron` is a dev-dependency. The live schedule is the daemon's `Cron<SharedDb>`. The store does not ship a `CacheScheduleStore`. ADR-STORE-0004 is not amended.
 
 Context: the Crate Layout of [`../architecture.md`](../architecture.md) lists each
 crate's dependencies; the store's test-only features were recorded nowhere (ARCH-403),

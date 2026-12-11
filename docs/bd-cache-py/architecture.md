@@ -124,6 +124,8 @@ text alone.
 
 **Status:** Approved (lead ruling, bc-lead, 2026-10-24); the one-connection rule is restated for the phase-B methods by ADR-PY-0006
 
+*Noted by sprint d-3 (ADR-BDC-0017, not a new approval):* the handle does not own the cache connection. It is the Unix-socket client of `bd-cache-daemon`. The mutex is the process-local slot (one handle per repository in the process). The daemon holds the file.
+
 Context: ADR-CORE-0001: a `Cache` is `Send`, `!Sync`, owns one connection,
 and every verb is synchronous. A verb can wait on `bd` for up to its deadline.
 The first draft made the handle `#[pyclass(unsendable)]`; a handle touched or

@@ -69,7 +69,10 @@ requirements:
     - REQ-SYNC-0013
 adrs:
   - ADR-STORE-0001
+  - ADR-STORE-0002
   - ADR-STORE-0003
+  - ADR-STORE-0004
+  - ADR-STORE-0005
   - ADR-STORE-0006
   - ADR-BDC-0006
   - ADR-BDC-0011
@@ -253,6 +256,14 @@ One `SharedDb` open is one writer connection plus the reader pool. A second stor
 **ADR-SYNC-0002.** The reader pool does not change the `Arc<Mutex<Cache>>` / `spawn_blocking` decision. The copied decision stays.
 
 **ADR-SYNC-0006.** Cargo feature `sc-cron-0-2` is d-2-only. It keeps local `sc-cron` 0.2.0 out of the daemon graph. d-3 deletes that feature and declares registry `sc-cron` 0.5.0 on `crates/bd-cache-sync`.
+
+**REQ-CRON-0007.** The live table `sc_cron_schedules` is `id`, `name`, and `body`. It has no generation column. v3 DDL and `user_version` stay 3. Do not add a generation column. These `crates/bd-cache-store/tests/schedule_store.rs` assertions are retired and are not ported onto the SharedDb seam, because a stale generation cannot fence a write that has nothing to compare:
+
+- `a_stale_generation_is_fenced_on_every_run_state_write`
+- `replace_of_an_active_row_keeps_its_id_raises_its_generation_and_keeps_the_flag`
+- the generation checks in `create_reads_back_every_field_and_keeps_timestamps_as_given`, `create_after_stop_restarts_in_place_with_every_field_from_the_new_row`, `run_state_writes_on_an_ended_row_change_nothing`, and `set_enabled_flips_only_the_flag_and_set_next_is_refused_while_disabled` (`record_run`, `set_next`, `stop`, and `disable` take a `Generation`)
+
+`a_corrupt_row_is_named_by_get_and_skipped_by_list_active` and `list_active_survives_reopen_and_orders_by_created_at` are ported onto this table without a schema change. A `body` that does not decode is named by `get` of that id and is not served as a schedule; the good row stays readable by its id. A full list fails rather than skipping, because the scaffold select decodes every row. Reopen reads the same rows back in `Cron::list` order (name, then id). There is no `created_at` column to order by.
 
 **REQ-CRON-0017.** One enabled row is still one transaction. The live API is `Cron<SharedDb>` and `NewSchedule`. At most one of the two sync rows is enabled, and a write that would enable both does not.
 

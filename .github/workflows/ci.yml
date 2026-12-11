@@ -74,8 +74,8 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
 
-      - name: Publish dry run (sc-beads, sc-bd-cli, sc-cron)
-        run: cargo publish --dry-run -p sc-beads -p sc-bd-cli -p sc-cron
+      - name: Publish dry run (sc-beads, sc-bd-cli)
+        run: cargo publish --dry-run -p sc-beads -p sc-bd-cli
 
       - name: Crate boundaries (docs/architecture.md, Boundaries and Dependencies)
         run: |
@@ -227,4 +227,6 @@ jobs:
       # Unix and the p95 reported (lead ruling S80); Windows reports both (S79).
       # The log also reports the ungated pending-write case.
       - name: Latency (NFR-BDC-0002, release profile)
-        run: cargo test --locked --release -p bd-cache-cli --test latency -- --ignored --nocapture
+        run: |
+          cargo build --locked --release -p bd-cache-daemon --bin bd-cache-daemon
+          cargo test --locked --release -p bd-cache-cli --test latency -- --ignored --nocapture

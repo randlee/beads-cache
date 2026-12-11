@@ -158,6 +158,13 @@ pub(crate) const COMMANDS: &[CommandSpec] = &[
 /// `INGEST_INVALID` (`too_large`, `too_many_rows`, `row_invalid`,
 /// `membership`) and `BAD_ARGS` (a member other than `rows` and `blocked`, a
 /// read that fails), as `IngestSnapshot::from_reader` gives them.
+#[cfg_attr(
+    not(test),
+    expect(
+        dead_code,
+        reason = "stdin is folded into the request JSON before decode"
+    )
+)]
 pub(crate) fn with_stdin_snapshot(req: Request, input: impl Read) -> Result<Request, ApiError> {
     let Request::ScopesIngest(ingest) = req else {
         return Ok(req);

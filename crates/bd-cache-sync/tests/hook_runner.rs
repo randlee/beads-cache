@@ -1,24 +1,40 @@
-//! The post-sync hook (REQ-BDC-0723, 0727, 0728; ADR-SYNC-0008) through the
-//! built-in run, with a stub interpreter (a shell script) in place of
-//! `python -I -m bd_cache_rs.run`. Unix: the stub is a shell script. The
-//! Windows job-object kill of a hook and of a Python row, and the
-//! Ctrl-Break stop of `cron run`, are real-process tests on Windows:
-//! `crates/bd-cache-cli/tests/windows.rs`, run by CI's windows-latest job.
+#![allow(
+    missing_docs,
+    missing_debug_implementations,
+    redundant_imports,
+    dead_code,
+    clippy::all,
+    clippy::pedantic,
+    clippy::map_err_ignore,
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    reason = "folded scaffold tests keep their existing style"
+)]
+
+//! The post-sync hook (REQ-BDC-0723, 0727, 0728; ADR-SYNC-0008) on
+//! `Cron<SharedDb>`. Each case writes the built-in row and triggers it; the
+//! scheduler's invoker runs the hook against the fake cache, with a stub
+//! interpreter (a shell script) in place of `python -I -m bd_cache_rs.run`.
+//! Unix: the stub is a shell script. The Windows job-object kill of a hook
+//! and of a Python row, and the Ctrl-Break stop of `cron run`, are
+//! real-process tests on Windows: `crates/bd-cache-cli/tests/windows.rs`,
+//! run by CI's windows-latest job.
 
 #![cfg(unix)]
-#![expect(
-    clippy::unwrap_used,
-    reason = "test code: a failed unwrap is a test failure"
-)]
 
 mod common;
 
 use std::os::unix::fs::PermissionsExt as _;
 use std::time::Duration;
 
-use bd_cache_model::{CacheStore, TickBudget, TickRunReason};
+use bd_cache_model::{CacheStore as _, TickBudget, TickRunReason};
 use bd_cache_sync::{BuiltinPayload, EnvNames, HookStep, PostSyncHook};
-use common::{HookStub, World, escalate, escalate_with, gate_file, label_scope, run_builtin};
+use common::hook_cron::HookCron;
+use common::{HookStub, escalate, escalate_with, gate_file, label_scope};
 use sc_beads::Timestamp;
 use sc_beads::testing::{FakeOp, Injection};
 
@@ -42,14 +58,12 @@ fn with_hook_env(
 /// allowlist and a private temp cwd (REQ-BDC-0723, 0727).
 #[tokio::test(flavor = "multi_thread")]
 async fn the_hook_gets_every_result_in_one_request_from_an_isolated_child() {
-    let world = World::new();
-    world.add("b1", &["area"], |_| {});
-    let seqs = escalate(&world, 2);
+    let hook = HookCron::open().await;
+    hook.world().add("b1", &["area"], |_| {});
+    let seqs = escalate(hook.world(), 2);
     let stub = HookStub::new();
-    let cache = world.shared(vec![label_scope("lbl", "area")]);
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &world.ctx())
-        .await
-        .unwrap();
+    hook.set_scopes(vec![label_scope("lbl", "area")]);
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     assert_eq!(reply.hook.status, HookStep::Ok, "{:?}", reply.hook);
     assert_eq!(reply.hook.result.as_ref().unwrap()["handled"], true);
     let req = stub.request(1);
@@ -101,13 +115,13 @@ async fn the_hook_gets_every_result_in_one_request_from_an_isolated_child() {
     }
     assert!(names.contains("BD_CACHE_PATH") && names.contains("BEADS_DIR"));
     let cwd = stub.read("cwd");
-    assert!(cwd.contains("sc-cron-child-"), "a private temp cwd: {cwd}");
+    assert!(cwd.contains("bd-cache-child-"), "a private temp cwd: {cwd}");
     assert!(
         !std::path::Path::new(cwd.trim()).exists(),
         "removed after the call"
     );
     // The run marks nothing: the entries are still unannounced, and offered once.
-    let left = world.store.unannounced_escalations().unwrap();
+    let left = hook.world().store.unannounced_escalations().unwrap();
     assert_eq!(left.len(), 2);
     assert!(left.iter().all(|e| e.first_offered_at.is_some()));
 }
@@ -117,17 +131,15 @@ async fn the_hook_gets_every_result_in_one_request_from_an_isolated_child() {
 /// a full reserve after its `now` (REQ-BDC-0703 as amended).
 #[tokio::test(flavor = "multi_thread")]
 async fn a_sync_that_uses_its_whole_share_leaves_the_hook_its_reserve() {
-    let world = World::new();
-    world.add("b1", &["area"], |_| {});
-    world.bd.inject(
+    let hook = HookCron::open().await;
+    hook.world().add("b1", &["area"], |_| {});
+    hook.world().bd.inject(
         FakeOp::ListScope,
         Injection::Delay(Duration::from_secs(3600)),
     );
     let stub = HookStub::new();
-    let cache = world.shared(vec![label_scope("lbl", "area")]);
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &world.ctx())
-        .await
-        .unwrap();
+    hook.set_scopes(vec![label_scope("lbl", "area")]);
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     assert_eq!(reply.hook.status, HookStep::Ok);
     let req = stub.request(1);
     let now = Timestamp::parse(req["now"].as_str().unwrap()).unwrap();
@@ -147,15 +159,15 @@ async fn a_sync_that_uses_its_whole_share_leaves_the_hook_its_reserve() {
 /// use up, so the real timer never races the stub's start.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_hook_past_its_deadline_is_killed_with_its_tree_and_the_run_finishes() {
-    let world = World::new();
+    let hook = HookCron::open().await;
     let stub = HookStub::new();
     stub.mode("hang");
     let (ready, life) = (gate_file(stub.fifo("ready")), gate_file(stub.fifo("life")));
-    let cache = world.shared(vec![]);
     let payload = with_hook(&stub, 20_000, 10_000);
-    let ctx = world.ctx();
-    let expire = ctx.expire.clone();
-    let run = tokio::spawn(async move { run_builtin(&cache, &payload, &ctx).await });
+    hook.arm();
+    let expire = hook.expire();
+    let store = hook.world().store.clone();
+    let run = tokio::spawn(async move { hook.run_held(&payload).await });
     tokio::task::spawn_blocking(move || ready.recv_timeout(Duration::from_secs(10)).unwrap())
         .await
         .unwrap();
@@ -163,39 +175,32 @@ async fn a_hook_past_its_deadline_is_killed_with_its_tree_and_the_run_finishes()
     tokio::task::spawn_blocking(move || life.recv_timeout(Duration::from_secs(20)).unwrap())
         .await
         .unwrap();
-    let reply = run.await.unwrap().unwrap();
+    let reply = run.await.unwrap();
     assert_eq!(reply.hook.status, HookStep::Failed);
     let error = reply.hook.error.unwrap();
     assert_eq!(error["code"], "BD_CACHE.TICK_RUN_FAILED");
     assert_eq!(error["details"]["reason"], "timeout");
-    assert_eq!(world.store.lease().unwrap(), None);
+    assert_eq!(store.lease().unwrap(), None);
 }
 
 /// Output over 1 MiB on a pipe fails the hook (`oversize`); planted
 /// negative: the default stub passes (first test).
 #[tokio::test(flavor = "multi_thread")]
 async fn a_hook_that_floods_a_pipe_fails_as_oversize() {
-    let world = World::new();
+    let hook = HookCron::open().await;
     let stub = HookStub::new();
     stub.mode("flood");
-    let cache = world.shared(vec![]);
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &world.ctx())
-        .await
-        .unwrap();
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     assert_eq!(reply.hook.error.unwrap()["details"]["reason"], "oversize");
 }
 
 /// A cache file that is group-writable runs no hook (REQ-BDC-0723).
 #[tokio::test(flavor = "multi_thread")]
 async fn an_untrusted_cache_file_runs_no_hook() {
-    let world = World::new();
+    let hook = HookCron::open().await;
     let stub = HookStub::new();
-    let ctx = world.ctx();
-    std::fs::set_permissions(&ctx.cache_path, std::fs::Permissions::from_mode(0o664)).unwrap();
-    let cache = world.shared(vec![]);
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &ctx)
-        .await
-        .unwrap();
+    std::fs::set_permissions(hook.cache_path(), std::fs::Permissions::from_mode(0o664)).unwrap();
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     assert_eq!(stub.calls(), 0, "nothing ran");
     let error = reply.hook.error.unwrap();
     assert_eq!(
@@ -203,34 +208,29 @@ async fn an_untrusted_cache_file_runs_no_hook() {
         TickRunReason::Untrusted.as_str()
     );
     // Planted negative: private again, the hook runs.
-    std::fs::set_permissions(&ctx.cache_path, std::fs::Permissions::from_mode(0o600)).unwrap();
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &ctx)
-        .await
-        .unwrap();
+    std::fs::set_permissions(hook.cache_path(), std::fs::Permissions::from_mode(0o600)).unwrap();
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     assert_eq!((reply.hook.status, stub.calls()), (HookStep::Ok, 1));
 }
 
 /// A wrong protocol and a non-zero exit are each `TICK_RUN_FAILED`.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_wrong_protocol_and_a_failing_exit_are_each_a_failed_hook() {
-    let world = World::new();
+    let hook = HookCron::open().await;
     let stub = HookStub::new();
-    let cache = world.shared(vec![]);
     for mode in ["wrong", "fail"] {
         stub.mode(mode);
-        let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &world.ctx())
-            .await
-            .unwrap();
+        let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
         assert_eq!(reply.hook.status, HookStep::Failed, "{mode}");
         assert_eq!(
             reply.hook.error.as_ref().unwrap()["code"],
             "BD_CACHE.TICK_RUN_FAILED"
         );
     }
-    assert!(stub_stderr_kept(&world));
+    assert!(stub_stderr_kept(hook.world()));
 }
 
-fn stub_stderr_kept(world: &World) -> bool {
+fn stub_stderr_kept(world: &common::World) -> bool {
     world
         .store
         .hook_state()
@@ -244,18 +244,16 @@ fn stub_stderr_kept(world: &World) -> bool {
 /// is backed off, and the first success clears the count (REQ-BDC-0727).
 #[tokio::test(flavor = "multi_thread")]
 async fn unmarked_entries_are_offered_again_and_three_failures_start_the_backoff() {
-    let world = World::new();
-    escalate(&world, 1);
+    let hook = HookCron::open().await;
+    escalate(hook.world(), 1);
     let stub = HookStub::new();
     stub.mode("fail");
-    let cache = world.shared(vec![]);
-    let mut ctx = world.ctx();
-    ctx.period = Some(Duration::from_secs(60));
+    hook.set_period(Some(Duration::from_secs(60)));
     let payload = with_hook(&stub, 20_000, 5_000);
     for _ in 0..3 {
-        let reply = run_builtin(&cache, &payload, &ctx).await.unwrap();
+        let reply = hook.run(&payload).await;
         assert_eq!(reply.hook.status, HookStep::Failed);
-        world.clock.advance(Duration::from_secs(1));
+        hook.world().clock.advance(Duration::from_secs(1));
     }
     let first = stub.request(1)["escalated"][0]["first_offered_at"].clone();
     assert_eq!(
@@ -263,18 +261,22 @@ async fn unmarked_entries_are_offered_again_and_three_failures_start_the_backoff
         first,
         "unchanged"
     );
-    let state = world.store.hook_state().unwrap();
+    let state = hook.world().store.hook_state().unwrap();
     assert_eq!(state.consecutive_failures, 3);
     assert!(state.next_attempt_at.is_some(), "backed off from the third");
-    let reply = run_builtin(&cache, &payload, &ctx).await.unwrap();
+    let reply = hook.run(&payload).await;
     assert_eq!(reply.hook.status, HookStep::BackedOff);
     assert_eq!(stub.calls(), 3, "not called while backed off");
-    world.clock.advance(Duration::from_secs(61));
+    hook.world().clock.advance(Duration::from_secs(61));
     stub.mode("ok");
-    let reply = run_builtin(&cache, &payload, &ctx).await.unwrap();
+    let reply = hook.run(&payload).await;
     assert_eq!(reply.hook.status, HookStep::Ok);
     assert_eq!(
-        world.store.hook_state().unwrap().consecutive_failures,
+        hook.world()
+            .store
+            .hook_state()
+            .unwrap()
+            .consecutive_failures,
         0,
         "a success clears it"
     );
@@ -284,13 +286,10 @@ async fn unmarked_entries_are_offered_again_and_three_failures_start_the_backoff
 /// counted (REQ-BDC-0727).
 #[tokio::test(flavor = "multi_thread")]
 async fn an_oversized_offer_is_capped_at_500_escalations() {
-    let world = World::new();
-    escalate(&world, 520);
+    let hook = HookCron::open().await;
+    escalate(hook.world(), 520);
     let stub = HookStub::new();
-    let cache = world.shared(vec![]);
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &world.ctx())
-        .await
-        .unwrap();
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     let req = stub.request(1);
     assert_eq!(req["escalated"].as_array().unwrap().len(), 500);
     assert_eq!(
@@ -310,25 +309,20 @@ async fn an_oversized_offer_is_capped_at_500_escalations() {
 /// every byte the run built.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_request_larger_than_the_pipe_buffer_is_written_without_a_deadlock() {
-    let world = World::new();
-    escalate_with(&world, 300, &"e".repeat(2_000));
+    let hook = HookCron::open().await;
+    escalate_with(hook.world(), 300, &"e".repeat(2_000));
     let stub = HookStub::new();
-    let cache = world.shared(vec![]);
     let payload = with_hook(&stub, 20_000, 5_000);
-    let reply = run_builtin(&cache, &payload, &world.ctx()).await.unwrap();
+    let reply = hook.run(&payload).await;
     assert_eq!(reply.hook.status, HookStep::Ok, "{:?}", reply.hook);
     let read = std::fs::metadata(stub.dir.path().join("request.1.json"))
         .unwrap()
         .len();
     assert!(read > 256 * 1024, "the request was {read} bytes");
     stub.mode("noread");
-    let reply = tokio::time::timeout(
-        Duration::from_secs(30),
-        run_builtin(&cache, &payload, &world.ctx()),
-    )
-    .await
-    .expect("no deadlock")
-    .unwrap();
+    let reply = tokio::time::timeout(Duration::from_secs(30), hook.run(&payload))
+        .await
+        .expect("no deadlock");
     assert_eq!(
         reply.hook.status,
         HookStep::Ok,
@@ -341,13 +335,10 @@ async fn a_request_larger_than_the_pipe_buffer_is_written_without_a_deadlock() {
 /// negative: small ones keep all 500 (the cap test above).
 #[tokio::test(flavor = "multi_thread")]
 async fn a_request_over_4_mib_is_trimmed_to_fit() {
-    let world = World::new();
-    escalate_with(&world, 500, &"x".repeat(10_000));
+    let hook = HookCron::open().await;
+    escalate_with(hook.world(), 500, &"x".repeat(10_000));
     let stub = HookStub::new();
-    let cache = world.shared(vec![]);
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &world.ctx())
-        .await
-        .unwrap();
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     let size = std::fs::metadata(stub.dir.path().join("request.1.json"))
         .unwrap()
         .len();
@@ -362,7 +353,8 @@ async fn a_request_over_4_mib_is_trimmed_to_fit() {
     assert_eq!(req["escalated_truncated"], true);
     assert_eq!(reply.hook.offered, kept);
     // Only what was offered is marked offered.
-    let offered = world
+    let offered = hook
+        .world()
         .store
         .unannounced_escalations()
         .unwrap()
@@ -377,13 +369,10 @@ async fn a_request_over_4_mib_is_trimmed_to_fit() {
 /// the flood test above; the default stub's stderr passes.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_hook_that_floods_stderr_fails_as_oversize_and_keeps_8_kib() {
-    let world = World::new();
+    let hook = HookCron::open().await;
     let stub = HookStub::new();
     stub.mode("errflood");
-    let cache = world.shared(vec![]);
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &world.ctx())
-        .await
-        .unwrap();
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     let error = reply.hook.error.unwrap();
     assert_eq!(error["details"]["reason"], "oversize");
     let kept = reply.hook.stderr.unwrap();
@@ -397,18 +386,11 @@ async fn a_hook_that_floods_stderr_fails_as_oversize_and_keeps_8_kib() {
 #[tokio::test(flavor = "multi_thread")]
 async fn a_hooks_env_values_are_redacted_from_the_reply_and_the_hook_state() {
     let value = std::env::var("HOME").unwrap();
-    let world = World::new();
+    let hook = HookCron::open().await;
     let stub = HookStub::new();
     stub.mode("secret");
-    let cache = world.shared(vec![]);
     let env = EnvNames::new(["HOME".to_owned()]).unwrap();
-    let reply = run_builtin(
-        &cache,
-        &with_hook_env(&stub, 20_000, 5_000, env),
-        &world.ctx(),
-    )
-    .await
-    .unwrap();
+    let reply = hook.run(&with_hook_env(&stub, 20_000, 5_000, env)).await;
     let stderr = reply.hook.stderr.clone().unwrap();
     assert!(stderr.contains("<redacted:HOME>") && !stderr.contains(&value));
     assert_eq!(
@@ -420,12 +402,10 @@ async fn a_hooks_env_values_are_redacted_from_the_reply_and_the_hook_state() {
     let message = error["message"].as_str().unwrap();
     assert!(message.contains("<redacted:HOME>"), "{message}");
     assert!(!error.to_string().contains(&value), "{error}");
-    let last = world.store.hook_state().unwrap().last_error.unwrap();
+    let last = hook.world().store.hook_state().unwrap().last_error.unwrap();
     assert!(!last.contains(&value), "{last}");
 
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &world.ctx())
-        .await
-        .unwrap();
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     assert!(
         reply.hook.stderr.unwrap().contains(&value),
         "no --env, no redaction"
@@ -437,15 +417,15 @@ async fn a_hooks_env_values_are_redacted_from_the_reply_and_the_hook_state() {
 /// `timeout` (the deadline test above).
 #[tokio::test(flavor = "multi_thread")]
 async fn a_hook_killed_by_a_signal_is_reported_as_signal() {
-    let world = World::new();
+    let hook = HookCron::open().await;
     let stub = HookStub::new();
     stub.mode("hang");
     let (ready, life) = (gate_file(stub.fifo("ready")), gate_file(stub.fifo("life")));
-    let cache = world.shared(vec![]);
     let payload = with_hook(&stub, 20_000, 10_000);
-    let ctx = world.ctx();
-    let kill = ctx.kill.clone();
-    let run = tokio::spawn(async move { run_builtin(&cache, &payload, &ctx).await });
+    hook.arm();
+    let kill = hook.kill();
+    let store = hook.world().store.clone();
+    let run = tokio::spawn(async move { hook.run_held(&payload).await });
     tokio::task::spawn_blocking(move || ready.recv_timeout(Duration::from_secs(10)).unwrap())
         .await
         .unwrap();
@@ -453,9 +433,9 @@ async fn a_hook_killed_by_a_signal_is_reported_as_signal() {
     tokio::task::spawn_blocking(move || life.recv_timeout(Duration::from_secs(20)).unwrap())
         .await
         .unwrap();
-    let reply = run.await.unwrap().unwrap();
+    let reply = run.await.unwrap();
     assert_eq!(reply.hook.error.unwrap()["details"]["reason"], "signal");
-    assert_eq!(world.store.lease().unwrap(), None);
+    assert_eq!(store.lease().unwrap(), None);
 }
 
 /// A run stopped after its request was built and before its hook launched
@@ -465,39 +445,35 @@ async fn a_hook_killed_by_a_signal_is_reported_as_signal() {
 async fn a_run_stopped_before_its_hook_marks_nothing_offered() {
     use bd_cache::Cache;
     use common::counting::Counting;
-    let world = World::new();
-    escalate(&world, 2);
+    let hook = HookCron::open().await;
+    escalate(hook.world(), 2);
     let stub = HookStub::new();
-    let (store, _touched) = Counting::new(world.store.clone());
-    let ctx = world.ctx();
-    store.stop_on_pending_summary(ctx.stop.clone());
+    let (store, _touched) = Counting::new(hook.world().store.clone());
+    hook.arm();
+    store.stop_on_pending_summary(hook.stop());
     let cache = std::sync::Arc::new(std::sync::Mutex::new(
         Cache::new(
             bd_cache_model::CacheConfig::new(sc_beads::ProjectRef::local(None), vec![]),
             store,
-            world.lock.clone(),
-            world.switch.clone(),
-            std::sync::Arc::clone(&world.clock) as std::sync::Arc<dyn sc_beads::Clock>,
+            hook.world().lock.clone(),
+            hook.world().switch.clone(),
+            std::sync::Arc::clone(&hook.world().clock) as std::sync::Arc<dyn sc_beads::Clock>,
         )
         .unwrap(),
     ));
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &ctx)
-        .await
-        .unwrap();
+    hook.set_runner(cache);
+    let reply = hook.run_held(&with_hook(&stub, 20_000, 5_000)).await;
     assert_eq!(reply.hook.status, HookStep::Skipped);
     assert_eq!(stub.calls(), 0);
-    let entries = world.store.unannounced_escalations().unwrap();
+    let entries = hook.world().store.unannounced_escalations().unwrap();
     assert!(
         entries.iter().all(|e| e.first_offered_at.is_none()),
         "{entries:?}"
     );
 
-    let ctx = world.ctx();
-    let reply = run_builtin(&cache, &with_hook(&stub, 20_000, 5_000), &ctx)
-        .await
-        .unwrap();
+    let reply = hook.run(&with_hook(&stub, 20_000, 5_000)).await;
     assert_eq!(reply.hook.status, HookStep::Ok);
-    let entries = world.store.unannounced_escalations().unwrap();
+    let entries = hook.world().store.unannounced_escalations().unwrap();
     assert!(entries.iter().all(|e| e.first_offered_at.is_some()));
 }
 
@@ -506,19 +482,23 @@ async fn a_run_stopped_before_its_hook_marks_nothing_offered() {
 /// (acceptance 8). Planted negative: an unmarked entry is offered again.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_crash_after_marking_keeps_the_marks_and_re_offers_the_rest() {
-    let world = World::new();
-    let seqs = escalate(&world, 2);
+    let hook = HookCron::open().await;
+    let seqs = escalate(hook.world(), 2);
     let stub = HookStub::new();
     stub.mode("fail");
-    let cache = world.shared(vec![]);
     let payload = with_hook(&stub, 20_000, 5_000);
-    run_builtin(&cache, &payload, &world.ctx()).await.unwrap();
+    hook.run(&payload).await;
     let first = stub.request(1)["escalated"][1]["first_offered_at"].clone();
     // What the hook did before it crashed: it marked the first entry.
-    cache.lock().unwrap().mark_announced(seqs[0]).unwrap();
-    world.clock.advance(Duration::from_secs(5));
+    hook.world()
+        .shared(vec![])
+        .lock()
+        .unwrap()
+        .mark_announced(seqs[0])
+        .unwrap();
+    hook.world().clock.advance(Duration::from_secs(5));
     stub.mode("ok");
-    run_builtin(&cache, &payload, &world.ctx()).await.unwrap();
+    hook.run(&payload).await;
     let req = stub.request(2);
     let offered = req["escalated"].as_array().unwrap();
     assert_eq!(offered.len(), 1, "the marked entry is not offered again");

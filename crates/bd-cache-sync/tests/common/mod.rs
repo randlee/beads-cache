@@ -22,6 +22,7 @@
 
 pub mod blocking;
 pub mod counting;
+pub mod hook_cron;
 pub mod real;
 pub mod repo;
 
@@ -31,7 +32,8 @@ use std::sync::{Arc, Mutex};
 use bd_cache::Cache;
 use bd_cache_model::testing::{FakeDrainLock, FakeStore};
 use bd_cache_model::{CacheConfig, FilterParts, Scope, ScopeFilter, ScopeId};
-use bd_cache_sync::{RunContext, SharedCache, StopFlag};
+use bd_cache_sync::StopFlag;
+use bd_cache_sync::run::{RunContext, SharedCache};
 use blocking::Controlled;
 use sc_beads::testing::{FakeBackend, ManualClock, bead};
 use sc_beads::{Bead, BeadId, Clock, ProjectRef};
@@ -159,7 +161,7 @@ impl World {
     pub fn ctx(&self) -> RunContext {
         let stop = StopFlag::new();
         RunContext {
-            row: bd_cache_sync::BUILTIN_ROW.to_owned(),
+            row: bd_cache_model::SyncRow::Builtin,
             period: None,
             cache_path: self.cache_file(),
             beads_dir: Some(self.dir.path().to_path_buf()),
@@ -167,6 +169,9 @@ impl World {
             kill: stop.clone(),
             stop,
             expire: StopFlag::new(),
+            holder_pid: std::process::id(),
+            client_gone: std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false)),
+            lease_db: None,
         }
     }
 }
@@ -182,7 +187,7 @@ where
     L: bd_cache_model::DrainLock + 'static,
     B: sc_beads::CacheBackend + 'static,
 {
-    let run_id = bd_cache_sync::new_run_id(1_761_213_600_000).unwrap();
+    let run_id = bd_cache_sync::new_run_id(1_761_213_600_000);
     bd_cache_sync::run_builtin(cache, payload, ctx, run_id).await
 }
 

@@ -35,11 +35,11 @@ def test_each_schedule_set_refusal_is_schedule_invalid_naming_its_field(cache, t
     fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
     cases = [
         (dict(cron="no"), "cron"),
-        (dict(cron="* * * * *", budget_ms=10), "budget_ms"),
-        (dict(cron="* * * * *", post_sync="m:f"), "python"),
-        (dict(cron="* * * * *", post_sync="m:f", python="python3"), "python"),
-        (dict(cron="* * * * *", post_sync="m", python=sys.executable), "post_sync"),
-        (dict(cron="* * * * *", post_sync="m:f", python=str(fake)), "python"),
+        (dict(cron="0 * * * * *", budget_ms=10), "budget_ms"),
+        (dict(cron="0 * * * * *", post_sync="m:f"), "python"),
+        (dict(cron="0 * * * * *", post_sync="m:f", python="python3"), "python"),
+        (dict(cron="0 * * * * *", post_sync="m", python=sys.executable), "post_sync"),
+        (dict(cron="0 * * * * *", post_sync="m:f", python=str(fake)), "python"),
     ]
     for kwargs, field in cases:
         e = raised(cache.schedule_set, **kwargs)

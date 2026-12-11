@@ -122,7 +122,7 @@ def test_the_hook_gets_every_result_marks_some_and_the_rest_is_offered_again(hoo
     cache.scopes_add("every", labels_all=["phase-x"])
     escalate(cache, repo, "b1", "k1")
     escalate(cache, repo, "b2", "k2")
-    cache.schedule_set("0 0 1 1 *", post_sync="hooks_mod:after_sync", python=str(python),
+    cache.schedule_set("0 0 0 1 1 *", post_sync="hooks_mod:after_sync", python=str(python),
                        env=["HOOK_LOG", "PYTHONPATH"])
     first = cache.tick()
     assert first["hook"]["status"] == "ok", first["hook"]
@@ -170,7 +170,7 @@ def test_a_run_refuses_the_lease_and_row_verbs_and_opens_the_runners_repository(
     cache is the runner's repository, its configured scope included
     (B8Q1-037). Planted negative: outside a run `schedule_show` works."""
     cache, python, log, _ = hooked
-    cache.schedule_set("0 0 1 1 *", post_sync="hooks_mod:refused", python=str(python), env=["HOOK_LOG"])
+    cache.schedule_set("0 0 0 1 1 *", post_sync="hooks_mod:refused", python=str(python), env=["HOOK_LOG"])
     reply = cache.tick()
     assert reply["hook"]["status"] == "ok", reply["hook"]
     seen = requests(log)[-1]
@@ -185,7 +185,7 @@ def test_a_ctrl_c_during_a_tick_stops_it_and_is_raised(hooked):
     hook's tree, frees the lease and is raised when the call returns, long
     before the hook's deadline. Planted negative: the hook's reserve is 20 s."""
     cache, python, _, _ = hooked
-    cache.schedule_set("0 0 1 1 *", budget_ms=30000, hook_reserve_ms=20000,
+    cache.schedule_set("0 0 0 1 1 *", budget_ms=30000, hook_reserve_ms=20000,
                        post_sync="hooks_mod:hangs", python=str(python))
     timer = threading.Timer(1.5, lambda: os.kill(os.getpid(), signal.SIGINT))
     started = time.monotonic()
@@ -215,7 +215,7 @@ def test_the_hook_opens_the_repository_of_a_beads_dir_elsewhere(repo, tmp_path, 
     repo.config('scopes = ["x"]\n')
     cache = repo.open()
     os.chmod(cache.path, 0o600)
-    cache.schedule_set("0 0 1 1 *", post_sync="hooks_mod:refused", python=str(wrapper(tmp_path, modules)),
+    cache.schedule_set("0 0 0 1 1 *", post_sync="hooks_mod:refused", python=str(wrapper(tmp_path, modules)),
                        env=["HOOK_LOG"])
     assert cache.tick()["hook"]["status"] == "ok"
     assert "x" in requests(log)[-1]["scopes"]
@@ -224,7 +224,7 @@ def test_the_hook_opens_the_repository_of_a_beads_dir_elsewhere(repo, tmp_path, 
 
 def test_a_failing_hook_is_tick_run_failed_in_the_reply_and_the_run_is_ok(hooked):
     cache, python, log, _ = hooked
-    cache.schedule_set("0 0 1 1 *", post_sync="hooks_mod:fails", python=str(python))
+    cache.schedule_set("0 0 0 1 1 *", post_sync="hooks_mod:fails", python=str(python))
     reply = cache.tick()
     assert reply["outcome"] == "ok"
     error = reply["hook"]["error"]
@@ -235,7 +235,7 @@ def test_a_failing_hook_is_tick_run_failed_in_the_reply_and_the_run_is_ok(hooked
 
 def test_a_group_writable_cache_file_runs_no_hook(hooked):
     cache, python, log, _ = hooked
-    cache.schedule_set("0 0 1 1 *", post_sync="hooks_mod:after_sync", python=str(python), env=["HOOK_LOG"])
+    cache.schedule_set("0 0 0 1 1 *", post_sync="hooks_mod:after_sync", python=str(python), env=["HOOK_LOG"])
     os.chmod(cache.path, 0o664)
     reply = cache.tick()
     assert reply["hook"]["error"]["details"]["reason"] == "untrusted"

@@ -96,17 +96,72 @@ pub(crate) fn api_err(py: Python<'_>, e: &ApiError) -> PyErr {
 
 fn decorate_api(py: Python<'_>, err: &PyErr, e: &ApiError) -> PyResult<()> {
     let value = err.value(py);
+    let fix = e.suggested_action().unwrap_or_default();
+    let reason = if e.code() == "BD_CACHE.PRECONDITION" {
+        e.details()
+            .get("v0_code")
+            .and_then(Value::as_str)
+            .map(str::to_owned)
+    } else {
+        None
+    };
+    let payload = legacy_payload(e);
     value.setattr("code", e.code())?;
     value.setattr("detail", e.message())?;
-    value.setattr("fix", e.suggested_action().unwrap_or_default())?;
-    value.setattr("reason", py.None())?;
+    value.setattr("fix", fix)?;
+    value.setattr("reason", reason.clone())?;
+    value.setattr("payload", to_py(py, &Value::Object(payload.clone()))?)?;
     value.setattr(
-        "payload",
-        to_py(py, &Value::Object(serde_json::Map::new()))?,
+        "body",
+        to_py(py, &legacy_body(e, fix, reason.as_deref(), &payload))?,
     )?;
-    value.setattr("body", to_py(py, &e.to_json())?)?;
     value.setattr("exit_code", e.exit_code().unwrap_or(3))?;
     set_contract_fields(py, value, e)
+}
+
+/// The 0.1 extra fields, taken from the contract details the daemon already sends.
+fn legacy_payload(error: &ApiError) -> serde_json::Map<String, Value> {
+    let details = error.details();
+    let mut payload = serde_json::Map::new();
+    for key in ["unmet", "seq", "known", "bead", "field", "source"] {
+        if let Some(value) = details.get(key) {
+            payload.insert(key.to_owned(), value.clone());
+        }
+    }
+    if error.code() == "BD_CACHE.SYNC_FAILED" {
+        if let Some(scope) = details.get("scope") {
+            payload.insert("phase".to_owned(), scope.clone());
+        }
+        if let Some(cause) = details.get("cause") {
+            payload.insert("cause".to_owned(), cause.clone());
+        }
+    }
+    payload
+}
+
+/// The 0.1 body: `{ok, code, detail, fix, reason}` plus the payload fields.
+fn legacy_body(
+    error: &ApiError,
+    fix: &str,
+    reason: Option<&str>,
+    payload: &serde_json::Map<String, Value>,
+) -> Value {
+    let mut body = serde_json::json!({
+        "ok": false,
+        "code": error.code(),
+        "detail": error.message(),
+        "fix": fix,
+        "reason": reason,
+    });
+    if let Value::Object(map) = &mut body {
+        if reason.is_none() {
+            map.remove("reason");
+        }
+        for (key, value) in payload {
+            map.insert(key.clone(), value.clone());
+        }
+    }
+    body
 }
 
 /// The extra fields of an error object: everything but the fixed keys.
@@ -158,6 +213,29 @@ mod tests {
 
     /// The classification of every variant is tested in `bd-cache-model`; the binding
     /// takes the envelope keys and the unreachable codes from there.
+    #[test]
+    #[allow(
+        clippy::unwrap_used,
+        clippy::expect_used,
+        reason = "a failed unwrap is this test failing"
+    )]
+    fn a_not_cached_envelope_keeps_its_code() {
+        use bd_cache_api::ApiError;
+        Python::initialize();
+        Python::attach(|py| {
+            let error = ApiError::from_envelope(
+                Some("not_found"),
+                "BD_CACHE.NOT_CACHED",
+                "the bead is not in the cache",
+                serde_json::Map::new(),
+                None,
+            );
+            let raised = api_err(py, &error);
+            let code: String = raised.value(py).getattr("code").unwrap().extract().unwrap();
+            assert_eq!(code, "BD_CACHE.NOT_CACHED");
+        });
+    }
+
     #[test]
     fn the_payload_is_everything_but_the_envelope_keys() {
         let body = serde_json::json!({

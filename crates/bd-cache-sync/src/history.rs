@@ -1,3 +1,7 @@
+#![expect(
+    dead_code,
+    reason = "ported sync history; the front end in d-3 is what calls it"
+)]
 //! A sync row's run history (REQ-BDC-0731): the run id, the consecutive
 //! failures and the first failure's time, kept as typed data.
 //!
@@ -22,9 +26,9 @@ use sc_beads::{CacheBackend, Timestamp};
 use sc_cron::Schedule;
 use serde::Serialize;
 
-use crate::lease::hold;
-use crate::payload::SyncRow;
-use crate::run::{SharedCache, blocking};
+use super::lease::hold;
+use super::payload::SyncRow;
+use super::run::{SharedCache, blocking};
 
 /// What `schedule show` reports of a row's runs (REQ-BDC-0731).
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
@@ -56,7 +60,7 @@ impl RowHistory {
             && !running
             && row
                 .last_run_at
-                .is_some_and(|at| at.as_datetime().timestamp() >= record.started_at.unix());
+                .is_some_and(|at| at.timestamp() >= record.started_at.unix());
         if ended_unfinished {
             history.consecutive_failures = history.consecutive_failures.saturating_add(1);
             history.first_failure_at = history
@@ -130,26 +134,27 @@ mod tests {
     use super::*;
 
     fn row(last_run_at: Option<&str>) -> Schedule {
-        let spec = sc_cron::ScheduleSpec::new(
-            "s",
-            "*/30 * * * * *",
-            Duration::from_secs(5),
-            serde_json::json!({}),
-        )
-        .unwrap();
-        let at: sc_cron::Timestamp = "2026-10-26T10:00:00Z".parse().unwrap();
+        let at = chrono::DateTime::parse_from_rfc3339("2026-10-26T10:00:00Z")
+            .unwrap()
+            .with_timezone(&chrono::Utc);
         Schedule {
-            id: sc_cron::ScheduleId::new(1),
-            generation: sc_cron::Generation::FIRST,
-            spec,
-            jitter: Duration::ZERO,
-            created_at: at,
-            next_run_at: Some(at),
-            last_run_at: last_run_at.map(|t| t.parse().unwrap()),
-            last_outcome: None,
-            ended_at: None,
-            stop_reason: None,
+            id: sc_cron::ScheduleId::from(1),
+            name: "s".to_owned(),
+            cron: sc_cron::CronExpr::parse("*/30 * * * * *").unwrap(),
+            job: sc_invoke::Job {
+                kind: crate::payload::job_kind(bd_cache_model::SyncRow::Builtin),
+                spec: serde_json::json!({}),
+                timeout: Duration::from_secs(5),
+            },
+            input: serde_json::json!({}),
             enabled: true,
+            next_due_at: at,
+            last_run_at: last_run_at.map(|text| {
+                chrono::DateTime::parse_from_rfc3339(text)
+                    .unwrap()
+                    .with_timezone(&chrono::Utc)
+            }),
+            last_error: None,
         }
     }
 

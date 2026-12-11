@@ -94,8 +94,10 @@ mod decode;
 mod error;
 mod filter;
 mod ops;
+mod overlay;
 mod page;
 pub mod request;
+pub mod socket;
 mod v0;
 
 #[doc(inline)]
@@ -103,13 +105,23 @@ pub use data::Data;
 #[doc(inline)]
 pub use decode::decode;
 #[doc(inline)]
-pub use error::{ApiError, CODE_PREFIX, ERROR_TABLE, ErrorKind, ErrorSpec, Unsupported, spec};
+pub use error::{
+    ApiError, CODE_PREFIX, DaemonCode, ERROR_TABLE, ErrorKind, ErrorSpec, Unsupported,
+    classify_code, spec,
+};
 #[doc(inline)]
-pub use ops::{CacheFacts, SyncFacts, SyncRowFacts, SyncRows, execute, execute_health};
+pub use ops::{
+    CacheFacts, SyncFacts, SyncRowFacts, SyncRows, execute, execute_health, execute_legacy,
+};
+pub use overlay::{SettingsOverlay, duration_from_millis, duration_from_secs, millis_of};
 #[doc(inline)]
 pub use page::{Cursor, ListSort};
 #[doc(inline)]
 pub use request::{Command, Request};
+pub use socket::{
+    SocketParts, canonical_json, daemon_endpoint_file, daemon_executable_name, daemon_runtime_dir,
+    daemon_socket_path, env_fingerprint, loopback_endpoint,
+};
 #[doc(inline)]
 pub use v0::{entry_args, patch_args};
 

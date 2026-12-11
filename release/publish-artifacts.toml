@@ -45,13 +45,6 @@ publish = true
 publish_order = 1
 wait_after_publish_seconds = 30
 [[crates]]
-artifact = "sc-cron"
-package = "sc-cron"
-cargo_toml = "crates/sc-cron/Cargo.toml"
-publish = true
-publish_order = 2
-wait_after_publish_seconds = 30
-[[crates]]
 artifact = "sc-bd-cli"
 package = "sc-bd-cli"
 cargo_toml = "crates/sc-bd-cli/Cargo.toml"

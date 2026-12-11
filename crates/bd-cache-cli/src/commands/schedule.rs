@@ -22,7 +22,7 @@ pub(crate) const COMMANDS: &[CommandSpec] = &[
                 Str,
                 true,
                 "cron",
-                "The cron expression (five-, six- or seven-field, UTC).",
+                "The cron expression (six- or seven-field, or @hourly, @daily, @weekly, @monthly, @yearly, UTC).",
             ),
             ArgSpec::flag(
                 "budget-ms",

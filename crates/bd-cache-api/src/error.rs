@@ -63,6 +63,21 @@ impl ErrorKind {
     }
 }
 
+impl ErrorKind {
+    /// Parses a wire name (`invalid_input`, `not_found`, …).
+    #[must_use]
+    pub fn parse(name: &str) -> Option<Self> {
+        match name {
+            "invalid_input" => Some(Self::InvalidInput),
+            "not_found" => Some(Self::NotFound),
+            "unavailable" => Some(Self::Unavailable),
+            "conflict" => Some(Self::Conflict),
+            "internal" => Some(Self::Internal),
+            _ => None,
+        }
+    }
+}
+
 impl fmt::Display for ErrorKind {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(self.as_str())
@@ -226,6 +241,23 @@ pub const ERROR_TABLE: &[ErrorSpec] = &[
 pub fn spec(code: &str) -> Option<&'static ErrorSpec> {
     let bare = code.strip_prefix(CODE_PREFIX).unwrap_or(code);
     ERROR_TABLE.iter().find(|s| s.code == bare)
+}
+
+/// The kind and process exit of `code`.
+///
+/// A `BD_CACHE.*` code comes from [`ERROR_TABLE`]. `DAEMON.NOT_RUNNING` is
+/// unavailable, exit 3. `CLI.USAGE` is invalid input, exit 2. Anything else
+/// is internal, exit 3.
+#[must_use]
+pub fn classify_code(code: &str) -> (ErrorKind, i32) {
+    if let Some(row) = spec(code) {
+        return (row.kind, row.exit.unwrap_or(3));
+    }
+    match code {
+        "DAEMON.NOT_RUNNING" => (ErrorKind::Unavailable, 3),
+        "CLI.USAGE" => (ErrorKind::InvalidInput, 2),
+        _ => (ErrorKind::Internal, 3),
+    }
 }
 
 /// What kind of `/v0` name a request used that the cache does not serve
@@ -480,6 +512,35 @@ impl ApiError {
         Self::table("INTERNAL", message).with_detail("v0_code", "internal")
     }
 
+    /// Rebuilds an error from a daemon envelope's `error` object.
+    ///
+    /// `kind` is the wire name. An unknown kind falls back to [`classify_code`].
+    /// `retryable` is the table's flag for a `BD_CACHE.*` code, otherwise
+    /// `details.retryable`.
+    #[must_use]
+    pub fn from_envelope(
+        kind: Option<&str>,
+        code: impl Into<String>,
+        message: impl Into<String>,
+        details: Map<String, Value>,
+        suggested_action: Option<String>,
+    ) -> Self {
+        let code = code.into();
+        let (classified, exit) = classify_code(&code);
+        let kind = kind.and_then(ErrorKind::parse).unwrap_or(classified);
+        let retryable = spec(&code).is_some_and(|row| row.retryable)
+            || details.get("retryable").and_then(Value::as_bool) == Some(true);
+        Self {
+            kind,
+            code,
+            message: message.into(),
+            details,
+            suggested_action,
+            exit: Some(exit),
+            retryable,
+        }
+    }
+
     /// `USAGE`, for the shape of argv only (contract §3); `valid` lists the
     /// accepted words.
     #[must_use]
@@ -608,5 +669,40 @@ impl From<&CacheError> for ApiError {
             out = out.with_detail("source", json!({"detail": cause.error().to_string()}));
         }
         out
+    }
+}
+
+/// Codes this daemon emits. Callers pass the variant, not an open string.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum DaemonCode {
+    /// The cache file could not be opened or written.
+    StoreFailed,
+    /// `.beads/bd-cache.toml` or the settings overlay is refused.
+    ConfigInvalid,
+    /// The repository has no cache database.
+    NoDatabase,
+    /// The scheduler did not start.
+    CronStartup,
+    /// The cron worker returned an error.
+    CronWorkerFailed,
+    /// The cron worker task did not finish.
+    CronWorkerJoin,
+    /// Observability shutdown failed after the operation succeeded.
+    ObservabilityShutdown,
+}
+
+impl DaemonCode {
+    /// The stable wire code.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::StoreFailed => "BD_CACHE.STORE_FAILED",
+            Self::ConfigInvalid => "BD_CACHE.CONFIG_INVALID",
+            Self::NoDatabase => "BD_CACHE.NO_DATABASE",
+            Self::CronStartup => "CRON.STARTUP",
+            Self::CronWorkerFailed => "CRON.WORKER_FAILED",
+            Self::CronWorkerJoin => "CRON.WORKER_JOIN",
+            Self::ObservabilityShutdown => "DAEMON.OBSERVABILITY_SHUTDOWN",
+        }
     }
 }

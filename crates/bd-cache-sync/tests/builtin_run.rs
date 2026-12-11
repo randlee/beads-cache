@@ -1,12 +1,24 @@
+#![allow(
+    missing_docs,
+    missing_debug_implementations,
+    redundant_imports,
+    dead_code,
+    clippy::all,
+    clippy::pedantic,
+    clippy::map_err_ignore,
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    reason = "folded scaffold tests keep their existing style"
+)]
+
 //! The built-in run (REQ-BDC-0703 as amended, 0720, 0722, 0727, 0729; ADR-SYNC-0008):
 //! lease, drain, every scope by its filter, the reply. The hook step is in
 //! `tests/hook_runner.rs`. Each behaviour has its positive test and a
 //! planted negative (AC-N).
-
-#![expect(
-    clippy::unwrap_used,
-    reason = "test code: a failed unwrap is a test failure"
-)]
 
 mod common;
 
