@@ -43,7 +43,7 @@ pub enum ErrorCode {
 /// RecoverableError::new(ErrorCode::MissingApiKey, "Semantic search unavailable")
 ///     .cause("OPENAI_API_KEY environment variable is not set")
 ///     .recovery("Set OPENAI_API_KEY environment variable")
-///     .recovery("Or run: mytool config set api-key <key>")
+///     .recovery("Or run: cm config set openaiApiKey <key>")
 ///     .recovery("Or use --no-semantic flag for keyword-only search")
 ///     .docs("https://docs.example.com/semantic-search")
 /// ```
@@ -171,9 +171,9 @@ When reviewing a plan document, the design-review agent checks:
 
 ## Phase 3: Code Review Enforcement
 
-### Error Audit Check
+### `/error-audit` Command
 
-A project-local audit check (script, custom lint, or review command) that scans source files and flags violations:
+A Claude Code command that scans source files and flags violations:
 
 **Rules:**
 
@@ -202,10 +202,16 @@ A project-local audit check (script, custom lint, or review command) that scans 
            and recovery steps for the caller
 ```
 
-### Pre-commit / CI Integration
+### sc-hooks Integration
 
-Run the audit check from a pre-commit hook or a CI step, blocking only on
-Error-severity findings (Warning and Info are advisory).
+Register as a pre-commit hook in `sc-hooks`:
+
+```toml
+[hooks.error-audit]
+event = "pre-commit"
+binary = "error-audit"
+args = ["--severity", "error"]  # Only block on Error severity
+```
 
 ---
 
@@ -290,7 +296,7 @@ Start with the most user-facing commands — the ones that produce the most supp
 ### Step 3: Convert shared utilities
 Functions in `src/utils.rs` or equivalent that are called by multiple commands. Add context at each call site using `.map_err()`.
 
-### Step 4: Enable the error audit check
+### Step 4: Enable the `/error-audit` command
 Initially in advisory mode (warnings only). Fix flagged issues over 2-3 sprints. Then promote to error severity and add to CI.
 
 ### Step 5: Add error documentation
@@ -346,7 +352,7 @@ interface RecoverableError {
   "cause": "OPENAI_API_KEY not set",
   "recovery": [
     "Set OPENAI_API_KEY environment variable",
-    "Or run: mytool config set api-key <key>",
+    "Or run: cm config set openaiApiKey <key>",
     "Or use --no-semantic flag for keyword-only"
   ],
   "code": "MISSING_API_KEY",
