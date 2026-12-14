@@ -66,3 +66,14 @@ name = "bcs"
 command = "codex --no-daemon -c features.hooks=true --model gpt-6.1-sol --yolo"
 dir = "/Users/randlee/github/beads-cache"
 env = { ATM_IDENTITY = "bcs", ATM_TEAM = "beads-cache", CLAUDE_CODE_TASK_LIST_ID = "beads-cache" }
+
+[[rmux.windows]]
+name = "arch-bdc"
+layout = "tiled"
+
+[[rmux.windows.panes]]
+name = "arch-bdc"
+model = "opus"
+color = "blue"
+dir = "/Users/randlee/github/beads-cache"
+env = { ATM_IDENTITY = "arch-bdc", ATM_TEAM = "beads-cache", BEADS_ACTOR = "arch-bdc", CLAUDE_CODE_TASK_LIST_ID = "beads-cache" }
