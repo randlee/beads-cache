@@ -57,7 +57,7 @@ pub trait Backend: Send + Sync {
     /// One page of GET /v0/beads/issues. bd has no change feed: `updated_after` is a
     /// strict, whole-second timestamp filter and `cursor` is only a paging keyset
     /// (sort=created), so Pull composes the change query itself (§3.7).
-    async fn list_page(&self, p: &ProjectRef, q: &ListQuery, cursor: Option<&PageCursor>, d: Deadline)
+    async fn list_page(&self, p: &ProjectRef, q: &PageQuery, cursor: Option<&PageCursor>, d: Deadline)
         -> Result<Page, BackendError>;
     async fn get_many(&self, p: &ProjectRef, ids: &[BeadId], d: Deadline) -> Result<Vec<v0::IssueDetails>, BackendError>;
     async fn dependencies(&self, p: &ProjectRef, ids: &[BeadId], d: Deadline) -> Result<Vec<v0::DependencyEdge>, BackendError>;
@@ -221,7 +221,7 @@ bd 1.4.2 offers no change cursor. `listIssues` has `updated_after` (strictly aft
 
 ```rust
 // crates/sc-beads/src/backend_async.rs
-pub struct ListQuery {
+pub struct PageQuery {
     pub filter: ScopeFilter,               // label/status/... as bd's listIssues parameters
     pub ids: Vec<BeadId>,                  // <= 200; empty = no id restriction
     pub updated_after: Option<BdInstant>,  // bd's own updated_at, never the cache's clock
