@@ -1,6 +1,6 @@
 ---
 name: crosscheck-report
-version: 0.12.9
+version: 0.12.14
 description: The offline crosscheck HTML report and its saved rebuild sources.
 ---
 
@@ -18,7 +18,9 @@ python3 "<this skill's directory>/scripts/crosscheck_report.py" xc-*.json \
 ```
 
 The page shows two reading lists: restriction sum (`A restricts B` +
-`B restricts A` + `both`) and overlap (`overlap_p`, Jev P(yes)).
+`B restricts A` + `both`) and overlap (`overlap_p`, Jev P(yes)). The restriction
+sum uses decimal addition of the saved values, without rounding the component
+probabilities or quantizing the sum before cutoff comparisons.
 `--restriction-cutoff` defaults to 0.6 and `--overlap-cutoff` to 0.9. Both are
 finite numbers in [0,1], including their boundary. They are display reading aids;
 the report assigns no class or pass/fail status. Each list sorts descending by
