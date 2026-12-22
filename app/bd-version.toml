@@ -1,0 +1,3 @@
+# Compatibility target for the phase E application.
+[bd]
+version = "1.4.2"

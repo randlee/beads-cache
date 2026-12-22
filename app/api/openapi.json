@@ -1,0 +1,758 @@
+{
+  "components": {
+    "schemas": {
+      "CronAdd": {
+        "additionalProperties": false,
+        "description": "Adds a cron schedule.",
+        "properties": {
+          "cron": {
+            "description": "Cron expression interpreted in UTC.",
+            "type": "string"
+          },
+          "input": {
+            "description": "JSON passed to the invoker."
+          },
+          "job": {
+            "$ref": "#/components/schemas/CronJob",
+            "description": "Invoker configuration."
+          },
+          "name": {
+            "description": "The schedule name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "cron",
+          "job",
+          "input"
+        ],
+        "type": "object"
+      },
+      "CronId": {
+        "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+        "properties": {
+          "id": {
+            "description": "Identifier returned when the schedule was added.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "CronInvokeError": {
+        "description": "An invocation failure stored with a cron schedule.",
+        "properties": {
+          "kind": {
+            "description": "Machine-readable failure category.",
+            "type": "string"
+          },
+          "message": {
+            "description": "Explanation of the failure.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "message"
+        ],
+        "type": "object"
+      },
+      "CronJob": {
+        "additionalProperties": false,
+        "description": "The invoker selected by a cron schedule.",
+        "properties": {
+          "kind": {
+            "description": "Invoker kind.",
+            "type": "string"
+          },
+          "spec": {
+            "description": "JSON describing the job for that kind."
+          },
+          "timeout": {
+            "$ref": "#/components/schemas/CronTimeout",
+            "description": "Maximum runtime of one invocation."
+          }
+        },
+        "required": [
+          "kind",
+          "spec",
+          "timeout"
+        ],
+        "type": "object"
+      },
+      "CronList": {
+        "description": "Lists the daemon's cron schedules.",
+        "type": "object"
+      },
+      "CronOutput": {
+        "description": "Values emitted by the triggered invocation, in emission order.",
+        "items": {},
+        "type": "array"
+      },
+      "CronScheduleId": {
+        "description": "The identifier assigned to a newly added schedule.",
+        "properties": {
+          "id": {
+            "description": "Identifier of the new schedule.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "CronTimeout": {
+        "additionalProperties": false,
+        "description": "A duration matching the serialized standard-library duration.",
+        "properties": {
+          "nanos": {
+            "description": "Fractional nanoseconds, below one billion.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "secs": {
+            "description": "Whole seconds.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "secs",
+          "nanos"
+        ],
+        "type": "object"
+      },
+      "EnvelopeFailure": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "null"
+          },
+          "error": {
+            "$ref": "#/components/schemas/OpError"
+          },
+          "ok": {
+            "enum": [
+              false
+            ],
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "ok",
+          "data",
+          "error"
+        ],
+        "type": "object"
+      },
+      "EnvelopeSuccess_CronOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "description": "Values emitted by the triggered invocation, in emission order.",
+            "items": {},
+            "type": "array"
+          },
+          "error": {
+            "type": "null"
+          },
+          "ok": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "ok",
+          "data",
+          "error"
+        ],
+        "type": "object"
+      },
+      "EnvelopeSuccess_CronScheduleId": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "description": "The identifier assigned to a newly added schedule.",
+            "properties": {
+              "id": {
+                "description": "Identifier of the new schedule.",
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "error": {
+            "type": "null"
+          },
+          "ok": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "ok",
+          "data",
+          "error"
+        ],
+        "type": "object"
+      },
+      "EnvelopeSuccess_ReadyBody": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "properties": {
+              "status": {
+                "description": "Whether the configured stores can answer queries.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "type": "object"
+          },
+          "error": {
+            "type": "null"
+          },
+          "ok": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "ok",
+          "data",
+          "error"
+        ],
+        "type": "object"
+      },
+      "EnvelopeSuccess_TupleUnit": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "default": null
+          },
+          "error": {
+            "type": "null"
+          },
+          "ok": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "ok",
+          "data",
+          "error"
+        ],
+        "type": "object"
+      },
+      "EnvelopeSuccess_Vec": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "items": {
+              "description": "A configured cron schedule and its execution status.",
+              "properties": {
+                "cron": {
+                  "description": "Cron expression interpreted in UTC.",
+                  "type": "string"
+                },
+                "enabled": {
+                  "description": "Whether automatic execution is enabled.",
+                  "type": "boolean"
+                },
+                "id": {
+                  "description": "Identifier of the schedule.",
+                  "format": "int64",
+                  "type": "integer"
+                },
+                "input": {
+                  "description": "JSON supplied to the invocation."
+                },
+                "job": {
+                  "$ref": "#/components/schemas/CronJob",
+                  "description": "Invoker configuration."
+                },
+                "last_error": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/CronInvokeError",
+                      "description": "Failure of the latest invocation, if it failed."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "last_run_at": {
+                  "description": "Most recent invocation as an RFC 3339 timestamp, if it ran.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "description": "Name supplied on creation.",
+                  "type": "string"
+                },
+                "next_due_at": {
+                  "description": "Scheduled next invocation as an RFC 3339 timestamp.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "cron",
+                "job",
+                "input",
+                "enabled",
+                "next_due_at"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "error": {
+            "type": "null"
+          },
+          "ok": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "ok",
+          "data",
+          "error"
+        ],
+        "type": "object"
+      },
+      "Envelope_CronOutput": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EnvelopeSuccess_CronOutput"
+          },
+          {
+            "$ref": "#/components/schemas/EnvelopeFailure"
+          }
+        ]
+      },
+      "Envelope_CronScheduleId": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EnvelopeSuccess_CronScheduleId"
+          },
+          {
+            "$ref": "#/components/schemas/EnvelopeFailure"
+          }
+        ]
+      },
+      "Envelope_ReadyBody_ReadyBody": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EnvelopeSuccess_ReadyBody"
+          },
+          {
+            "$ref": "#/components/schemas/EnvelopeFailure"
+          }
+        ]
+      },
+      "Envelope_TupleUnit": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EnvelopeSuccess_TupleUnit"
+          },
+          {
+            "$ref": "#/components/schemas/EnvelopeFailure"
+          }
+        ]
+      },
+      "Envelope_Vec": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EnvelopeSuccess_Vec"
+          },
+          {
+            "$ref": "#/components/schemas/EnvelopeFailure"
+          }
+        ]
+      },
+      "ErrorKind": {
+        "enum": [
+          "invalid_input",
+          "not_found",
+          "conflict",
+          "unavailable",
+          "internal"
+        ],
+        "type": "string"
+      },
+      "OpError": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "details": {
+            "type": [
+              "object",
+              "array",
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ErrorKind"
+          },
+          "message": {
+            "type": "string"
+          },
+          "suggested_action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "code",
+          "message",
+          "details",
+          "suggested_action"
+        ],
+        "type": "object"
+      },
+      "ReadyBody": {
+        "properties": {
+          "status": {
+            "description": "Whether the configured stores can answer queries.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "TupleUnit": {
+        "default": null
+      },
+      "Vec": {
+        "items": {
+          "description": "A configured cron schedule and its execution status.",
+          "properties": {
+            "cron": {
+              "description": "Cron expression interpreted in UTC.",
+              "type": "string"
+            },
+            "enabled": {
+              "description": "Whether automatic execution is enabled.",
+              "type": "boolean"
+            },
+            "id": {
+              "description": "Identifier of the schedule.",
+              "format": "int64",
+              "type": "integer"
+            },
+            "input": {
+              "description": "JSON supplied to the invocation."
+            },
+            "job": {
+              "$ref": "#/components/schemas/CronJob",
+              "description": "Invoker configuration."
+            },
+            "last_error": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CronInvokeError",
+                  "description": "Failure of the latest invocation, if it failed."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "last_run_at": {
+              "description": "Most recent invocation as an RFC 3339 timestamp, if it ran.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "description": "Name supplied on creation.",
+              "type": "string"
+            },
+            "next_due_at": {
+              "description": "Scheduled next invocation as an RFC 3339 timestamp.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "cron",
+            "job",
+            "input",
+            "enabled",
+            "next_due_at"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    }
+  },
+  "info": {
+    "title": "beads-cache",
+    "version": "0.1.1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/ops/cron.add": {
+      "post": {
+        "description": "Adds a cron schedule.",
+        "operationId": "cron.add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CronAdd"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CronScheduleId"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Adds a cron schedule."
+      }
+    },
+    "/ops/cron.disable": {
+      "post": {
+        "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+        "operationId": "cron.disable",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CronId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_TupleUnit"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Identifies the schedule to remove, enable, disable, or trigger."
+      }
+    },
+    "/ops/cron.enable": {
+      "post": {
+        "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+        "operationId": "cron.enable",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CronId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_TupleUnit"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Identifies the schedule to remove, enable, disable, or trigger."
+      }
+    },
+    "/ops/cron.list": {
+      "post": {
+        "description": "Lists the daemon's cron schedules.",
+        "operationId": "cron.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CronList"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_Vec"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Lists the daemon's cron schedules."
+      }
+    },
+    "/ops/cron.remove": {
+      "post": {
+        "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+        "operationId": "cron.remove",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CronId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_TupleUnit"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Identifies the schedule to remove, enable, disable, or trigger."
+      }
+    },
+    "/ops/cron.trigger": {
+      "post": {
+        "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+        "operationId": "cron.trigger",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CronId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CronOutput"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Identifies the schedule to remove, enable, disable, or trigger."
+      }
+    },
+    "/ready": {
+      "get": {
+        "description": "Probes the configured stores. This diagnostic has no MCP tool or CLI command.",
+        "operationId": "ready_route",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_ReadyBody_ReadyBody"
+                }
+              }
+            },
+            "description": "Stores are reachable"
+          }
+        },
+        "summary": "Probes store readiness. This is a diagnostic route, without an MCP tool or CLI command.",
+        "tags": []
+      }
+    }
+  }
+}

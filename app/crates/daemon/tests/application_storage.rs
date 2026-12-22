@@ -7,12 +7,12 @@ use sc_storage::{
 };
 
 #[derive(Debug, PartialEq)]
-struct Widget {
+struct TestRow {
     id: String,
     name: String,
 }
-impl StorageRow for Widget {
-    const TABLE: &'static str = "widgets";
+impl StorageRow for TestRow {
+    const TABLE: &'static str = "test_rows";
     const COLUMNS: &'static [&'static str] = &["id", "name"];
     const KEY_COLUMNS: &'static [&'static str] = &["id"];
     fn encode(&self) -> Result<Vec<StorageValue>, StorageError> {
@@ -30,9 +30,9 @@ impl StorageRow for Widget {
             _ => Err(StorageError::new(
                 StorageErrorKind::Other,
                 "TEST.ROW",
-                "bad widget row",
+                "bad test_row row",
                 false,
-                "inspect widget",
+                "inspect test_row",
             )),
         }
     }
@@ -49,22 +49,24 @@ async fn application_database_preserves_rows_and_rolls_back_failed_transactions(
         .await
         .expect("idempotent migration")
         .database();
-    let widget = Widget {
-        id: "widget-1".into(),
+    db.apply_schema("CREATE TABLE test_rows (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL)")
+        .expect("test table");
+    let test_row = TestRow {
+        id: "test_row-1".into(),
         name: "one".into(),
     };
-    <SharedDb as Writer<Widget>>::insert(&db, &widget)
+    <SharedDb as Writer<TestRow>>::insert(&db, &test_row)
         .await
-        .expect("widget write");
-    let key = [StorageValue::Text(widget.id.clone())];
+        .expect("test_row write");
+    let key = [StorageValue::Text(test_row.id.clone())];
     assert_eq!(
-        <SharedDb as Reader<Widget>>::get(&db, &key).await.unwrap(),
-        Some(widget)
+        <SharedDb as Reader<TestRow>>::get(&db, &key).await.unwrap(),
+        Some(test_row)
     );
     let error = db
         .transaction(|tx| {
             Box::pin(async move {
-                tx.upsert(&Widget {
+                tx.upsert(&TestRow {
                     id: "doomed".into(),
                     name: "rollback".into(),
                 })
@@ -83,7 +85,7 @@ async fn application_database_preserves_rows_and_rolls_back_failed_transactions(
     assert_eq!(error.kind(), StorageErrorKind::Other);
     assert_eq!(error.code(), "TEST.ROLLBACK");
     assert!(
-        <SharedDb as Reader<Widget>>::get(&db, &[StorageValue::Text("doomed".into())])
+        <SharedDb as Reader<TestRow>>::get(&db, &[StorageValue::Text("doomed".into())])
             .await
             .unwrap()
             .is_none()
@@ -94,18 +96,18 @@ async fn application_database_preserves_rows_and_rolls_back_failed_transactions(
         .expect("second start schema")
         .database();
     assert!(
-        <SharedDb as Reader<Widget>>::get(&reopened, &key)
+        <SharedDb as Reader<TestRow>>::get(&reopened, &key)
             .await
             .unwrap()
             .is_some()
     );
     assert!(
-        <SharedDb as Writer<Widget>>::delete(&reopened, &key)
+        <SharedDb as Writer<TestRow>>::delete(&reopened, &key)
             .await
             .unwrap()
     );
     assert!(
-        <SharedDb as Reader<Widget>>::get(&reopened, &key)
+        <SharedDb as Reader<TestRow>>::get(&reopened, &key)
             .await
             .unwrap()
             .is_none()
