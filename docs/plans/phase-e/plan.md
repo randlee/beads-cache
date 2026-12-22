@@ -285,7 +285,7 @@ async fn pull_adds_out_of_scope_blockers_transitively() {
 ### Wave 3: write path (parallel, 4 devs)
 - E2.1 `Writes::apply` and the local rules for create, patch, close, reopen, comment, dep add, claim, release and heartbeat. Local ids (§3.4).
 - E2.2 Outbox and pusher (§3.3), triggered by enqueue and by sc-cron. Strict per-issue order, stop on `Unavailable`.
-- E2.3 Conflicts: `cache_conflicts`, `cache_issue_base`, and admin ops `bdc cache conflicts list|show|resolve --ours|--theirs|--merged <file>`. The Monty hook host and `hooks/conflict.py` (§3.5).
+- E2.3 Conflicts: `cache_conflicts`, `cache_issue_base`, and admin ops `bdc cache conflicts list|show|resolve --ours|--theirs|--merged <file>`. The conflict hook extension point: `HookConfig`, `run_host`, `on_conflict` (§3.5); no shipped hook script.
 - E2.4 `/v0` writes wired to `Writes`, with bd's 409 vocabulary.
 
 **Worked test (E2.2)**, offline then conflict, keeping both:
@@ -359,7 +359,7 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | ADR-BDC-1104 | Dolt-shaped conflicts | ANC-014 |
 | ADR-BDC-1105 | CLI transport first, HTTP only for a remote server, never supervise bd serve | ANC-011 |
 | ADR-BDC-1106 | Three published backend crates shared with btit; async with a `sync` feature | ANC-009, ANC-010 |
-| ADR-BDC-1107 | Consumer-neutral product: generic notify hook; agent messaging lives in agent tooling | ANC-015, carries ADR-BDC-0010 forward (D-6, bdc-49h.2, recommended) |
+| ADR-BDC-1107 | Conflict hook as a consumer extension point (like cron); the product ships no hook and names no consumer | ANC-015, carries ADR-BDC-0010 forward (D-6, bdc-49h.2, decided 2026-12-22) |
 
 REQ-1115 to 1117 and ADR-1106 are written now. btit's architect reviews them on 2026-12-23, and any change is a req-author rewrite. D-4 and D-6 are decided; REQ-BDC-1113, REQ-BDC-1120 and ADR-BDC-1107 are rewritten from the new briefs.
 
