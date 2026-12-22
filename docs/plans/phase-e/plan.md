@@ -344,6 +344,7 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | REQ-BDC-1118 | Python bindings are a thin /v0 HTTP client | §2, task E3.2 |
 | REQ-BDC-1119 | MCP tools generated from the typed admin operation list | task E3.4 |
 | REQ-BDC-1121 | Outbox after-edges to pending local creates, recorded in the write's transaction | ANC-012, §3.3 (gap found in the cross-record review) |
+| REQ-BDC-1122 | Outbox entries after a conflict is resolved: state resolved, later entries rebased | ANC-012, ANC-014, §3.3 (cross-record review) |
 | REQ-BDC-1120 | Per-database SQLite file, opened on first use and closed after 1 h idle | D-4 (bdc-49h.1, recommended value) |
 | NFR-BDC-1101 | Reads and writes are answered from the local store without waiting on bd | ANC-012 |
 | NFR-BDC-1102 | An acknowledged write survives a daemon crash and is delivered after restart | ANC-012, §3.3 |

@@ -247,7 +247,7 @@
     "file": "docs/records/REQ-BDC-1112.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Four separate obligations, one statement each, all about one conflict's life. (1) When a local write and a bd change to the same issue collide, the cache stores base, ours and theirs rows, as Dolt does. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (4) Resolving a conflict sets its outbox entry to state resolved, keeping the entry's payload, and later pending entries for that issue are sent with theirs' revision as their expected revision. (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) When a local write and a bd change to the same issue collide, the cache stores base, ours and theirs rows, as Dolt does. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1112",
@@ -259,7 +259,7 @@
       "owner": "arch-bdc"
     },
     "concern": "Recording and resolving a write collision",
-    "statement_limit": 4,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -684,6 +684,28 @@
       "owner": "arch-bdc"
     },
     "concern": "Recording cross-issue prerequisites between outbox entries",
+    "statement_limit": 2,
+    "project": "beads-cache",
+    "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+  },
+  {
+    "mode": "req",
+    "record_id": "REQ-BDC-1122",
+    "file": "docs/records/REQ-BDC-1122.md",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Two separate obligations, one statement each. (1) Resolving a conflict sets its outbox entry to state resolved and keeps the entry's payload. (2) After a conflict is resolved, later pending outbox entries for that issue are sent with theirs' revision as their expected revision. (Choosing ours, theirs or merged is REQ-BDC-1112; delivery order is REQ-BDC-1109.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "vars": {
+      "id": "REQ-BDC-1122",
+      "title": "Outbox entries after a conflict is resolved",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc"
+    },
+    "concern": "What resolving a conflict does to the outbox",
     "statement_limit": 2,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
