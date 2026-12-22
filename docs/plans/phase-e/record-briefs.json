@@ -10,7 +10,7 @@
     "vars": {
       "id": "REQ-BDC-1101",
       "title": "Workspace generated from the sc-runtime v0.7.0 template",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -32,7 +32,7 @@
     "vars": {
       "id": "REQ-BDC-1102",
       "title": "bd 1.4.2 is the pinned bd version",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -54,7 +54,7 @@
     "vars": {
       "id": "REQ-BDC-1103",
       "title": "Store schema matches bd v1.4.2 (v74)",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -76,7 +76,7 @@
     "vars": {
       "id": "REQ-BDC-1104",
       "title": "Daemon serves bd's /v0 API",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -98,7 +98,7 @@
     "vars": {
       "id": "REQ-BDC-1105",
       "title": "One mount root per Dolt database; one daemon per bd/Dolt server",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -120,7 +120,7 @@
     "vars": {
       "id": "REQ-BDC-1106",
       "title": "MVP operation set; unimplemented operations answer bd's 404",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -142,7 +142,7 @@
     "vars": {
       "id": "REQ-BDC-1107",
       "title": "bdc holds only cache and daemon commands",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -164,7 +164,7 @@
     "vars": {
       "id": "REQ-BDC-1108",
       "title": "/v0 writes commit locally without contacting bd",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -186,7 +186,7 @@
     "vars": {
       "id": "REQ-BDC-1109",
       "title": "Outbox delivery order and retry",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -208,7 +208,7 @@
     "vars": {
       "id": "REQ-BDC-1110",
       "title": "Locally minted bd-compatible ids",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -230,7 +230,7 @@
     "vars": {
       "id": "REQ-BDC-1111",
       "title": "Cache holds scope members plus their blockers",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -252,7 +252,7 @@
     "vars": {
       "id": "REQ-BDC-1112",
       "title": "Conflicts stored as base, ours and theirs",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -274,7 +274,7 @@
     "vars": {
       "id": "REQ-BDC-1113",
       "title": "Recording a conflict runs the conflict hook",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -296,7 +296,7 @@
     "vars": {
       "id": "REQ-BDC-1114",
       "title": "Ready and blocked computed at read time",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -318,7 +318,7 @@
     "vars": {
       "id": "REQ-BDC-1115",
       "title": "sc-beads backend trait: async, sync behind a feature",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -340,7 +340,7 @@
     "vars": {
       "id": "REQ-BDC-1116",
       "title": "sc-bd-cli implements the trait over the bd CLI",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -362,7 +362,7 @@
     "vars": {
       "id": "REQ-BDC-1117",
       "title": "sc-bd-http implements the trait over a remote bd serve",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -384,7 +384,7 @@
     "vars": {
       "id": "REQ-BDC-1118",
       "title": "Python bindings are a thin /v0 client",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -406,7 +406,7 @@
     "vars": {
       "id": "REQ-BDC-1119",
       "title": "MCP tools generated from typed admin ops",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -428,7 +428,7 @@
     "vars": {
       "id": "REQ-BDC-1120",
       "title": "Per-database SQLite file with idle close",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -450,7 +450,7 @@
     "vars": {
       "id": "NFR-BDC-1101",
       "title": "Answers do not wait on bd",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -472,7 +472,7 @@
     "vars": {
       "id": "NFR-BDC-1102",
       "title": "Acknowledged writes survive a crash",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -494,7 +494,7 @@
     "vars": {
       "id": "NFR-BDC-1103",
       "title": "Deterministic tests",
-      "status": "approved",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -516,7 +516,7 @@
     "vars": {
       "id": "ADR-BDC-1101",
       "title": "Regenerate on the sc-runtime 0.7 scaffold",
-      "status": "accepted",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -539,7 +539,7 @@
     "vars": {
       "id": "ADR-BDC-1102",
       "title": "Serve bd /v0 on per-database mounts",
-      "status": "accepted",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -562,7 +562,7 @@
     "vars": {
       "id": "ADR-BDC-1103",
       "title": "Local source of truth with a transactional outbox",
-      "status": "accepted",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -585,7 +585,7 @@
     "vars": {
       "id": "ADR-BDC-1104",
       "title": "Dolt-shaped conflicts",
-      "status": "accepted",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -608,7 +608,7 @@
     "vars": {
       "id": "ADR-BDC-1105",
       "title": "CLI transport first, HTTP only for remote",
-      "status": "accepted",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -631,7 +631,7 @@
     "vars": {
       "id": "ADR-BDC-1106",
       "title": "Three published backend crates shared with btit",
-      "status": "accepted",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
@@ -654,7 +654,7 @@
     "vars": {
       "id": "ADR-BDC-1107",
       "title": "Consumer-neutral product with a generic notify hook",
-      "status": "accepted",
+      "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
       "last_updated": "2026-12-22",
