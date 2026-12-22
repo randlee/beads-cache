@@ -1,61 +1,67 @@
 {
-  "source_revision": "108ad0a",
-  "fresh_candidates": 9,
+  "source_revision": "48aad7b",
+  "fresh_candidates": 10,
   "checks": [
     {
       "id": "REQ-BDC-1113",
       "input": ".sc/judge-jev/author/REQ-BDC-1113/rewrite-d4-d6/input.json",
-      "brief_matches_108ad0a": true,
-      "rendered_file_hash_matches": true
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
     },
     {
       "id": "REQ-BDC-1120",
       "input": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/input.json",
-      "brief_matches_108ad0a": true,
-      "rendered_file_hash_matches": true
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
     },
     {
       "id": "ADR-BDC-1107",
       "input": ".sc/judge-jev/author/ADR-BDC-1107/rewrite-d4-d6/input.json",
-      "brief_matches_108ad0a": true,
-      "rendered_file_hash_matches": true
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
     },
     {
       "id": "REQ-BDC-1115",
       "input": ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/input.json",
-      "brief_matches_108ad0a": true,
-      "rendered_file_hash_matches": true
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
     },
     {
       "id": "ADR-BDC-1101",
-      "input": ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/input.json",
-      "brief_matches_108ad0a": true,
-      "rendered_file_hash_matches": true
+      "input": ".sc/judge-jev/author/ADR-BDC-1101/rewrite-runtime-071/input.json",
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
     },
     {
       "id": "REQ-BDC-1103",
       "input": ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/input.json",
-      "brief_matches_108ad0a": true,
-      "rendered_file_hash_matches": true
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
     },
     {
       "id": "ADR-BDC-1105",
       "input": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/input.json",
-      "brief_matches_108ad0a": true,
-      "rendered_file_hash_matches": true
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
     },
     {
       "id": "REQ-BDC-1123",
       "input": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/input.json",
-      "brief_matches_108ad0a": true,
-      "rendered_file_hash_matches": true
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
     },
     {
       "id": "REQ-BDC-1112",
       "input": ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/input.json",
-      "brief_matches_108ad0a": true,
-      "rendered_file_hash_matches": true
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
+    },
+    {
+      "id": "REQ-BDC-1101",
+      "input": ".sc/judge-jev/author/REQ-BDC-1101/rewrite-runtime-071/input.json",
+      "brief_matches_48aad7b": true,
+      "file_hash_matches": true
     }
   ],
-  "retained_1106": "1106-retained-verification.json"
+  "anchor_alignment_followup": "bdc-49h.17"
 }

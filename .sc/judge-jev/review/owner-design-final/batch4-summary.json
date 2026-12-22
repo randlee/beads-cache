@@ -1,10 +1,10 @@
 {
   "batch": 4,
   "complete": true,
-  "index": ".sc/judge-jev/review/final-index-33-v2.json",
-  "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v3.ttl",
-  "definitions_sha256": "58e5896e68ff2f73303349e3bfd3f50e0b4fa19abc9658bbd5d2b4c563b6439f",
+  "index": ".sc/judge-jev/review/final-index-33-v3.json",
+  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
   "candidate_count": 5,
   "peer_rows": 160,
   "records": [
@@ -18,7 +18,9 @@
       "own_findings": 0,
       "delta_pairs": 6,
       "delta_requests": 1,
-      "delta_skipped": []
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 3,
+      "runtime_refresh_requests": 1
     },
     {
       "record_id": "NFR-BDC-1102",
@@ -30,7 +32,9 @@
       "own_findings": 0,
       "delta_pairs": 6,
       "delta_requests": 1,
-      "delta_skipped": []
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 3,
+      "runtime_refresh_requests": 1
     },
     {
       "record_id": "NFR-BDC-1103",
@@ -42,7 +46,9 @@
       "own_findings": 0,
       "delta_pairs": 6,
       "delta_requests": 1,
-      "delta_skipped": []
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 3,
+      "runtime_refresh_requests": 1
     },
     {
       "record_id": "ADR-BDC-1101",
@@ -54,7 +60,9 @@
       "own_findings": 0,
       "delta_pairs": 6,
       "delta_requests": 1,
-      "delta_skipped": []
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 70,
+      "runtime_refresh_requests": 9
     },
     {
       "record_id": "ADR-BDC-1102",
@@ -66,7 +74,9 @@
       "own_findings": 0,
       "delta_pairs": 6,
       "delta_requests": 1,
-      "delta_skipped": []
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 3,
+      "runtime_refresh_requests": 1
     }
   ],
   "findings": [],
@@ -211,9 +221,27 @@
     "status": "held by owner; no rewrite or final acceptance"
   },
   "phase_accepted": false,
-  "status": "Final v2 index / v3 definitions review complete; no new own-candidate material findings; D7 remains held.",
-  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v3.json",
+  "status": "Final index33v3 / definitions33v4 review complete; no new normative pair findings. ANC001 cleanup pending and D7 held; no phase acceptance.",
+  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
   "delta_pairs": 30,
   "delta_requests": 5,
-  "no_extra_model_or_quality_calls_for_metadata_v3": true
+  "no_extra_model_or_quality_calls_for_metadata_v3": true,
+  "source_alignment": {
+    "status": "owner override authoritative; locked-anchor cleanup outstanding",
+    "records": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "anchor_id": "ANC-001",
+    "anchor_file": "docs/plans/phase-e/anchors.json",
+    "current_anchor_statement": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template with just new; its daemon, config, logging, transport and storage come from sc-runtime crates, not from beads-cache code.",
+    "current_owner_baseline": "sc-runtime v0.7.1 clean install; E0.1 records actual generation commit",
+    "authority_revisions": [
+      "48aad7b",
+      "df97a20"
+    ],
+    "assessment": "Current imported records, briefs and shared template definition agree on v0.7.1. Locked ANC-001 still says v0.7.0; this is a source-document alignment issue pending architect cleanup, not a normative pair conflict. No phase acceptance is claimed."
+  },
+  "runtime_refresh_pairs": 82,
+  "runtime_refresh_requests": 13
 }

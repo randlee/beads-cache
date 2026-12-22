@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "NFR-BDC-1103",
-  "index": ".sc/judge-jev/review/final-index-33-v2.json",
-  "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v3.ttl",
-  "definitions_sha256": "58e5896e68ff2f73303349e3bfd3f50e0b4fa19abc9658bbd5d2b4c563b6439f",
+  "index": ".sc/judge-jev/review/final-index-33-v3.json",
+  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1102",
@@ -106,7 +106,7 @@
   },
   "source": {
     "brief_file": "docs/plans/phase-e/record-briefs.json",
-    "source_revision": "81002d0",
+    "source_revision": "df97a20",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
       "clause": "Tests drive logic with controlled inputs and use no sleeps, real time, races, event-loop ordering or load; a test passes the same way on every run. (Sources: intent.md, owner rule; locked anchors in docs/plans/phase-e/anchors.json.)"
@@ -119,15 +119,19 @@
       "c023565",
       "b49e7bd"
     ],
-    "candidate_source_unchanged": true
+    "candidate_source_unchanged": true,
+    "runtime_baseline_authority": [
+      "48aad7b",
+      "df97a20"
+    ]
   },
   "definitions_review": {
     "complete": true,
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v3.json",
-    "export_sha256": "4259f301977bb924f3d8f4bc2e5d2b5a2b38882d876613561c04ecc8e1f96c74",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
+    "export_sha256": "a22ff6cfdba0fd3c6e61b41222e9afdcefd1a7e259ffed3c0b64ddcdc574fc87",
     "attached_record_count": 33,
     "all33_attachment_scopes_and_term_bodies_read": true,
-    "read_method": "Full v1 scopes and whole records read; final changed whole objects, attached definition states and current source clauses read. All33 v2/v3 term-text arrays verified equal.",
+    "read_method": "Whole final changed objects, current briefs and shared v0.7.1 template bodies read. Prior whole33-record/definition manual proof retained for unchanged objects; changed ADR1101 reviewed against all32 peer clauses and source contexts.",
     "candidate_definitions": [
       {
         "term": "controlled inputs",
@@ -194,43 +198,69 @@
         }
       }
     ],
-    "metadata_only_correction": "monty-invoke source URI points to committed definition-rulings.json; no term/text change."
+    "metadata_only_correction": "monty-invoke source URI points to committed definition-rulings.json; no term/text change.",
+    "v3_v4_changed_contexts": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "other31_contexts_identical": true
   },
   "model_evidence": {
-    "full_v1": {
-      "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-dry.json",
-      "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck.json",
-      "run_name": "owner-design-final-NFR-BDC-1103",
-      "pairs": 69,
-      "requests": 9,
-      "skipped": [],
-      "model": "jev-1.14.0",
-      "scope": "--against-all --split over every other32record; probabilities used only as reading leads."
+    "prior_index_v2_proof": {
+      "full_v1": {
+        "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-dry.json",
+        "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck.json",
+        "run_name": "owner-design-final-NFR-BDC-1103",
+        "pairs": 69,
+        "requests": 9,
+        "skipped": [],
+        "model": "jev-1.14.0",
+        "scope": "--against-all --split over every other32record; probabilities used only as reading leads."
+      },
+      "delta_v2": {
+        "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-delta-v2-dry.json",
+        "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-delta-v2.json",
+        "run_name": "owner-design-final-v2-delta-NFR-BDC-1103",
+        "pairs": 6,
+        "requests": 1,
+        "skipped": [],
+        "compared_records": [
+          "REQ-BDC-1112",
+          "REQ-BDC-1123"
+        ]
+      },
+      "unchanged_proof": {
+        "source_index": ".sc/judge-jev/review/final-index-33-v1.json",
+        "final_index": ".sc/judge-jev/review/final-index-33-v2.json",
+        "changed_objects": [
+          "REQ-BDC-1112",
+          "REQ-BDC-1123"
+        ],
+        "other_objects_identical": 31,
+        "candidate_identical": true,
+        "retained_peer_objects_identical": 30
+      },
+      "scope": "All32 peers: retained full v1 proof for30 unchanged peers plus final v2 targeted crosscheck for1112/1123. Probabilities are reading leads only."
     },
-    "delta_v2": {
-      "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-delta-v2-dry.json",
-      "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-delta-v2.json",
-      "run_name": "owner-design-final-v2-delta-NFR-BDC-1103",
-      "pairs": 6,
+    "runtime_v3": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-runtime-v3-dry.json",
+      "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-runtime-v3-actual.json",
+      "run_name": "owner-design-runtime-v3-NFR-BDC-1103",
+      "pairs": 3,
       "requests": 1,
       "skipped": [],
-      "compared_records": [
-        "REQ-BDC-1112",
-        "REQ-BDC-1123"
-      ]
+      "scope": "--against REQ-BDC-1101 --against ADR-BDC-1101 --split (3 comparisons)"
     },
     "unchanged_proof": {
-      "source_index": ".sc/judge-jev/review/final-index-33-v1.json",
-      "final_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "previous_index": ".sc/judge-jev/review/final-index-33-v2.json",
       "changed_objects": [
-        "REQ-BDC-1112",
-        "REQ-BDC-1123"
+        "REQ-BDC-1101",
+        "ADR-BDC-1101"
       ],
-      "other_objects_identical": 31,
-      "candidate_identical": true,
-      "retained_peer_objects_identical": 30
+      "other_objects_and_contexts_identical": 31,
+      "retained_unchanged_peer_count": 30
     },
-    "scope": "All32 peers: retained full v1 proof for30 unchanged peers plus final v2 targeted crosscheck for1112/1123. Probabilities are reading leads only."
+    "interpretation": "Probabilities are reading leads, never acceptance thresholds."
   },
   "table": [
     {
@@ -245,21 +275,21 @@
           "Each test MUST pass the same way on every run."
         ],
         "peer_clauses": [
-          "Regenerate beads-cache from the sc-runtime v0.7.0 template. Treat the current crates only as references for working module implementations and tests. Abandon phase D on integrate/phase-d."
+          "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
         ],
         "peer_rationale": {
-          "text": "A fresh scaffold puts runtime services in sc-runtime and leaves beads-cache with its own domain code. The current crates supply reference implementations and tests rather than an inherited application design. Sources: ANC-001, ANC-002 and ANC-020; owner Q23 defers the domain-code size estimate until the design is final.",
+          "text": "The sc-runtime platform owns runtime services while beads-cache keeps its domain code. The current crates provide implementation and test references without passing their design to the new application. Sources: ANC-001, ANC-002 and ANC-020; the owner’s Q23 places the size estimate after the design is final.",
           "benefits": [],
           "trade_offs": []
         },
         "final_source": {
           "prd": "docs/plans/phase-e/plan.md",
-          "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+          "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.1 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
         }
       },
-      "assessment": "Compatible/disjoint: the peer governs framework platform decision, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "assessment": "Compatible platform and behavioral duties: regeneration from v0.7.1, old crates as references and abandoning phase D do not remove or alter this candidate’s domain/runtime obligations.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "runtime-v3-delta-and-manual-review",
       "global_dependency_status": {}
     },
     {
@@ -288,7 +318,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs incoming protocol and database mounts, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -317,7 +347,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs local source-of-truth decision, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -346,7 +376,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs conflict representation decision, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -377,7 +407,7 @@
       "global_dependencies": [
         "GLOBAL-MONTY-TERM-001"
       ],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {
         "GLOBAL-MONTY-TERM-001": "resolved"
       }
@@ -408,7 +438,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs shared backend packaging decision, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -439,7 +469,7 @@
       "global_dependencies": [
         "GLOBAL-MONTY-TERM-001"
       ],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {
         "GLOBAL-MONTY-TERM-001": "resolved"
       }
@@ -467,7 +497,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs local availability, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -493,7 +523,7 @@
       },
       "assessment": "Compatible test design: crash/restart outcomes can be driven with controlled persistence/daemon/backend inputs; the NFR does not require sleeping, host load, or event-loop ordering.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -508,18 +538,18 @@
           "Each test MUST pass the same way on every run."
         ],
         "peer_clauses": [
-          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.0 template at commit `23f4e0c` with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
           "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
         ],
-        "peer_rationale": "ANC-001 and ANC-020 establish the workspace origin and ownership of runtime services. The template generation fixes the scaffold inputs, while sc-runtime supplies the daemon, config, logging, transport and storage.",
+        "peer_rationale": "ANC-001 and ANC-020 establish the workspace origin and the ownership of runtime services. The owner selected a clean sc-runtime v0.7.1 install; generation uses the specified template variables, while sc-runtime supplies the daemon, config, logging, transport and storage.",
         "final_source": {
           "prd": "docs/plans/phase-e/plan.md",
-          "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template (commit 23f4e0c) with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+          "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
         }
       },
-      "assessment": "Compatible/disjoint: the peer governs framework generation and runtime ownership, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "assessment": "Compatible platform and behavioral duties: generating on v0.7.1 and sourcing runtime services from sc-runtime neither changes nor prevents this candidate’s obligations. The baseline update preserves domain behavior.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "runtime-v3-delta-and-manual-review",
       "global_dependency_status": {}
     },
     {
@@ -546,7 +576,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs pinned schema/wire/fixture provenance, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -573,7 +603,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs local schema and migration boundary, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -599,7 +629,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs incoming bd HTTP protocol, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -626,7 +656,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs database addressing and daemon topology, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -653,7 +683,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs implemented operation boundary, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -679,7 +709,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs client command ownership, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -706,7 +736,7 @@
       },
       "assessment": "Compatible production/test distinction: the three write duties can be checked through controlled store, transaction and bd-call inputs; none requires sleeps, real-time races or host load.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -735,7 +765,7 @@
       "global_dependencies": [
         "GLOBAL-OFFLINE-CLAIM-QUEUE-001"
       ],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {
         "GLOBAL-OFFLINE-CLAIM-QUEUE-001": "resolved"
       }
@@ -764,7 +794,7 @@
       },
       "assessment": "Compatible production/test distinction: the identifier algorithm can receive controlled timestamp/nonce inputs in tests; specifying an algorithm does not require a race, load, or real-time dependency.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -789,7 +819,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs stored issue set, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself. The present peer text only constrains the stored set; its positive closure and D7 policy are explicitly held globally and are not supplied or treated as resolved by this candidate.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -818,7 +848,7 @@
       "global_dependencies": [
         "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001"
       ],
-      "proof": "final-v2-delta-and-manual-source-review",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {
         "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001": "resolved"
       }
@@ -847,7 +877,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs conflict notification and delivery progress, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself. The final source makes the job optional: configured jobs run once with the database and conflict rows; absence runs nothing; failures do not stop delivery.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -873,7 +903,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs local derived read answers, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -900,7 +930,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs backend interface contract, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself. The final backend method is list_page, not the superseded list_scope name; this candidate does not impose a conflicting backend signature.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -926,7 +956,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs CLI background transport, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -953,7 +983,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs remote background transport, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -979,7 +1009,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs Python client/daemon boundary, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -1004,7 +1034,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs generated admin tools, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -1032,7 +1062,7 @@
       },
       "assessment": "Compatible production/test distinction: the production one-hour idle-close requirement is tested using the peer acceptance criteria’s controlled elapsed-time/request inputs, not real-time waits. The owner-decided idle-close lifecycle explicitly reopens the same file to answer a later request; test time is controlled.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -1058,7 +1088,7 @@
       },
       "assessment": "Compatible/disjoint: the peer governs atomic prerequisite edges and blocked dependants, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -1084,7 +1114,7 @@
       },
       "assessment": "Compatible testability: resolved-state output and expected-revision arguments can be checked with controlled conflict and delivery inputs.",
       "global_dependencies": [],
-      "proof": "retained-v1-byte-identical-peer",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {}
     },
     {
@@ -1114,7 +1144,7 @@
         "GLOBAL-OFFLINE-CLAIM-QUEUE-001",
         "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001"
       ],
-      "proof": "final-v2-delta-and-manual-source-review",
+      "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {
         "GLOBAL-OFFLINE-CLAIM-QUEUE-001": "resolved",
         "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001": "resolved"
@@ -1265,5 +1295,21 @@
     }
   ],
   "phase_accepted": false,
-  "acceptance": "Own candidate review complete; no material own-candidate finding. Global D7/REQ-BDC-1111 remains held; no phase acceptance."
+  "acceptance": "Own candidate cross-record review complete with no new normative pair finding. Runtime anchor cleanup remains explicit; D7/REQ1111 held. No phase acceptance.",
+  "source_alignment": {
+    "status": "owner override authoritative; locked-anchor cleanup outstanding",
+    "records": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "anchor_id": "ANC-001",
+    "anchor_file": "docs/plans/phase-e/anchors.json",
+    "current_anchor_statement": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template with just new; its daemon, config, logging, transport and storage come from sc-runtime crates, not from beads-cache code.",
+    "current_owner_baseline": "sc-runtime v0.7.1 clean install; E0.1 records actual generation commit",
+    "authority_revisions": [
+      "48aad7b",
+      "df97a20"
+    ],
+    "assessment": "Current imported records, briefs and shared template definition agree on v0.7.1. Locked ANC-001 still says v0.7.0; this is a source-document alignment issue pending architect cleanup, not a normative pair conflict. No phase acceptance is claimed."
+  }
 }

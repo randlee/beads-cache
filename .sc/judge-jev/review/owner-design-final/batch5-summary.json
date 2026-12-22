@@ -1,9 +1,9 @@
 {
   "complete": true,
-  "index": ".sc/judge-jev/review/final-index-33-v2.json",
-  "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v3.ttl",
-  "definitions_sha256": "58e5896e68ff2f73303349e3bfd3f50e0b4fa19abc9658bbd5d2b4c563b6439f",
+  "index": ".sc/judge-jev/review/final-index-33-v3.json",
+  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
   "phase_accepted": false,
   "global_holds": [
     {
@@ -63,5 +63,15 @@
   ],
   "unresolved_batch_findings": [],
   "record_pairs": 160,
-  "statement_pairs": 350
+  "statement_pairs": 350,
+  "runtime_baseline_update": {
+    "source": "48aad7b / df97a20",
+    "objects": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "new_pairs": 15,
+    "new_unresolved_findings": [],
+    "other31_objects_and_contexts_identical_verified": true
+  }
 }

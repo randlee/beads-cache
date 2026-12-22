@@ -20,7 +20,7 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-freeze = read(W / 'boundary-freeze.json')
+freeze = read(P / 'review/final-freeze.json')
 assert sha(ROOT / freeze['index']) == freeze['index_sha256']
 assert sha(ROOT / freeze['definitions']) == freeze['definitions_sha256']
 prior_path = W / 'previous-quality-summary.json'
@@ -29,6 +29,8 @@ if not prior_path.exists():
 prior = read(prior_path)
 rewrites = {r['record_id']: r for r in read(W / 'selected-rewrites.json')}
 rewrites.update({r['record_id']: r for r in read(W / 'selected-boundary-rewrites.json')})
+if (W / 'selected-runtime-rewrites.json').exists():
+    rewrites.update({r['record_id']: r for r in read(W / 'selected-runtime-rewrites.json')})
 context_gate = {r['id']: r for r in read(W / 'boundary-context-gate.json')['data']['records']}
 prior_rows = {r['record_id']: r for r in prior['records']}
 rows, acceptances = [], []
@@ -85,7 +87,7 @@ assert len(rows) == 33 and len(acceptances) == 32
 summary = {'freeze': '.sc/judge-jev/review/final-freeze.json', 'record_count': 33,
            'quality_passed': 33, 'accepted_candidates': 32, 'held': ['REQ-BDC-1111'],
            'phase_accepted': False, 'decision_bead': 'bdc-49h.16', 'records': rows,
-           'selection_rule': 'Nine source-authorized fresh candidates; eight actual changed-definition-context gates overlay private scores. Unchanged contexts retain frozen gates. Never select an earlier higher score.',
+           'selection_rule': 'Source-authorized fresh candidates including the v0.7.1 baseline; eight actual changed-definition-context gates overlay private scores. Unchanged contexts retain frozen gates. Never select an earlier higher score.',
            'review_coverage': {'new_candidates': list(rewrites), 'final_full_corpus': True,
                                'reviewed_nonheld_candidates': 32, 'peers_each': 32,
                                'boundary_object_changes': ['REQ-BDC-1112', 'REQ-BDC-1123'],

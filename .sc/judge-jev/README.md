@@ -2,7 +2,9 @@
 
 The active corpus contains 33 Raptor records: 23 REQs, three NFRs and seven ADRs. All 33 selected quality gates have three `yes` verdicts and no borderline gating median. Cross-record review covers 32 nonheld candidates against all 32 peers. **REQ-BDC-1111 is unchanged and held by the owner pending decision D7 (bdc-49h.16). The phase is not accepted.** Its `Approved` header is source metadata, not a completed review.
 
-The owner-design update is based on `plan/phase-e` through 108ad0a. It includes eight source-authorized rewrites and new offline-claim record REQ-BDC-1123. REQ-BDC-1106 was restored byte-for-byte after the owner reverted its brief to the original concern; it was not rewritten or rejudged. The architecture scenario example consumed by the CLI harness test was restored, and the unchanged focused test passes.
+The owner-design update is based on `plan/phase-e` through 48aad7b. It includes nine source-authorized rewrites and new offline-claim record REQ-BDC-1123. REQ-BDC-1101 and ADR-BDC-1101 now require the owner's clean sc-runtime v0.7.1 baseline; the stale v0.7.0 hash was removed, and E0.1 records the exact commit at generation. REQ-BDC-1106 was restored byte-for-byte after the owner reverted its proposed health duty; it was not rewritten or rejudged. The architecture scenario example consumed by the CLI harness test was restored, and the unchanged focused test passes.
+
+ANC-001's file still says v0.7.0. The explicit newer owner ruling controls the two records; source-file alignment is tracked separately in bdc-49h.17, assigned to the architect. Nothing here claims the locked anchor was edited.
 
 Start with these files:
 
@@ -12,20 +14,20 @@ Start with these files:
 | `review/final-quality-summary.json` | Selected final-context gate and three raw runs for each record |
 | `review/final-quality-table.md` | Human-readable quality results |
 | `accepted.jsonl` | 32 frozen candidate acceptances; excludes 1111; phase remains unaccepted |
-| `definitions.ttl` | Active shared definitions; identical to frozen 33-record definitions v3 |
+| `definitions.ttl` | Active shared definitions; identical to frozen 33-record definitions v4 |
 | `author/<ID>/cross-record-review.json` | Historical initial-32 review and its model evidence; current reviews are below |
 | `author/<ID>/input*.json` | Exact supplied brief and author inputs |
 | `batches/batch-*/` | Batch summaries, comparison tables and source-revision history |
 | `review/owner-design-final/<ID>/cross-record-review.json` | Current 33-record review, with full v1 proof and final 1112/1123 delta |
 | `review/d4-d6/` | Owner-design briefs, preflight blockers, source rulings, integration scripts and definition-context verification |
 | `batches/legacy-retirement-manifest.json` | 274 legacy sections retired across 24 files |
-| `review/d4-d6/validate-boundary.json`, `review/d4-d6/doctor-boundary.json` | Current offline schema/definition checks, no errors or warnings |
+| `review/d4-d6/validate-runtime.json`, `review/d4-d6/doctor-runtime.json` | Current offline schema/definition checks, no errors or warnings |
 
 Each candidate was rendered by req-author using sc-compose and Raptor's template. Failed candidates and their actual Jev reasons remain under the author directory. Corrected owner briefs led to fresh candidates; failed records were not polished to pass. Run artifacts from rejected or superseded candidates are historical evidence, not the selected results.
 
 ## Final quality selection
 
-`review/final-quality-summary.json` selects the actual final-context gates. Nine current candidates have fresh source-authorized private gates. The owner's narrower conflict definition and shared neutral `monty-invoke` definition changed eight other supplied contexts: those consumers use `review/d4-d6/boundary-context-r{1,2,3}.json` and its gate. The new 1112 and 1123 private contexts already match the final global graph exactly. Definitions v3 corrects only the `monty-invoke` provenance path to a committed authority file; all 33 term/text arrays match v2, so no additional model calls were made. All other consumers retain their previously frozen gates. No scores were selected because they were higher than a newer result.
+`review/final-quality-summary.json` selects the actual final-context gates. Ten current candidates have fresh source-authorized private gates. The owner's narrower conflict definition and shared neutral `monty-invoke` definition changed eight other supplied contexts: those consumers use `review/d4-d6/boundary-context-r{1,2,3}.json` and its gate. New 1112/1123 and both v0.7.1 records' private contexts match the final graph exactly. Definitions v3 corrects only the `monty-invoke` provenance path; v4 updates the two runtime-template consumers. The eight global-quality consumers' term/text arrays remain identical to their actual selected runs. All other consumers retain previously frozen gates. No scores were selected because they were higher than a newer result.
 
 The initial 32-record private gates are preserved in `batches/latest-quality-manifest.json`. During that initial packaging, definition consolidation changed eleven supplied contexts: ten used the three global-context runs `review/definition-context-r{1,2,3}.json`; 1121 used `review/definition-admission-r{1,2,3}.json`. The current summary overlays later source-authorized rewrites and definition-context verification on that history.
 
@@ -35,7 +37,7 @@ The admission runs also rejected an earlier 1108 with three `no` verdicts. That 
 
 ## Review lineage and resolved findings
 
-The initial 32-record crosschecks and their 1108 refresh remain as historical proof. The later owner-design update ran a full fresh 33-record review, excluding held 1111 as an A. That review found missing queue-release, conflict-boundary and request-admission rules for offline claims, plus duplicate contextual definitions of `monty-invoke`. The owner supplied corrected briefs and an exact shared definition. Fresh 1112 and 1123 then received full peer reviews; unchanged candidates received targeted comparisons to both changed records, preserving other v1 proof. Current immutable snapshots are `final-index-33-v2.json` and `final-definitions-33-v3.ttl`.
+The initial 32-record crosschecks and their 1108 refresh remain as historical proof. The later owner-design update ran a full fresh 33-record review, excluding held 1111 as an A. That review found missing queue-release, conflict-boundary and request-admission rules for offline claims, plus duplicate contextual definitions of `monty-invoke`. Owner corrections received fresh authoring and targeted reviews, preserving unchanged peer proof. The two later v0.7.1 records each received full peer reviews, with targeted incoming comparisons from unchanged candidates. Current immutable snapshots are `final-index-33-v3.json` and `final-definitions-33-v4.ttl`.
 
 | Finding | Resolution |
 | --- | --- |

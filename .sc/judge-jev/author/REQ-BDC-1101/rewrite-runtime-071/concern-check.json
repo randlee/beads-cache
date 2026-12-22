@@ -1,0 +1,18 @@
+{
+  "concern": "The workspace origin and which code provides runtime services",
+  "statement_limit": 2,
+  "obligations": [
+    {
+      "statement": 1,
+      "duty": "Generate the workspace from the named version and specified inputs",
+      "serves_concern": true
+    },
+    {
+      "statement": 2,
+      "duty": "Source the runtime services from sc-runtime crates",
+      "serves_concern": true
+    }
+  ],
+  "source_hash_omitted_per_owner": true,
+  "render_count_planned": 1
+}

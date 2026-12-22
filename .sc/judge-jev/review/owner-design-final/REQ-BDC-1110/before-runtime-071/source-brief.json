@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1110",
+  "file": "docs/records/REQ-BDC-1110.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) An issue created locally receives an id minted with bd's algorithm (sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix). (2) A locally minted id is never changed after delivery to bd. (3) If bd already holds that id when the create is delivered, the create is recorded as a conflict. (Sources: plan.md 3.4, decision D-2; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1110",
+    "title": "Locally minted bd-compatible ids",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "Ids of issues created locally",
+  "statement_limit": 3,
+  "project": "beads-cache",
+  "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+}

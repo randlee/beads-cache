@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "VALIDATION.INPUT",
+    "message": "NFR-BDC-1102: the A id must match --req",
+    "recoverable": false,
+    "suggested_action": null
+  }
+}

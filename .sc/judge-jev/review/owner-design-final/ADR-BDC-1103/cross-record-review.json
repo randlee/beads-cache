@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "ADR-BDC-1103",
-  "index": ".sc/judge-jev/review/final-index-33-v2.json",
-  "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v3.ttl",
-  "definitions_sha256": "58e5896e68ff2f73303349e3bfd3f50e0b4fa19abc9658bbd5d2b4c563b6439f",
+  "index": ".sc/judge-jev/review/final-index-33-v3.json",
+  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1102",
@@ -116,10 +116,16 @@
       "c023565",
       "b49e7bd",
       "108ad0a"
-    ]
+    ],
+    "runtime_baseline_updates": {
+      "revision": "48aad7b",
+      "earlier_title_update": "df97a20",
+      "briefs": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/source-briefs-48aad7b.json",
+      "decision": "Clean sc-runtime v0.7.1 install; old 23f4e0c hash removed; E0.1 records actual generation commit."
+    }
   },
   "definitions_review": {
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v3.json",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
     "all33_attached_contexts_read": true,
     "candidate_context": [
       {
@@ -164,7 +170,58 @@
     "conflict_authority": "01MAFZQRZ8N9315PDNJQK0NBMW / 8b672c0",
     "monty_term_note": "One identical owner-authorized monty-invoke body is attached to ADR1105 and ADR1107; transport rejection and configured hook use remain different concerns.",
     "monty_authority": ".sc/judge-jev/review/d4-d6/definition-rulings.json / 01MAFZTYSCJ471ENGW8ME22X6B",
-    "v3_metadata_only": true
+    "v3_metadata_only": true,
+    "runtime_baseline_contexts_reviewed": {
+      "REQ-BDC-1101": [
+        {
+          "term": "daemon",
+          "text": "The beads-cache server that serves the bd /v0 HTTP API."
+        },
+        {
+          "term": "just new",
+          "text": "The command used to generate the workspace from the template."
+        },
+        {
+          "term": "sc-runtime",
+          "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        },
+        {
+          "term": "sc-runtime crates",
+          "text": "The sc-runtime framework crates providing the daemon, config, logging, transport and storage."
+        },
+        {
+          "term": "sc-runtime v0.7.1 template",
+          "text": "The sc-runtime application template at v0.7.1."
+        },
+        {
+          "term": "workspace",
+          "text": "The beads-cache workspace generated for this phase."
+        }
+      ],
+      "ADR-BDC-1101": [
+        {
+          "term": "bd",
+          "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        },
+        {
+          "term": "current crates",
+          "text": "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests."
+        },
+        {
+          "term": "phase D",
+          "text": "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold."
+        },
+        {
+          "term": "sc-runtime",
+          "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        },
+        {
+          "term": "sc-runtime v0.7.1 template",
+          "text": "The sc-runtime application template at v0.7.1."
+        }
+      ]
+    },
+    "other31_contexts_unchanged_verified": true
   },
   "model_evidence": {
     "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck-dry.json",
@@ -191,7 +248,20 @@
     "unchanged_object_count": 31,
     "selected_pairs": 70,
     "selected_peer_count": 32,
-    "no_threshold_omissions": true
+    "no_threshold_omissions": true,
+    "runtime_delta": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck-v3-delta-dry.json",
+      "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck-v3-delta-actual.json",
+      "run_name": "owner-design-final-v3-ADR-BDC-1103",
+      "pairs": 3,
+      "requests": 1,
+      "skipped": [],
+      "changed_objects": [
+        "REQ-BDC-1101",
+        "ADR-BDC-1101"
+      ],
+      "other31_objects_and_contexts_identical_verified": true
+    }
   },
   "table": [
     {
@@ -199,10 +269,10 @@
       "compared_record": "ADR-BDC-1101",
       "shared_concern": "Write path / Platform basis of phase E",
       "finding": "none",
-      "status": "reviewed; no new finding",
+      "status": "reviewed; compatible runtime baseline update",
       "candidate_clause": "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd.",
       "compared_clauses": [
-        "Regenerate beads-cache from the sc-runtime v0.7.0 template. Treat the current crates only as references for working module implementations and tests. Abandon phase D on integrate/phase-d."
+        "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
       ],
       "source_evidence": {
         "candidate": {
@@ -211,12 +281,13 @@
         },
         "peer": {
           "prd": "docs/plans/phase-e/plan.md",
-          "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+          "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.1 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
         },
-        "source_revision": "81002d0"
+        "source_revision": "81002d0",
+        "peer_source_revision": "48aad7b"
       },
-      "manual_review": "Distinct constraints: Write path and Platform basis of phase E can be satisfied together under their stated conditions.",
-      "model_evidence": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck.json",
+      "manual_review": "Local store and durable outbox are domain behavior implemented on the framework storage/daemon services. Regeneration from v0.7.1 changes platform provenance, not write atomicity or later delivery; no version pin exists in ADR1103.",
+      "model_evidence": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck-v3-delta-actual.json",
       "definition_context": {
         "candidate": [
           {
@@ -254,10 +325,6 @@
             "text": "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests."
           },
           {
-            "term": "daemon",
-            "text": "The beads-cache server that serves the bd /v0 HTTP API."
-          },
-          {
             "term": "phase D",
             "text": "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold."
           },
@@ -266,8 +333,8 @@
             "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
           },
           {
-            "term": "sc-runtime v0.7.0 template",
-            "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c."
+            "term": "sc-runtime v0.7.1 template",
+            "text": "The sc-runtime application template at v0.7.1."
           }
         ]
       }
@@ -960,10 +1027,10 @@
       "compared_record": "REQ-BDC-1101",
       "shared_concern": "Write path / The workspace origin and which code provides runtime services",
       "finding": "none",
-      "status": "reviewed; no new finding",
+      "status": "reviewed; compatible runtime baseline update",
       "candidate_clause": "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd.",
       "compared_clauses": [
-        "The beads-cache workspace MUST be generated from the sc-runtime v0.7.0 template at commit `23f4e0c` with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+        "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
         "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
       ],
       "source_evidence": {
@@ -973,12 +1040,13 @@
         },
         "peer": {
           "prd": "docs/plans/phase-e/plan.md",
-          "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template (commit 23f4e0c) with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+          "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
         },
-        "source_revision": "81002d0"
+        "source_revision": "81002d0",
+        "peer_source_revision": "48aad7b"
       },
-      "manual_review": "Distinct constraints: Write path and The workspace origin and which code provides runtime services can be satisfied together under their stated conditions.",
-      "model_evidence": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck.json",
+      "manual_review": "Local store and durable outbox are domain behavior implemented on the framework storage/daemon services. Regeneration from v0.7.1 changes platform provenance, not write atomicity or later delivery; no version pin exists in ADR1103.",
+      "model_evidence": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck-v3-delta-actual.json",
       "definition_context": {
         "candidate": [
           {
@@ -1024,8 +1092,8 @@
             "text": "The sc-runtime framework crates providing the daemon, config, logging, transport and storage."
           },
           {
-            "term": "sc-runtime v0.7.0 template",
-            "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c."
+            "term": "sc-runtime v0.7.1 template",
+            "text": "The sc-runtime application template at v0.7.1."
           },
           {
             "term": "workspace",

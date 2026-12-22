@@ -15,55 +15,55 @@
 
 ### Context
 
-bd is too slow for the offline work beads-cache must support. sc-runtime now supplies daemon, storage, cron and MCP, while phase D uses the abandoned sc-runtime 0.5 scaffold. The platform basis must support the offline need without inheriting the old application design.
+bd is too slow for the offline work beads-cache must support. sc-runtime now supplies daemon, storage, cron and MCP services. Phase E needs a platform basis that uses those services rather than inheriting the old application design.
 
 ### Decision
 
-Regenerate beads-cache from the sc-runtime v0.7.0 template. Treat the current crates only as references for working module implementations and tests. Abandon phase D on integrate/phase-d.
+Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d.
 
 ### Rationale
 
-A fresh scaffold puts runtime services in sc-runtime and leaves beads-cache with its own domain code. The current crates supply reference implementations and tests rather than an inherited application design. Sources: ANC-001, ANC-002 and ANC-020; owner Q23 defers the domain-code size estimate until the design is final.
+The sc-runtime platform owns runtime services while beads-cache keeps its domain code. The current crates provide implementation and test references without passing their design to the new application. Sources: ANC-001, ANC-002 and ANC-020; the owner’s Q23 places the size estimate after the design is final.
 
 ### Consequences
 
 **Positive:**
 
-- sc-runtime owns daemon, config, logging, storage, cron and MCP code, so beads-cache keeps only its own domain code. Its size is estimated when the design is final, as owner Q23 requires.
-- The application inherits no design from the old crates.
+- sc-runtime owns daemon, config, logging, storage, cron and MCP code, leaving beads-cache its own domain code; its size is estimated when the design is final.
+- No design is inherited from the old crates.
 
 **Negative:**
 
-- Rebuilding the application from scratch means working features must be re-earned and re-tested.
-- The phase D work on integrate/phase-d is discarded.
-- beads-cache must track sc-runtime releases.
+- The application is rebuilt from scratch, so working features must be re-earned and re-tested.
+- Phase D work on integrate/phase-d is discarded.
+- beads-cache now tracks sc-runtime releases.
 
 ### Alternatives Considered
 
-#### Alternative 1: Upgrade the current application in place
+#### Alternative 1: Upgrade in place
 
 **Description:**
 
-Keep the current application and upgrade its runtime foundation.
+Upgrade the current application rather than regenerate it.
 
 **Cons:**
 
-- Architectural inertia in the existing 67k-line application.
+- Architectural inertia in the existing 67k lines.
 
 **Why Rejected:**
 
-Upgrading in place carries the architectural inertia of the current application rather than starting from the sc-runtime 0.7 scaffold.
+The existing application brings architectural inertia across 67k lines.
 
 #### Alternative 2: Merge phase D first
 
 **Description:**
 
-Merge the integrate/phase-d work before regenerating the application.
+Merge integrate/phase-d before regenerating.
 
 **Cons:**
 
-- Phase D uses the abandoned sc-runtime 0.5 scaffold.
+- Phase D uses the sc-runtime 0.5 scaffold and is abandoned.
 
 **Why Rejected:**
 
-Phase D is abandoned; its 0.5 scaffold is not the chosen platform basis.
+Phase D uses the sc-runtime 0.5 scaffold and is abandoned.

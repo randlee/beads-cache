@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "VALIDATION.INPUT",
+    "message": "ADR-BDC-1101: the A id must match --req",
+    "recoverable": false,
+    "suggested_action": null
+  }
+}

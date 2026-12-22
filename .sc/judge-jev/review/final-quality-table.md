@@ -1,6 +1,6 @@
 | Record | Three verdicts | Lowest gating median | Review |
 | --- | --- | ---: | --- |
-| ADR-BDC-1101 | yes / yes / yes | 1.00 | 32 peers; complete |
+| ADR-BDC-1101 | yes / yes / yes | 0.97 | 32 peers; complete |
 | ADR-BDC-1102 | yes / yes / yes | 0.89 | 32 peers; complete |
 | ADR-BDC-1103 | yes / yes / yes | 0.73 | 32 peers; complete |
 | ADR-BDC-1104 | yes / yes / yes | 0.67 | 32 peers; complete |

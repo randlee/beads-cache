@@ -91,34 +91,6 @@
       },
       {
         "item": "ADR-BDC-1103",
-        "partner": "REQ-BDC-1101",
-        "statement_index": 1,
-        "statement": "The beads-cache workspace MUST be generated from the sc-runtime v0.7.0 template at commit `23f4e0c` with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
-        "overlap_p": 0.0,
-        "relation": {
-          "A restricts B": 0.0,
-          "B restricts A": 0.01,
-          "both": 0.0,
-          "compatible": 0.04,
-          "unrelated": 0.95
-        }
-      },
-      {
-        "item": "ADR-BDC-1103",
-        "partner": "REQ-BDC-1101",
-        "statement_index": 2,
-        "statement": "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code.",
-        "overlap_p": 0.0,
-        "relation": {
-          "A restricts B": 0.05,
-          "B restricts A": 0.06,
-          "both": 0.01,
-          "compatible": 0.1,
-          "unrelated": 0.78
-        }
-      },
-      {
-        "item": "ADR-BDC-1103",
         "partner": "REQ-BDC-1102",
         "statement_index": 1,
         "statement": "The store schema MUST be taken from bd v1.4.2.",
@@ -819,20 +791,6 @@
       },
       {
         "item": "ADR-BDC-1103",
-        "partner": "ADR-BDC-1101",
-        "statement_index": null,
-        "statement": null,
-        "overlap_p": 0.0,
-        "relation": {
-          "A restricts B": 0.04,
-          "B restricts A": 0.03,
-          "both": 0.01,
-          "compatible": 0.12,
-          "unrelated": 0.8
-        }
-      },
-      {
-        "item": "ADR-BDC-1103",
         "partner": "ADR-BDC-1102",
         "statement_index": null,
         "statement": null,
@@ -984,14 +942,57 @@
           "compatible": 0.44,
           "unrelated": 0.31
         }
+      },
+      {
+        "item": "ADR-BDC-1103",
+        "partner": "REQ-BDC-1101",
+        "statement_index": 1,
+        "statement": "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.05,
+          "unrelated": 0.94
+        }
+      },
+      {
+        "item": "ADR-BDC-1103",
+        "partner": "REQ-BDC-1101",
+        "statement_index": 2,
+        "statement": "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.06,
+          "B restricts A": 0.07,
+          "both": 0.01,
+          "compatible": 0.13,
+          "unrelated": 0.73
+        }
+      },
+      {
+        "item": "ADR-BDC-1103",
+        "partner": "ADR-BDC-1101",
+        "statement_index": null,
+        "statement": null,
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.02,
+          "both": 0.0,
+          "compatible": 0.09,
+          "unrelated": 0.88
+        }
       }
     ]
   },
   "provenance": {
-    "unchanged_30_peers": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck.json",
-    "changed_2_peers": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck-v2-delta-actual.json",
-    "index": ".sc/judge-jev/review/final-index-33-v2.json",
-    "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e",
-    "note": "Merged selected evidence, no additional model request."
+    "previous_selected": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/v2/crosscheck-final-selected.json",
+    "runtime_delta": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/crosscheck-v3-delta-actual.json",
+    "unchanged_peers": 30,
+    "index": ".sc/judge-jev/review/final-index-33-v3.json",
+    "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+    "note": "Selected union only; no additional model call."
   }
 }

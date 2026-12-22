@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "REQ-BDC-1113",
-  "index": ".sc/judge-jev/review/final-index-33-v2.json",
-  "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v3.ttl",
-  "definitions_sha256": "58e5896e68ff2f73303349e3bfd3f50e0b4fa19abc9658bbd5d2b4c563b6439f",
+  "index": ".sc/judge-jev/review/final-index-33-v3.json",
+  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1102",
@@ -142,7 +142,7 @@
   },
   "definitions_review": {
     "complete": true,
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v3.json",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
     "all33_records": {
       "NFR-BDC-1101": [
         {
@@ -212,8 +212,8 @@
           "text": "The sc-runtime framework crates providing the daemon, config, logging, transport and storage."
         },
         {
-          "term": "sc-runtime v0.7.0 template",
-          "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c."
+          "term": "sc-runtime v0.7.1 template",
+          "text": "The sc-runtime application template at v0.7.1."
         },
         {
           "term": "workspace",
@@ -858,10 +858,6 @@
           "text": "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests."
         },
         {
-          "term": "daemon",
-          "text": "The beads-cache server that serves the bd /v0 HTTP API."
-        },
-        {
           "term": "phase D",
           "text": "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold."
         },
@@ -870,8 +866,8 @@
           "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
         },
         {
-          "term": "sc-runtime v0.7.0 template",
-          "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c."
+          "term": "sc-runtime v0.7.1 template",
+          "text": "The sc-runtime application template at v0.7.1."
         }
       ],
       "ADR-BDC-1102": [
@@ -1124,12 +1120,14 @@
       "text": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
     },
     "states_changed_from_v1": [
+      "REQ-BDC-1101",
       "REQ-BDC-1110",
       "REQ-BDC-1112",
       "REQ-BDC-1113",
       "REQ-BDC-1121",
       "REQ-BDC-1122",
       "REQ-BDC-1123",
+      "ADR-BDC-1101",
       "ADR-BDC-1103",
       "ADR-BDC-1104",
       "ADR-BDC-1105",
@@ -1145,7 +1143,12 @@
       "model_calls": 0,
       "quality_calls": 0,
       "record_semantics_changed": false
-    }
+    },
+    "runtime_template_body": {
+      "term": "sc-runtime v0.7.1 template",
+      "text": "The sc-runtime application template at v0.7.1."
+    },
+    "runtime_other31_contexts_unchanged_verified": true
   },
   "model_evidence": [
     {
@@ -1181,6 +1184,22 @@
       "failed_packs": [],
       "model": "jev-1.14.0",
       "selection": "--against REQ-BDC-1112 --against REQ-BDC-1123 --split"
+    },
+    {
+      "result": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/crosscheck-runtime071.json",
+      "result_sha256": "e3d19ca5a0e6262ccf2b8b148debdc346cbf5d037e05d9724885d717760692db",
+      "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/crosscheck-runtime071-dry.json",
+      "dry_run_sha256": "ee08a6a98b06f8cfcb79a03930129c70c7b2b5b3492a29df51deb29e47e22853",
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "run_name": "owner-design-final-runtime071-REQ-BDC-1113",
+      "pairs": 3,
+      "requests": 1,
+      "success": true,
+      "skipped": [],
+      "failed_packs": [],
+      "model": "jev-1.14.0",
+      "selection": "--against REQ-BDC-1101 --against ADR-BDC-1101 --split"
     }
   ],
   "table": [
@@ -1194,7 +1213,7 @@
         "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
       ],
       "peer_clauses": [
-        "Regenerate beads-cache from the sc-runtime v0.7.0 template. Treat the current crates only as references for working module implementations and tests. Abandon phase D on integrate/phase-d."
+        "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
       ],
       "candidate_source": {
         "prd": "docs/plans/phase-e/plan.md",
@@ -1202,12 +1221,16 @@
       },
       "peer_source": {
         "prd": "docs/plans/phase-e/plan.md",
-        "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+        "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.1 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "classification": "none",
-      "assessment": "The candidate governs Recording a conflict runs the conflict hook; the peer governs Regenerate on the sc-runtime 0.7 scaffold. Reading the complete imported records and governing briefs reveals no opposed duty under the same condition, nor a same-duty ownership ambiguity. Shared terms do not by themselves merge these responsibilities.",
+      "assessment": "Framework runtime/job services support the configured conflict-hook lifecycle.1113 job invocation/payload/failure behavior does not require inheriting the abandoned application design. ADR1101 selects the platform and rejects inheriting old architecture; its reference implementations/tests are optional reference material.",
       "findings": [],
-      "status": "compatible_or_distinct_responsibility"
+      "status": "compatible_runtime_baseline_update",
+      "runtime_owner_authority": [
+        "48aad7b",
+        "df97a20"
+      ]
     },
     {
       "candidate": "REQ-BDC-1113",
@@ -1456,7 +1479,7 @@
         "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
       ],
       "peer_clauses": [
-        "The beads-cache workspace MUST be generated from the sc-runtime v0.7.0 template at commit `23f4e0c` with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+        "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
         "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
       ],
       "candidate_source": {
@@ -1465,12 +1488,16 @@
       },
       "peer_source": {
         "prd": "docs/plans/phase-e/plan.md",
-        "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template (commit 23f4e0c) with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+        "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "classification": "none",
-      "assessment": "The candidate governs Recording a conflict runs the conflict hook; the peer governs Workspace generated from the sc-runtime v0.7.0 template. Reading the complete imported records and governing briefs reveals no opposed duty under the same condition, nor a same-duty ownership ambiguity. Shared terms do not by themselves merge these responsibilities.",
+      "assessment": "Framework runtime/job services support the configured conflict-hook lifecycle.1113 job invocation/payload/failure behavior does not require inheriting the abandoned application design. REQ1101 concretely fixes generation inputs and framework ownership.",
       "findings": [],
-      "status": "compatible_or_distinct_responsibility"
+      "status": "compatible_runtime_baseline_update",
+      "runtime_owner_authority": [
+        "48aad7b",
+        "df97a20"
+      ]
     },
     {
       "candidate": "REQ-BDC-1113",
@@ -2072,11 +2099,11 @@
   },
   "phase_accepted": false,
   "outcome": "review_complete_no_unresolved_candidate_owned_findings",
-  "manual_scope": "Full changed1112/1123 imported objects, all updated attached definitions and current exactsource read. All other31 objects verified byte-equivalent as imported objects to fully reviewed33v1, with retained per-peer modelproof and fullmanual context. All32 peers included; probabilities only leads.",
+  "manual_scope": "Full changed1112/1123 imported objects, all updated attached definitions and current exactsource read. All other31 objects verified byte-equivalent as imported objects to fully reviewed33v1, with retained per-peer modelproof and fullmanual context. All32 peers included; probabilities only leads. Runtime071 update: wholeREQ1101/ADR1101 imported records, updated template definitions and exactcurrentbriefs read;31other imported objects/contextarrays verified unchanged. Refreshed only these2peer modelcomparisons while retaining other30peerproof.",
   "held_A_model_calls": 0,
   "existing_proof_untouched": true,
   "model_proof_by_peer": {
-    "ADR-BDC-1101": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
+    "ADR-BDC-1101": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/crosscheck-runtime071.json",
     "ADR-BDC-1102": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
     "ADR-BDC-1103": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
     "ADR-BDC-1104": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
@@ -2086,7 +2113,7 @@
     "NFR-BDC-1101": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
     "NFR-BDC-1102": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
     "NFR-BDC-1103": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
-    "REQ-BDC-1101": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
+    "REQ-BDC-1101": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/crosscheck-runtime071.json",
     "REQ-BDC-1102": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
     "REQ-BDC-1103": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
     "REQ-BDC-1104": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1/crosscheck.json",
@@ -2110,13 +2137,6 @@
     "REQ-BDC-1123": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/crosscheck-v2.json"
   },
   "v1_preserved": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v1",
-  "object_delta_verified": {
-    "changed": [
-      "REQ-BDC-1112",
-      "REQ-BDC-1123"
-    ],
-    "other31_objects_unchanged": true
-  },
   "source_updates_resolved": [
     {
       "id": "B2-33-GAP-001",
@@ -2196,5 +2216,83 @@
       "reason": "Conflict now explicitly means failed expected-revision precondition, including already-existing create ids. Claims have no expected revision, so refusal is outside1112/ADR1104 conflict retention even if bd row changed concurrently. Later writes based on the refused claim can fail their own expected revision and then produce a conflict."
     }
   ],
-  "v2_preserved": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v2"
+  "v2_preserved": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/v2",
+  "runtime_baseline_update": {
+    "owner_authority": [
+      "48aad7b",
+      "df97a20"
+    ],
+    "baseline": "sc-runtime v0.7.1 clean install; actual generation commit recorded by E0.1",
+    "changed_objects_and_attached_contexts": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "other31_objects_and_contexts_identical_verified": true,
+    "whole_changed_records_and_current_briefs_read": true,
+    "previous_canonical": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/before-runtime-071",
+    "quality_calls": 0
+  },
+  "runtime_peer_source_briefs": {
+    "REQ-BDC-1101": {
+      "mode": "req",
+      "record_id": "REQ-BDC-1101",
+      "file": "docs/records/REQ-BDC-1101.md",
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "vars": {
+        "id": "REQ-BDC-1101",
+        "title": "Workspace generated from the sc-runtime v0.7.1 template",
+        "status": "Approved",
+        "version": "1.0.0",
+        "created": "2026-12-22",
+        "last_updated": "2026-12-22",
+        "owner": "arch-bdc"
+      },
+      "concern": "The workspace origin and which code provides runtime services",
+      "statement_limit": 2,
+      "project": "beads-cache",
+      "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+    },
+    "ADR-BDC-1101": {
+      "mode": "adr",
+      "record_id": "ADR-BDC-1101",
+      "file": "docs/records/ADR-BDC-1101.md",
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.1 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "vars": {
+        "id": "ADR-BDC-1101",
+        "title": "Regenerate on the sc-runtime 0.7 scaffold",
+        "status": "Approved",
+        "version": "1.0.0",
+        "created": "2026-12-22",
+        "last_updated": "2026-12-22",
+        "owner": "arch-bdc",
+        "decision_date": "2026-12-22"
+      },
+      "concern": "Platform basis of phase E",
+      "statement_limit": 2,
+      "project": "beads-cache",
+      "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+    }
+  },
+  "claim_boundary_object_delta_verified": {
+    "changed": [
+      "REQ-BDC-1112",
+      "REQ-BDC-1123"
+    ],
+    "other31_objects_unchanged": true
+  },
+  "object_delta_verified": {
+    "from_index": ".sc/judge-jev/review/final-index-33-v2.json",
+    "to_index": ".sc/judge-jev/review/final-index-33-v3.json",
+    "changed": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "other31_objects_and_contexts_unchanged": true
+  }
 }
