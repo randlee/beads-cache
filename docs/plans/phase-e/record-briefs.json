@@ -716,7 +716,7 @@
     "file": "docs/records/REQ-BDC-1123.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Two separate obligations, one statement each, about a claim made through the cache. (1) A /v0 claim is answered from the local store and succeeds while bd is unreachable. (2) When bd later refuses that claim, the cache records the outbox entry as refused and records no conflict; the next pull replaces the local row with bd's. Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) A /v0 claim made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the cache records no conflict for it. (3) After bd refuses that claim, the next pull replaces the local issue row with bd's row. (That the refused outbox entry is kept and never resent is REQ-BDC-1109's obligation.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1123",
@@ -728,7 +728,7 @@
       "owner": "arch-bdc"
     },
     "concern": "Claims made while bd is unreachable",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   }
