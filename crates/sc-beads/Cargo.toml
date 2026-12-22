@@ -22,8 +22,18 @@ serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 tracing.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+thiserror = "2"
+json-serde = "=1.1.1"
+regress = "=0.12.0"
 
 [dev-dependencies]
+v0-codegen = { path = "../../tools/v0-codegen" }
+prettyplease = "=0.2.37"
+serde_yaml = "0.9"
+syn = { version = "2", features = ["full"] }
+tokio.workspace = true
 sc-beads = { path = ".", features = ["testing"] }
 
 [lints]
