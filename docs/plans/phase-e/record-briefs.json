@@ -27,7 +27,7 @@
     "file": "docs/records/REQ-BDC-1102.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "beads-cache pins bd 1.4.2: the store schema, the /v0 wire types and the conformance fixtures are taken from bd v1.4.2. (Sources: ANC-003; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) The store schema is taken from bd v1.4.2. (2) The /v0 wire types are generated from bd v1.4.2's openapi.v0.yaml. (3) The conformance fixtures are bd v1.4.2's recorded --json output. (Sources: ANC-003; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1102",
@@ -39,7 +39,7 @@
       "owner": "arch-bdc"
     },
     "concern": "Which bd release the schema, wire types and fixtures come from",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -93,7 +93,7 @@
     "file": "docs/records/REQ-BDC-1105.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project; a request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. Exactly one daemon process on one loopback port serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1105",
@@ -105,7 +105,7 @@
       "owner": "arch-bdc"
     },
     "concern": "How databases map to mount roots on one daemon",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -115,7 +115,7 @@
     "file": "docs/records/REQ-BDC-1106.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "The MVP capabilities are ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. A /v0 operation the daemon does not implement is absent from GET /v0/beads/context capabilities and answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1106",
@@ -127,7 +127,7 @@
       "owner": "arch-bdc"
     },
     "concern": "Which /v0 operations are advertised and how an unimplemented one answers",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -181,7 +181,7 @@
     "file": "docs/records/REQ-BDC-1109.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "The pusher delivers outbox entries for one issue in commit order. An entry with an after-edge to a pending local create is not delivered before that create. Only an entry that failed because bd was unavailable is retried; an entry refused by bd or failing its precondition stays in the outbox as refused or conflict. (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) Order: the pusher delivers a pending outbox entry only after every earlier entry for the same issue, and every entry it has an after-edge to, is confirmed by bd. (2) Retry: an entry whose delivery failed because bd was unavailable stays pending and is sent again on the next push. (3) Kept state: an entry refused by bd, or failing its precondition, is never sent again and stays in the outbox with state refused or conflict. (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1109",
@@ -193,7 +193,7 @@
       "owner": "arch-bdc"
     },
     "concern": "The order and retry of outbox delivery to bd",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -203,7 +203,7 @@
     "file": "docs/records/REQ-BDC-1110.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "An issue created offline receives an id minted locally with bd's algorithm (sha256 of title, description, creator, timestamp and nonce, base36, the database prefix). The id is never remapped after delivery; if bd already holds that id the create is recorded as a conflict. (Sources: plan.md 3.4, decision D-2; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) An issue created locally receives an id minted with bd's algorithm (sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix). (2) A locally minted id is never changed after delivery to bd. (3) If bd already holds that id when the create is delivered, the create is recorded as a conflict. (Sources: plan.md 3.4, decision D-2; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1110",
@@ -215,7 +215,7 @@
       "owner": "arch-bdc"
     },
     "concern": "Ids of issues created locally",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -247,7 +247,7 @@
     "file": "docs/records/REQ-BDC-1112.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "When a local write and a bd change to the same issue collide, the cache stores base, ours and theirs rows as Dolt does, keeps both versions until resolved, and a resolution chooses ours, theirs or a merged row. (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) When a local write and a bd change to the same issue collide, the cache stores base, ours and theirs rows, as Dolt does. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1112",
@@ -259,7 +259,7 @@
       "owner": "arch-bdc"
     },
     "concern": "Recording and resolving a write collision",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -313,7 +313,7 @@
     "file": "docs/records/REQ-BDC-1115.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "The sc-beads crate defines the backend trait (context, list_scope, get_many, dependencies, apply). The trait is async on tokio by default; a blocking variant exists only behind a cargo feature named sync, as in sc-storage. (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) The sc-beads crate defines the backend trait with methods context, list_scope, get_many, dependencies and apply. (2) The trait's methods are async (tokio) by default. (3) A blocking variant of the trait exists only when the cargo feature named sync is enabled, as in sc-storage. sc-beads, sc-bd-cli and sc-bd-http are published to crates.io and used by beads-cache and btit (context; ADR-BDC-1106 records it). (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1115",
@@ -325,7 +325,7 @@
       "owner": "arch-bdc"
     },
     "concern": "The shape of the shared backend trait",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -335,7 +335,7 @@
     "file": "docs/records/REQ-BDC-1116.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json and is the default transport to bd. It is published to crates.io and used by beads-cache and btit. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Two separate obligations, one statement each. (1) The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json. (2) When no remote bd server URL is configured, the daemon uses sc-bd-cli as its transport to bd. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106, not here. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1116",
@@ -357,7 +357,7 @@
     "file": "docs/records/REQ-BDC-1117.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "The sc-bd-http crate implements the sc-beads backend trait over a remote bd serve /v0 API and is used only when a remote bd server URL is configured. The daemon never starts or supervises bd serve. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) The sc-bd-http crate implements the sc-beads backend trait over a remote bd serve /v0 API. (2) The daemon uses sc-bd-http only when a remote bd server URL is configured. (3) The daemon never starts or supervises a bd serve process. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1117",
@@ -369,7 +369,7 @@
       "owner": "arch-bdc"
     },
     "concern": "The HTTP implementation of the backend trait",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
