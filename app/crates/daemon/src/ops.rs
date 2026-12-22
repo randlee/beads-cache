@@ -1,7 +1,5 @@
 //! The generated application's operation registration.
 
-#[cfg(feature = "general-db")]
-use api_types::DeleteRow;
 use sc_command::{Built, ErrorKind, OpError, Ops, Surfaces};
 use serde_json::{Value, json};
 use service::Stores;
@@ -85,58 +83,15 @@ macro_rules! bind {
 }
 
 fn registrations(
-    stores: Binding<Stores>,
+    _stores: Binding<Stores>,
     #[cfg(feature = "cron")] cron: Option<Binding<crate::cron::Scheduler>>,
 ) -> Result<Built<crate::Server>, OpError> {
     let mut ops = Ops::new();
-    ops.add(
-        api_types::WIDGET_CREATE,
-        surfaces(),
-        bind!(stores, async |store: Stores, request| {
-            service::create_widget(&store, request).await
-        }),
-    );
-    ops.add(
-        api_types::WIDGET_GET,
-        surfaces(),
-        bind!(stores, async |store: Stores, request| {
-            service::get_widget(&store, request).await.map(Some)
-        }),
-    );
-    #[cfg(feature = "general-db")]
-    {
-        ops.add(
-            api_types::WIDGET_DELETE,
-            surfaces(),
-            bind!(stores, async |store: Stores, request| {
-                service::delete_widget(&store, request).await
-            }),
-        );
-        ops.add(
-            api_types::DELETE_ROW,
-            surfaces(),
-            bind!(stores, async |store: Stores, request: DeleteRow| {
-                service::delete_row(&store, &request.table, &request.id).await
-            }),
-        );
-    }
     #[cfg(feature = "cron")]
     if let Some(scheduler) = cron {
         register_cron(&mut ops, scheduler);
     }
     let built = ops.build()?;
-    #[cfg(feature = "mcp-app")]
-    let built = {
-        let mut built = built;
-        if let Some(route) = built
-            .tools
-            .map
-            .get_mut(sc_command::tool_name(&api_types::WIDGET_GET).as_str())
-        {
-            route.attr.meta = Some(sc_command::mcp_app::tool_meta(&crate::view::view_uri()));
-        }
-        built
-    };
     Ok(built)
 }
 
@@ -160,17 +115,18 @@ pub(crate) fn register_cron(
 mod tests {
     #[test]
     fn ops_build_succeeds() {
-        super::describe().expect("all enabled operations register together");
-    }
-}
-
-#[cfg(all(test, not(feature = "general-db")))]
-#[test]
-fn openapi_paths_omit_general_delete() {
-    let (openapi, _) = describe().expect("operation registration");
-    assert!(!openapi.paths.paths.is_empty());
-    for name in [api_types::WIDGET_DELETE, api_types::DELETE_ROW] {
-        let path = sc_command::op_path(name.as_str()).unwrap();
-        assert!(!openapi.paths.paths.contains_key(&path));
+        let (openapi, tools) = super::describe().expect("all enabled operations register together");
+        assert!(
+            openapi
+                .paths
+                .paths
+                .keys()
+                .all(|path| !path.contains("widget"))
+        );
+        assert!(
+            tools
+                .iter()
+                .all(|tool| !tool["name"].as_str().unwrap_or_default().contains("widget"))
+        );
     }
 }

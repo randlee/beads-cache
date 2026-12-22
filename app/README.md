@@ -16,16 +16,11 @@ response-schema tests for the corresponding layout.
 
 ## SQLite schema
 
-SQLite opens and migrates the application file using the SQL in
-`crates/store-sqlite/migrations/`. The migration connection closes before
-the shared SQLite writer opens that file. Widget operations and cron keep
-using the shared runtime database adapter.
-
-Set `SC_TBLS` to the tbls executable when running the schema membership
-tests. They compare the live migrated schema with `crates/schema/membership.toml`.
+SQLite opens the application file using the shared runtime database adapter.
+The application schema will be added in a later phase E wave.
 
 ## Cargo package names
 
 Cargo package names use `<project-name>-<crate-directory>`. For example,
-`cargo test -p widget-app-api-types` selects the package in
+`cargo test -p beads-cache-api-types` selects the package in
 `crates/api-types`. Use `api_types` in Rust imports.

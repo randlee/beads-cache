@@ -11,14 +11,7 @@ fn malformed_config_is_stderr_and_missing_config_uses_default_transport() {
         Command::new(env!("CARGO_BIN_EXE_beads-cache"))
             .current_dir(cwd)
             .env_clear()
-            .args([
-                "--endpoint",
-                "invalid-endpoint",
-                "widget",
-                "get",
-                "--id",
-                "item",
-            ])
+            .args(["--endpoint", "invalid-endpoint", "cron", "list"])
             .output()
             .expect("run CLI")
     };

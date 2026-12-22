@@ -3,6 +3,7 @@
 
 use super::*;
 
+#[cfg(feature = "cron")]
 #[tokio::test]
 async fn report_only_keeps_an_injected_daemon_down_report() {
     let endpoint = "tcp:127.0.0.1:0";
@@ -19,10 +20,8 @@ async fn report_only_keeps_an_injected_daemon_down_report() {
         "--json".into(),
         "--endpoint".into(),
         endpoint.into(),
-        "widget".into(),
-        "get".into(),
-        "--id".into(),
-        "absent".into(),
+        "cron".into(),
+        "list".into(),
     ];
     let command = parse(&args).expect("parse");
     let Command::Op(command) = command else {
@@ -34,11 +33,11 @@ async fn report_only_keeps_an_injected_daemon_down_report() {
         assert_eq!(flag, Some(endpoint));
         assert_eq!(
             path,
-            sc_command::op_path(api_types::WIDGET_GET.as_str()).unwrap()
+            sc_command::op_path(api_types::CRON_LIST.as_str()).unwrap()
         );
         assert_eq!(
             serde_json::to_value(body).expect("request"),
-            serde_json::json!({"id":"absent"})
+            serde_json::json!({})
         );
         assert!(json);
         Ok(Reply::Report(ExitCode::from(1), report))

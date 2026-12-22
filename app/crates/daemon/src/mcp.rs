@@ -15,10 +15,10 @@ use rmcp::transport::streamable_http_server::{StreamableHttpServerConfig, Stream
 /// Binds MCP to the application-owned composition root.
 pub(crate) fn runtime_service(
     state: crate::composition::RuntimeStores,
-) -> StreamableHttpService<WidgetServer, LocalSessionManager> {
+) -> StreamableHttpService<AppServer, LocalSessionManager> {
     let tools = state.tools;
     StreamableHttpService::new(
-        move || Ok(WidgetServer::new(tools.clone())),
+        move || Ok(AppServer::new(tools.clone())),
         Arc::new(LocalSessionManager::default()),
         StreamableHttpServerConfig::default()
             .with_legacy_session_mode(false)
@@ -28,11 +28,11 @@ pub(crate) fn runtime_service(
 
 /// Host for the native tool router.
 #[derive(Clone)]
-pub struct WidgetServer {
+pub struct AppServer {
     tool_router: ToolRouter<Self>,
 }
 
-impl WidgetServer {
+impl AppServer {
     /// Hosts a set of registered tools.
     pub fn new(tool_router: ToolRouter<Self>) -> Self {
         Self { tool_router }
@@ -40,7 +40,7 @@ impl WidgetServer {
 }
 
 #[rmcp::tool_handler(router = self.tool_router)]
-impl ServerHandler for WidgetServer {
+impl ServerHandler for AppServer {
     fn get_info(&self) -> rmcp::model::ServerConfig {
         #[cfg(feature = "mcp-app")]
         let capabilities = sc_command::mcp_app::capabilities();
@@ -60,7 +60,7 @@ impl ServerHandler for WidgetServer {
         _: rmcp::service::RequestContext<rmcp::RoleServer>,
     ) -> Result<rmcp::model::ListResourcesResult, rmcp::ErrorData> {
         Ok(rmcp::model::ListResourcesResult::with_all_items(vec![
-            sc_command::mcp_app::resource(&crate::view::view_uri(), "widget-view"),
+            sc_command::mcp_app::resource(&crate::view::view_uri(), "app-view"),
         ]))
     }
 
@@ -86,7 +86,7 @@ mod tests {
 
     #[test]
     fn initialize_advertises_tools_and_only_the_selected_view() {
-        let server = WidgetServer::new(ToolRouter::new());
+        let server = AppServer::new(ToolRouter::new());
         let info = server.get_info();
         assert_eq!(info.server_info.name, crate::APP_NAME);
         assert_eq!(info.server_info.version, env!("CARGO_PKG_VERSION"));

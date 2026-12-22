@@ -4,14 +4,14 @@ owner_package = "beads-cache-api-types"
 owner_crate_path = "api_types"
 name = "beads-cache-api-types"
 [public]
-facade = "api_types::Widget"
+facade = "api_types::CronAdd"
 [implementation]
 type = "marker"
 module = "api_types"
 visibility = "public"
 constructor = "none"
 [composition]
-roots = ["Widget"]
+roots = ["CronAdd"]
 [dependencies]
 allowed_dependencies = []
 allowed_dependents = ["beads-cache-cli", "beads-cache-daemon", "beads-cache-service"]
