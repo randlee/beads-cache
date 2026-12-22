@@ -313,7 +313,7 @@
     "file": "docs/records/REQ-BDC-1115.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Three separate obligations, one statement each. (1) The sc-beads crate defines the backend trait with methods context, list_scope, get_many, dependencies and apply. (2) The trait's methods are async (tokio) by default. (3) A blocking variant of the trait exists only when the cargo feature named sync is enabled, as in sc-storage. sc-beads, sc-bd-cli and sc-bd-http are published to crates.io and used by beads-cache and btit (context; ADR-BDC-1106 records it). (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) The sc-beads crate defines the backend trait with methods context, list_page, get_many, dependencies and apply. (2) The trait's methods are async (tokio) by default. (3) A blocking variant of the trait exists only when the cargo feature named sync is enabled, as in sc-storage. sc-beads, sc-bd-cli and sc-bd-http are published to crates.io and used by beads-cache and btit (context; ADR-BDC-1106 records it). (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1115",

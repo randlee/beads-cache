@@ -54,8 +54,11 @@ use crate::v0; // generated from bd 1.4.2 openapi.v0.yaml (progenitor/typify, ch
 #[async_trait::async_trait]
 pub trait Backend: Send + Sync {
     async fn context(&self, p: &ProjectRef, d: Deadline) -> Result<v0::ContextResponse, BackendError>;
-    async fn list_scope(&self, p: &ProjectRef, f: &ScopeFilter, since: Option<&SyncCursor>, d: Deadline)
-        -> Result<Vec<v0::Issue>, BackendError>;
+    /// One page of GET /v0/beads/issues. bd has no change feed: `updated_after` is a
+    /// strict, whole-second timestamp filter and `cursor` is only a paging keyset
+    /// (sort=created), so Pull composes the change query itself (§3.7).
+    async fn list_page(&self, p: &ProjectRef, q: &ListQuery, cursor: Option<&PageCursor>, d: Deadline)
+        -> Result<Page, BackendError>;
     async fn get_many(&self, p: &ProjectRef, ids: &[BeadId], d: Deadline) -> Result<Vec<v0::IssueDetails>, BackendError>;
     async fn dependencies(&self, p: &ProjectRef, ids: &[BeadId], d: Deadline) -> Result<Vec<v0::DependencyEdge>, BackendError>;
     async fn apply(&self, p: &ProjectRef, w: &Write, d: Deadline) -> Result<Applied, BackendError>;
@@ -211,6 +214,36 @@ pub async fn on_conflict(reg: &sc_invoke::Registry, cfg: &HookConfig, c: &Confli
 ```
 
 With no `[hooks.conflict]`, recording a conflict runs nothing. A failed or timed-out hook never blocks the outbox. The first consumer's configuration lives in the agent tooling (`.sc/`), outside the product: its Monty script calls `run("atm-send", ...)` through monty-invoke and may also call `run("sc-compose", ...)` to render the message.
+
+### 3.7 Pull: change detection over bd's list (bd 1.4.2 spec, listIssues)
+
+bd 1.4.2 offers no change cursor. `listIssues` has `updated_after` (strictly after, truncated to the whole second, bd's clock), `id` (at most 200, exact match) and an opaque keyset `cursor` for paging in `created` order, valid only with the same filters. Pull therefore runs two queries per scope and one sweep:
+
+```rust
+// crates/sc-beads/src/backend_async.rs
+pub struct ListQuery {
+    pub filter: ScopeFilter,               // label/status/... as bd's listIssues parameters
+    pub ids: Vec<BeadId>,                  // <= 200; empty = no id restriction
+    pub updated_after: Option<BdInstant>,  // bd's own updated_at, never the cache's clock
+    pub all: bool,                         // all=true plus every include_* flag
+}
+pub struct Page { pub issues: Vec<v0::Issue>, pub next: Option<PageCursor> }
+
+// crates/service/src/pull.rs
+pub struct Watermark(BdInstant);           // max updated_at bd returned, per (db, scope)
+impl Watermark {
+    /// Bound sent to bd: one second earlier, because the bound is strict and truncated.
+    pub fn bound(&self) -> BdInstant;
+}
+pub async fn pull_scope(b: &dyn Backend, s: &Store, scope: &Scope, d: Deadline) -> Result<PullReport, PullError>;
+```
+
+1. **Entries:** `filter = scope`, `updated_after = watermark.bound()`, paged to the end with the same filters on every page. Rows whose `current_revision` equals the stored one are skipped, so the one-second overlap costs nothing.
+2. **Exits and closes:** current members by `ids` (chunks of 200), `all = true`, no scope filter, same `updated_after`. A member that no longer matches the scope leaves it (and its blocker closure is recomputed); a closed member is updated, because the default listing hides closed rows.
+3. **Deletes:** invisible to both queries. A full id sweep (`ids` of every stored row, `all = true`, no `updated_after`) runs on a cron schedule; a stored id bd no longer returns is removed, unless it has an outbox entry or an open conflict.
+4. The watermark advances only after the whole traversal commits, in the same transaction as the rows.
+
+Tests (FakeBackend implements the strict, second-truncated filter exactly as the spec states): an edit in the same second as the watermark is pulled; a label removal moves a member out; a close is seen; a delete is found only by the sweep; an aborted traversal leaves the watermark unchanged.
 
 ### 3.6 `/v0` surface (ANC-005, E06, E18)
 
