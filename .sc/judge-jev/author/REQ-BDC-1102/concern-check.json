@@ -1,0 +1,13 @@
+{
+  "concern": "Which bd release the schema, wire types and fixtures come from",
+  "statements": [
+    {
+      "text": "The reference release for the store schema, `/v0` wire types and conformance fixtures MUST be bd v1.4.2.",
+      "obligation": "Select one reference release for the three named artifact categories.",
+      "within_concern": true
+    }
+  ],
+  "statement_count": 1,
+  "statement_limit": 2,
+  "source": "docs/plans/phase-e/record-briefs.json; ANC-003"
+}

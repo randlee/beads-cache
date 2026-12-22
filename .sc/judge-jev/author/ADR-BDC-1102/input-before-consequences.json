@@ -1,0 +1,23 @@
+{
+  "mode": "adr",
+  "record_id": "ADR-BDC-1102",
+  "file": "docs/records/ADR-BDC-1102.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: serve bd's /v0 API on one daemon with a /db/<name> mount per Dolt database. Forces: bd connect takes a mount root; bd serves one project per server; 30-50 databases, 5-10 active. Rejected: one daemon per database (process count), own API (stock bd could not connect), BDP now (only on bd main, experimental; deferred). (Sources: ANC-005, ANC-006, ANC-016, ANC-018; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "ADR-BDC-1102",
+    "title": "Serve bd /v0 on per-database mounts",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc",
+    "decision_date": "2026-12-22"
+  },
+  "concern": "Protocol and mount layout",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

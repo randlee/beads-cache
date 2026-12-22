@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "REQ-BDC-1122",
+    "outcome": "blocked",
+    "quality_ready": false,
+    "file": "docs/records/REQ-BDC-1122.md",
+    "verdicts": [
+      "no",
+      "yes",
+      "no"
+    ],
+    "minimum_gating_median": 0.345,
+    "gate": ".sc/judge-jev/author/REQ-BDC-1122/gate.json",
+    "index": ".sc/judge-jev/author/REQ-BDC-1122/index.json",
+    "failure_evidence": ".sc/judge-jev/author/REQ-BDC-1122/failure-evidence.json",
+    "blocking_question": "Can the owner provide a fresh brief addressing Jev's S1 joined_by=and-list and its criterion: 'A list of items joined by and or commas. Fix: split into one statement per item.'?",
+    "cross_record_review": {
+      "complete": false
+    },
+    "context_manifest": ".sc/judge-jev/author/REQ-BDC-1122/context-manifest.json",
+    "target_removed": true,
+    "edits": []
+  },
+  "error": null
+}

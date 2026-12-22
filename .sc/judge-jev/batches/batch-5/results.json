@@ -1,0 +1,142 @@
+{
+  "batch": "bdc-49h.4.5",
+  "status": "quality_ready",
+  "results": [
+    {
+      "record_id": "ADR-BDC-1103",
+      "quality": "blocked",
+      "jev_calls": 0,
+      "blocking_question": "What negative consequence or cost of the chosen local-source-of-truth transactional-outbox approach should this ADR state?",
+      "target_exists": false,
+      "evidence": ".sc/judge-jev/author/ADR-BDC-1103/result.json"
+    },
+    {
+      "record_id": "ADR-BDC-1104",
+      "quality": "blocked",
+      "jev_calls": 0,
+      "blocking_question": "What negative consequence or cost of storing conflicts as base, ours and theirs until resolution should this ADR state?",
+      "target_exists": false,
+      "evidence": ".sc/judge-jev/author/ADR-BDC-1104/result.json"
+    },
+    {
+      "record_id": "ADR-BDC-1103",
+      "source_revision": "252ec8e",
+      "quality": "ready",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.68,
+      "borderline": false,
+      "cross_record_review": "pending",
+      "evidence": ".sc/judge-jev/author/ADR-BDC-1103/result.json"
+    },
+    {
+      "record_id": "ADR-BDC-1104",
+      "source_revision": "252ec8e",
+      "quality": "ready",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.82,
+      "borderline": false,
+      "cross_record_review": "pending",
+      "evidence": ".sc/judge-jev/author/ADR-BDC-1104/result.json"
+    },
+    {
+      "record_id": "ADR-BDC-1105",
+      "source_revision": "252ec8e",
+      "quality": "ready",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.74,
+      "borderline": false,
+      "cross_record_review": "pending",
+      "evidence": ".sc/judge-jev/author/ADR-BDC-1105/result.json"
+    },
+    {
+      "record_id": "ADR-BDC-1106",
+      "source_revision": "252ec8e",
+      "quality": "ready",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.62,
+      "borderline": true,
+      "human_review": true,
+      "cross_record_review": "pending",
+      "evidence": ".sc/judge-jev/author/ADR-BDC-1106/result.json"
+    },
+    {
+      "record_id": "ADR-BDC-1107",
+      "source_revision": "252ec8e",
+      "quality": "blocked",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "failed_question": "alternatives",
+      "choice": "none",
+      "confidences": [
+        0.42,
+        0.42,
+        0.4
+      ],
+      "median": 0.42,
+      "criterion": "Names no alternative. Fix: add alternatives.",
+      "runner_up": {
+        "choice": "named with reasons rejected",
+        "probabilities": [
+          0.37,
+          0.38,
+          0.39
+        ],
+        "criterion": "Names alternatives and why each was rejected."
+      },
+      "diagnostics": "unavailable: no d_* answers returned",
+      "target_exists": false,
+      "evidence": ".sc/judge-jev/author/ADR-BDC-1107/result.json"
+    },
+    {
+      "record_id": "ADR-BDC-1106",
+      "source_revision": "91e331c",
+      "quality": "ready",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 1.0,
+      "context_median": 1.0,
+      "borderline": false,
+      "selected": true,
+      "previous_context_median": 0.62,
+      "selection": "Higher context score and faithful to the new explicit problem; no wording repair",
+      "cross_record_review": "pending",
+      "evidence": ".sc/judge-jev/author/ADR-BDC-1106/result.json"
+    },
+    {
+      "record_id": "ADR-BDC-1107",
+      "source_revision": "8e62722",
+      "quality": "ready",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.94,
+      "borderline": false,
+      "cross_record_review": "pending",
+      "evidence": ".sc/judge-jev/author/ADR-BDC-1107/result.json"
+    }
+  ]
+}

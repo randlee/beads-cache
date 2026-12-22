@@ -1,0 +1,106 @@
+{
+  "record_id": "REQ-BDC-1118",
+  "quality_ready": true,
+  "acceptance": "pending parent full-corpus review",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1118/gate.json",
+  "index": ".sc/judge-jev/author/REQ-BDC-1118/index.json",
+  "result": ".sc/judge-jev/author/REQ-BDC-1118/result.json",
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1118/1-r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1118/1-r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1118/1-r3.json"
+  ],
+  "run_names": [
+    "REQ-BDC-1118-1-r1",
+    "REQ-BDC-1118-1-r2",
+    "REQ-BDC-1118-1-r3"
+  ],
+  "definitions_files": [
+    ".sc/judge-jev/batches/shared.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1118/definitions.ttl"
+  ],
+  "source_input": ".sc/judge-jev/author/REQ-BDC-1118/input.json",
+  "source_revision": "a2cf449",
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1118/template-draft.md",
+  "attempt_archives": [],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.98,
+  "borderline": false,
+  "target": "docs/records/REQ-BDC-1118.md",
+  "target_sha256": "25733ae0cd27588ac465e8aaace3959b232cc54769c4e6b263693e08850c4c0f",
+  "private_target": ".sc/judge-jev/author/REQ-BDC-1118/project/docs/records/REQ-BDC-1118.md",
+  "private_target_byte_identical": true,
+  "raw_definition_metadata": [
+    [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/python-package",
+        "term": "Python package",
+        "digest": "c813aa0379282fdb9a965c9e72bafcca052bdff52329262d8586390629c986fb"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/excluded-logic",
+        "term": "cache, store or sync logic",
+        "digest": "973d88bb0dc54f5ef3a0138673227a1c2c06e4bddb80c678574ff6e200fdb90f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+      }
+    ],
+    [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/python-package",
+        "term": "Python package",
+        "digest": "c813aa0379282fdb9a965c9e72bafcca052bdff52329262d8586390629c986fb"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/excluded-logic",
+        "term": "cache, store or sync logic",
+        "digest": "973d88bb0dc54f5ef3a0138673227a1c2c06e4bddb80c678574ff6e200fdb90f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+      }
+    ],
+    [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/python-package",
+        "term": "Python package",
+        "digest": "c813aa0379282fdb9a965c9e72bafcca052bdff52329262d8586390629c986fb"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/excluded-logic",
+        "term": "cache, store or sync logic",
+        "digest": "973d88bb0dc54f5ef3a0138673227a1c2c06e4bddb80c678574ff6e200fdb90f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+      }
+    ]
+  ],
+  "manifest_only_no_new_judgments": true
+}

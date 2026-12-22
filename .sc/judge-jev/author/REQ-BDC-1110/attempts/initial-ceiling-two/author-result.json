@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "REQ-BDC-1110",
+    "outcome": "blocked",
+    "quality_ready": false,
+    "file": "docs/records/REQ-BDC-1110.md",
+    "target_created": false,
+    "concern": "Ids of issues created locally",
+    "statement_limit": 2,
+    "concern_check": [
+      {
+        "source_duty": "An offline-created issue receives a locally minted identifier using bd's algorithm.",
+        "serves_named_concern": true
+      },
+      {
+        "source_duty": "The identifier is never remapped after delivery.",
+        "serves_named_concern": true
+      },
+      {
+        "source_duty": "If bd already holds the identifier, the create is recorded as a conflict.",
+        "serves_named_concern": true
+      }
+    ],
+    "deciding_runs": [],
+    "edits": [],
+    "proposed_division": [
+      {
+        "concern": "Local identifier minting",
+        "source_obligations": [
+          "Mint the offline-created issue identifier locally with the specified bd algorithm."
+        ]
+      },
+      {
+        "concern": "Identifier stability",
+        "source_obligations": [
+          "Never remap the identifier after delivery."
+        ]
+      },
+      {
+        "concern": "Identifier collision outcome",
+        "source_obligations": [
+          "Record the create as a conflict if bd already holds the identifier."
+        ]
+      }
+    ],
+    "blocking_question": "May this brief allow at least three statements, or separate records, for local bd-compatible ID minting, no remapping after delivery, and recording a collision as a conflict?",
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": []
+    },
+    "blocker_stage": "source concern and explicit statement ceiling check before writing or Jev",
+    "jev_calls": 0
+  },
+  "error": null,
+  "metadata": {
+    "tool_calls": 2,
+    "rounds": 0,
+    "jev_calls": 0
+  }
+}

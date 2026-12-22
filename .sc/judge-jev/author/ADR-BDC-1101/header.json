@@ -1,0 +1,10 @@
+{
+  "id": "ADR-BDC-1101",
+  "title": "Regenerate on the sc-runtime 0.7 scaffold",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc",
+  "decision_date": "2026-12-22"
+}

@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "REQ-BDC-1107",
+    "quality_ready": true,
+    "outcome": "blocked",
+    "blocking_question": "When the final complete replacement corpus is stable, can the required cross-record review be completed before acceptance?",
+    "file": "docs/records/REQ-BDC-1107.md",
+    "quality": {
+      "pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.98,
+      "borderline": false,
+      "gate": ".sc/judge-jev/author/REQ-BDC-1107/gate.json"
+    },
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1107-1-r1",
+        "file": ".sc/judge-jev/author/REQ-BDC-1107/1-r1.json"
+      },
+      {
+        "run": "REQ-BDC-1107-1-r2",
+        "file": ".sc/judge-jev/author/REQ-BDC-1107/1-r2.json"
+      },
+      {
+        "run": "REQ-BDC-1107-1-r3",
+        "file": ".sc/judge-jev/author/REQ-BDC-1107/1-r3.json"
+      }
+    ],
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": [],
+      "reason": "Only isolated one-record quality corpus is available; final full-corpus review is parent-coordinated."
+    },
+    "edits": []
+  },
+  "error": null
+}

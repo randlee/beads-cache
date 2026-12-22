@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T19:53:06.935156+00:00",
+    "files": 1,
+    "records": 1
+  },
+  "requirements": [
+    {
+      "id": "NFR-BDC-1101",
+      "title": "Answers do not wait on bd",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+          },
+          {
+            "modal": "Must",
+            "text": "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+          }
+        ]
+      },
+      "rationale": "ANC-012 makes the local store the source of answers independently of bd connectivity. Reads and writes remain available when bd cannot be reached.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "With bd responses withheld by a controlled adapter, a `/v0` read returns the local-store answer.",
+            "checked": false
+          },
+          {
+            "text": "With bd responses withheld by a controlled adapter, a `/v0` write returns the local-store answer.",
+            "checked": false
+          },
+          {
+            "text": "With bd configured as unreachable, both read and write requests still return local-store answers.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "decisions": [],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 1,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}

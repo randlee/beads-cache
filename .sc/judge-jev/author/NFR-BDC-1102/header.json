@@ -1,0 +1,9 @@
+{
+  "id": "NFR-BDC-1102",
+  "title": "Acknowledged writes survive a crash",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc"
+}

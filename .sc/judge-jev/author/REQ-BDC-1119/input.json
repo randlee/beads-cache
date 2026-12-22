@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1119",
+  "file": "docs/records/REQ-BDC-1119.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "The daemon's MCP tools are generated from the typed admin operation list registered with sc-runtime; no MCP tool is written by hand. (Sources: plan.md task E3.4; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1119",
+    "title": "MCP tools generated from typed admin ops",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "Where MCP tools come from",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

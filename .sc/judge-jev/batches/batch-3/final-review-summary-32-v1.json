@@ -1,0 +1,66 @@
+{
+  "batch": "bdc-49h.4.3",
+  "candidates": [
+    {
+      "record": "REQ-BDC-1114",
+      "review_complete": true,
+      "compared_record_count": 31,
+      "unresolved_own_findings": 0,
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1114/cross-record-review.json"
+    },
+    {
+      "record": "REQ-BDC-1115",
+      "review_complete": true,
+      "compared_record_count": 31,
+      "unresolved_own_findings": 0,
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1115/cross-record-review.json"
+    },
+    {
+      "record": "REQ-BDC-1116",
+      "review_complete": true,
+      "compared_record_count": 31,
+      "unresolved_own_findings": 0,
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1116/cross-record-review.json"
+    },
+    {
+      "record": "REQ-BDC-1117",
+      "review_complete": true,
+      "compared_record_count": 31,
+      "unresolved_own_findings": 0,
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1117/cross-record-review.json"
+    },
+    {
+      "record": "REQ-BDC-1118",
+      "review_complete": true,
+      "compared_record_count": 31,
+      "unresolved_own_findings": 0,
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1118/cross-record-review.json"
+    },
+    {
+      "record": "REQ-BDC-1119",
+      "review_complete": true,
+      "compared_record_count": 31,
+      "unresolved_own_findings": 0,
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1119/cross-record-review.json"
+    },
+    {
+      "record": "REQ-BDC-1120",
+      "review_complete": true,
+      "compared_record_count": 31,
+      "unresolved_own_findings": 0,
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1120/cross-record-review.json"
+    }
+  ],
+  "index": ".sc/judge-jev/review/final-index-32-v1.json",
+  "index_sha256": "de4d8b59e90be9f0f20e5fa0de0796bc854f1872386d1556456b6c5ae88a645a",
+  "records_in_corpus": 32,
+  "directed_record_comparisons": 217,
+  "definitions_graph": ".sc/judge-jev/definitions.ttl",
+  "definitions_sha256": "d0b36e57df0955cd3d41ae7c311d5127a4d71261b3f8a2924dba316c405eba7d",
+  "definitions_reviewed_snapshot": ".sc/judge-jev/batches/batch-3/final-definitions-reviewed.ttl",
+  "all_crosscheck_calls_success": true,
+  "all_skipped": [],
+  "unresolved_own_findings": [],
+  "phase_completion_claim": false,
+  "phase_hold": "REQ-BDC-1111 D7, bdc-49h.16 remains owner-held."
+}

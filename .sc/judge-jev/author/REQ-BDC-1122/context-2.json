@@ -1,0 +1,33 @@
+{
+  "record_id": "REQ-BDC-1122",
+  "attempt": 2,
+  "brief_revision": "a38f8d8",
+  "record": "docs/records/REQ-BDC-1122.md",
+  "record_snapshot": ".sc/judge-jev/author/REQ-BDC-1122/record-2.md",
+  "record_sha256": "fc4b2e3d56c6952a9d89593470c8c46aff8d4c75f53ceb4ed2eb38f36b4d2c6f",
+  "source_input": ".sc/judge-jev/author/REQ-BDC-1122/input-2.json",
+  "index": ".sc/judge-jev/author/REQ-BDC-1122/index-2.json",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1122/gate-2.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1122/definitions-2.ttl"
+  ],
+  "provider_snapshots": [
+    ".sc/judge-jev/author/REQ-BDC-1122/provider-common-2.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1122/provider-1109-2.definitions.ttl"
+  ],
+  "definitions_loaded_command_paths": [
+    ".sc/judge-jev/batches/shared-states-v2.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1109/definitions-4.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1122/definitions-2.ttl"
+  ],
+  "runs": [
+    ".sc/judge-jev/author/REQ-BDC-1122/2-r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1122/2-r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1122/2-r3.json"
+  ],
+  "private_record": ".sc/judge-jev/author/REQ-BDC-1122/project-2/docs/records/REQ-BDC-1122.md",
+  "target_private_snapshot_identical": true,
+  "previous_attempt": ".sc/judge-jev/author/REQ-BDC-1122/attempts/initial-two-action-quality-failure",
+  "record_unchanged_after_judgment": true,
+  "cross_record_review_pending": true
+}

@@ -1,0 +1,574 @@
+{
+  "data": {
+    "band": {
+      "lower": 0.55,
+      "upper": 0.65
+    },
+    "failed": 0,
+    "passed": 1,
+    "records": [
+      {
+        "answers": [
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "yes",
+            "confidences": [
+              0.98,
+              0.98,
+              0.98
+            ],
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "gating": true,
+            "median": 0.98,
+            "question": "checkable",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.01
+            },
+            "runs": [
+              {
+                "choice": "yes",
+                "confidence": 0.98,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.01
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.98,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.01
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.98,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.01
+                }
+              }
+            ],
+            "statement": 1
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "1",
+            "confidences": [
+              0.91,
+              0.91,
+              0.92
+            ],
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "gating": false,
+            "median": 0.91,
+            "question": "obligations",
+            "routing": true,
+            "runner_up": {
+              "choice": "2",
+              "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+              "probability": 0.05
+            },
+            "runs": [
+              {
+                "choice": "1",
+                "confidence": 0.91,
+                "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                "runner_up": {
+                  "choice": "2",
+                  "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                  "probability": 0.06
+                }
+              },
+              {
+                "choice": "1",
+                "confidence": 0.91,
+                "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                "runner_up": {
+                  "choice": "2",
+                  "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                  "probability": 0.05
+                }
+              },
+              {
+                "choice": "1",
+                "confidence": 0.92,
+                "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                "runner_up": {
+                  "choice": "2",
+                  "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                  "probability": 0.04
+                }
+              }
+            ],
+            "statement": 1
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "yes",
+            "confidences": [
+              0.97,
+              0.97,
+              0.97
+            ],
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "gating": true,
+            "median": 0.97,
+            "question": "checkable",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.02
+            },
+            "runs": [
+              {
+                "choice": "yes",
+                "confidence": 0.97,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.02
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.97,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.02
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.97,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.02
+                }
+              }
+            ],
+            "statement": 2
+          },
+          {
+            "asked": 3,
+            "band": {
+              "lower": 0.55,
+              "upper": 0.65
+            },
+            "borderline": true,
+            "choice": "condition+obligation",
+            "confidences": [
+              0.66,
+              0.62,
+              0.62
+            ],
+            "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+            "gating": true,
+            "human_review": true,
+            "median": 0.62,
+            "question": "joined_by",
+            "runner_up": {
+              "choice": "and-list",
+              "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+              "probability": 0.21
+            },
+            "runs": [
+              {
+                "choice": "condition+obligation",
+                "confidence": 0.66,
+                "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+                "runner_up": {
+                  "choice": "and-list",
+                  "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                  "probability": 0.21
+                }
+              },
+              {
+                "choice": "condition+obligation",
+                "confidence": 0.62,
+                "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+                "runner_up": {
+                  "choice": "and-list",
+                  "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                  "probability": 0.21
+                }
+              },
+              {
+                "choice": "condition+obligation",
+                "confidence": 0.62,
+                "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+                "runner_up": {
+                  "choice": "and-list",
+                  "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                  "probability": 0.24
+                }
+              }
+            ],
+            "statement": 2,
+            "threshold": 0.6
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "2",
+            "confidences": [
+              0.8,
+              0.73,
+              0.76
+            ],
+            "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+            "gating": false,
+            "median": 0.76,
+            "question": "obligations",
+            "routing": true,
+            "runner_up": {
+              "choice": "1",
+              "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+              "probability": 0.14
+            },
+            "runs": [
+              {
+                "choice": "2",
+                "confidence": 0.8,
+                "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                "runner_up": {
+                  "choice": "1",
+                  "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                  "probability": 0.12
+                }
+              },
+              {
+                "choice": "2",
+                "confidence": 0.73,
+                "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                "runner_up": {
+                  "choice": "1",
+                  "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                  "probability": 0.18
+                }
+              },
+              {
+                "choice": "2",
+                "confidence": 0.76,
+                "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                "runner_up": {
+                  "choice": "1",
+                  "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                  "probability": 0.14
+                }
+              }
+            ],
+            "statement": 2
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "yes",
+            "confidences": [
+              0.98,
+              0.98,
+              0.98
+            ],
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "gating": true,
+            "median": 0.98,
+            "question": "checkable",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.01
+            },
+            "runs": [
+              {
+                "choice": "yes",
+                "confidence": 0.98,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.01
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.98,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.01
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.98,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.01
+                }
+              }
+            ],
+            "statement": 3
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "condition+obligation",
+            "confidences": [
+              0.75,
+              0.7,
+              0.59
+            ],
+            "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+            "gating": true,
+            "median": 0.7,
+            "question": "joined_by",
+            "runner_up": {
+              "choice": "alternatives",
+              "criterion": "Alternatives joined by or. Fix: split, or state the choice.",
+              "probability": 0.15
+            },
+            "runs": [
+              {
+                "choice": "condition+obligation",
+                "confidence": 0.75,
+                "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+                "runner_up": {
+                  "choice": "alternatives",
+                  "criterion": "Alternatives joined by or. Fix: split, or state the choice.",
+                  "probability": 0.12
+                }
+              },
+              {
+                "choice": "condition+obligation",
+                "confidence": 0.7,
+                "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+                "runner_up": {
+                  "choice": "alternatives",
+                  "criterion": "Alternatives joined by or. Fix: split, or state the choice.",
+                  "probability": 0.15
+                }
+              },
+              {
+                "choice": "condition+obligation",
+                "confidence": 0.59,
+                "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+                "runner_up": {
+                  "choice": "alternatives",
+                  "criterion": "Alternatives joined by or. Fix: split, or state the choice.",
+                  "probability": 0.18
+                }
+              }
+            ],
+            "statement": 3
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "2",
+            "confidences": [
+              0.49,
+              0.43,
+              0.45
+            ],
+            "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+            "gating": false,
+            "median": 0.45,
+            "question": "obligations",
+            "routing": true,
+            "runner_up": {
+              "choice": "3",
+              "criterion": "Three distinct duties, rather than three parts or properties of one output or action.",
+              "probability": 0.26
+            },
+            "runs": [
+              {
+                "choice": "2",
+                "confidence": 0.49,
+                "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                "runner_up": {
+                  "choice": "3",
+                  "criterion": "Three distinct duties, rather than three parts or properties of one output or action.",
+                  "probability": 0.26
+                }
+              },
+              {
+                "choice": "2",
+                "confidence": 0.43,
+                "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                "runner_up": {
+                  "choice": "3",
+                  "criterion": "Three distinct duties, rather than three parts or properties of one output or action.",
+                  "probability": 0.27
+                }
+              },
+              {
+                "choice": "2",
+                "confidence": 0.45,
+                "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                "runner_up": {
+                  "choice": "3",
+                  "criterion": "Three distinct duties, rather than three parts or properties of one output or action.",
+                  "probability": 0.26
+                }
+              }
+            ],
+            "statement": 3
+          }
+        ],
+        "borderline": true,
+        "borderline_answers": [
+          {
+            "asked": 3,
+            "band": {
+              "lower": 0.55,
+              "upper": 0.65
+            },
+            "borderline": true,
+            "choice": "condition+obligation",
+            "confidences": [
+              0.66,
+              0.62,
+              0.62
+            ],
+            "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+            "gating": true,
+            "human_review": true,
+            "median": 0.62,
+            "question": "joined_by",
+            "runner_up": {
+              "choice": "and-list",
+              "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+              "probability": 0.21
+            },
+            "runs": [
+              {
+                "choice": "condition+obligation",
+                "confidence": 0.66,
+                "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+                "runner_up": {
+                  "choice": "and-list",
+                  "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                  "probability": 0.21
+                }
+              },
+              {
+                "choice": "condition+obligation",
+                "confidence": 0.62,
+                "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+                "runner_up": {
+                  "choice": "and-list",
+                  "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                  "probability": 0.21
+                }
+              },
+              {
+                "choice": "condition+obligation",
+                "confidence": 0.62,
+                "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+                "runner_up": {
+                  "choice": "and-list",
+                  "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                  "probability": 0.24
+                }
+              }
+            ],
+            "statement": 2,
+            "threshold": 0.6
+          }
+        ],
+        "comparable": true,
+        "id": "REQ-BDC-1109",
+        "kind": "req",
+        "low": [],
+        "lowest": {
+          "asked": 3,
+          "band": {
+            "lower": 0.55,
+            "upper": 0.65
+          },
+          "borderline": true,
+          "choice": "condition+obligation",
+          "confidences": [
+            0.66,
+            0.62,
+            0.62
+          ],
+          "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+          "gating": true,
+          "human_review": true,
+          "median": 0.62,
+          "question": "joined_by",
+          "runner_up": {
+            "choice": "and-list",
+            "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+            "probability": 0.21
+          },
+          "runs": [
+            {
+              "choice": "condition+obligation",
+              "confidence": 0.66,
+              "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+              "runner_up": {
+                "choice": "and-list",
+                "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                "probability": 0.21
+              }
+            },
+            {
+              "choice": "condition+obligation",
+              "confidence": 0.62,
+              "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+              "runner_up": {
+                "choice": "and-list",
+                "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                "probability": 0.21
+              }
+            },
+            {
+              "choice": "condition+obligation",
+              "confidence": 0.62,
+              "criterion": "A condition (when, if, unless) plus one obligation. Acceptable: a condition is not a second obligation.",
+              "runner_up": {
+                "choice": "and-list",
+                "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                "probability": 0.24
+              }
+            }
+          ],
+          "statement": 2,
+          "threshold": 0.6
+        },
+        "pass": true,
+        "verdicts": [
+          "yes",
+          "yes",
+          "yes"
+        ]
+      }
+    ],
+    "runs": 3,
+    "threshold": 0.6
+  },
+  "error": null,
+  "success": true
+}

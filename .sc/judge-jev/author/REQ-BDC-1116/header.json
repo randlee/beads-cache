@@ -1,0 +1,9 @@
+{
+  "id": "REQ-BDC-1116",
+  "title": "sc-bd-cli implements the trait over the bd CLI",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc"
+}

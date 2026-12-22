@@ -1,0 +1,6 @@
+{
+  "file": "docs/plans/phase-e/plan.md",
+  "section": "3.1",
+  "line": 46,
+  "clause": "The sc-beads crate defines the backend trait (context, list_scope, get_many, dependencies, apply). The trait is async on tokio by default; a blocking variant exists only behind a cargo feature named sync, as in sc-storage. (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
+}

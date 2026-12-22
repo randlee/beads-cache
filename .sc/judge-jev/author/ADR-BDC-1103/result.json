@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "ADR-BDC-1103",
+    "outcome": "quality_ready",
+    "file": "docs/records/ADR-BDC-1103.md",
+    "quality": {
+      "pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "lowest_gating_median": 0.68,
+      "borderline": false,
+      "gate": ".sc/judge-jev/author/ADR-BDC-1103/gate.json"
+    },
+    "deciding_runs": [
+      "ADR-BDC-1103-fresh-1-r1",
+      "ADR-BDC-1103-fresh-1-r2",
+      "ADR-BDC-1103-fresh-1-r3"
+    ],
+    "edits": [],
+    "source_revision": "252ec8e",
+    "target_sha256": "776a876786adfeb127b2da95be8cb27f5fe91f5b4c6853bdd970d04a515b7de2",
+    "private_import": {
+      "records": 1,
+      "issues": 0,
+      "byte_identical_target": true
+    },
+    "cross_record_review": {
+      "complete": false,
+      "record_id": "ADR-BDC-1103",
+      "compared_records": [],
+      "findings": [],
+      "reason": "Parent will coordinate complete phase E replacement corpus review after all record attempts. Private import is quality-only."
+    },
+    "blocking_question": "Complete full-corpus cross-record review before acceptance."
+  },
+  "error": null
+}

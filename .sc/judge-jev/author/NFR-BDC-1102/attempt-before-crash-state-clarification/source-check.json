@@ -1,0 +1,11 @@
+{
+  "id_validated": true,
+  "concern": "Durability of acknowledged writes",
+  "statement_count": 2,
+  "checks": [
+    "Retain acknowledged write across crash preserves survival duty.",
+    "Deliver after restart preserves later-delivery duty."
+  ],
+  "source": "brief source.clause, ANC-012 and plan3.3",
+  "template_checked": true
+}

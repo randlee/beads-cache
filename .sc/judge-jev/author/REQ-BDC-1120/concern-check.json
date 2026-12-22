@@ -1,0 +1,26 @@
+{
+  "record_id": "REQ-BDC-1120",
+  "source_version": "763ac83",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (Sources: decision D-4 (bdc-49h.1, recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "concern": "SQLite file lifecycle per database",
+  "statement_limit": 3,
+  "statements": [
+    {
+      "statement": "Each Dolt database MUST have its own SQLite file in the data directory.",
+      "same_concern": true
+    },
+    {
+      "statement": "A Dolt database's SQLite file MUST be opened on the first request for that database.",
+      "same_concern": true
+    },
+    {
+      "statement": "A Dolt database's SQLite file MUST be closed after 1 hour with no request for that database.",
+      "same_concern": true
+    }
+  ],
+  "metadata_matches_template": true,
+  "notes": "Three numbered duties in corrected source map one-to-one to statements. No inferred naming/path/time behavior added."
+}

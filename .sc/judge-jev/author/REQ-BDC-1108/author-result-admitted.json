@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "REQ-BDC-1108",
+    "outcome": "quality-ready",
+    "file": "docs/records/REQ-BDC-1108.md",
+    "document": "# Requirement: /v0 writes commit locally without contacting bd\n\n**Status:** Approved  \n**Version:** 1.0.0  \n**Created:** 2026-12-22  \n**Last Updated:** 2026-12-22  \n**Owner:** arch-bdc  \n\n---\n\n## REQ-BDC-1108: /v0 writes commit locally without contacting bd\n\n**Status:** Approved  \n\n### Requirement Statement\n\n**MUST statements:**\n\n- Every /v0 write MUST be committed to the local store.\n- The daemon MUST answer a /v0 write without contacting bd.\n- A /v0 write\u2019s outbox entry MUST be inserted in the same transaction as the write.\n\n### Rationale\n\nANC-012 and plan.md \u00a73.3 require local commitment and an outbox entry without contacting bd when acknowledging a /v0 write. REQ-BDC-1106 identifies the supported write operations.\n\n### Success Criteria\n\n**Acceptance Criteria:**\n\n- [ ] For each accepted /v0 write, inspect the local store for its committed change.\n- [ ] Observe that answering an accepted /v0 write makes no contact with bd.\n- [ ] Inspect transaction evidence to verify that the write and its outbox entry were committed in the same transaction.",
+    "deciding_runs": [
+      ".sc/judge-jev/author/REQ-BDC-1108/admitted-r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1108/admitted-r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1108/admitted-r3.json"
+    ],
+    "gate": ".sc/judge-jev/author/REQ-BDC-1108/gate-admitted.json",
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent-coordinated final32 crossreview pending; quality-ready only."
+    },
+    "proposed_division": [],
+    "blocking_question": null,
+    "context": ".sc/judge-jev/author/REQ-BDC-1108/context-admitted.json"
+  },
+  "error": null,
+  "metadata": {
+    "duration_ms": 69600,
+    "rounds": 1,
+    "jev_calls": 3,
+    "retry_count": 0
+  }
+}

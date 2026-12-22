@@ -1,0 +1,33 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1117/1> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/14> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1117> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1117/2> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/12> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1117> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1117/3> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/backend-trait> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1117> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1117/4> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/10> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1117> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1117/5> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/2> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1117> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1117/6> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1117> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1117/7> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1117> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1117/8> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1117> .

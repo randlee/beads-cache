@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T19:58:53.938070+00:00",
+    "files": 1,
+    "records": 1
+  },
+  "requirements": [],
+  "decisions": [
+    {
+      "id": "ADR-BDC-1101",
+      "title": "Regenerate on the sc-runtime 0.7 scaffold",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "bd is too slow for the offline work the application must support. sc-runtime now supplies daemon, storage, cron and MCP services, while beads-cache has about 67k source lines and an existing phase D scaffold on sc-runtime 0.5.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "Regenerate beads-cache from the sc-runtime v0.7.0 template. The current crates are reference only for working module implementations and tests; phase D on `integrate/phase-d` is abandoned.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "ANC-001, ANC-002 and ANC-020 establish the platform basis: use the sc-runtime scaffold, abandon phase D, and inherit no architecture from the current crates. Runtime services are owned by sc-runtime rather than being maintained as beads-cache runtime code.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "",
+        "positive": [
+          "Runtime code for daemon, config, logging, storage, cron and MCP is owned by sc-runtime; beads-cache shrinks from about 67k to about 38k source lines.",
+          "No design is inherited from the old crates."
+        ],
+        "negative": [
+          "The app is rebuilt from scratch, so working features must be re-earned and re-tested.",
+          "Phase D work on `integrate/phase-d` is discarded.",
+          "beads-cache now tracks sc-runtime releases."
+        ],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": [
+          {
+            "name": "Upgrade in place",
+            "description": "Upgrade the existing beads-cache application in place.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "Architectural inertia in the existing application of about 67k source lines."
+          },
+          {
+            "name": "Merge phase D first",
+            "description": "Merge the sc-runtime 0.5 scaffold from `integrate/phase-d` before regeneration.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "Phase D is abandoned and its work on `integrate/phase-d` is discarded."
+          }
+        ]
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 1,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}

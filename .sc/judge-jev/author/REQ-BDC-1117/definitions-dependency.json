@@ -1,0 +1,13 @@
+{
+  "files": [
+    ".sc/judge-jev/batches/shared.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1117/definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1116/definitions.ttl"
+  ],
+  "reused_term": {
+    "term": "remote bd server URL",
+    "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2",
+    "provider": ".sc/judge-jev/author/REQ-BDC-1116/definitions.ttl"
+  },
+  "authorization": "Parent authorized third explicit definitions file; preserve request state at final integration."
+}

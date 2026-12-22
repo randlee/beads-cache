@@ -1,0 +1,33 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/bd> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1104> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/cache> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/5> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1104> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/conflict> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/16> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1104> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/base> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/17> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1104> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/ours> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/18> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1104> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/theirs> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/19> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1104> .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt> a jj:Definition ;
+  jj:term "Dolt" ;
+  jj:text "The database backing bd and the model for storing conflict rows as base, ours and theirs." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/dolt> .
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/dolt> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1104> .

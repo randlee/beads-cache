@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T20:01:16.417667+00:00",
+    "files": 1,
+    "records": 1
+  },
+  "requirements": [
+    {
+      "id": "REQ-BDC-1119",
+      "title": "MCP tools generated from typed admin ops",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+          }
+        ]
+      },
+      "rationale": "Source: Phase E plan task E3.4. The supplied clause makes the typed admin operation list registered with sc-runtime the source of every MCP tool; no MCP tool is written by hand.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspect each MCP tool exposed by the daemon and verify its generation source is the typed admin operation list registered with sc-runtime.",
+            "checked": false
+          },
+          {
+            "text": "Inspect the MCP tool implementation set and find no tool written by hand.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "decisions": [],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 1,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}

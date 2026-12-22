@@ -1,0 +1,50 @@
+{
+  "record_id": "NFR-BDC-1102",
+  "outcome": "QUALITY_READY",
+  "file": "docs/records/NFR-BDC-1102.md",
+  "source_authority": "01MAFPDR3PS90R7FFF93WBVPBD",
+  "source": "input.json.source.clause / ANC-012 / plan §3.3 / REQ-BDC-1109",
+  "quality": {
+    "pass": true,
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "minimum_gating_median": 0.98,
+    "borderline": false,
+    "gate": ".sc/judge-jev/author/NFR-BDC-1102/gate.json",
+    "deciding_runs": [
+      "NFR-BDC-1102-crash-state-r1",
+      "NFR-BDC-1102-crash-state-r2",
+      "NFR-BDC-1102-crash-state-r3"
+    ],
+    "raw_runs": [
+      ".sc/judge-jev/author/NFR-BDC-1102/crash-state-r1.json",
+      ".sc/judge-jev/author/NFR-BDC-1102/crash-state-r2.json",
+      ".sc/judge-jev/author/NFR-BDC-1102/crash-state-r3.json"
+    ]
+  },
+  "selected": {
+    "input": ".sc/judge-jev/author/NFR-BDC-1102/input.json",
+    "index": ".sc/judge-jev/author/NFR-BDC-1102/index.json",
+    "definitions": [
+      ".sc/judge-jev/batches/shared.definitions.ttl",
+      ".sc/judge-jev/author/NFR-BDC-1102/definitions.ttl"
+    ],
+    "provider_snapshot": ".sc/judge-jev/author/NFR-BDC-1102/quality-shared.definitions.ttl"
+  },
+  "import": {
+    "records": 1,
+    "issues": 0,
+    "byte_identical_private_copy": true
+  },
+  "sha256": "9d628ad97e8f82982fae20daf30785d7a7d93a72adf2c77f749868e99113c64f",
+  "edits": [],
+  "new_draft": true,
+  "previous_attempt": "attempt-before-crash-state-clarification",
+  "cross_record_review": {
+    "complete": false,
+    "pending": "Parent-coordinated fresh full-corpus review after this source-authorized replacement."
+  }
+}

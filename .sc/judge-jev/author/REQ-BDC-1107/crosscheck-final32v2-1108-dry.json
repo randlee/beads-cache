@@ -1,0 +1,80 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": true,
+    "pairs": 3,
+    "requests": 1,
+    "skipped": [],
+    "request_bodies": [
+      {
+        "model": "jev-latest",
+        "state": {
+          "a": {
+            "id": "REQ-BDC-1107",
+            "text": "- `bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.\n- bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
+          }
+        },
+        "questions": {
+          "b1_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1108.s1) is: Every /v0 write MUST be committed to the local store.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b1_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1108.s1) is: Every /v0 write MUST be committed to the local store.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b2_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1108.s2) is: The daemon MUST answer a /v0 write without contacting bd.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b2_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1108.s2) is: The daemon MUST answer a /v0 write without contacting bd.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b3_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1108.s3) is: A /v0 write’s outbox entry MUST be inserted in the same transaction as the write.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b3_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1108.s3) is: A /v0 write’s outbox entry MUST be inserted in the same transaction as the write.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/10 ('bd serve') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/10"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/11 ('sc-runtime') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/11"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/12 ('sc-beads') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/12"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/13 ('sc-bd-cli') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/13"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/14 ('sc-bd-http') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/14"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/15 ('btit') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/15"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/16 ('conflict') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/16"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/17 ('base') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/17"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/18 ('ours') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/18"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/19 ('theirs') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/19"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/20 ('Monty') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/20"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/21 ('scope') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/21"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/22 ('bead') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/22"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/2 ('/v0') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/2"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/4 ('bdc') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/4"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/5 ('cache') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/5"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/7 ('durable outbox') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/7"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/9 ('bd connect') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/9"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.UNATTACHED",
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/backend-trait ('backend trait') has no attachment in the loaded files: no request carries it",
+        "definition": "urn:judge-jev:definition:phase-e/shared/backend-trait"
+      }
+    ],
+    "notes": [],
+    "checked": [
+      {
+        "kind": "Raptor import index",
+        "path": ".sc/judge-jev/author/NFR-BDC-1102/index.json"
+      },
+      {
+        "kind": "crosscheck questions",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/crosscheck.json"
+      },
+      {
+        "kind": "question set",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/dev.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/diag-adr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/diag-nfr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/diag-req.json"
+      },
+      {
+        "kind": "implements questions",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/implements.json"
+      },
+      {
+        "kind": "question set",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/plan.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/quality-adr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/quality-adr.ttl"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/quality-nfr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/quality-nfr.ttl"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/quality-req.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-records/.codex/skills/judge-jev/assets/questions/quality-req.ttl"
+      },
+      {
+        "kind": "definitions",
+        "path": ".sc/judge-jev/batches/shared.definitions.ttl"
+      },
+      {
+        "kind": "definitions",
+        "path": ".sc/judge-jev/author/NFR-BDC-1102/definitions.ttl"
+      }
+    ],
+    "counts": {
+      "files": 16,
+      "errors": 0,
+      "warnings": 19
+    }
+  }
+}

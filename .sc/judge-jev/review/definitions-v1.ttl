@@ -1,0 +1,1483 @@
+@prefix e1: <urn:judge-jev:attachment:ADR-BDC-1106/> .
+@prefix e10: <urn:judge-jev:attachment:REQ-BDC-1114/> .
+@prefix e11: <urn:judge-jev:attachment:REQ-BDC-1121/own/> .
+@prefix e12: <urn:judge-jev:attachment:REQ-BDC-1121/provider/> .
+@prefix e13: <urn:judge-jev:attachment:REQ-BDC-1122/> .
+@prefix e14: <urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/> .
+@prefix e15: <urn:judge-jev:attachment:beads-cache/NFR-BDC-1101/> .
+@prefix e16: <urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/attempt3/shared/> .
+@prefix e17: <urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/attempt3/unique/> .
+@prefix e18: <urn:judge-jev:attachment:phase-e/ADR-BDC-1101/> .
+@prefix e19: <urn:judge-jev:attachment:phase-e/ADR-BDC-1102/shared/> .
+@prefix e2: <urn:judge-jev:attachment:ADR-BDC-1106/shared/> .
+@prefix e20: <urn:judge-jev:attachment:phase-e/ADR-BDC-1102/unique/> .
+@prefix e21: <urn:judge-jev:attachment:phase-e/ADR-BDC-1103/> .
+@prefix e22: <urn:judge-jev:attachment:phase-e/ADR-BDC-1105/> .
+@prefix e23: <urn:judge-jev:attachment:phase-e/NFR-BDC-1102/> .
+@prefix e24: <urn:judge-jev:attachment:phase-e/NFR-BDC-1103/> .
+@prefix e25: <urn:judge-jev:attachment:phase-e/REQ-BDC-1101/> .
+@prefix e26: <urn:judge-jev:attachment:phase-e/REQ-BDC-1102/attempt2/> .
+@prefix e27: <urn:judge-jev:attachment:phase-e/REQ-BDC-1104/> .
+@prefix e28: <urn:judge-jev:attachment:phase-e/REQ-BDC-1105/> .
+@prefix e29: <urn:judge-jev:attachment:phase-e/REQ-BDC-1106/> .
+@prefix e3: <urn:judge-jev:attachment:ADR-BDC-1107/expanded/> .
+@prefix e30: <urn:judge-jev:attachment:phase-e/REQ-BDC-1108/> .
+@prefix e31: <urn:judge-jev:attachment:phase-e/REQ-BDC-1110/> .
+@prefix e32: <urn:judge-jev:attachment:phase-e/REQ-BDC-1111/> .
+@prefix e33: <urn:judge-jev:attachment:phase-e/REQ-BDC-1113/> .
+@prefix e34: <urn:judge-jev:attachment:phase-e/REQ-BDC-1115/> .
+@prefix e35: <urn:judge-jev:attachment:phase-e/REQ-BDC-1116/local/> .
+@prefix e36: <urn:judge-jev:attachment:phase-e/REQ-BDC-1116/shared/> .
+@prefix e37: <urn:judge-jev:attachment:phase-e/REQ-BDC-1117/> .
+@prefix e38: <urn:judge-jev:attachment:phase-e/REQ-BDC-1118/> .
+@prefix e39: <urn:judge-jev:attachment:phase-e/REQ-BDC-1119/> .
+@prefix e4: <urn:judge-jev:attachment:ADR-BDC-1107/shared/> .
+@prefix e40: <urn:judge-jev:attachment:phase-e/REQ-BDC-1120/> .
+@prefix e41: <urn:judge-jev:attachment:phase-e/REQ-BDC-1120/local/> .
+@prefix e42: <urn:judge-jev:attachment:phase-e/integrated/v0-write/> .
+@prefix e43: <urn:judge-jev:definition:ADR-BDC-1106/> .
+@prefix e44: <urn:judge-jev:definition:ADR-BDC-1107/expanded/> .
+@prefix e45: <urn:judge-jev:definition:REQ-BDC-1103/> .
+@prefix e46: <urn:judge-jev:definition:REQ-BDC-1107/> .
+@prefix e47: <urn:judge-jev:definition:REQ-BDC-1109/> .
+@prefix e48: <urn:judge-jev:definition:REQ-BDC-1114/> .
+@prefix e49: <urn:judge-jev:definition:REQ-BDC-1121/> .
+@prefix e5: <urn:judge-jev:attachment:REQ-BDC-1103/> .
+@prefix e50: <urn:judge-jev:definition:REQ-BDC-1122/> .
+@prefix e51: <urn:judge-jev:definition:beads-cache/ADR-BDC-1104/> .
+@prefix e52: <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/> .
+@prefix e53: <urn:judge-jev:definition:phase-e/ADR-BDC-1101/> .
+@prefix e54: <urn:judge-jev:definition:phase-e/ADR-BDC-1102/> .
+@prefix e55: <urn:judge-jev:definition:phase-e/NFR-BDC-1102/> .
+@prefix e56: <urn:judge-jev:definition:phase-e/NFR-BDC-1103/> .
+@prefix e57: <urn:judge-jev:definition:phase-e/REQ-BDC-1101/> .
+@prefix e58: <urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/> .
+@prefix e59: <urn:judge-jev:definition:phase-e/REQ-BDC-1104/> .
+@prefix e6: <urn:judge-jev:attachment:REQ-BDC-1107/shared/> .
+@prefix e60: <urn:judge-jev:definition:phase-e/REQ-BDC-1105/> .
+@prefix e61: <urn:judge-jev:definition:phase-e/REQ-BDC-1106/> .
+@prefix e62: <urn:judge-jev:definition:phase-e/REQ-BDC-1108/> .
+@prefix e63: <urn:judge-jev:definition:phase-e/REQ-BDC-1110/> .
+@prefix e64: <urn:judge-jev:definition:phase-e/REQ-BDC-1113/> .
+@prefix e65: <urn:judge-jev:definition:phase-e/REQ-BDC-1115/> .
+@prefix e66: <urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/> .
+@prefix e67: <urn:judge-jev:definition:phase-e/REQ-BDC-1118/> .
+@prefix e68: <urn:judge-jev:definition:phase-e/REQ-BDC-1119/> .
+@prefix e69: <urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/> .
+@prefix e7: <urn:judge-jev:attachment:REQ-BDC-1107/unique/> .
+@prefix e70: <urn:judge-jev:definition:phase-e/shared/> .
+@prefix e71: <urn:judge-jev:ontology#> .
+@prefix e72: <urn:raptor:repo:beads-cache#> .
+@prefix e8: <urn:judge-jev:attachment:REQ-BDC-1109/own/> .
+@prefix e9: <urn:judge-jev:attachment:REQ-BDC-1109/shared/> .
+
+e2:0 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:ADR-BDC-1106 .
+
+e2:1 a e71:Attachment ;
+    e71:definition e70:15 ;
+    e71:record e72:ADR-BDC-1106 .
+
+e2:2 a e71:Attachment ;
+    e71:definition e70:12 ;
+    e71:record e72:ADR-BDC-1106 .
+
+e2:3 a e71:Attachment ;
+    e71:definition e70:13 ;
+    e71:record e72:ADR-BDC-1106 .
+
+e2:4 a e71:Attachment ;
+    e71:definition e70:14 ;
+    e71:record e72:ADR-BDC-1106 .
+
+e2:5 a e71:Attachment ;
+    e71:definition e70:backend-trait ;
+    e71:record e72:ADR-BDC-1106 .
+
+e4:1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:ADR-BDC-1107 .
+
+e4:2 a e71:Attachment ;
+    e71:definition e70:4 ;
+    e71:record e72:ADR-BDC-1107 .
+
+e4:3 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:ADR-BDC-1107 .
+
+e4:4 a e71:Attachment ;
+    e71:definition e70:5 ;
+    e71:record e72:ADR-BDC-1107 .
+
+e4:5 a e71:Attachment ;
+    e71:definition e70:16 ;
+    e71:record e72:ADR-BDC-1107 .
+
+e5:bd a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1103 .
+
+e6:1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1107 .
+
+e6:2 a e71:Attachment ;
+    e71:definition e70:4 ;
+    e71:record e72:REQ-BDC-1107 .
+
+e6:3 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1107 .
+
+e9:1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1109 .
+
+e9:2 a e71:Attachment ;
+    e71:definition e70:8 ;
+    e71:record e72:REQ-BDC-1109 .
+
+e12:0 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1121 .
+
+e12:1 a e71:Attachment ;
+    e71:definition e70:2 ;
+    e71:record e72:REQ-BDC-1121 .
+
+e12:2 a e71:Attachment ;
+    e71:definition e70:5 ;
+    e71:record e72:REQ-BDC-1121 .
+
+e12:3 a e71:Attachment ;
+    e71:definition e70:8 ;
+    e71:record e72:REQ-BDC-1121 .
+
+e12:4 a e71:Attachment ;
+    e71:definition e70:16 ;
+    e71:record e72:REQ-BDC-1121 .
+
+e12:5 a e71:Attachment ;
+    e71:definition e47:2 ;
+    e71:record e72:REQ-BDC-1121 .
+
+e12:6 a e71:Attachment ;
+    e71:definition e47:3 ;
+    e71:record e72:REQ-BDC-1121 .
+
+e12:7 a e71:Attachment ;
+    e71:definition e47:5 ;
+    e71:record e72:REQ-BDC-1121 .
+
+e13:conflict a e71:Attachment ;
+    e71:definition e70:16 ;
+    e71:record e72:REQ-BDC-1122 .
+
+e13:outbox-entry a e71:Attachment ;
+    e71:definition e70:8 ;
+    e71:record e72:REQ-BDC-1122 .
+
+e13:pending a e71:Attachment ;
+    e71:definition e47:3 ;
+    e71:record e72:REQ-BDC-1122 .
+
+e13:resolved a e71:Attachment ;
+    e71:definition e47:resolved ;
+    e71:record e72:REQ-BDC-1122 .
+
+e13:theirs a e71:Attachment ;
+    e71:definition e70:19 ;
+    e71:record e72:REQ-BDC-1122 .
+
+e14:base a e71:Attachment ;
+    e71:definition e70:17 ;
+    e71:record e72:ADR-BDC-1104 .
+
+e14:bd a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:ADR-BDC-1104 .
+
+e14:cache a e71:Attachment ;
+    e71:definition e70:5 ;
+    e71:record e72:ADR-BDC-1104 .
+
+e14:conflict a e71:Attachment ;
+    e71:definition e70:16 ;
+    e71:record e72:ADR-BDC-1104 .
+
+e14:ours a e71:Attachment ;
+    e71:definition e70:18 ;
+    e71:record e72:ADR-BDC-1104 .
+
+e14:theirs a e71:Attachment ;
+    e71:definition e70:19 ;
+    e71:record e72:ADR-BDC-1104 .
+
+e15:1 a e71:Attachment ;
+    e71:definition e70:2 ;
+    e71:record e72:NFR-BDC-1101 .
+
+e15:2 a e71:Attachment ;
+    e71:definition e70:6 ;
+    e71:record e72:NFR-BDC-1101 .
+
+e15:3 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:NFR-BDC-1101 .
+
+e16:0 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1112 .
+
+e16:1 a e71:Attachment ;
+    e71:definition e70:5 ;
+    e71:record e72:REQ-BDC-1112 .
+
+e16:2 a e71:Attachment ;
+    e71:definition e70:16 ;
+    e71:record e72:REQ-BDC-1112 .
+
+e16:3 a e71:Attachment ;
+    e71:definition e70:17 ;
+    e71:record e72:REQ-BDC-1112 .
+
+e16:4 a e71:Attachment ;
+    e71:definition e70:18 ;
+    e71:record e72:REQ-BDC-1112 .
+
+e16:5 a e71:Attachment ;
+    e71:definition e70:19 ;
+    e71:record e72:REQ-BDC-1112 .
+
+e18:shared-1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:ADR-BDC-1101 .
+
+e18:shared-2 a e71:Attachment ;
+    e71:definition e70:11 ;
+    e71:record e72:ADR-BDC-1101 .
+
+e18:shared-3 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:ADR-BDC-1101 .
+
+e19:1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:ADR-BDC-1102 .
+
+e19:2 a e71:Attachment ;
+    e71:definition e70:2 ;
+    e71:record e72:ADR-BDC-1102 .
+
+e19:3 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:ADR-BDC-1102 .
+
+e19:4 a e71:Attachment ;
+    e71:definition e70:5 ;
+    e71:record e72:ADR-BDC-1102 .
+
+e19:5 a e71:Attachment ;
+    e71:definition e70:9 ;
+    e71:record e72:ADR-BDC-1102 .
+
+e19:6 a e71:Attachment ;
+    e71:definition e70:11 ;
+    e71:record e72:ADR-BDC-1102 .
+
+e21:1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:ADR-BDC-1103 .
+
+e21:2 a e71:Attachment ;
+    e71:definition e70:5 ;
+    e71:record e72:ADR-BDC-1103 .
+
+e21:3 a e71:Attachment ;
+    e71:definition e70:6 ;
+    e71:record e72:ADR-BDC-1103 .
+
+e21:4 a e71:Attachment ;
+    e71:definition e70:7 ;
+    e71:record e72:ADR-BDC-1103 .
+
+e21:5 a e71:Attachment ;
+    e71:definition e70:8 ;
+    e71:record e72:ADR-BDC-1103 .
+
+e21:6 a e71:Attachment ;
+    e71:definition e70:16 ;
+    e71:record e72:ADR-BDC-1103 .
+
+e22:1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:ADR-BDC-1105 .
+
+e22:2 a e71:Attachment ;
+    e71:definition e70:5 ;
+    e71:record e72:ADR-BDC-1105 .
+
+e22:3 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:ADR-BDC-1105 .
+
+e22:4 a e71:Attachment ;
+    e71:definition e70:13 ;
+    e71:record e72:ADR-BDC-1105 .
+
+e22:5 a e71:Attachment ;
+    e71:definition e70:14 ;
+    e71:record e72:ADR-BDC-1105 .
+
+e22:6 a e71:Attachment ;
+    e71:definition e70:9 ;
+    e71:record e72:ADR-BDC-1105 .
+
+e22:7 a e71:Attachment ;
+    e71:definition e70:10 ;
+    e71:record e72:ADR-BDC-1105 .
+
+e23:shared-1 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:NFR-BDC-1102 .
+
+e23:shared-2 a e71:Attachment ;
+    e71:definition e70:6 ;
+    e71:record e72:NFR-BDC-1102 .
+
+e23:shared-3 a e71:Attachment ;
+    e71:definition e70:8 ;
+    e71:record e72:NFR-BDC-1102 .
+
+e23:shared-4 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:NFR-BDC-1102 .
+
+e25:11 a e71:Attachment ;
+    e71:definition e70:11 ;
+    e71:record e72:REQ-BDC-1101 .
+
+e25:3 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1101 .
+
+e26:shared-1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1102 .
+
+e26:shared-2 a e71:Attachment ;
+    e71:definition e70:2 ;
+    e71:record e72:REQ-BDC-1102 .
+
+e27:shared-1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1104 .
+
+e27:shared-2 a e71:Attachment ;
+    e71:definition e70:2 ;
+    e71:record e72:REQ-BDC-1104 .
+
+e27:shared-3 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1104 .
+
+e27:shared-4 a e71:Attachment ;
+    e71:definition e70:9 ;
+    e71:record e72:REQ-BDC-1104 .
+
+e28:shared-1 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1105 .
+
+e28:shared-2 a e71:Attachment ;
+    e71:definition e70:10 ;
+    e71:record e72:REQ-BDC-1105 .
+
+e28:shared-3 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1105 .
+
+e29:shared-1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1106 .
+
+e29:shared-2 a e71:Attachment ;
+    e71:definition e70:2 ;
+    e71:record e72:REQ-BDC-1106 .
+
+e29:shared-3 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1106 .
+
+e30:0 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1108 .
+
+e30:1 a e71:Attachment ;
+    e71:definition e70:2 ;
+    e71:record e72:REQ-BDC-1108 .
+
+e30:2 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1108 .
+
+e30:3 a e71:Attachment ;
+    e71:definition e70:6 ;
+    e71:record e72:REQ-BDC-1108 .
+
+e30:4 a e71:Attachment ;
+    e71:definition e70:8 ;
+    e71:record e72:REQ-BDC-1108 .
+
+e31:bd a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1110 .
+
+e31:conflict a e71:Attachment ;
+    e71:definition e70:16 ;
+    e71:record e72:REQ-BDC-1110 .
+
+e32:0 a e71:Attachment ;
+    e71:definition e70:5 ;
+    e71:record e72:REQ-BDC-1111 .
+
+e32:1 a e71:Attachment ;
+    e71:definition e70:21 ;
+    e71:record e72:REQ-BDC-1111 .
+
+e32:2 a e71:Attachment ;
+    e71:definition e70:22 ;
+    e71:record e72:REQ-BDC-1111 .
+
+e33:shared-1 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1113 .
+
+e33:shared-2 a e71:Attachment ;
+    e71:definition e70:16 ;
+    e71:record e72:REQ-BDC-1113 .
+
+e33:shared-3 a e71:Attachment ;
+    e71:definition e70:17 ;
+    e71:record e72:REQ-BDC-1113 .
+
+e33:shared-4 a e71:Attachment ;
+    e71:definition e70:18 ;
+    e71:record e72:REQ-BDC-1113 .
+
+e33:shared-5 a e71:Attachment ;
+    e71:definition e70:19 ;
+    e71:record e72:REQ-BDC-1113 .
+
+e33:shared-6 a e71:Attachment ;
+    e71:definition e70:20 ;
+    e71:record e72:REQ-BDC-1113 .
+
+e33:shared-7 a e71:Attachment ;
+    e71:definition e70:8 ;
+    e71:record e72:REQ-BDC-1113 .
+
+e34:backend-trait a e71:Attachment ;
+    e71:definition e70:backend-trait ;
+    e71:record e72:REQ-BDC-1115 .
+
+e34:sc-beads a e71:Attachment ;
+    e71:definition e70:12 ;
+    e71:record e72:REQ-BDC-1115 .
+
+e36:1 a e71:Attachment ;
+    e71:definition e70:13 ;
+    e71:record e72:REQ-BDC-1116 .
+
+e36:2 a e71:Attachment ;
+    e71:definition e70:12 ;
+    e71:record e72:REQ-BDC-1116 .
+
+e36:3 a e71:Attachment ;
+    e71:definition e70:backend-trait ;
+    e71:record e72:REQ-BDC-1116 .
+
+e36:4 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1116 .
+
+e36:5 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1116 .
+
+e37:1 a e71:Attachment ;
+    e71:definition e70:14 ;
+    e71:record e72:REQ-BDC-1117 .
+
+e37:2 a e71:Attachment ;
+    e71:definition e70:12 ;
+    e71:record e72:REQ-BDC-1117 .
+
+e37:3 a e71:Attachment ;
+    e71:definition e70:backend-trait ;
+    e71:record e72:REQ-BDC-1117 .
+
+e37:4 a e71:Attachment ;
+    e71:definition e70:10 ;
+    e71:record e72:REQ-BDC-1117 .
+
+e37:5 a e71:Attachment ;
+    e71:definition e70:2 ;
+    e71:record e72:REQ-BDC-1117 .
+
+e37:6 a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1117 .
+
+e37:7 a e71:Attachment ;
+    e71:definition e70:1 ;
+    e71:record e72:REQ-BDC-1117 .
+
+e37:8 a e71:Attachment ;
+    e71:definition e66:2 ;
+    e71:record e72:REQ-BDC-1117 .
+
+e38:daemon a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1118 .
+
+e38:v0 a e71:Attachment ;
+    e71:definition e70:2 ;
+    e71:record e72:REQ-BDC-1118 .
+
+e39:daemon a e71:Attachment ;
+    e71:definition e70:3 ;
+    e71:record e72:REQ-BDC-1119 .
+
+e39:sc-runtime a e71:Attachment ;
+    e71:definition e70:11 ;
+    e71:record e72:REQ-BDC-1119 .
+
+e40:dolt-database a e71:Attachment ;
+    e71:definition e60:1 ;
+    e71:record e72:REQ-BDC-1120 .
+
+e42:REQ-BDC-1121 a e71:Attachment ;
+    e71:definition e62:v0-write ;
+    e71:record e72:REQ-BDC-1121 .
+
+e43:sync a e71:Definition ;
+    e71:attachedTo e1:sync ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "sync feature" ;
+    e71:text "The Cargo feature named sync that accompanies the default async backend trait." .
+
+e43:tokio a e71:Definition ;
+    e71:attachedTo e1:tokio ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "tokio" ;
+    e71:text "The async runtime used by both btit and beads-cache." .
+
+e44:1 a e71:Definition ;
+    e71:attachedTo e3:1 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "notify command" ;
+    e71:text "A consumer-configured command run by the conflict hook to notify that consumer." .
+
+e44:3 a e71:Definition ;
+    e71:attachedTo e3:3 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "agent tooling" ;
+    e71:text "Consumer-specific tooling where agent messaging lives outside the product code." .
+
+e44:4 a e71:Definition ;
+    e71:attachedTo e3:4 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "agent messaging" ;
+    e71:text "Messaging a consumer uses to notify a person or agent about a recorded conflict." .
+
+e44:5 a e71:Definition ;
+    e71:attachedTo e3:5 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "boundary lint" ;
+    e71:text "The mechanical check that enforces the decision that product code names no consumer and keeps consumer-specific messaging outside it." .
+
+e44:6 a e71:Definition ;
+    e71:attachedTo e3:6 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "product code" ;
+    e71:text "The beads-cache implementation, as distinct from consumer-specific agent tooling." .
+
+e44:7 a e71:Definition ;
+    e71:attachedTo e3:7 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "bdc cache conflicts list" ;
+    e71:text "The cache administration command that lists recorded conflicts." .
+
+e44:8 a e71:Definition ;
+    e71:attachedTo e3:8 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "bd hooks" ;
+    e71:text "The hooks provided by bd, considered here as an alternative notification path for cache conflicts." .
+
+e45:1 a e71:Definition ;
+    e71:attachedTo e5:1 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "store-sqlite migrations" ;
+    e71:text "The migrations that establish the beads-cache SQLite store schema." .
+
+e45:2 a e71:Definition ;
+    e71:attachedTo e5:2 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "bd v1.4.2 schema v74" ;
+    e71:text "The table and column layout of bd release v1.4.2 at schema version v74." .
+
+e45:3 a e71:Definition ;
+    e71:attachedTo e5:3 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "BD-CACHE v3 schema" ;
+    e71:text "The prior version 3 cache schema that is excluded as a migration source." .
+
+e46:1 a e71:Definition ;
+    e71:attachedTo e7:1 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "bd verbs" ;
+    e71:text "The operations invoked as commands of the stock bd command-line executable." .
+
+e46:2 a e71:Definition ;
+    e71:attachedTo e7:2 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "bdc cache" ;
+    e71:text "The cache command group of the bdc executable." .
+
+e46:3 a e71:Definition ;
+    e71:attachedTo e7:3 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "bdc daemon" ;
+    e71:text "The daemon command group of the bdc executable." .
+
+e46:4 a e71:Definition ;
+    e71:attachedTo e7:4 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "bd create" ;
+    e71:text "The bd command for creating an issue." .
+
+e47:1 a e71:Definition ;
+    e71:attachedTo e8:1 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "pusher" ;
+    e71:text "The component that delivers outbox entries to bd." .
+
+e47:4 a e71:Definition ;
+    e71:attachedTo e8:4 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "next push" ;
+    e71:text "The next execution of the pusher that delivers pending outbox entries." .
+
+e47:6 a e71:Definition ;
+    e71:attachedTo e8:6 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "confirmed by bd" ;
+    e71:text "Accepted by bd after delivery." .
+
+e48:1 a e71:Definition ;
+    e71:attachedTo e10:1 ;
+    e71:source "docs/plans/phase-e/anchors.json" ;
+    e71:term "ready and blocked answers" ;
+    e71:text "The results returned by the ready and blocked read operations." .
+
+e48:2 a e71:Definition ;
+    e71:attachedTo e10:2 ;
+    e71:source "docs/plans/phase-e/anchors.json" ;
+    e71:term "read time" ;
+    e71:text "When a ready or blocked read is performed." .
+
+e48:3 a e71:Definition ;
+    e71:attachedTo e10:3 ;
+    e71:source "docs/plans/phase-e/anchors.json" ;
+    e71:term "issues" ;
+    e71:text "The bd issue rows used to compute ready and blocked answers." .
+
+e48:4 a e71:Definition ;
+    e71:attachedTo e10:4 ;
+    e71:source "docs/plans/phase-e/anchors.json" ;
+    e71:term "dependencies" ;
+    e71:text "The relationships between issues used to compute ready and blocked answers." .
+
+e48:5 a e71:Definition ;
+    e71:attachedTo e10:5 ;
+    e71:source "docs/plans/phase-e/anchors.json" ;
+    e71:term "store" ;
+    e71:text "The beads-cache persistence layer holding issues and dependencies." .
+
+e48:6 a e71:Definition ;
+    e71:attachedTo e10:6 ;
+    e71:source "docs/plans/phase-e/anchors.json" ;
+    e71:term "materialized ready or blocked state" ;
+    e71:text "Ready or blocked answer state kept in the store rather than computed for the read." .
+
+e49:0 a e71:Definition ;
+    e71:attachedTo e11:0 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1121/input.json" ;
+    e71:term "pending outbox create" ;
+    e71:text "An outbox entry in pending state for the creation of an issue created locally." .
+
+e49:1 a e71:Definition ;
+    e71:attachedTo e11:1 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1121/input.json" ;
+    e71:term "locally created issue" ;
+    e71:text "An issue created by a local write before its create is delivered to bd." .
+
+e49:2 a e71:Definition ;
+    e71:attachedTo e11:2 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1121/input.json" ;
+    e71:term "references" ;
+    e71:text "The write names the local issue as a dependency target, in a create parent_id or dependencies field, or as the parent in a child id of the form parent.N." .
+
+e50:expected-revision a e71:Definition ;
+    e71:attachedTo e13:expected-revision ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1122/input-2.json" ;
+    e71:term "expected revision" ;
+    e71:text "The revision supplied with delivery as the revision expected at bd." .
+
+e50:theirs-revision a e71:Definition ;
+    e71:attachedTo e13:theirs-revision ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1122/input-2.json" ;
+    e71:term "theirs' revision" ;
+    e71:text "The revision of the bd-side issue row stored as theirs for the resolved conflict." .
+
+e51:dolt a e71:Definition ;
+    e71:attachedTo e14:dolt,
+        e17:0 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "Dolt" ;
+    e71:text "The database backing bd and the model for storing conflict rows as base, ours and theirs." .
+
+e52:1 a e71:Definition ;
+    e71:attachedTo e17:1 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "both versions" ;
+    e71:text "The local version and the colliding bd version, represented by ours and theirs." .
+
+e52:2 a e71:Definition ;
+    e71:attachedTo e17:2 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "merged row" ;
+    e71:text "A resolution row combining the local and bd versions." .
+
+e53:1 a e71:Definition ;
+    e71:attachedTo e18:unique-1 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "phase D" ;
+    e71:text "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold." .
+
+e53:2 a e71:Definition ;
+    e71:attachedTo e18:unique-2 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "current crates" ;
+    e71:text "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests." .
+
+e54:3 a e71:Definition ;
+    e71:attachedTo e20:3 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "BDP" ;
+    e71:text "The experimental protocol available only on bd main and deferred beyond this phase." .
+
+e54:4 a e71:Definition ;
+    e71:attachedTo e20:4 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "split_verb" ;
+    e71:text "The workaround needed for bd routes kept outside sc-runtime’s generated OpenAPI." .
+
+e55:crash-state-1 a e71:Definition ;
+    e71:attachedTo e23:crash-state-1 ;
+    e71:source ".sc/judge-jev/author/NFR-BDC-1102/input.json" ;
+    e71:term "acknowledged write" ;
+    e71:text "A write for which a client has received an acknowledgement." .
+
+e55:crash-state-2 a e71:Definition ;
+    e71:attachedTo e23:crash-state-2 ;
+    e71:source ".sc/judge-jev/author/NFR-BDC-1102/input.json" ;
+    e71:term "preserved state" ;
+    e71:text "The state an outbox entry had before the daemon crash." .
+
+e55:crash-state-3 a e71:Definition ;
+    e71:attachedTo e23:crash-state-3 ;
+    e71:source ".sc/judge-jev/author/NFR-BDC-1102/input.json" ;
+    e71:term "REQ-BDC-1109's delivery rules" ;
+    e71:text "The post-restart delivery policy from REQ-BDC-1109: pending entries are delivered under its rules, while refused or conflict entries are not sent again." .
+
+e56:controlled-inputs a e71:Definition ;
+    e71:attachedTo e24:controlled-inputs ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "controlled inputs" ;
+    e71:text "Inputs explicitly supplied by the test to drive the logic, without dependence on sleeps, real time, races, event-loop ordering or load." .
+
+e57:1 a e71:Definition ;
+    e71:attachedTo e25:term-1 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "workspace" ;
+    e71:text "The beads-cache workspace generated for this phase." .
+
+e57:2 a e71:Definition ;
+    e71:attachedTo e18:unique-3,
+        e25:term-2 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "sc-runtime v0.7.0 template" ;
+    e71:text "The sc-runtime application template at v0.7.0, commit 23f4e0c." .
+
+e57:3 a e71:Definition ;
+    e71:attachedTo e25:term-3 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "just new" ;
+    e71:text "The command used to generate the workspace from the template." .
+
+e57:4 a e71:Definition ;
+    e71:attachedTo e25:term-4 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "sc-runtime crates" ;
+    e71:text "The sc-runtime framework crates providing the daemon, config, logging, transport and storage." .
+
+e58:1 a e71:Definition ;
+    e71:attachedTo e26:1 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    e71:term "store schema" ;
+    e71:text "The schema used by the beads-cache store; this record takes it from bd v1.4.2." .
+
+e58:2 a e71:Definition ;
+    e71:attachedTo e26:2 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    e71:term "/v0 wire types" ;
+    e71:text "The types generated from bd v1.4.2's openapi.v0.yaml for the /v0 HTTP API." .
+
+e58:3 a e71:Definition ;
+    e71:attachedTo e26:3 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    e71:term "conformance fixtures" ;
+    e71:text "The recorded bd v1.4.2 --json output used as fixtures." .
+
+e58:4 a e71:Definition ;
+    e71:attachedTo e26:4 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    e71:term "bd v1.4.2" ;
+    e71:text "Release v1.4.2 of the bd issue tracker." .
+
+e58:5 a e71:Definition ;
+    e71:attachedTo e26:5 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    e71:term "openapi.v0.yaml" ;
+    e71:text "The OpenAPI specification file of bd v1.4.2 named as the generation source for /v0 wire types." .
+
+e58:6 a e71:Definition ;
+    e71:attachedTo e26:6,
+        e35:1 ;
+    e71:source ".sc/judge-jev/batches/definition-rulings.json" ;
+    e71:term "--json" ;
+    e71:text "The bd CLI flag that requests JSON output." .
+
+e59:1 a e71:Definition ;
+    e71:attachedTo e27:own-1 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "internal/httpapi/spec/openapi.v0.yaml" ;
+    e71:text "The OpenAPI document in bd v1.4.2 that defines its /v0 HTTP API." .
+
+e59:2 a e71:Definition ;
+    e71:attachedTo e27:own-2 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "handshake" ;
+    e71:text "The client/server handshake governed by the pinned bd OpenAPI document." .
+
+e59:3 a e71:Definition ;
+    e71:attachedTo e27:own-3 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "api_version" ;
+    e71:text "The handshake field whose value is v0 in the pinned bd protocol." .
+
+e59:4 a e71:Definition ;
+    e71:attachedTo e27:own-4 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "wire_revision" ;
+    e71:text "The handshake field whose value is 2 in the pinned bd protocol." .
+
+e59:5 a e71:Definition ;
+    e71:attachedTo e27:own-5 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "problem+json" ;
+    e71:text "The JSON problem error-body format required by the pinned bd protocol." .
+
+e60:2 a e71:Definition ;
+    e71:attachedTo e28:2 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "/db/<name>" ;
+    e71:text "The mount-root path for the Dolt database named by <name>." .
+
+e60:3 a e71:Definition ;
+    e71:attachedTo e20:1,
+        e28:3 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "mount root" ;
+    e71:text "The database-specific URL root under which one Dolt database behaves as one bd serve project." .
+
+e60:4 a e71:Definition ;
+    e71:attachedTo e28:4 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "project" ;
+    e71:text "The bd serve project corresponding to a Dolt database at its mount root." .
+
+e60:5 a e71:Definition ;
+    e71:attachedTo e28:5 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "Bd-Project-Id" ;
+    e71:text "The request header that names the project addressed by the request." .
+
+e60:6 a e71:Definition ;
+    e71:attachedTo e28:6 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "project_mismatch" ;
+    e71:text "The problem code for a request whose Bd-Project-Id names a different project." .
+
+e60:7 a e71:Definition ;
+    e71:attachedTo e28:7 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "bd/Dolt server" ;
+    e71:text "One bd server whose Dolt databases are all served by one beads-cache daemon." .
+
+e61:1 a e71:Definition ;
+    e71:attachedTo e29:own-1 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "GET /v0/beads/context" ;
+    e71:text "The HTTP request that returns the daemon capability list." .
+
+e61:2 a e71:Definition ;
+    e71:attachedTo e29:own-2 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "capabilities" ;
+    e71:text "The names of /v0 operations advertised by GET /v0/beads/context." .
+
+e61:3 a e71:Definition ;
+    e71:attachedTo e29:own-3 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "bd's 404 problem body" ;
+    e71:text "The HTTP 404 problem response body bd returns for an unimplemented operation." .
+
+e63:1 a e71:Definition ;
+    e71:attachedTo e31:own-1 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+    e71:term "id" ;
+    e71:text "The identifier assigned to a bd issue." .
+
+e63:2 a e71:Definition ;
+    e71:attachedTo e31:own-2 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+    e71:term "bd's algorithm" ;
+    e71:text "The specified local identifier algorithm: sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix." .
+
+e63:3 a e71:Definition ;
+    e71:attachedTo e31:own-3 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+    e71:term "locally minted id" ;
+    e71:text "An issue identifier minted by beads-cache when the issue is created locally." .
+
+e63:4 a e71:Definition ;
+    e71:attachedTo e31:own-4 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+    e71:term "create" ;
+    e71:text "The issue-creation operation delivered from beads-cache to bd." .
+
+e64:conflict-hook a e71:Definition ;
+    e71:attachedTo e3:2,
+        e33:conflict-hook ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "conflict hook" ;
+    e71:text "The configured Monty hook invoked when a conflict is recorded." .
+
+e64:outbox-delivery a e71:Definition ;
+    e71:attachedTo e33:outbox-delivery ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "outbox delivery" ;
+    e71:text "Delivery of stored outbox entries to bd." .
+
+e65:1 a e71:Definition ;
+    e71:attachedTo e34:local-1 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "blocking variant" ;
+    e71:text "The blocking form of the backend trait, whose availability is controlled by the Cargo feature sync." .
+
+e65:2 a e71:Definition ;
+    e71:attachedTo e34:local-2 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "sync" ;
+    e71:text "The Cargo feature that gates the blocking variant of the backend trait." .
+
+e65:3 a e71:Definition ;
+    e71:attachedTo e34:local-3 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "Tokio" ;
+    e71:text "The async runtime used by the default backend trait methods." .
+
+e67:excluded-logic a e71:Definition ;
+    e71:attachedTo e38:excluded-logic ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "cache, store or sync logic" ;
+    e71:text "Code implementing caching, storage or synchronization rather than issuing HTTP client requests to the daemon." .
+
+e67:python-package a e71:Definition ;
+    e71:attachedTo e38:python-package ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "Python package" ;
+    e71:text "The beads-cache Python bindings package described by plan section 2 and task E3.2 as a thin HTTP client of the daemon's /v0 API." .
+
+e68:mcp-tool a e71:Definition ;
+    e71:attachedTo e39:mcp-tool ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "MCP tool" ;
+    e71:text "A tool exposed by the daemon through its MCP interface." .
+
+e68:typed-admin-operation-list a e71:Definition ;
+    e71:attachedTo e39:typed-admin-operation-list ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "typed admin operation list" ;
+    e71:text "The list of typed administrative operations registered with sc-runtime." .
+
+e69:1 a e71:Definition ;
+    e71:attachedTo e41:1 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "SQLite file" ;
+    e71:text "A file containing a SQLite database." .
+
+e69:2 a e71:Definition ;
+    e71:attachedTo e41:2 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "data directory" ;
+    e71:text "The directory denoted by <data> in the plan's <data>/<db>.sqlite file layout." .
+
+e1:sync a e71:Attachment ;
+    e71:record e72:ADR-BDC-1106 .
+
+e1:tokio a e71:Attachment ;
+    e71:record e72:ADR-BDC-1106 .
+
+e3:1 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1107 .
+
+e3:2 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1107 .
+
+e3:3 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1107 .
+
+e3:4 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1107 .
+
+e3:5 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1107 .
+
+e3:6 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1107 .
+
+e3:7 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1107 .
+
+e3:8 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1107 .
+
+e5:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1103 .
+
+e5:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1103 .
+
+e5:3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1103 .
+
+e7:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1107 .
+
+e7:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1107 .
+
+e7:3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1107 .
+
+e7:4 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1107 .
+
+e8:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1109 .
+
+e8:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1109 .
+
+e8:3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1109 .
+
+e8:4 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1109 .
+
+e8:6 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1109 .
+
+e8:resolved a e71:Attachment ;
+    e71:record e72:REQ-BDC-1109 .
+
+e10:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1114 .
+
+e10:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1114 .
+
+e10:3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1114 .
+
+e10:4 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1114 .
+
+e10:5 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1114 .
+
+e10:6 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1114 .
+
+e11:0 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1121 .
+
+e11:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1121 .
+
+e11:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1121 .
+
+e13:expected-revision a e71:Attachment ;
+    e71:record e72:REQ-BDC-1122 .
+
+e13:theirs-revision a e71:Attachment ;
+    e71:record e72:REQ-BDC-1122 .
+
+e14:dolt a e71:Attachment ;
+    e71:record e72:ADR-BDC-1104 .
+
+e17:0 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1112 .
+
+e17:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1112 .
+
+e17:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1112 .
+
+e18:unique-1 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1101 .
+
+e18:unique-2 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1101 .
+
+e18:unique-3 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1101 .
+
+e20:1 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1102 .
+
+e20:2 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1102 .
+
+e20:3 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1102 .
+
+e20:4 a e71:Attachment ;
+    e71:record e72:ADR-BDC-1102 .
+
+e23:crash-state-1 a e71:Attachment ;
+    e71:record e72:NFR-BDC-1102 .
+
+e23:crash-state-2 a e71:Attachment ;
+    e71:record e72:NFR-BDC-1102 .
+
+e23:crash-state-3 a e71:Attachment ;
+    e71:record e72:NFR-BDC-1102 .
+
+e24:controlled-inputs a e71:Attachment ;
+    e71:record e72:NFR-BDC-1103 .
+
+e25:term-1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1101 .
+
+e25:term-2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1101 .
+
+e25:term-3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1101 .
+
+e25:term-4 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1101 .
+
+e26:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1102 .
+
+e26:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1102 .
+
+e26:3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1102 .
+
+e26:4 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1102 .
+
+e26:5 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1102 .
+
+e26:6 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1102 .
+
+e27:own-1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1104 .
+
+e27:own-2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1104 .
+
+e27:own-3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1104 .
+
+e27:own-4 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1104 .
+
+e27:own-5 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1104 .
+
+e28:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1105 .
+
+e28:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1105 .
+
+e28:3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1105 .
+
+e28:4 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1105 .
+
+e28:5 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1105 .
+
+e28:6 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1105 .
+
+e28:7 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1105 .
+
+e29:own-1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1106 .
+
+e29:own-2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1106 .
+
+e29:own-3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1106 .
+
+e30:v0-write a e71:Attachment ;
+    e71:record e72:REQ-BDC-1108 .
+
+e31:own-1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1110 .
+
+e31:own-2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1110 .
+
+e31:own-3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1110 .
+
+e31:own-4 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1110 .
+
+e33:conflict-hook a e71:Attachment ;
+    e71:record e72:REQ-BDC-1113 .
+
+e33:outbox-delivery a e71:Attachment ;
+    e71:record e72:REQ-BDC-1113 .
+
+e34:local-1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1115 .
+
+e34:local-2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1115 .
+
+e34:local-3 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1115 .
+
+e35:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1116 .
+
+e35:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1116 .
+
+e38:excluded-logic a e71:Attachment ;
+    e71:record e72:REQ-BDC-1118 .
+
+e38:python-package a e71:Attachment ;
+    e71:record e72:REQ-BDC-1118 .
+
+e39:mcp-tool a e71:Attachment ;
+    e71:record e72:REQ-BDC-1119 .
+
+e39:typed-admin-operation-list a e71:Attachment ;
+    e71:record e72:REQ-BDC-1119 .
+
+e41:1 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1120 .
+
+e41:2 a e71:Attachment ;
+    e71:record e72:REQ-BDC-1120 .
+
+e47:2 a e71:Definition ;
+    e71:attachedTo e8:2 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "after-edge" ;
+    e71:text "A dependency from one outbox entry to another entry that must be confirmed by bd or in state resolved before the dependent entry is delivered." .
+
+e47:5 a e71:Definition ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1109/definitions-3.ttl" ;
+    e71:term "refused" ;
+    e71:text "The retained outbox state for an entry bd refused." .
+
+e47:resolved a e71:Definition ;
+    e71:attachedTo e8:resolved ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "resolved" ;
+    e71:text "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation." .
+
+e60:1 a e71:Definition ;
+    e71:attachedTo e20:2,
+        e28:1 ;
+    e71:source "docs/plans/phase-e/record-briefs.json" ;
+    e71:term "Dolt database" ;
+    e71:text "A named database of the bd/Dolt server that the daemon serves." .
+
+e62:v0-write a e71:Definition ;
+    e71:attachedTo e30:v0-write ;
+    e71:source ".sc/judge-jev/batches/definition-rulings.json" ;
+    e71:term "/v0 write" ;
+    e71:text "A request to one of the supported write operations issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.add, issues.claim, issues.release or issues.heartbeat. An unimplemented operation returns bd's 404 and is not a write." .
+
+e66:2 a e71:Definition ;
+    e71:attachedTo e35:2 ;
+    e71:source ".sc/judge-jev/author/REQ-BDC-1116/input.json" ;
+    e71:term "remote bd server URL" ;
+    e71:text "The configured URL of a remote bd server, whose absence selects the CLI transport." .
+
+e70:15 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "btit" ;
+    e71:text "The other application sharing the sc-beads backend crates with beads-cache." .
+
+e70:20 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "Monty" ;
+    e71:text "The script runtime used for configured jobs and hooks." .
+
+e70:21 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "scope" ;
+    e71:text "A configured filter selecting a subset of bd issues." .
+
+e70:22 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "bead" ;
+    e71:text "A bd issue." .
+
+e70:7 a e71:Definition ;
+    e71:source ".sc/judge-jev/batches/definition-rulings.json" ;
+    e71:term "durable outbox" ;
+    e71:text "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction." .
+
+e47:3 a e71:Definition ;
+    e71:attachedTo e8:3 ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "pending" ;
+    e71:text "The outbox state in which an entry remains eligible for a later delivery attempt." .
+
+e70:4 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "bdc" ;
+    e71:text "The beads-cache command-line executable for cache administration and daemon commands." .
+
+e70:10 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "bd serve" ;
+    e71:text "The bd HTTP server command." .
+
+e70:13 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "sc-bd-cli" ;
+    e71:text "The crate implementing the shared backend trait by invoking the bd command-line interface." .
+
+e70:14 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "sc-bd-http" ;
+    e71:text "The crate implementing the shared backend trait over a configured remote bd HTTP server." .
+
+e70:17 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "base" ;
+    e71:text "The common prior issue row used to represent a local/bd conflict." .
+
+e70:18 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "ours" ;
+    e71:text "The locally changed issue row in a stored conflict." .
+
+e70:9 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "bd connect" ;
+    e71:text "The stock bd command that connects a bd client to a bd HTTP server." .
+
+e70:11 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "sc-runtime" ;
+    e71:text "The upstream framework supplying daemon, configuration, logging, transport and storage crates." .
+
+e70:12 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "sc-beads" ;
+    e71:text "The shared crate that defines the backend trait used by beads-cache and btit." .
+
+e70:19 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "theirs" ;
+    e71:text "The bd-side issue row in a stored conflict." .
+
+e70:6 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "local store" ;
+    e71:text "The local database in which beads-cache commits writes before their later delivery to bd." .
+
+e70:backend-trait a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "backend trait" ;
+    e71:text "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http." .
+
+e70:8 a e71:Definition ;
+    e71:source ".sc/judge-jev/batches/definition-rulings.json" ;
+    e71:term "outbox entry" ;
+    e71:text "A stored record of one local write and its current delivery or resolution state." .
+
+e70:16 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "conflict" ;
+    e71:text "A collision between a local write and a bd change to the same issue, represented by base, ours and theirs rows." .
+
+e70:5 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "cache" ;
+    e71:text "The local beads-cache store used to answer operations and synchronize with bd." .
+
+e70:2 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "/v0" ;
+    e71:text "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml." .
+
+e70:3 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "daemon" ;
+    e71:text "The beads-cache server that serves the bd /v0 HTTP API." .
+
+e70:1 a e71:Definition ;
+    e71:source "docs/plans/phase-e/plan.md" ;
+    e71:term "bd" ;
+    e71:text "The Beads issue tracker, pinned to release 1.4.2 for this phase." .
+

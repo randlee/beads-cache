@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1116",
+  "file": "docs/records/REQ-BDC-1116.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Two separate obligations, one statement each. (1) The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json. (2) When no remote bd server URL is configured, the daemon uses sc-bd-cli as its transport to bd. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106, not here. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1116",
+    "title": "sc-bd-cli implements the trait over the bd CLI",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "The CLI implementation of the backend trait",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

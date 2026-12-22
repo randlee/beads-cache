@@ -1,0 +1,20 @@
+{
+  "record_id": "REQ-BDC-1115",
+  "concern": "The shape of the shared backend trait",
+  "statement_limit": 2,
+  "statements": [
+    {
+      "statement": 1,
+      "one_duty": "Declare the default backend interface in sc-beads; async/Tokio and method names specify this declaration."
+    },
+    {
+      "statement": 2,
+      "one_duty": "Provide the blocking interface variant only under feature sync."
+    }
+  ],
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "The sc-beads crate defines the backend trait (context, list_scope, get_many, dependencies, apply). The trait is async on tokio by default; a blocking variant exists only behind a cargo feature named sync, as in sc-storage. (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "quality_ready": false
+}

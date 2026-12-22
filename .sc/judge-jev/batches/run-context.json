@@ -1,0 +1,20 @@
+{
+  "branch": "docs/phase-e-records",
+  "base": "plan/phase-e@a2cf449",
+  "prior_drafts": "PR144 superseded; no porting. Its worktree remains untouched after owner scope ruling.",
+  "authorization": [
+    "01MAFMQ3JVH9BC767D1K6WT2V0",
+    "01MAFMQ95YJFH7ASW8ZV0YA77F"
+  ],
+  "method": "One separate req-author per brief, five parallel batch coordinators, each sequential within batch, 5-minute quality cutoff. Failures require corrected brief; no record polishing.",
+  "Raptor": "integration/judge-jev@49227cc",
+  "quality": "judge-jev0.12.14 three identical runs, shipped gate0.6",
+  "private_quality_import": "Per-record fresh one-record inventory prevents other concurrent unfinished drafts affecting quality. No final acceptance until complete replacement-corpus review.",
+  "full_corpus": "docs/records/*.md; legacy records removed in same final PR.",
+  "current_requested_records": 32,
+  "scope_additions": {
+    "REQ-BDC-1121": "01MAFPMA7P2CC49GC8WAQH6ED5/0a94d31",
+    "REQ-BDC-1122": "01MAFQCDZPXM3NGN52CNF0HRPK/b43a466"
+  },
+  "held_record": "REQ-BDC-1111 pending ownerD7; no unauthorisedexception"
+}

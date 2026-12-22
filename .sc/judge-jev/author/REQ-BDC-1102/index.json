@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T19:54:58.904153+00:00",
+    "files": 1,
+    "records": 1
+  },
+  "requirements": [
+    {
+      "id": "REQ-BDC-1102",
+      "title": "bd 1.4.2 is the pinned bd version",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The reference release for the store schema, `/v0` wire types and conformance fixtures MUST be bd v1.4.2."
+          }
+        ]
+      },
+      "rationale": "ANC-003 pins bd 1.4.2 as the common reference for the store schema, `/v0` wire types and conformance fixtures.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "The store schema provenance identifies bd v1.4.2.",
+            "checked": false
+          },
+          {
+            "text": "The `/v0` wire type provenance identifies bd v1.4.2.",
+            "checked": false
+          },
+          {
+            "text": "The conformance fixture provenance identifies bd v1.4.2.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "decisions": [],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 1,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}

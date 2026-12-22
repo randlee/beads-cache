@@ -1,0 +1,78 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "REQ-BDC-1102",
+    "outcome": "blocked",
+    "quality_ready": false,
+    "quality_pass": false,
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1102.md",
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1102-batch1-1-r1",
+        "verdict": "yes"
+      },
+      {
+        "run": "REQ-BDC-1102-batch1-1-r2",
+        "verdict": "no"
+      },
+      {
+        "run": "REQ-BDC-1102-batch1-1-r3",
+        "verdict": "no"
+      }
+    ],
+    "failing_gate_answers": [
+      {
+        "asked": 2,
+        "borderline": false,
+        "choice": "and-list",
+        "confidences": [
+          0.37,
+          0.42
+        ],
+        "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+        "gating": true,
+        "median": 0.395,
+        "question": "joined_by",
+        "runner_up": {
+          "choice": "none",
+          "criterion": "One obligation; nothing is joined.",
+          "probability": 0.48
+        },
+        "runs": [
+          {
+            "choice": "and-list",
+            "confidence": 0.37,
+            "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+            "runner_up": {
+              "choice": "none",
+              "criterion": "One obligation; nothing is joined.",
+              "probability": 0.5
+            }
+          },
+          {
+            "choice": "and-list",
+            "confidence": 0.42,
+            "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+            "runner_up": {
+              "choice": "none",
+              "criterion": "One obligation; nothing is joined.",
+              "probability": 0.46
+            }
+          }
+        ],
+        "statement": 1
+      }
+    ],
+    "blocking_question": "Can the brief be corrected to split schema, wire-type and conformance-fixture provenance into one statement per item, as Jev requests, with an appropriate statement limit?",
+    "jev_why": "joined_by=and-list in runs2/3 at confidence0.37/0.42, median0.395; criterion: A list of items joined by and or commas. Fix: split into one statement per item.",
+    "failure_evidence": ".sc/judge-jev/author/REQ-BDC-1102/failure-evidence.json",
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Quality gate failed; target removed pending corrected brief."
+    },
+    "completed_at": "2026-12-22T19:55:48.412446+00:00"
+  },
+  "error": null
+}

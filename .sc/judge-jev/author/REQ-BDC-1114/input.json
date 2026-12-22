@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1114",
+  "file": "docs/records/REQ-BDC-1114.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1114",
+    "title": "Ready and blocked computed at read time",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "How ready and blocked answers are produced",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

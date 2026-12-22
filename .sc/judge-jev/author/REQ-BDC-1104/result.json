@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "REQ-BDC-1104",
+    "outcome": "blocked",
+    "quality_ready": true,
+    "quality_pass": true,
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1104.md",
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1104-batch1-1-r1",
+        "verdict": "yes"
+      },
+      {
+        "run": "REQ-BDC-1104-batch1-1-r2",
+        "verdict": "yes"
+      },
+      {
+        "run": "REQ-BDC-1104-batch1-1-r3",
+        "verdict": "yes"
+      }
+    ],
+    "minimum_gating_median": 0.96,
+    "borderline": false,
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "candidate": "REQ-BDC-1104",
+      "compared_records": [],
+      "findings": [],
+      "reason": "Full30 replacement corpus is still being authored; parent coordinates full-corpus review after quality-ready records are stable."
+    },
+    "blocking_question": "Can the completed replacement corpus be supplied for final cross-record review?",
+    "evidence_directory": ".sc/judge-jev/author/REQ-BDC-1104",
+    "sha256": "598aa26d5a671f8b7124c772f92657547691388e340f542716c1af1a6cf7a62b",
+    "source": "input.json source.clause (ANC-005), docs/plans/phase-e/plan.md section5",
+    "completed_at": "2026-12-22T19:59:49.690439+00:00",
+    "completed_within_cutoff": true
+  },
+  "error": null
+}

@@ -1,0 +1,10 @@
+{
+  "record_id": "ADR-BDC-1105",
+  "source_revision": "252ec8e",
+  "source": "input.json source.clause",
+  "concern": "Transport to bd",
+  "metadata_verified": true,
+  "target_absent_before_write": true,
+  "scope_check": "Decision, context, alternatives, positive and negative consequences all describe transport choice from the supplied clause. HTTP-only rejection uses the explicit CLI-works-today and experimental-HTTP forces; no additional reason is introduced.",
+  "obligation_edits": []
+}

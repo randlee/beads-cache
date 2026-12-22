@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "REQ-BDC-1121",
+    "quality_ready": true,
+    "outcome": "blocked",
+    "file": "docs/records/REQ-BDC-1121.md",
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "minimum_gating_median": 0.97,
+    "borderline": false,
+    "raptor_issues": 0,
+    "context_manifest": ".sc/judge-jev/author/REQ-BDC-1121/context-manifest.json",
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1121-1-r1",
+        "file": ".sc/judge-jev/author/REQ-BDC-1121/1-r1.json"
+      },
+      {
+        "run": "REQ-BDC-1121-1-r2",
+        "file": ".sc/judge-jev/author/REQ-BDC-1121/1-r2.json"
+      },
+      {
+        "run": "REQ-BDC-1121-1-r3",
+        "file": ".sc/judge-jev/author/REQ-BDC-1121/1-r3.json"
+      }
+    ],
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": []
+    },
+    "blocking_question": "Complete-corpus cross-record review awaits parent final31 corpus and definitions freeze.",
+    "edits": []
+  },
+  "error": null
+}

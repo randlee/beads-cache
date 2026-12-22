@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T20:06:45.475986+00:00",
+    "files": 1,
+    "records": 1
+  },
+  "requirements": [
+    {
+      "id": "REQ-BDC-1116",
+      "title": "sc-bd-cli implements the trait over the bd CLI",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`."
+          },
+          {
+            "modal": "Must",
+            "text": "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+          }
+        ]
+      },
+      "rationale": "ANC-009 assigns the CLI implementation to the shared backend trait. ANC-011 assigns the default transport role to the CLI implementation. The corrected brief states these as two separate obligations; publication and sharing with other consumers are outside this record\u2019s concern.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspection of the `sc-bd-cli` implementation finds the `sc-beads` backend trait implemented with `bd` CLI invocations containing `--json`.",
+            "checked": false
+          },
+          {
+            "text": "With no remote bd server URL configured, inspecting transport selection finds the daemon selects `sc-bd-cli`.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "decisions": [],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 1,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}

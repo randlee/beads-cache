@@ -1,0 +1,9 @@
+{
+  "status": "awaiting owner decision",
+  "authority": "01MAFPFQJ0DFK0Z85C4P7DHTX7",
+  "record": "REQ-BDC-1111",
+  "current_record": "Leave unchanged until owner/architect release; existing quality-pass remains historical candidate, not final acceptance.",
+  "question": "Does a bead with a pending outbox entry or open conflict remain a cache member outside configured scope/blocker closure?",
+  "architect_recommendation": "Counts as member with why=local untilconfirmed (not yetowner-approved).",
+  "positive_closure_gap": "Corrected brief b426673 adds positive member/transitiveblocker acquisition but held untilD7."
+}

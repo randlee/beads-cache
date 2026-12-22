@@ -1,0 +1,1262 @@
+{
+  "complete": true,
+  "candidate": "ADR-BDC-1107",
+  "candidate_record": {
+    "id": "ADR-BDC-1107",
+    "title": "Consumer-neutral product with a generic notify hook",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc",
+    "supersedes": null,
+    "superseded_by": null,
+    "decision_date": "2026-12-22",
+    "context": {
+      "text": "A recorded conflict needs a person or agent to resolve it, so someone must be notified. The current deployment uses an agent-messaging system, while other consumers and plain bd users do not; the product must remain usable by all of them.",
+      "background": "",
+      "problem_statement": ""
+    },
+    "decision": {
+      "text": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+      "chosen_approach": "",
+      "key_principles": []
+    },
+    "rationale": {
+      "text": "This carries ADR-BDC-0010 forward: consumer-specific messaging belongs outside product code, and the boundary lint enforces that separation mechanically. Sources: ANC-015 and D-6 (recommended) in the Phase E plan and locked anchors.",
+      "benefits": [],
+      "trade_offs": []
+    },
+    "consequences": {
+      "text": "",
+      "positive": [
+        "The product stays usable by any consumer.",
+        "Consumer-specific messaging changes do not touch product code.",
+        "The boundary lint enforces consumer neutrality mechanically."
+      ],
+      "negative": [
+        "A consumer that wants agent messaging must configure a notify command or hook script itself.",
+        "The product cannot offer a built-in agent notification."
+      ],
+      "neutral": []
+    },
+    "alternatives": {
+      "text": "",
+      "groups": [
+        {
+          "name": "Built-in agent-messaging call",
+          "description": "Call the current deployment's agent-messaging system from the product.",
+          "pros": [],
+          "cons": [
+            "Couples the product to one consumer and breaks ADR-BDC-0010."
+          ],
+          "why_rejected": "It couples the product to one consumer and breaks ADR-BDC-0010."
+        },
+        {
+          "name": "Compiled plugin interface per messaging system",
+          "description": "Compile a plugin interface into the daemon for each messaging system.",
+          "pros": [],
+          "cons": [
+            "Every new consumer would need a product change and release."
+          ],
+          "why_rejected": "Every new consumer would need a product change and release."
+        },
+        {
+          "name": "No notification; users poll the conflicts list",
+          "description": "Provide no notification and leave users to poll `bdc cache conflicts list`.",
+          "pros": [],
+          "cons": [
+            "Conflicts would go unnoticed and accumulate because nothing is discarded."
+          ],
+          "why_rejected": "Conflicts would go unnoticed and, because nothing is discarded, pile up."
+        },
+        {
+          "name": "Reuse bd hooks",
+          "description": "Use bd's own hooks for cache conflict notifications.",
+          "pros": [],
+          "cons": [
+            "bd no longer runs hooks for this and never sees the cache's local conflicts."
+          ],
+          "why_rejected": "bd no longer runs hooks for this, and bd never sees the cache's local conflicts."
+        }
+      ]
+    },
+    "implementation": {
+      "text": "",
+      "key_components": [],
+      "integration_points": [],
+      "code_examples": ""
+    },
+    "impact_analysis": {
+      "text": "",
+      "affected_components": "",
+      "performance_impact": "",
+      "security_impact": "",
+      "maintainability_impact": ""
+    },
+    "related_documents": {
+      "text": "",
+      "requirements": [],
+      "architecture_decisions": [],
+      "design_documents": [],
+      "work_items": [],
+      "external_references": []
+    }
+  },
+  "final_index": {
+    "path": ".sc/judge-jev/review/final-index-32-v1.json",
+    "sha256": "de4d8b59e90be9f0f20e5fa0de0796bc854f1872386d1556456b6c5ae88a645a",
+    "metadata": {
+      "repository": "urn:raptor:repo:beads-cache",
+      "generated": "2026-12-22T20:50:03.164494+00:00",
+      "files": 32,
+      "records": 32
+    }
+  },
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122"
+  ],
+  "crosscheck": {
+    "combined_evidence": ".sc/judge-jev/author/ADR-BDC-1107/crosscheck-final-combined.json",
+    "base_snapshot": ".sc/judge-jev/batches/batch-5/full-index-31.json",
+    "base_result": ".sc/judge-jev/author/ADR-BDC-1107/crosscheck-full31.json",
+    "base_dry_run": ".sc/judge-jev/author/ADR-BDC-1107/crosscheck-full31-dry.json",
+    "delta_result": ".sc/judge-jev/author/ADR-BDC-1107/crosscheck-final-delta.json",
+    "delta_dry_run": ".sc/judge-jev/author/ADR-BDC-1107/crosscheck-final-delta-dry.json",
+    "delta_records": [
+      "REQ-BDC-1109",
+      "REQ-BDC-1112",
+      "REQ-BDC-1122"
+    ],
+    "effective_pairs": 63,
+    "skipped": [],
+    "errors": [],
+    "method": "All31 peers; unchanged imported objects reuse full31 comparison entries. Only changed/new peer objects use final delta entries. Probabilities are reading leads, never findings."
+  },
+  "manual_review": {
+    "all_imported_records_read": [
+      "ADR-BDC-1101",
+      "ADR-BDC-1102",
+      "ADR-BDC-1103",
+      "ADR-BDC-1104",
+      "ADR-BDC-1105",
+      "ADR-BDC-1106",
+      "ADR-BDC-1107",
+      "NFR-BDC-1101",
+      "NFR-BDC-1102",
+      "NFR-BDC-1103",
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104",
+      "REQ-BDC-1105",
+      "REQ-BDC-1106",
+      "REQ-BDC-1107",
+      "REQ-BDC-1108",
+      "REQ-BDC-1109",
+      "REQ-BDC-1110",
+      "REQ-BDC-1111",
+      "REQ-BDC-1112",
+      "REQ-BDC-1113",
+      "REQ-BDC-1114",
+      "REQ-BDC-1115",
+      "REQ-BDC-1116",
+      "REQ-BDC-1117",
+      "REQ-BDC-1118",
+      "REQ-BDC-1119",
+      "REQ-BDC-1120",
+      "REQ-BDC-1121",
+      "REQ-BDC-1122"
+    ],
+    "source_coverage": "Explicit neutral-notification problem, generic configured command, four alternatives/reasons and positive/negative consequences are retained; boundary lint is described generically without introducing a consumer-specific product call.",
+    "source_clause": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "definitions_graph": ".sc/judge-jev/definitions.ttl",
+    "definitions_sha256": "d0b36e57df0955cd3d41ae7c311d5127a4d71261b3f8a2924dba316c405eba7d",
+    "definitions_by_record": ".sc/judge-jev/review/final-definitions-by-record.json",
+    "candidate_definitions": [
+      {
+        "term": "agent messaging",
+        "text": "Messaging a consumer uses to notify a person or agent about a recorded conflict."
+      },
+      {
+        "term": "agent tooling",
+        "text": "Consumer-specific tooling where agent messaging lives outside the product code."
+      },
+      {
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      },
+      {
+        "term": "bd hooks",
+        "text": "The hooks provided by bd, considered here as an alternative notification path for cache conflicts."
+      },
+      {
+        "term": "bdc",
+        "text": "The beads-cache command-line executable for cache administration and daemon commands."
+      },
+      {
+        "term": "bdc cache conflicts list",
+        "text": "The cache administration command that lists recorded conflicts."
+      },
+      {
+        "term": "boundary lint",
+        "text": "The mechanical check that enforces the decision that product code names no consumer and keeps consumer-specific messaging outside it."
+      },
+      {
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd."
+      },
+      {
+        "term": "conflict",
+        "text": "A collision between a local write and a bd change to the same issue, represented by base, ours and theirs rows."
+      },
+      {
+        "term": "conflict hook",
+        "text": "The configured Monty hook invoked when a conflict is recorded."
+      },
+      {
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API."
+      },
+      {
+        "term": "notify command",
+        "text": "A consumer-configured command run by the conflict hook to notify that consumer."
+      },
+      {
+        "term": "product code",
+        "text": "The beads-cache implementation, as distinct from consumer-specific agent tooling."
+      }
+    ],
+    "all_unique_term_bodies_read": true,
+    "notes": [
+      "Terminal outbox states are part of the retained outbox entry/durable outbox, as owner-approved.",
+      "Resolved predecessors release queue/after-edge ordering even without bd confirmation.",
+      "Python thin-client exclusions and framework runtime ownership are distinct from daemon domain implementation.",
+      "Direct ADR/REQ restatements have architecture-choice versus observable-contract ownership; no duplicate ownership was found.",
+      "The final /v0 write definition applies only after project check/local validation;400/404/409 requests commit and enqueue nothing. This does not force unsupported or rejected requests through the write transaction."
+    ],
+    "definitions_review_snapshot": ".sc/judge-jev/batches/batch-5/final-definitions-by-record-reviewed.json",
+    "definitions_graph_snapshot": ".sc/judge-jev/batches/batch-5/definitions-final-reviewed.ttl",
+    "all_unique_term_count": 110
+  },
+  "findings": [],
+  "new_unresolved_findings": [],
+  "external_holds": [
+    {
+      "record_id": "REQ-BDC-1111",
+      "owner_decision": "D-7",
+      "status": "owner_pending",
+      "issue": "positive closure source gap",
+      "scope": "Global phase acceptance remains blocked; this review does not decide the stored-set policy or invent a local-membership exception."
+    }
+  ],
+  "phase_accepted": false,
+  "acceptance": "Review complete for this candidate; no phase acceptance claimed while D-7 remains open.",
+  "review_table": [
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "ADR-BDC-1101",
+      "shared_concern": "Consumer neutrality / Platform basis of phase E",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Regenerate beads-cache from the sc-runtime v0.7.0 template. The current crates are reference only for working module implementations and tests; phase D on `integrate/phase-d` is abandoned."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1101/input.json",
+          "line": 7,
+          "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache shrinks from about 67k to about 38k source lines; no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Platform basis of phase E constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 1,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.0
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "ADR-BDC-1102",
+      "shared_concern": "Consumer neutrality / Protocol and mount layout",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1102/input.json",
+          "line": 7,
+          "clause": "Decision: serve bd's /v0 API on one daemon with a /db/<name> mount per Dolt database. Forces: bd connect takes a mount root; bd serves one project per server; 30-50 databases, 5-10 active. Rejected: one daemon per database (process count), own API (stock bd could not connect), BDP now (only on bd main, experimental; deferred). Consequences. Positive: stock bd connect works against the cache with no bd change; one process serves all databases; bd's OpenAPI document is the contract. Negative: the daemon must follow bd's /v0 wire changes on every bd upgrade; bd's routes stay out of sc-runtime's generated OpenAPI and need their own spec path and the split_verb workaround; BDP clients are not served until a later phase. (Sources: ANC-005, ANC-006, ANC-016, ANC-018; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Protocol and mount layout constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 1,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.0
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "ADR-BDC-1103",
+      "shared_concern": "Consumer neutrality / Write path",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1103/input.json",
+          "line": 7,
+          "clause": "Decision: the cache is the local source of truth; writes commit locally and a transactional outbox delivers them. Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). Consequences. Positive: reads and writes answer without waiting on bd and keep working when the VPN or Wi-Fi drops; an acknowledged write survives a crash because the outbox row commits with it. Negative: bd sees local writes late, so other bd users read stale data until the pusher delivers; the cache can diverge from bd, which creates conflicts that someone must resolve; the outbox, pusher and conflict tables are code and storage the cache must own and test. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Write path constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 1,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.0
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "ADR-BDC-1104",
+      "shared_concern": "Consumer neutrality / Conflict model",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1104/input.json",
+          "line": 7,
+          "clause": "Decision: store conflicts as base, ours, theirs like Dolt and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "The notification reports preserved conflicts without discarding their versions.",
+      "model_reading_leads": {
+        "pairs": 1,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.03
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "ADR-BDC-1105",
+      "shared_concern": "Consumer neutrality / Transport to bd",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1105/input.json",
+          "line": 7,
+          "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope), HTTP only. Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "An operator-configured notify command does not require starting or supervising bd serve.",
+      "model_reading_leads": {
+        "pairs": 1,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.02
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "ADR-BDC-1106",
+      "shared_concern": "Consumer neutrality / Backend crate split",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1106/input.json",
+          "line": 7,
+          "clause": "Problem: btit and beads-cache both need to read and write bd, but today each would carry its own copy of the backend code; btit's traits live inside its src-tauri app and sc-beads is an unpublished verbatim copy, so fixes drift between the two. A consumer that talks to bd over the CLI must not be forced to compile an HTTP client, and the reverse. Decision: sc-beads (trait), sc-bd-cli and sc-bd-http, published to crates.io, used by beads-cache and btit; async by default with a sync feature. Forces: btit has the same traits inside src-tauri; two backends share one trait. Rejected: one crate with both transports (forces dependencies), sync-only trait (both consumers use tokio). Consequences. Positive: btit and beads-cache share one tested backend API; a consumer links only the transport it uses; async by default matches both tokio consumers. Negative: three crates must be versioned and published together on crates.io; a trait change needs agreement with btit; the sync feature doubles the trait surface that must be tested. (Sources: ANC-009, ANC-010; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "The published API can remain consumer-neutral while being shared by multiple named consumers.",
+      "model_reading_leads": {
+        "pairs": 1,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.02
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "NFR-BDC-1101",
+      "shared_concern": "Consumer neutrality / Responsiveness independent of bd",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+          "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/NFR-BDC-1101/input.json",
+          "line": 7,
+          "clause": "Reads and writes on /v0 are answered from the local store without waiting on bd; when bd is unreachable they still answer. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Responsiveness independent of bd constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.0
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "NFR-BDC-1102",
+      "shared_concern": "Consumer neutrality / Durability of acknowledged writes",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state.",
+          "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/NFR-BDC-1102/input.json",
+          "line": 7,
+          "clause": "Two separate obligations, one statement each. (1) After a daemon crash and restart, every write that was acknowledged to a client is still in the local store, with its outbox entry in the state it had before the crash. (2) After restart, outbox entries in state pending are delivered to bd under REQ-BDC-1109's rules; entries in state refused or conflict are not sent again (REQ-BDC-1109). (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Durability of acknowledged writes constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.04
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "NFR-BDC-1103",
+      "shared_concern": "Consumer neutrality / Test determinism",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/NFR-BDC-1103/input.json",
+          "line": 7,
+          "clause": "Tests drive logic with controlled inputs and use no sleeps, real time, races, event-loop ordering or load; a test passes the same way on every run. (Sources: intent.md, owner rule; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "The architecture imposes runtime choices, not a requirement that tests use real time, scheduling races or load; controlled test adapters can verify it.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.03
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1101",
+      "shared_concern": "Consumer neutrality / The workspace origin and which code provides runtime services",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.0 template at commit `23f4e0c` with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1101/input.json",
+          "line": 7,
+          "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template (commit 23f4e0c) with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "The notification seam may use the framework hook/runtime facilities without replacing runtime services.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.03
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1102",
+      "shared_concern": "Consumer neutrality / Which bd release the schema, wire types and fixtures come from",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "The store schema MUST be taken from bd v1.4.2.",
+          "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+          "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1102/input.json",
+          "line": 7,
+          "clause": "Three separate obligations, one statement each. (1) The store schema is taken from bd v1.4.2. (2) The /v0 wire types are generated from bd v1.4.2's openapi.v0.yaml. (3) The conformance fixtures are bd v1.4.2's recorded --json output. (Sources: ANC-003; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Which bd release the schema, wire types and fixtures come from constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 3,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.02
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1103",
+      "shared_concern": "Consumer neutrality / The store's table and column layout",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for `issues`, `dependencies`, `labels`, `comments`, `events`, `config`, `metadata` and `child_counters`.",
+          "The application MUST NOT ship a migration from the BD-CACHE v3 schema."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1103/input.json",
+          "line": 7,
+          "clause": "The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters). beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; The store's table and column layout constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.0
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1104",
+      "shared_concern": "Consumer neutrality / Compatibility of the daemon HTTP surface with stock bd connect",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+          "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1104/input.json",
+          "line": 7,
+          "clause": "The daemon serves bd's /v0 HTTP API as defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml (handshake api_version v0, wire_revision 2, problem+json errors), so that stock bd 1.4.2 bd connect accepts it. (Sources: ANC-005; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Compatibility of the daemon HTTP surface with stock bd connect constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.09
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1105",
+      "shared_concern": "Consumer neutrality / How databases map to mount roots on one daemon",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
+          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
+          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1105/input.json",
+          "line": 7,
+          "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; How databases map to mount roots on one daemon constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 3,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.0
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1106",
+      "shared_concern": "Consumer neutrality / Which /v0 operations are advertised and how an unimplemented one answers",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
+          "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
+          "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1106/input.json",
+          "line": 7,
+          "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Which /v0 operations are advertised and how an unimplemented one answers constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 3,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.03
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1107",
+      "shared_concern": "Consumer neutrality / The command surface of the bdc CLI",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
+          "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1107/input.json",
+          "line": 7,
+          "clause": "bd verbs, including bd create, run through the stock bd CLI connected to the daemon. The bdc CLI holds only the bdc cache and bdc daemon command groups. (Sources: ANC-008; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "The cited conflicts-list command lies inside the allowed bdc cache group.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.01,
+        "max_restriction_sum": 0.15
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1108",
+      "shared_concern": "Consumer neutrality / When a /v0 write is acknowledged",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "For every `/v0` write, the daemon MUST commit the write and its outbox entry in one transaction in the local store.",
+          "The daemon MUST return the response to each `/v0` write without contacting bd while handling that write."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1108/input.json",
+          "line": 7,
+          "clause": "Every /v0 write commits to the local store and returns its response without contacting bd. The outbox entry that will deliver the write is inserted in the same transaction as the write. (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; When a /v0 write is acknowledged constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.07
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1109",
+      "shared_concern": "Consumer neutrality / The order and retry of outbox delivery to bd",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+          "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+          "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1109/input.json",
+          "line": 7,
+          "clause": "Three separate obligations, one statement each. (1) Order: the pusher delivers a pending outbox entry only after every earlier entry for the same issue, and every entry it has an after-edge to, is confirmed by bd or is in state resolved. (2) Retry: an entry whose delivery failed because bd was unavailable is sent again on the next push. (3) Kept state: an entry refused by bd, or failing its precondition, is never sent again. (Keeping that entry and its conflict rows is REQ-BDC-1112's obligation.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; The order and retry of outbox delivery to bd constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 3,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.02
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1110",
+      "shared_concern": "Consumer neutrality / Ids of issues created locally",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Each issue created locally MUST receive an id minted with bd's algorithm.",
+          "If bd already holds the id when the create is delivered, the create MUST be recorded as a conflict.",
+          "A locally minted id MUST NOT change after delivery to bd."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1110/input.json",
+          "line": 7,
+          "clause": "Three separate obligations, one statement each. (1) An issue created locally receives an id minted with bd's algorithm (sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix). (2) A locally minted id is never changed after delivery to bd. (3) If bd already holds that id when the create is delivered, the create is recorded as a conflict. (Sources: plan.md 3.4, decision D-2; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Ids of issues created locally constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 3,
+        "max_overlap_p": 0.01,
+        "max_restriction_sum": 0.1
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1111",
+      "shared_concern": "Consumer neutrality / Which beads the cache stores",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "A bead stored in the cache MUST be a member of a configured scope or block such a member, directly or transitively."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1111/input.json",
+          "line": 7,
+          "clause": "Two separate obligations, one statement each. (1) A pull stores every bead that matches a configured scope, and every bead that blocks such a bead, directly or transitively. (2) The cache stores no bead that is neither a member of a configured scope nor a bead blocking such a member, directly or transitively. Worked case: a (in scope) is blocked by b, b is blocked by c (both out of scope); after a pull the cache holds a, b and c. (Owner decision D-7, bdc-49h.16, may add an exception for beads with pending local writes; the brief is held until it is decided.) (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "The stated stored-set restriction introduces no new opposed action in this ADR. The known positive-closure gap is held for owner decision D-7; this comparison does not resolve it or infer an exception.",
+      "model_reading_leads": {
+        "pairs": 1,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.01
+      },
+      "resolution_status": "reviewed; external D-7 owner hold remains"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1112",
+      "shared_concern": "Consumer neutrality / Recording and resolving a write collision",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "When a local write and a bd change to the same issue collide, the cache MUST store base, ours and theirs rows as Dolt does.",
+          "The cache MUST keep both versions until the conflict is resolved.",
+          "A conflict resolution MUST choose ours, theirs or a merged row as its result."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1112/input.json",
+          "line": 7,
+          "clause": "Three separate obligations, one statement each. (1) When a local write and a bd change to the same issue collide, the cache stores base, ours and theirs rows, as Dolt does. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Notification neither changes retained versions nor selects a resolution row.",
+      "model_reading_leads": {
+        "pairs": 3,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.27
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1113",
+      "shared_concern": "Consumer neutrality / Running the conflict hook when a conflict is recorded",
+      "finding": "none new",
+      "classification": "compatible refinement",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Recording a conflict MUST invoke the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows.",
+          "A conflict hook that fails or times out MUST NOT stop outbox delivery."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1113/input.json",
+          "line": 7,
+          "clause": "Two separate obligations, one statement each, both about running the conflict hook. (1) Recording a conflict runs the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows. (2) A conflict hook that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here.) What the hook script does (for example, running a notify command) and product neutrality toward messaging systems belong to ADR-BDC-1107, not here. (Sources: ANC-015, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Compatible refinement: REQ owns trigger, payload and failure isolation; ADR owns script notification behavior and messaging neutrality.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.07,
+        "max_restriction_sum": 0.39
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1114",
+      "shared_concern": "Consumer neutrality / How ready and blocked answers are produced",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1114/input.json",
+          "line": 7,
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; How ready and blocked answers are produced constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.0
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1115",
+      "shared_concern": "Consumer neutrality / The shape of the shared backend trait",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "`sc-beads` MUST define the backend trait with methods `context`, `list_scope`, `get_many`, `dependencies` and `apply`.",
+          "The backend trait methods MUST be async on Tokio by default.",
+          "The blocking variant of the backend trait MUST be gated by the Cargo feature `sync`."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1115/input.json",
+          "line": 7,
+          "clause": "Three separate obligations, one statement each. (1) The sc-beads crate defines the backend trait with methods context, list_scope, get_many, dependencies and apply. (2) The trait's methods are async (tokio) by default. (3) A blocking variant of the trait exists only when the cargo feature named sync is enabled, as in sc-storage. sc-beads, sc-bd-cli and sc-bd-http are published to crates.io and used by beads-cache and btit (context; ADR-BDC-1106 records it). (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; The shape of the shared backend trait constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 3,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.02
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1116",
+      "shared_concern": "Consumer neutrality / The CLI implementation of the backend trait",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+          "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1116/input.json",
+          "line": 7,
+          "clause": "Two separate obligations, one statement each. (1) The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json. (2) When no remote bd server URL is configured, the daemon uses sc-bd-cli as its transport to bd. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106, not here. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; The CLI implementation of the backend trait constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.06
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1117",
+      "shared_concern": "Consumer neutrality / The HTTP implementation of the backend trait",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+          "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+          "The daemon MUST NOT start or supervise a `bd serve` process."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1117/input.json",
+          "line": 7,
+          "clause": "Three separate obligations, one statement each. (1) The sc-bd-http crate implements the sc-beads backend trait over a remote bd serve /v0 API. (2) The daemon uses sc-bd-http only when a remote bd server URL is configured. (3) The daemon never starts or supervises a bd serve process. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; The HTTP implementation of the backend trait constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 3,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.02
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1118",
+      "shared_concern": "Consumer neutrality / What the Python package contains",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+          "The Python package MUST NOT contain cache, store or sync logic."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1118/input.json",
+          "line": 7,
+          "clause": "The Python package is a thin HTTP client of the daemon's /v0 API; it holds no cache, store or sync logic. (Sources: plan.md 2, task E3.2; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "The notify host is daemon-side; the thin Python package need not contain messaging or cache logic.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.09
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1119",
+      "shared_concern": "Consumer neutrality / Where MCP tools come from",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1119/input.json",
+          "line": 7,
+          "clause": "The daemon's MCP tools are generated from the typed admin operation list registered with sc-runtime; no MCP tool is written by hand. (Sources: plan.md task E3.4; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "A hook host command is not a hand-written MCP tool bypassing typed admin-operation generation.",
+      "model_reading_leads": {
+        "pairs": 1,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.19
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1120",
+      "shared_concern": "Consumer neutrality / SQLite file lifecycle per database",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Each Dolt database MUST have its own SQLite file in the data directory.",
+          "A Dolt database's SQLite file MUST be opened on the first request for that database.",
+          "A Dolt database's SQLite file MUST be closed after 1 hour with no request for that database."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1120/input.json",
+          "line": 7,
+          "clause": "Three separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (Sources: decision D-4 (bdc-49h.1, recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; SQLite file lifecycle per database constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 3,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.0
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1121",
+      "shared_concern": "Consumer neutrality / Recording cross-issue prerequisites between outbox entries",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+          "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1121/input.json",
+          "line": 7,
+          "clause": "Two separate obligations, one statement each. (1) In the same transaction as a /v0 write, the cache records an after-edge from the write's outbox entry to the pending outbox create of every locally created issue the write references: a dependency target, a create's parent_id or dependencies, or a child id of the form parent.N. (2) An outbox entry with an after-edge to an entry in state refused or conflict stays pending. (Delivery order over these edges is REQ-BDC-1109's obligation.) (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; Recording cross-issue prerequisites between outbox entries constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.09
+      },
+      "resolution_status": "reviewed; no new finding"
+    },
+    {
+      "candidate": "ADR-BDC-1107",
+      "compared_record": "REQ-BDC-1122",
+      "shared_concern": "Consumer neutrality / What resolving a conflict does to the outbox",
+      "finding": "none new",
+      "classification": "compatible distinct concerns",
+      "evidence": {
+        "candidate_clause": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+        "compared_clauses": [
+          "Resolving a conflict MUST set its outbox entry to state `resolved`.",
+          "After a conflict is resolved, each later pending outbox entry for that issue MUST be sent with theirs' revision as its expected revision."
+        ],
+        "candidate_source": {
+          "file": ".sc/judge-jev/author/ADR-BDC-1107/input.json",
+          "line": 7,
+          "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "compared_source": {
+          "file": ".sc/judge-jev/author/REQ-BDC-1122/input.json",
+          "line": 7,
+          "clause": "Two separate obligations, one statement each. (1) Resolving a conflict sets its outbox entry to state resolved. (The local version itself is kept by REQ-BDC-1112.) (2) After a conflict is resolved, later pending outbox entries for that issue are sent with theirs' revision as their expected revision. (Choosing ours, theirs or merged is REQ-BDC-1112; delivery order is REQ-BDC-1109.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "manual_review": "Separate concerns: Consumer neutrality selects this architecture; What resolving a conflict does to the outbox constrains a different behavior. Applying the quoted clauses together requires no opposed action.",
+      "model_reading_leads": {
+        "pairs": 2,
+        "max_overlap_p": 0.0,
+        "max_restriction_sum": 0.13
+      },
+      "resolution_status": "reviewed; no new finding"
+    }
+  ],
+  "final_definition_context_quality": {
+    "gate": ".sc/judge-jev/review/definition-context-gate.json",
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "minimum_gating_median": 0.94,
+    "borderline": false
+  }
+}

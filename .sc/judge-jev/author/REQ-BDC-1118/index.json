@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T19:58:58.077183+00:00",
+    "files": 1,
+    "records": 1
+  },
+  "requirements": [
+    {
+      "id": "REQ-BDC-1118",
+      "title": "Python bindings are a thin /v0 client",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The Python package MUST act as an HTTP client of the daemon's `/v0` API."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The Python package MUST NOT contain cache, store or sync logic."
+          }
+        ]
+      },
+      "rationale": "Phase E plan \u00a72 and task E3.2 place the Python package on the daemon's HTTP surface. The brief assigns cache, store and sync implementation outside that package, keeping it a thin client.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspect the Python package's operation calls and confirm they use HTTP requests to the daemon's `/v0` API.",
+            "checked": false
+          },
+          {
+            "text": "Inspect the Python package and confirm it contains no implementation of caching, storage or synchronization logic.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "decisions": [],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 1,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}

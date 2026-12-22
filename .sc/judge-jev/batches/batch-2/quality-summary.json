@@ -1,0 +1,414 @@
+{
+  "batch": "bdc-49h.4.2",
+  "status": "Eight current-source candidates quality-ready and final32v2 cross-record review complete;1111 original target unchanged and heldD7, review incomplete.",
+  "records": [
+    {
+      "record_id": "REQ-BDC-1107",
+      "file": "docs/records/REQ-BDC-1107.md",
+      "quality_ready": true,
+      "quality_pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.98,
+      "borderline": false,
+      "gate_path": ".sc/judge-jev/author/REQ-BDC-1107/gate.json",
+      "index_path": ".sc/judge-jev/author/REQ-BDC-1107/index.json",
+      "definitions_paths": [
+        ".sc/judge-jev/batches/shared.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1107/definitions.ttl"
+      ],
+      "author_result_path": ".sc/judge-jev/author/REQ-BDC-1107/author-result.json",
+      "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1107/input.json",
+      "raw_run_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1107/1-r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1107/1-r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1107/1-r3.json"
+      ],
+      "private_record_path": ".sc/judge-jev/author/REQ-BDC-1107/project/docs/records/REQ-BDC-1107.md",
+      "target_private_identical": true,
+      "record_sha256": "be4081cf6c9e0fdfb4572e796b76516a1ad707c6933cb205c89ab9e3dfdb3b18",
+      "prior_attempt_paths": [],
+      "prior_input_paths": [],
+      "final_acceptance": "review complete; parent acceptance packaging pending",
+      "definitions": ".sc/judge-jev/author/REQ-BDC-1107/definitions.ttl",
+      "cross_record_review_path": ".sc/judge-jev/author/REQ-BDC-1107/cross-record-review.json",
+      "cross_record_review_complete": true
+    },
+    {
+      "record_id": "REQ-BDC-1108",
+      "file": "docs/records/REQ-BDC-1108.md",
+      "quality_ready": true,
+      "quality_pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.96,
+      "borderline": false,
+      "gate_path": ".sc/judge-jev/author/REQ-BDC-1108/gate-admitted.json",
+      "index_path": ".sc/judge-jev/author/REQ-BDC-1108/index-admitted.json",
+      "definitions_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1108/provider-admitted.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1108/definitions-admitted.ttl"
+      ],
+      "author_result_path": ".sc/judge-jev/author/REQ-BDC-1108/author-result-admitted.json",
+      "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1108/input-admitted.json",
+      "raw_run_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1108/admitted-r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1108/admitted-r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1108/admitted-r3.json"
+      ],
+      "private_record_path": ".sc/judge-jev/author/REQ-BDC-1108/project-admitted/docs/records/REQ-BDC-1108.md",
+      "target_private_identical": true,
+      "record_sha256": "786b7acea4e1082ab5a0d1dcfac839ede789381e9b49d0c5c20c1d3fa4d1e761",
+      "prior_attempt_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1108/attempts/initial-private-pass-before-final-admission",
+        ".sc/judge-jev/author/REQ-BDC-1108/final-admission-context-failure"
+      ],
+      "prior_input_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1108/input-before-admitted-three-duties.json"
+      ],
+      "final_acceptance": "review complete; parent acceptance packaging pending",
+      "definitions": ".sc/judge-jev/author/REQ-BDC-1108/definitions-admitted.ttl",
+      "definitions_loaded_command_paths": [
+        ".sc/judge-jev/review/providers-for-fresh-1108.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1108/definitions-admitted.ttl"
+      ],
+      "record_snapshot_path": ".sc/judge-jev/author/REQ-BDC-1108/record-admitted.md",
+      "context_manifest_path": ".sc/judge-jev/author/REQ-BDC-1108/context-admitted.json",
+      "source_commit": "a1e8346",
+      "elapsed_seconds": 69.600256,
+      "cross_record_review_path": ".sc/judge-jev/author/REQ-BDC-1108/cross-record-review.json",
+      "cross_record_review_complete": true
+    },
+    {
+      "record_id": "REQ-BDC-1109",
+      "file": "docs/records/REQ-BDC-1109.md",
+      "quality_ready": true,
+      "quality_pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.97,
+      "borderline": false,
+      "gate_path": ".sc/judge-jev/author/REQ-BDC-1109/gate-4.json",
+      "index_path": ".sc/judge-jev/author/REQ-BDC-1109/index-4.json",
+      "definitions_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1109/provider-4.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1109/definitions-4.ttl"
+      ],
+      "author_result_path": ".sc/judge-jev/author/REQ-BDC-1109/author-result-4.json",
+      "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1109/input-4.json",
+      "raw_run_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1109/4-r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1109/4-r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1109/4-r3.json"
+      ],
+      "private_record_path": ".sc/judge-jev/author/REQ-BDC-1109/project/docs/records/REQ-BDC-1109.md",
+      "target_private_identical": true,
+      "record_sha256": "2c31f87616f5f3e3daa232bacab221e3345e789767425233b565066896e005a7",
+      "prior_attempt_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1109/attempts/accepted-borderline-before-ef70f92",
+        ".sc/judge-jev/author/REQ-BDC-1109/attempts/initial-ceiling-two",
+        ".sc/judge-jev/author/REQ-BDC-1109/attempts/selected-9780093-before-single-terminal-duty",
+        ".sc/judge-jev/author/REQ-BDC-1109/attempts/selected-ef70f92-before-resolved-state"
+      ],
+      "prior_input_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1109/input-before-next-push-correction.json",
+        ".sc/judge-jev/author/REQ-BDC-1109/input-before-obligation-split.json"
+      ],
+      "final_acceptance": "review complete; parent acceptance packaging pending",
+      "definitions_loaded_command_paths": [
+        ".sc/judge-jev/batches/shared.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1109/definitions-4.ttl"
+      ],
+      "record_snapshot_path": ".sc/judge-jev/author/REQ-BDC-1109/record-4.md",
+      "context_manifest_path": ".sc/judge-jev/author/REQ-BDC-1109/context-4.json",
+      "comparison_path": ".sc/judge-jev/author/REQ-BDC-1109/proposal-comparison-4.json",
+      "definitions": ".sc/judge-jev/author/REQ-BDC-1109/definitions-4.ttl",
+      "cross_record_review_path": ".sc/judge-jev/author/REQ-BDC-1109/cross-record-review.json",
+      "cross_record_review_complete": true
+    },
+    {
+      "record_id": "REQ-BDC-1110",
+      "file": "docs/records/REQ-BDC-1110.md",
+      "quality_ready": true,
+      "quality_pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.97,
+      "borderline": false,
+      "gate_path": ".sc/judge-jev/author/REQ-BDC-1110/gate.json",
+      "index_path": ".sc/judge-jev/author/REQ-BDC-1110/index.json",
+      "definitions_paths": [
+        ".sc/judge-jev/batches/shared.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1110/definitions.ttl"
+      ],
+      "author_result_path": ".sc/judge-jev/author/REQ-BDC-1110/author-result.json",
+      "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1110/input.json",
+      "raw_run_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1110/1-r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1110/1-r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1110/1-r3.json"
+      ],
+      "private_record_path": ".sc/judge-jev/author/REQ-BDC-1110/project/docs/records/REQ-BDC-1110.md",
+      "target_private_identical": true,
+      "record_sha256": "9500ebdd0839956183c360c3983e6c324e591db4679fd3ea84b9bf7f50b1e22c",
+      "prior_attempt_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1110/attempts/initial-ceiling-two"
+      ],
+      "prior_input_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1110/input-before-obligation-split.json"
+      ],
+      "final_acceptance": "review complete; parent acceptance packaging pending",
+      "definitions": ".sc/judge-jev/author/REQ-BDC-1110/definitions.ttl",
+      "cross_record_review_path": ".sc/judge-jev/author/REQ-BDC-1110/cross-record-review.json",
+      "cross_record_review_complete": true
+    },
+    {
+      "record_id": "REQ-BDC-1111",
+      "file": "docs/records/REQ-BDC-1111.md",
+      "quality_ready": true,
+      "quality_pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.92,
+      "borderline": false,
+      "gate_path": ".sc/judge-jev/author/REQ-BDC-1111/gate.json",
+      "index_path": ".sc/judge-jev/author/REQ-BDC-1111/index.json",
+      "definitions_paths": [
+        ".sc/judge-jev/batches/shared.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1111/definitions.ttl"
+      ],
+      "author_result_path": ".sc/judge-jev/author/REQ-BDC-1111/author-result.json",
+      "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1111/input-before-positive-closure-duty.json",
+      "raw_run_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1111/1-r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1111/1-r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1111/1-r3.json"
+      ],
+      "private_record_path": ".sc/judge-jev/author/REQ-BDC-1111/project/docs/records/REQ-BDC-1111.md",
+      "target_private_identical": true,
+      "record_sha256": "f0361f1912a543403083ebf819d320a8d00fe5200dd33218f852835d09374678",
+      "prior_attempt_paths": [],
+      "prior_input_paths": [],
+      "final_acceptance": "held pending ownerD7; positive blocker closure unresolved",
+      "pending_source_update": {
+        "path": ".sc/judge-jev/author/REQ-BDC-1111/input.json",
+        "state": "held pending D7 owner decision; target unchanged"
+      },
+      "definitions": ".sc/judge-jev/author/REQ-BDC-1111/definitions.ttl",
+      "cross_record_review_path": ".sc/judge-jev/author/REQ-BDC-1111/cross-record-review.json",
+      "cross_record_review_complete": false
+    },
+    {
+      "record_id": "REQ-BDC-1112",
+      "file": "docs/records/REQ-BDC-1112.md",
+      "quality_ready": true,
+      "quality_pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.85,
+      "borderline": false,
+      "gate_path": ".sc/judge-jev/author/REQ-BDC-1112/gate-3.json",
+      "index_path": ".sc/judge-jev/author/REQ-BDC-1112/index-3.json",
+      "definitions_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1112/provider-3.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1112/definitions-3.ttl"
+      ],
+      "author_result_path": ".sc/judge-jev/author/REQ-BDC-1112/author-result-3.json",
+      "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1112/input-3.json",
+      "raw_run_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1112/3-r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1112/3-r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1112/3-r3.json"
+      ],
+      "private_record_path": ".sc/judge-jev/author/REQ-BDC-1112/project-3/docs/records/REQ-BDC-1112.md",
+      "target_private_identical": true,
+      "record_sha256": "6d166f8db6b0f84fd81b02e3badf1f5f6d658fa758f9adedefd3676413a31541",
+      "prior_attempt_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1112/attempts/blocked-9780093-five-duties",
+        ".sc/judge-jev/author/REQ-BDC-1112/attempts/selected-three-duties-before-resolved-state"
+      ],
+      "prior_input_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1112/input-before-obligation-split.json"
+      ],
+      "final_acceptance": "review complete; parent acceptance packaging pending",
+      "current_source_quality_pass": true,
+      "historical_quality_pass": true,
+      "selected_context_is_historical": false,
+      "target_exists": true,
+      "definitions_loaded_command_paths": [
+        ".sc/judge-jev/batches/shared-states-v2.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1112/definitions-3.ttl"
+      ],
+      "record_snapshot_path": ".sc/judge-jev/author/REQ-BDC-1112/record-3.md",
+      "context_manifest_path": ".sc/judge-jev/author/REQ-BDC-1112/context-3.json",
+      "definitions": ".sc/judge-jev/author/REQ-BDC-1112/definitions-3.ttl",
+      "cross_record_review_path": ".sc/judge-jev/author/REQ-BDC-1112/cross-record-review.json",
+      "cross_record_review_complete": true
+    },
+    {
+      "record_id": "REQ-BDC-1113",
+      "file": "docs/records/REQ-BDC-1113.md",
+      "quality_ready": true,
+      "quality_pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.91,
+      "borderline": false,
+      "gate_path": ".sc/judge-jev/author/REQ-BDC-1113/gate.json",
+      "index_path": ".sc/judge-jev/author/REQ-BDC-1113/index.json",
+      "definitions_paths": [
+        ".sc/judge-jev/batches/shared.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1113/definitions.ttl"
+      ],
+      "author_result_path": ".sc/judge-jev/author/REQ-BDC-1113/author-result.json",
+      "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1113/input.json",
+      "raw_run_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1113/1-r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1113/1-r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1113/1-r3.json"
+      ],
+      "private_record_path": ".sc/judge-jev/author/REQ-BDC-1113/project/docs/records/REQ-BDC-1113.md",
+      "target_private_identical": true,
+      "record_sha256": "0750c37c8ff4588e019e99c6764577017ff1fe200352888cebaf8c97af2cec0b",
+      "prior_attempt_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1113/attempts/corrected-763ac83-ceiling-two",
+        ".sc/judge-jev/author/REQ-BDC-1113/attempts/initial-hook-neutrality-brief"
+      ],
+      "prior_input_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1113/input-before-hook-idle-correction.json",
+        ".sc/judge-jev/author/REQ-BDC-1113/input-before-single-failure-duty.json"
+      ],
+      "final_acceptance": "review complete; parent acceptance packaging pending",
+      "definitions": ".sc/judge-jev/author/REQ-BDC-1113/definitions.ttl",
+      "cross_record_review_path": ".sc/judge-jev/author/REQ-BDC-1113/cross-record-review.json",
+      "cross_record_review_complete": true
+    },
+    {
+      "record_id": "REQ-BDC-1121",
+      "file": "docs/records/REQ-BDC-1121.md",
+      "quality_ready": true,
+      "quality_pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.97,
+      "borderline": false,
+      "gate_path": ".sc/judge-jev/author/REQ-BDC-1121/gate.json",
+      "index_path": ".sc/judge-jev/author/REQ-BDC-1121/index.json",
+      "definitions_paths": [
+        ".sc/judge-jev/batches/shared.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1109/attempts/selected-ef70f92-before-resolved-state/definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1121/definitions.ttl"
+      ],
+      "author_result_path": ".sc/judge-jev/author/REQ-BDC-1121/author-result.json",
+      "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1121/input.json",
+      "raw_run_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1121/1-r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1121/1-r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1121/1-r3.json"
+      ],
+      "private_record_path": ".sc/judge-jev/author/REQ-BDC-1121/project/docs/records/REQ-BDC-1121.md",
+      "target_private_identical": true,
+      "record_sha256": "bea7d2520e830878d3d51ddfd5dd2ed935a3fa464125ce4a55473919101a8e79",
+      "prior_attempt_paths": [],
+      "final_acceptance": "review complete; parent acceptance packaging pending",
+      "definition_context_note": "Original quality context preserved here; parent finalcontext/admission1121 checks passed three yes under current provider terms. Final32v2 manual review uses frozen final-definitions32v3.",
+      "definitions": ".sc/judge-jev/author/REQ-BDC-1121/definitions.ttl",
+      "cross_record_review_path": ".sc/judge-jev/author/REQ-BDC-1121/cross-record-review.json",
+      "cross_record_review_complete": true
+    },
+    {
+      "record_id": "REQ-BDC-1122",
+      "file": "docs/records/REQ-BDC-1122.md",
+      "quality_ready": true,
+      "quality_pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.98,
+      "borderline": false,
+      "target_exists": true,
+      "gate_path": ".sc/judge-jev/author/REQ-BDC-1122/gate-2.json",
+      "index_path": ".sc/judge-jev/author/REQ-BDC-1122/index-2.json",
+      "definitions": ".sc/judge-jev/author/REQ-BDC-1122/definitions-2.ttl",
+      "definitions_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1122/provider-common-2.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1122/provider-1109-2.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1122/definitions-2.ttl"
+      ],
+      "definitions_loaded_command_paths": [
+        ".sc/judge-jev/batches/shared-states-v2.definitions.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1109/definitions-4.ttl",
+        ".sc/judge-jev/author/REQ-BDC-1122/definitions-2.ttl"
+      ],
+      "author_result_path": ".sc/judge-jev/author/REQ-BDC-1122/author-result-2.json",
+      "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1122/input-2.json",
+      "raw_run_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1122/2-r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1122/2-r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1122/2-r3.json"
+      ],
+      "context_manifest_path": ".sc/judge-jev/author/REQ-BDC-1122/context-2.json",
+      "record_snapshot_path": ".sc/judge-jev/author/REQ-BDC-1122/record-2.md",
+      "private_record_path": ".sc/judge-jev/author/REQ-BDC-1122/project-2/docs/records/REQ-BDC-1122.md",
+      "target_private_identical": true,
+      "record_sha256": "fc4b2e3d56c6952a9d89593470c8c46aff8d4c75f53ceb4ed2eb38f36b4d2c6f",
+      "prior_attempt_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1122/attempts/initial-two-action-quality-failure"
+      ],
+      "prior_input_paths": [
+        ".sc/judge-jev/author/REQ-BDC-1122/input-before-single-resolved-duty.json"
+      ],
+      "final_acceptance": "review complete; parent acceptance packaging pending",
+      "cross_record_review_path": ".sc/judge-jev/author/REQ-BDC-1122/cross-record-review.json",
+      "cross_record_review_complete": true
+    }
+  ],
+  "shared_provider_alias": {
+    "old_path": ".sc/judge-jev/batches/shared-definitions.ttl",
+    "canonical_path": ".sc/judge-jev/batches/shared.definitions.ttl",
+    "old_alias_exists": true,
+    "byte_identical_if_both_exist": false,
+    "note": "Earlier provider aliases had identical bodies. Canonical provider later gained an unused supported-write definition body; adding an unattached provider body does not change earlier request states. Parent consolidates exact selected attachments and checks actual state differences."
+  },
+  "selected_1109": {
+    "authority": "Owner05bd055 onefreshrewrite/higher-current-source rule;9780093 resolved-ordering behavior retained",
+    "current_selected_context": ".sc/judge-jev/author/REQ-BDC-1109/context-4.json",
+    "selected_gate": ".sc/judge-jev/author/REQ-BDC-1109/gate-4.json",
+    "selected_minimum": 0.97,
+    "selected_borderline": false,
+    "eligible_predecessor_minimum": 0.59,
+    "eligible_predecessor_borderline": true,
+    "s3_joined_by_new_median": null,
+    "s3_joined_by_new_reason": "not asked in any of the three selected runs",
+    "comparison": ".sc/judge-jev/author/REQ-BDC-1109/proposal-comparison-4.json",
+    "scope_change": "Terminal entry/conflict-row retention belongs1112; S3 here only never-resend. Respective briefs differ, so missing joined_by median is not ranked."
+  },
+  "git_actions": "none",
+  "bead_closed": false
+}

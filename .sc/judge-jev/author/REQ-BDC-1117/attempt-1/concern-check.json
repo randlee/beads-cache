@@ -1,0 +1,30 @@
+{
+  "record_id": "REQ-BDC-1117",
+  "statement_limit": 2,
+  "named_concern": "The HTTP implementation of the backend trait",
+  "independent_duties": 3,
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "The sc-bd-http crate implements the sc-beads backend trait over a remote bd serve /v0 API and is used only when a remote bd server URL is configured. The daemon never starts or supervises bd serve. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "proposed_division": [
+    {
+      "concern": "HTTP implementation of the backend trait",
+      "source": "The sc-bd-http crate implements the sc-beads backend trait over a remote bd serve /v0 API",
+      "duty": "Implement the shared backend trait over the remote bd serve /v0 API."
+    },
+    {
+      "concern": "Transport selection configuration",
+      "source": "and is used only when a remote bd server URL is configured",
+      "duty": "Restrict use of sc-bd-http to configurations naming a remote bd server URL."
+    },
+    {
+      "concern": "Daemon process lifecycle boundary",
+      "source": "The daemon never starts or supervises bd serve.",
+      "duty": "Keep starting or supervising bd serve outside the daemon."
+    }
+  ],
+  "blocking_question": "Should the brief be split into HTTP implementation, configured transport selection, and daemon process-lifecycle concerns, or should the owner confirm they belong together and raise the explicit statement_limit to three so none is joined or dropped?",
+  "target_created": false,
+  "jev_calls": 0
+}

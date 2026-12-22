@@ -1,0 +1,16 @@
+{
+  "record_id": "REQ-BDC-1109",
+  "source_brief": "05bd055",
+  "id_valid": true,
+  "statement_limit": 3,
+  "statements": [
+    "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+    "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+    "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+  ],
+  "fresh_scaffold_write": true,
+  "original_archive_identical": true,
+  "source_change": "Retention of refused/conflict entry and rows belongs to REQ-BDC-1112; S3 here now has only the never-resend duty.",
+  "resolved_semantics": "All earlier same-issue entries and all after-edge targets allow bd confirmation OR resolved; after-edge/resolved definition IRIs and bodies retained.",
+  "target_copy_identical": true
+}

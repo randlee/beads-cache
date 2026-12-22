@@ -1,0 +1,104 @@
+{
+  "bead": "bdc-49h.4.4",
+  "review_complete": true,
+  "corpus_record_count": 32,
+  "index": ".sc/judge-jev/review/final-index-32-v1.json",
+  "index_sha256": "de4d8b59e90be9f0f20e5fa0de0796bc854f1872386d1556456b6c5ae88a645a",
+  "definition_graph": ".sc/judge-jev/definitions.ttl",
+  "definition_graph_sha256": "d0b36e57df0955cd3d41ae7c311d5127a4d71261b3f8a2924dba316c405eba7d",
+  "candidates": [
+    {
+      "record_id": "NFR-BDC-1101",
+      "review_complete": true,
+      "peers_reviewed": 31,
+      "review": ".sc/judge-jev/author/NFR-BDC-1101/cross-record-review.json",
+      "quality_gate": ".sc/judge-jev/author/NFR-BDC-1101/gate.json",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.89,
+      "borderline": false,
+      "unresolved_candidate_findings": 0,
+      "resolved_candidate_findings": 0
+    },
+    {
+      "record_id": "NFR-BDC-1102",
+      "review_complete": true,
+      "peers_reviewed": 31,
+      "review": ".sc/judge-jev/author/NFR-BDC-1102/cross-record-review.json",
+      "quality_gate": ".sc/judge-jev/review/definition-context-gate.json",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.98,
+      "borderline": false,
+      "unresolved_candidate_findings": 0,
+      "resolved_candidate_findings": 1
+    },
+    {
+      "record_id": "NFR-BDC-1103",
+      "review_complete": true,
+      "peers_reviewed": 31,
+      "review": ".sc/judge-jev/author/NFR-BDC-1103/cross-record-review.json",
+      "quality_gate": ".sc/judge-jev/author/NFR-BDC-1103/gate.json",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.91,
+      "borderline": false,
+      "unresolved_candidate_findings": 0,
+      "resolved_candidate_findings": 0
+    },
+    {
+      "record_id": "ADR-BDC-1101",
+      "review_complete": true,
+      "peers_reviewed": 31,
+      "review": ".sc/judge-jev/author/ADR-BDC-1101/cross-record-review.json",
+      "quality_gate": ".sc/judge-jev/review/definition-context-gate.json",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.98,
+      "borderline": false,
+      "unresolved_candidate_findings": 0,
+      "resolved_candidate_findings": 0
+    },
+    {
+      "record_id": "ADR-BDC-1102",
+      "review_complete": true,
+      "peers_reviewed": 31,
+      "review": ".sc/judge-jev/author/ADR-BDC-1102/cross-record-review.json",
+      "quality_gate": ".sc/judge-jev/review/definition-context-gate.json",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.89,
+      "borderline": false,
+      "unresolved_candidate_findings": 0,
+      "resolved_candidate_findings": 0
+    }
+  ],
+  "manual_pair_rows": 155,
+  "unresolved_candidate_findings": [],
+  "global_pending": [
+    {
+      "record": "REQ-BDC-1111",
+      "decision": "D7",
+      "status": "pending source-owner decision",
+      "scope": "Positive scope/blocker closure and pending-local-write exception remain globally held. This batch does not supply or claim that missing policy.",
+      "acceptance_effect": "Global corpus acceptance remains pending; assigned-candidate comparison work is complete."
+    }
+  ],
+  "acceptance": "Pending global REQ-BDC-1111/D7; no claim of full corpus acceptance.",
+  "actions": "No record edits, quality reruns, git, bead closure or posts by this review task."
+}

@@ -1,0 +1,16 @@
+{
+  "record": "docs/records/REQ-BDC-1109.md",
+  "record_snapshot": ".sc/judge-jev/author/REQ-BDC-1109/record-4.md",
+  "source_input": ".sc/judge-jev/author/REQ-BDC-1109/input-4.json",
+  "index": ".sc/judge-jev/author/REQ-BDC-1109/index-4.json",
+  "quality_definitions": [
+    ".sc/judge-jev/batches/shared.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1109/definitions-4.ttl"
+  ],
+  "provider_snapshot": ".sc/judge-jev/author/REQ-BDC-1109/provider-4.definitions.ttl",
+  "record_sha256": "2c31f87616f5f3e3daa232bacab221e3345e789767425233b565066896e005a7",
+  "definition_snapshots_sha256": {
+    ".sc/judge-jev/author/REQ-BDC-1109/definitions-4.ttl": "9d0d2a2654401aaf852b7718d10ea0d4f9cc58bdf6be346b7ad9865bdce16d75",
+    ".sc/judge-jev/author/REQ-BDC-1109/provider-4.definitions.ttl": "69599d40a5ea0f4e9816124831cec6c985196bedba6c0a67249c9b0248ed8a8d"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T19:56:03.907613+00:00",
+    "files": 1,
+    "records": 1
+  },
+  "requirements": [],
+  "decisions": [
+    {
+      "id": "ADR-BDC-1103",
+      "title": "Local source of truth with a transactional outbox",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "bd is slow, and VPN or Wi-Fi connections can drop. Reads and writes need to continue without waiting on bd or a working connection.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "ANC-012 makes local completion independent of bd latency and connectivity. Write-through to bd was rejected because it blocks on bd. A queue outside the write transaction was rejected because it can lose writes on a crash.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "",
+        "positive": [
+          "Reads and writes answer without waiting on bd and continue working when the VPN or Wi-Fi drops.",
+          "An acknowledged write survives a crash because its outbox entry commits with it."
+        ],
+        "negative": [
+          "bd sees local writes late, so other bd users read stale data until delivery.",
+          "The cache can diverge from bd, creating conflicts that someone must resolve.",
+          "The durable outbox, its delivery code and conflict tables are code and storage the cache must own and test."
+        ],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": []
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 1,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}

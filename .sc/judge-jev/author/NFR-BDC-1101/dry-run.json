@@ -1,0 +1,198 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": true,
+    "results": [
+      {
+        "record": {
+          "id": "NFR-BDC-1101",
+          "kind": "nfr",
+          "source": {
+            "raptor_index": ".sc/judge-jev/author/NFR-BDC-1101/index.json"
+          }
+        },
+        "tree": {
+          "id": "quality-nfr",
+          "sha256": "eeb6e80d680e6db8b0a48d011ba8059daf2e010b5447ececcaf97a2ca161405e",
+          "source": "shipped",
+          "path": ".codex/skills/judge-jev/assets/questions/quality-nfr.json"
+        },
+        "definitions": [
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/2",
+            "term": "/v0",
+            "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/1",
+            "term": "bd",
+            "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/6",
+            "term": "local store",
+            "digest": "bf3448ece6e96a87b2402b02fd3d8dcd093afe0e384efdff7ddd6a099075fe93"
+          }
+        ],
+        "wave": {
+          "node": "wave-1",
+          "per": "statement",
+          "requests": [
+            {
+              "statement": {
+                "index": 1,
+                "modal": "Must",
+                "text": "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+              },
+              "request": {
+                "model": "jev-latest",
+                "state": {
+                  "item": {
+                    "id": "NFR-BDC-1101.s1",
+                    "title": "Answers do not wait on bd",
+                    "text": "{\n  \"statement\": {\n    \"index\": 1,\n    \"modal\": \"Must\",\n    \"text\": \"`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.\"\n  },\n  \"record\": {\n    \"id\": \"NFR-BDC-1101\",\n    \"title\": \"Answers do not wait on bd\",\n    \"status\": \"Approved\",\n    \"version\": \"1.0.0\",\n    \"created\": \"2026-12-22\",\n    \"last_updated\": \"2026-12-22\",\n    \"owner\": \"arch-bdc\",\n    \"supersedes\": null,\n    \"superseded_by\": null,\n    \"requirement_statement\": {\n      \"text\": \"\",\n      \"statements\": [\n        {\n          \"modal\": \"Must\",\n          \"text\": \"`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.\"\n        },\n        {\n          \"modal\": \"Must\",\n          \"text\": \"`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable.\"\n        }\n      ]\n    },\n    \"rationale\": \"ANC-012 makes the local store the source of answers independently of bd connectivity. Reads and writes remain available when bd cannot be reached.\",\n    \"success_criteria\": {\n      \"text\": \"\",\n      \"acceptance_criteria\": [\n        {\n          \"text\": \"With bd responses withheld by a controlled adapter, a `/v0` read returns the local-store answer.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"With bd responses withheld by a controlled adapter, a `/v0` write returns the local-store answer.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"With bd configured as unreachable, both read and write requests still return local-store answers.\",\n          \"checked\": false\n        }\n      ],\n      \"test_evidence\": []\n    },\n    \"dependencies\": {\n      \"text\": \"\",\n      \"requires\": [],\n      \"related\": []\n    },\n    \"product_applicability\": {\n      \"text\": \"\",\n      \"applies_to\": [],\n      \"does_not_apply_to\": []\n    },\n    \"implementation_notes\": {\n      \"text\": \"\",\n      \"key_considerations\": []\n    },\n    \"test_strategy\": {\n      \"text\": \"\",\n      \"test_types\": []\n    },\n    \"related_documents\": {\n      \"text\": \"\",\n      \"requirements\": [],\n      \"architecture_decisions\": [],\n      \"design_documents\": [],\n      \"work_items\": [],\n      \"external_references\": []\n    }\n  }\n}"
+                  },
+                  "definitions": [
+                    {
+                      "term": "/v0",
+                      "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+                    },
+                    {
+                      "term": "bd",
+                      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+                    },
+                    {
+                      "term": "local store",
+                      "text": "The local database in which beads-cache commits writes before their later delivery to bd."
+                    }
+                  ]
+                },
+                "questions": {
+                  "obligations": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the non-functional requirement record in `record`. Judge only `statement`; use `record` as context. How many independent obligations does this statement impose? Count distinct duties, not the parts specifying one duty. A duty to emit an output containing several named values is ONE obligation, whether or not a literal output format is given. Its content fields, their source clauses, and conditions specify that duty rather than add duties. For example, printing a name read from stdin, a timestamp and a status is one output duty; printing a value from a named file is one duty. Printing a line and deleting a file are TWO duties, even under one MUST or one concern. Count each separately required action or outcome; a shared source or purpose does not merge separate duties.",
+                    "criteria": {
+                      "1": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                      "2": "Two distinct duties, rather than two parts or properties of one output or action.",
+                      "3": "Three distinct duties, rather than three parts or properties of one output or action.",
+                      "4+": "Four or more distinct duties, rather than parts or properties of one output or action."
+                    }
+                  },
+                  "checkable": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the non-functional requirement record in `record`. Judge only `statement`; use `record` as context. Can a tester decide whether this statement holds?",
+                    "criteria": {
+                      "yes": "Yes, by a test, a command run, or reading files.",
+                      "needs a measure": "A check exists only once a measure is stated.",
+                      "no": "Nothing could check it."
+                    }
+                  },
+                  "d_term_kind": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the non-functional requirement record in `record`. Judge only `statement`; use `record` as context. What kind of term in this statement is unclear?",
+                    "criteria": {
+                      "none": "Every term is common usage or defined in the record.",
+                      "project term defined in a linked record": "A project term defined in a record this one links. Acceptable.",
+                      "project term defined nowhere": "A project term defined neither here nor in a linked record. Fix: define it or link the record.",
+                      "vague qualifier": "A qualifier such as fast, clear or robust with no measure. Fix: replace it with a measure.",
+                      "undefined acronym": "An acronym that is never expanded or defined. Fix: define the acronym."
+                    }
+                  },
+                  "d_check_method": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the non-functional requirement record in `record`. Judge only `statement`; use `record` as context. What would check this statement?",
+                    "criteria": {
+                      "unit test": "A unit or integration test.",
+                      "CLI run": "Running a command and reading its output or exit code.",
+                      "inspection or grep": "Reading or searching files or output.",
+                      "needs a measure": "A check exists only once a number is given. Fix: add a threshold.",
+                      "none": "Nothing could check it. Fix: rewrite as an outcome."
+                    }
+                  }
+                }
+              },
+              "request_bytes": 6082
+            },
+            {
+              "statement": {
+                "index": 2,
+                "modal": "Must",
+                "text": "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+              },
+              "request": {
+                "model": "jev-latest",
+                "state": {
+                  "item": {
+                    "id": "NFR-BDC-1101.s2",
+                    "title": "Answers do not wait on bd",
+                    "text": "{\n  \"statement\": {\n    \"index\": 2,\n    \"modal\": \"Must\",\n    \"text\": \"`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable.\"\n  },\n  \"record\": {\n    \"id\": \"NFR-BDC-1101\",\n    \"title\": \"Answers do not wait on bd\",\n    \"status\": \"Approved\",\n    \"version\": \"1.0.0\",\n    \"created\": \"2026-12-22\",\n    \"last_updated\": \"2026-12-22\",\n    \"owner\": \"arch-bdc\",\n    \"supersedes\": null,\n    \"superseded_by\": null,\n    \"requirement_statement\": {\n      \"text\": \"\",\n      \"statements\": [\n        {\n          \"modal\": \"Must\",\n          \"text\": \"`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.\"\n        },\n        {\n          \"modal\": \"Must\",\n          \"text\": \"`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable.\"\n        }\n      ]\n    },\n    \"rationale\": \"ANC-012 makes the local store the source of answers independently of bd connectivity. Reads and writes remain available when bd cannot be reached.\",\n    \"success_criteria\": {\n      \"text\": \"\",\n      \"acceptance_criteria\": [\n        {\n          \"text\": \"With bd responses withheld by a controlled adapter, a `/v0` read returns the local-store answer.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"With bd responses withheld by a controlled adapter, a `/v0` write returns the local-store answer.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"With bd configured as unreachable, both read and write requests still return local-store answers.\",\n          \"checked\": false\n        }\n      ],\n      \"test_evidence\": []\n    },\n    \"dependencies\": {\n      \"text\": \"\",\n      \"requires\": [],\n      \"related\": []\n    },\n    \"product_applicability\": {\n      \"text\": \"\",\n      \"applies_to\": [],\n      \"does_not_apply_to\": []\n    },\n    \"implementation_notes\": {\n      \"text\": \"\",\n      \"key_considerations\": []\n    },\n    \"test_strategy\": {\n      \"text\": \"\",\n      \"test_types\": []\n    },\n    \"related_documents\": {\n      \"text\": \"\",\n      \"requirements\": [],\n      \"architecture_decisions\": [],\n      \"design_documents\": [],\n      \"work_items\": [],\n      \"external_references\": []\n    }\n  }\n}"
+                  },
+                  "definitions": [
+                    {
+                      "term": "/v0",
+                      "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+                    },
+                    {
+                      "term": "bd",
+                      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+                    },
+                    {
+                      "term": "local store",
+                      "text": "The local database in which beads-cache commits writes before their later delivery to bd."
+                    }
+                  ]
+                },
+                "questions": {
+                  "obligations": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the non-functional requirement record in `record`. Judge only `statement`; use `record` as context. How many independent obligations does this statement impose? Count distinct duties, not the parts specifying one duty. A duty to emit an output containing several named values is ONE obligation, whether or not a literal output format is given. Its content fields, their source clauses, and conditions specify that duty rather than add duties. For example, printing a name read from stdin, a timestamp and a status is one output duty; printing a value from a named file is one duty. Printing a line and deleting a file are TWO duties, even under one MUST or one concern. Count each separately required action or outcome; a shared source or purpose does not merge separate duties.",
+                    "criteria": {
+                      "1": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                      "2": "Two distinct duties, rather than two parts or properties of one output or action.",
+                      "3": "Three distinct duties, rather than three parts or properties of one output or action.",
+                      "4+": "Four or more distinct duties, rather than parts or properties of one output or action."
+                    }
+                  },
+                  "checkable": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the non-functional requirement record in `record`. Judge only `statement`; use `record` as context. Can a tester decide whether this statement holds?",
+                    "criteria": {
+                      "yes": "Yes, by a test, a command run, or reading files.",
+                      "needs a measure": "A check exists only once a measure is stated.",
+                      "no": "Nothing could check it."
+                    }
+                  },
+                  "d_term_kind": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the non-functional requirement record in `record`. Judge only `statement`; use `record` as context. What kind of term in this statement is unclear?",
+                    "criteria": {
+                      "none": "Every term is common usage or defined in the record.",
+                      "project term defined in a linked record": "A project term defined in a record this one links. Acceptable.",
+                      "project term defined nowhere": "A project term defined neither here nor in a linked record. Fix: define it or link the record.",
+                      "vague qualifier": "A qualifier such as fast, clear or robust with no measure. Fix: replace it with a measure.",
+                      "undefined acronym": "An acronym that is never expanded or defined. Fix: define the acronym."
+                    }
+                  },
+                  "d_check_method": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the non-functional requirement record in `record`. Judge only `statement`; use `record` as context. What would check this statement?",
+                    "criteria": {
+                      "unit test": "A unit or integration test.",
+                      "CLI run": "Running a command and reading its output or exit code.",
+                      "inspection or grep": "Reading or searching files or output.",
+                      "needs a measure": "A check exists only once a number is given. Fix: add a threshold.",
+                      "none": "Nothing could check it. Fix: rewrite as an outcome."
+                    }
+                  }
+                }
+              },
+              "request_bytes": 6083
+            }
+          ],
+          "max_request_bytes": 24000
+        }
+      }
+    ]
+  }
+}

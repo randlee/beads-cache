@@ -1,0 +1,17 @@
+{
+  "id_valid": true,
+  "statement_limit": 3,
+  "statements": [
+    "The pusher MUST deliver a pending outbox entry only after every earlier entry for the same issue and every entry it has an after-edge to is confirmed by bd.",
+    "An outbox entry whose delivery failed because bd was unavailable MUST stay pending and be sent again on the next push.",
+    "An outbox entry refused by bd or failing its precondition MUST remain an outbox entry with state `refused` or `conflict` without ever being sent again."
+  ],
+  "concern_check": [
+    "Order and prerequisites define when the pusher may deliver.",
+    "Unavailable retry defines when delivery is attempted again.",
+    "Refused/conflict retention defines delivery outcomes never retried."
+  ],
+  "source": "input.json source.clause",
+  "fresh_brief": "cc12411",
+  "target_copy_identical": true
+}

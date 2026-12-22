@@ -1,0 +1,9 @@
+{
+  "source_revision": "8e62722",
+  "concern": "Consumer neutrality",
+  "id_validated": true,
+  "same_concern": "The chosen generic notification boundary, all four rejected alternatives and consequences serve consumer neutrality.",
+  "render_method": "Direct full content variables into the Raptor ADR template once; no template_draft supplied.",
+  "source_only": true,
+  "omitted_literals": "The prohibited lint filename is represented as boundary lint; no consumer proper name is introduced."
+}

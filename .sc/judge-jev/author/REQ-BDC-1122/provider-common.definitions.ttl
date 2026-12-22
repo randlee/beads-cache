@@ -1,0 +1,121 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:phase-e/shared/1> a jj:Definition ;
+  jj:term "bd" ;
+  jj:text "The Beads issue tracker, pinned to release 1.4.2 for this phase." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/2> a jj:Definition ;
+  jj:term "/v0" ;
+  jj:text "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/3> a jj:Definition ;
+  jj:term "daemon" ;
+  jj:text "The beads-cache server that serves the bd /v0 HTTP API." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/4> a jj:Definition ;
+  jj:term "bdc" ;
+  jj:text "The beads-cache command-line executable for cache administration and daemon commands." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/5> a jj:Definition ;
+  jj:term "cache" ;
+  jj:text "The local beads-cache store used to answer operations and synchronize with bd." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/6> a jj:Definition ;
+  jj:term "local store" ;
+  jj:text "The local database in which beads-cache commits writes before their later delivery to bd." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/7> a jj:Definition ;
+  jj:term "durable outbox" ;
+  jj:text "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/8> a jj:Definition ;
+  jj:term "outbox entry" ;
+  jj:text "A stored record of one local write and its current delivery or resolution state." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/9> a jj:Definition ;
+  jj:term "bd connect" ;
+  jj:text "The stock bd command that connects a bd client to a bd HTTP server." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/10> a jj:Definition ;
+  jj:term "bd serve" ;
+  jj:text "The bd HTTP server command." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/11> a jj:Definition ;
+  jj:term "sc-runtime" ;
+  jj:text "The upstream framework supplying daemon, configuration, logging, transport and storage crates." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/12> a jj:Definition ;
+  jj:term "sc-beads" ;
+  jj:text "The shared crate that defines the backend trait used by beads-cache and btit." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/13> a jj:Definition ;
+  jj:term "sc-bd-cli" ;
+  jj:text "The crate implementing the shared backend trait by invoking the bd command-line interface." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/14> a jj:Definition ;
+  jj:term "sc-bd-http" ;
+  jj:text "The crate implementing the shared backend trait over a configured remote bd HTTP server." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/15> a jj:Definition ;
+  jj:term "btit" ;
+  jj:text "The other application sharing the sc-beads backend crates with beads-cache." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/16> a jj:Definition ;
+  jj:term "conflict" ;
+  jj:text "A collision between a local write and a bd change to the same issue, represented by base, ours and theirs rows." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/17> a jj:Definition ;
+  jj:term "base" ;
+  jj:text "The common prior issue row used to represent a local/bd conflict." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/18> a jj:Definition ;
+  jj:term "ours" ;
+  jj:text "The locally changed issue row in a stored conflict." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/19> a jj:Definition ;
+  jj:term "theirs" ;
+  jj:text "The bd-side issue row in a stored conflict." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/20> a jj:Definition ;
+  jj:term "Monty" ;
+  jj:text "The script runtime used for configured jobs and hooks." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/21> a jj:Definition ;
+  jj:term "scope" ;
+  jj:text "A configured filter selecting a subset of bd issues." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/22> a jj:Definition ;
+  jj:term "bead" ;
+  jj:text "A bd issue." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/backend-trait> a jj:Definition ;
+  jj:term "backend trait" ;
+  jj:text "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http." ;
+  jj:source "docs/plans/phase-e/plan.md" .
+
+<urn:judge-jev:definition:phase-e/shared/v0-write> a jj:Definition ;
+  jj:term "/v0 write" ;
+  jj:text "A request to one of the supported write operations issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.add, issues.claim, issues.release or issues.heartbeat. An unimplemented operation returns bd's 404 and is not a write." ;
+  jj:source ".sc/judge-jev/batches/definition-rulings.json" .

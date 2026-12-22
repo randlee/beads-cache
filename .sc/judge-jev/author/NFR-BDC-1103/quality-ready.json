@@ -1,0 +1,39 @@
+{
+  "record_id": "NFR-BDC-1103",
+  "outcome": "QUALITY_READY",
+  "file": "docs/records/NFR-BDC-1103.md",
+  "source": {
+    "brief": ".sc/judge-jev/author/NFR-BDC-1103/input.json",
+    "clause_line": 7,
+    "support": "Supplied deterministic-test clause; intent and owner rule. ANC-019 cited only for authoring process."
+  },
+  "quality": {
+    "pass": true,
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "minimum_gating_median": 0.91,
+    "borderline": false,
+    "gate": ".sc/judge-jev/author/NFR-BDC-1103/gate.json",
+    "deciding_runs": [
+      "NFR-BDC-1103-1-r1",
+      "NFR-BDC-1103-1-r2",
+      "NFR-BDC-1103-1-r3"
+    ]
+  },
+  "import": {
+    "records": 1,
+    "issues": 0,
+    "index": ".sc/judge-jev/author/NFR-BDC-1103/index.json",
+    "target_identical_to_import_copy": true
+  },
+  "sha256": "e80ecc7a3be713056aef9bfd17945530cded4ce6c0c64668a5d82b6e3bb4d5ea",
+  "edits": [],
+  "cross_record_review": {
+    "complete": false,
+    "pending": "Full replacement corpus is still being authored; parent coordinates final review before acceptance."
+  },
+  "blocking_question": null
+}

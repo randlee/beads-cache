@@ -1,0 +1,29 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1108/0> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1108> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1108/1> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/2> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1108> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1108/2> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1108> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1108/3> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/6> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1108> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1108/4> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/8> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1108> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1108/v0-write> a jj:Definition ;
+  jj:term "/v0 write" ;
+  jj:text "A write requested through the /v0 HTTP API." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1108/v0-write> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1108/v0-write> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1108> .

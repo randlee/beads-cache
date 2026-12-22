@@ -1,0 +1,11 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1101/shared-1> a jj:Attachment ; jj:definition <urn:judge-jev:definition:phase-e/shared/1> ; jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1101> .
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1101/shared-2> a jj:Attachment ; jj:definition <urn:judge-jev:definition:phase-e/shared/11> ; jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1101> .
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1101/shared-3> a jj:Attachment ; jj:definition <urn:judge-jev:definition:phase-e/shared/3> ; jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1101> .
+<urn:judge-jev:definition:phase-e/ADR-BDC-1101/1> a jj:Definition ; jj:term "phase D" ; jj:text "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold." ; jj:source "docs/plans/phase-e/plan.md" ; jj:attachedTo <urn:judge-jev:attachment:phase-e/ADR-BDC-1101/unique-1> .
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1101/unique-1> a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1101> .
+<urn:judge-jev:definition:phase-e/ADR-BDC-1101/2> a jj:Definition ; jj:term "current crates" ; jj:text "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests." ; jj:source "docs/plans/phase-e/plan.md" ; jj:attachedTo <urn:judge-jev:attachment:phase-e/ADR-BDC-1101/unique-2> .
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1101/unique-2> a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1101> .
+<urn:judge-jev:definition:phase-e/ADR-BDC-1101/3> a jj:Definition ; jj:term "sc-runtime v0.7.0 template" ; jj:text "The sc-runtime application scaffold at release v0.7.0 used to regenerate beads-cache." ; jj:source "docs/plans/phase-e/plan.md" ; jj:attachedTo <urn:judge-jev:attachment:phase-e/ADR-BDC-1101/unique-3> .
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1101/unique-3> a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1101> .

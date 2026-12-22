@@ -1,0 +1,41 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/shared-1> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+  jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/shared-2> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/6> ;
+  jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/shared-3> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/8> ;
+  jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/shared-4> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+  jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-1> a jj:Definition ;
+  jj:term "acknowledged write" ;
+  jj:text "A write for which a client has received an acknowledgement." ;
+  jj:source ".sc/judge-jev/author/NFR-BDC-1102/input.json" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/NFR-BDC-1102/crash-state-1> .
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/crash-state-1> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-2> a jj:Definition ;
+  jj:term "preserved state" ;
+  jj:text "The state an outbox entry had before the daemon crash." ;
+  jj:source ".sc/judge-jev/author/NFR-BDC-1102/input.json" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/NFR-BDC-1102/crash-state-2> .
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/crash-state-2> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-3> a jj:Definition ;
+  jj:term "REQ-BDC-1109's delivery rules" ;
+  jj:text "The post-restart delivery policy from REQ-BDC-1109: pending entries are delivered under its rules, while refused or conflict entries are not sent again." ;
+  jj:source ".sc/judge-jev/author/NFR-BDC-1102/input.json" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/NFR-BDC-1102/crash-state-3> .
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/crash-state-3> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .

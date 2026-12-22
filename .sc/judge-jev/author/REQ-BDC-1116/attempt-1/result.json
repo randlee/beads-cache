@@ -1,0 +1,51 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "REQ-BDC-1116",
+    "outcome": "blocked",
+    "quality_ready": false,
+    "file": "docs/records/REQ-BDC-1116.md",
+    "deciding_runs": [],
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": []
+    },
+    "proposed_division": [
+      {
+        "concern": "CLI implementation of the backend trait",
+        "source": "The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json",
+        "duty": "Implement the backend trait using the bd CLI with --json."
+      },
+      {
+        "concern": "Default transport selection",
+        "source": "and is the default transport to bd",
+        "duty": "Use sc-bd-cli as the default transport to bd."
+      },
+      {
+        "concern": "Publication",
+        "source": "It is published to crates.io",
+        "duty": "Publish sc-bd-cli to crates.io."
+      },
+      {
+        "concern": "Shared consumer adoption",
+        "source": "and used by beads-cache and btit",
+        "duty": "Use sc-bd-cli in beads-cache and btit."
+      }
+    ],
+    "blocking_question": "Should this brief be split by concern, or should its explicit statement_limit be raised to four so the CLI implementation, default selection, publication, and shared-consumer obligations can each be stated without joining or dropping duties?",
+    "blocker_kind": "brief_scope_and_statement_limit",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json and is the default transport to bd. It is published to crates.io and used by beads-cache and btit. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "statement_limit": 2,
+    "independent_duties": 4,
+    "target_created": false,
+    "jev_calls": 0
+  },
+  "error": null
+}

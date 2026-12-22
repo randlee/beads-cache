@@ -1,0 +1,204 @@
+{
+  "bead": "bdc-49h.4.4",
+  "stage": "Quality-ready and assigned-candidate review complete; global corpus acceptance pending REQ-BDC-1111/D7",
+  "records": [
+    {
+      "id": "NFR-BDC-1101",
+      "file": "docs/records/NFR-BDC-1101.md",
+      "quality": "pass",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.89,
+      "borderline": false,
+      "gate": ".sc/judge-jev/author/NFR-BDC-1101/gate.json",
+      "quality_evidence": ".sc/judge-jev/author/NFR-BDC-1101/quality-ready.json",
+      "import_issues": 0,
+      "private_copy_identical": true,
+      "input": ".sc/judge-jev/author/NFR-BDC-1101/input.json",
+      "index": ".sc/judge-jev/author/NFR-BDC-1101/index.json",
+      "definitions": ".sc/judge-jev/author/NFR-BDC-1101/definitions.ttl",
+      "provider": ".sc/judge-jev/batches/shared.definitions.ttl",
+      "final_definition_context": {
+        "record_id": "NFR-BDC-1101",
+        "review_complete": true,
+        "peers_reviewed": 31,
+        "review": ".sc/judge-jev/author/NFR-BDC-1101/cross-record-review.json",
+        "quality_gate": ".sc/judge-jev/author/NFR-BDC-1101/gate.json",
+        "verdicts": [
+          "yes",
+          "yes",
+          "yes"
+        ],
+        "minimum_gating_median": 0.89,
+        "borderline": false,
+        "unresolved_candidate_findings": 0,
+        "resolved_candidate_findings": 0
+      }
+    },
+    {
+      "id": "NFR-BDC-1102",
+      "file": "docs/records/NFR-BDC-1102.md",
+      "quality": "pass",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.98,
+      "borderline": false,
+      "gate": ".sc/judge-jev/author/NFR-BDC-1102/gate.json",
+      "quality_evidence": ".sc/judge-jev/author/NFR-BDC-1102/quality-ready.json",
+      "import_issues": 0,
+      "private_copy_identical": true,
+      "input": ".sc/judge-jev/author/NFR-BDC-1102/input.json",
+      "index": ".sc/judge-jev/author/NFR-BDC-1102/index.json",
+      "definitions": ".sc/judge-jev/author/NFR-BDC-1102/definitions.ttl",
+      "provider": ".sc/judge-jev/batches/shared.definitions.ttl",
+      "selected_attempt": "fresh owner-corrected crash-state brief",
+      "archived_attempt": ".sc/judge-jev/author/NFR-BDC-1102/attempt-before-crash-state-clarification",
+      "source_resolution_authority": "01MAFPDR3PS90R7FFF93WBVPBD",
+      "final_definition_context": {
+        "record_id": "NFR-BDC-1102",
+        "review_complete": true,
+        "peers_reviewed": 31,
+        "review": ".sc/judge-jev/author/NFR-BDC-1102/cross-record-review.json",
+        "quality_gate": ".sc/judge-jev/review/definition-context-gate.json",
+        "verdicts": [
+          "yes",
+          "yes",
+          "yes"
+        ],
+        "minimum_gating_median": 0.98,
+        "borderline": false,
+        "unresolved_candidate_findings": 0,
+        "resolved_candidate_findings": 1
+      }
+    },
+    {
+      "id": "NFR-BDC-1103",
+      "file": "docs/records/NFR-BDC-1103.md",
+      "quality": "pass",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.91,
+      "borderline": false,
+      "gate": ".sc/judge-jev/author/NFR-BDC-1103/gate.json",
+      "quality_evidence": ".sc/judge-jev/author/NFR-BDC-1103/quality-ready.json",
+      "import_issues": 0,
+      "private_copy_identical": true,
+      "input": ".sc/judge-jev/author/NFR-BDC-1103/input.json",
+      "index": ".sc/judge-jev/author/NFR-BDC-1103/index.json",
+      "definitions": ".sc/judge-jev/author/NFR-BDC-1103/definitions.ttl",
+      "provider": ".sc/judge-jev/batches/shared.definitions.ttl",
+      "final_definition_context": {
+        "record_id": "NFR-BDC-1103",
+        "review_complete": true,
+        "peers_reviewed": 31,
+        "review": ".sc/judge-jev/author/NFR-BDC-1103/cross-record-review.json",
+        "quality_gate": ".sc/judge-jev/author/NFR-BDC-1103/gate.json",
+        "verdicts": [
+          "yes",
+          "yes",
+          "yes"
+        ],
+        "minimum_gating_median": 0.91,
+        "borderline": false,
+        "unresolved_candidate_findings": 0,
+        "resolved_candidate_findings": 0
+      }
+    },
+    {
+      "id": "ADR-BDC-1101",
+      "file": "docs/records/ADR-BDC-1101.md",
+      "quality": "pass",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.98,
+      "borderline": false,
+      "gate": ".sc/judge-jev/author/ADR-BDC-1101/gate.json",
+      "quality_evidence": ".sc/judge-jev/author/ADR-BDC-1101/quality-ready.json",
+      "import_issues": 0,
+      "private_copy_identical": true,
+      "input": ".sc/judge-jev/author/ADR-BDC-1101/input.json",
+      "index": ".sc/judge-jev/author/ADR-BDC-1101/index.json",
+      "definitions": ".sc/judge-jev/author/ADR-BDC-1101/definitions.ttl",
+      "provider": ".sc/judge-jev/batches/shared.definitions.ttl",
+      "final_definition_context": {
+        "record_id": "ADR-BDC-1101",
+        "review_complete": true,
+        "peers_reviewed": 31,
+        "review": ".sc/judge-jev/author/ADR-BDC-1101/cross-record-review.json",
+        "quality_gate": ".sc/judge-jev/review/definition-context-gate.json",
+        "verdicts": [
+          "yes",
+          "yes",
+          "yes"
+        ],
+        "minimum_gating_median": 0.98,
+        "borderline": false,
+        "unresolved_candidate_findings": 0,
+        "resolved_candidate_findings": 0
+      }
+    },
+    {
+      "id": "ADR-BDC-1102",
+      "file": "docs/records/ADR-BDC-1102.md",
+      "quality": "pass",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.83,
+      "borderline": false,
+      "gate": ".sc/judge-jev/author/ADR-BDC-1102/gate.json",
+      "quality_evidence": ".sc/judge-jev/author/ADR-BDC-1102/quality-ready.json",
+      "import_issues": 0,
+      "private_copy_identical": true,
+      "input": ".sc/judge-jev/author/ADR-BDC-1102/input.json",
+      "index": ".sc/judge-jev/author/ADR-BDC-1102/index.json",
+      "definitions": ".sc/judge-jev/author/ADR-BDC-1102/definitions.ttl",
+      "provider": ".sc/judge-jev/batches/shared.definitions.ttl",
+      "final_definition_context": {
+        "record_id": "ADR-BDC-1102",
+        "review_complete": true,
+        "peers_reviewed": 31,
+        "review": ".sc/judge-jev/author/ADR-BDC-1102/cross-record-review.json",
+        "quality_gate": ".sc/judge-jev/review/definition-context-gate.json",
+        "verdicts": [
+          "yes",
+          "yes",
+          "yes"
+        ],
+        "minimum_gating_median": 0.89,
+        "borderline": false,
+        "unresolved_candidate_findings": 0,
+        "resolved_candidate_findings": 0
+      }
+    }
+  ],
+  "failed": [],
+  "final_cross_record_review": {
+    "complete": true,
+    "summary": ".sc/judge-jev/batches/batch-4/cross-record-summary.json",
+    "candidate_unresolved_findings": 0,
+    "global_pending": "REQ-BDC-1111/D7",
+    "index": ".sc/judge-jev/review/final-index-32-v2.json",
+    "index_sha256": "7e556746535247c11ec968a33d35ebb8d0e26ddcde52555b43e3bc8a2983acb6",
+    "definition_graph": ".sc/judge-jev/review/final-definitions-32-v3.ttl",
+    "definition_graph_sha256": "94393fd167f4eaa638ac78dbb8941b92c60c389131b7fa6d22216d2eb240c794",
+    "last_changed_peer": "REQ-BDC-1108",
+    "phase_accepted": false
+  },
+  "git_changes": "No commit or push by batch coordinator; parent owns integration.",
+  "bead_status": "Left in_progress; parent owns closure."
+}

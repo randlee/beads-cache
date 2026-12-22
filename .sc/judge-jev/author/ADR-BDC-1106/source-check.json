@@ -1,0 +1,11 @@
+{
+  "record_id": "ADR-BDC-1106",
+  "source_revision": "91e331c",
+  "concern": "Backend crate split",
+  "one_decision": "Backend crate split",
+  "source_only": true,
+  "metadata_preserved": true,
+  "template_draft": ".sc/judge-jev/author/ADR-BDC-1106/template-draft.md",
+  "negative_consequences": "All three explicitly supplied by corrected clause",
+  "new_problem": "Backend copies drift; transport consumers must not compile unused transport"
+}

@@ -1,0 +1,41 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1110/bd> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1110> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1110/conflict> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/16> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1110> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1110/1> a jj:Definition ;
+  jj:term "id" ;
+  jj:text "The identifier assigned to a bd issue." ;
+  jj:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1110/own-1> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1110/own-1> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1110> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1110/2> a jj:Definition ;
+  jj:term "bd's algorithm" ;
+  jj:text "The specified local identifier algorithm: sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix." ;
+  jj:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1110/own-2> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1110/own-2> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1110> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1110/3> a jj:Definition ;
+  jj:term "locally minted id" ;
+  jj:text "An issue identifier minted by beads-cache when the issue is created locally." ;
+  jj:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1110/own-3> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1110/own-3> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1110> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1110/4> a jj:Definition ;
+  jj:term "create" ;
+  jj:text "The issue-creation operation delivered from beads-cache to bd." ;
+  jj:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1110/own-4> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1110/own-4> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1110> .

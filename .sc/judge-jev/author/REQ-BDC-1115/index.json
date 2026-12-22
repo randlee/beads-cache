@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T20:04:42.253022+00:00",
+    "files": 1,
+    "records": 1
+  },
+  "requirements": [
+    {
+      "id": "REQ-BDC-1115",
+      "title": "sc-beads backend trait: async, sync behind a feature",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`sc-beads` MUST define the backend trait with methods `context`, `list_scope`, `get_many`, `dependencies` and `apply`."
+          },
+          {
+            "modal": "Must",
+            "text": "The backend trait methods MUST be async on Tokio by default."
+          },
+          {
+            "modal": "Must",
+            "text": "The blocking variant of the backend trait MUST be gated by the Cargo feature `sync`."
+          }
+        ]
+      },
+      "rationale": "ANC-009, ANC-010 and plan \u00a73.1 establish the shared backend trait and its async default with a feature-gated blocking variant. The feature name follows sc-storage. Publication and use by beads-cache and btit are context recorded by ADR-BDC-1106, rather than additional obligations in this record.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspecting the backend trait in sc-beads finds the method names context, list_scope, get_many, dependencies and apply.",
+            "checked": false
+          },
+          {
+            "text": "Inspecting the default backend trait declarations finds async methods using Tokio.",
+            "checked": false
+          },
+          {
+            "text": "Building sc-beads with the sync feature exposes the blocking trait variant; building without sync does not expose it.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "decisions": [],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 1,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}
