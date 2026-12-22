@@ -1,0 +1,103 @@
+formula = "hexide-wave"
+description = "Work for phase e, wave 4."
+version = 1
+type = "workflow"
+
+[[steps]]
+id = "wave_pr"
+title = "Open and link wave PR"
+description = """
+Before opening the PR, ensure wave/phase-e-4 has a commit beyond wave/phase-e-3: use the cut commit if it is ahead, otherwise run `git commit --allow-empty -m "wave 4 start"` on wave/phase-e-4.
+Run `git push -u origin wave/phase-e-4` first.
+Open the PR for wave branch wave/phase-e-4, based on parent layer wave/phase-e-3 at 252ec8e6d2662e9f47fed99faa0bfb653545f688.
+Link the PR into stack 0 on trunk integrate/phase-e with /sc-gh-stack.
+Close only when /sc-gh-stack-view --stack 0 --trunk integrate/phase-e shows this wave PR linked, COHERENT and mergeable.
+"""
+assignee = "bc-lead"
+labels = ["stage:land", "phase-e"]
+[steps.metadata]
+phase = "e"
+wave = "4"
+branch = "wave/phase-e-4"
+parent_branch = "wave/phase-e-3"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+trunk = "integrate/phase-e"
+stack = 0
+template = "references/land-assignment.xml.j2"
+
+[[steps]]
+id = "e3_1"
+title = "E3.1 sc-bd-http implementing sc_beads::Backend over a remote bd serve"
+description = "sc-bd-http implementing sc_beads::Backend over a remote bd serve\n\nMODULE: http. Editable paths: crates/sc-bd-http/. Everything else is read-only.\nRECORDS: REQ-BDC-1117, ADR-BDC-1105. ANCHORS to pass: ANC-009, ANC-011.\nTASKS:\n1. New published crate; reqwest client over /v0 with the shared v0 types.\n2. expected_version sent natively; 409 precondition_failed -> Precondition; 429/5xx/timeout -> Unavailable honouring Retry-After; token from an environment variable.\n3. Pass the same contract suite as sc-bd-cli against an in-process fake /v0 server (no real network, no sleeps).\nSIGNATURES (new public items):\n```rust\npub struct HttpBackend { base: Url, client: reqwest::Client, token: Option<SecretString> }\nimpl HttpBackend { pub fn new(base: Url, token: Option<SecretString>) -> Self; }\n#[async_trait] impl sc_beads::Backend for HttpBackend { /* five methods */ }\n```\nDESIGNED RESULT:\nUsed only when a remote bd server URL is configured. Tests: the contract suite; problem-code mapping table test.\nSOURCES TO COPY: bd v1.4.2 internal/httpapi/client (cmd/bd connect client.go)\nCOMMANDS (must pass): cargo test -p sc-bd-http\nLINE BUDGET: 800 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcl"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr"]
+[steps.metadata]
+line_budget = 800
+phase = "e"
+wave = "4"
+branch = "wave/phase-e-4"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "http"
+paths = "crates/sc-bd-http/"
+commands = "cargo test -p sc-bd-http"
+[[steps]]
+id = "e3_2"
+title = "E3.2 bdc CLI (cache, daemon) and the Python thin client"
+description = "bdc CLI (cache, daemon) and the Python thin client\n\nMODULE: cli. Editable paths: app/crates/cli/, app/crates/api-types/, python/. Everything else is read-only.\nRECORDS: REQ-BDC-1107, REQ-BDC-1118. ANCHORS to pass: ANC-008.\nTASKS:\n1. bdc cache scopes|sync|outbox|conflicts and bdc daemon, over the typed admin ops; no bd verbs.\n2. python/: a thin /v0 HTTP client (no cache, store or sync logic), tested against a recorded fixture.\nSIGNATURES (new public items):\nOp names and request types in api-types; CLI subcommands generated from them per the sc-runtime template.\nDESIGNED RESULT:\n`bdc --help` lists only cache and daemon. Tests: CLI golden output per subcommand; Python unit tests on fixtures.\nSOURCES TO COPY: crates/bd-cache-cli and crates/bd-cache-py (reference only)\nCOMMANDS (must pass): cd app && cargo test -p cli && cd ../python && uv run pytest -q\nLINE BUDGET: 700 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bct"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr"]
+[steps.metadata]
+line_budget = 700
+phase = "e"
+wave = "4"
+branch = "wave/phase-e-4"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "cli"
+paths = "app/crates/cli/, app/crates/api-types/, python/"
+commands = "cd app && cargo test -p cli && cd ../python && uv run pytest -q"
+[[steps]]
+id = "e3_3"
+title = "E3.3 End to end: stock bd 1.4.2 bd connect against the daemon, corpus replay"
+description = "End to end: stock bd 1.4.2 bd connect against the daemon, corpus replay\n\nMODULE: e2e. Editable paths: app/tests/e2e/. Everything else is read-only.\nRECORDS: REQ-BDC-1104, REQ-BDC-1106. ANCHORS to pass: ANC-005, ANC-007, ANC-008.\nTASKS:\n1. A real bd 1.4.2 runs bd connect against an in-process daemon and drives create, show, list, ready, update, close, reopen, dep add, dep list. The bd process is driven to completion per command (no sleeps, no polling).\n2. Corpus replay: our /v0 output for those commands equals bd's recorded --json output.\nSIGNATURES (new public items):\n**Worked test (E3.3)**, fixed inputs, no timing:\n```rust\n#[tokio::test]\nasync fn bd_connect_handshake_accepts_mount() {\n    let d = TestDaemon::start(mounts([\"p\"])).await;           // in-process, ephemeral port, no sleeps\n    let ctx: v0::ContextResponse = d.get(\"/db/p/v0/beads/context\").await.json();\n    assert_eq!((ctx.api_version.as_str(), ctx.wire_revision, ctx.min_client_wire_revision), (\"v0\", 2, 0));\n    assert!(ctx.capabilities.contains(&\"issues.create\".into()));\n    let r = d.get_with(\"/db/p/v0/beads/ready\", [(\"Bd-Project-Id\", \"other\")]).await;\n    assert_eq!((r.status(), r.problem().reason.as_deref()), (400, Some(\"project_mismatch\")));\n}\n```\nDESIGNED RESULT:\nTests only; no production lines.\nSOURCES TO COPY: bd v1.4.2 contract corpus\nCOMMANDS (must pass): cd app && cargo test -p daemon --test e2e\nLINE BUDGET: 0 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcs"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr"]
+[steps.metadata]
+line_budget = 0
+phase = "e"
+wave = "4"
+branch = "wave/phase-e-4"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "e2e"
+paths = "app/tests/e2e/"
+commands = "cd app && cargo test -p daemon --test e2e"
+[[steps]]
+id = "e3_4"
+title = "E3.4 MCP on, move app/ to the root, delete the old crates"
+description = "MCP on, move app/ to the root, delete the old crates\n\nMODULE: cut. Editable paths: app/crates/daemon/src/mcp.rs, Cargo.toml, crates/bd-cache*, app/. Everything else is read-only.\nRECORDS: REQ-BDC-1119, ADR-BDC-1101. ANCHORS to pass: ANC-001, ANC-020.\nTASKS:\n1. MCP tools generated from the typed admin op list (none hand-written).\n2. Move app/ into the repository root; delete every pre-phase-E crate except sc-beads, sc-bd-cli, sc-bd-http.\n3. CI and justfile point at the new workspace.\nSIGNATURES (new public items):\nNo new public items.\nDESIGNED RESULT:\nOld crates gone; workspace builds; MCP lists every admin op. Tests: MCP tool list equals the op list.\nSOURCES TO COPY: none\nCOMMANDS (must pass): cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test\nLINE BUDGET: -40000 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcs"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr", "e3_2", "e3_3"]
+[steps.metadata]
+line_budget = -40000
+phase = "e"
+wave = "4"
+branch = "wave/phase-e-4"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "cut"
+paths = "app/crates/daemon/src/mcp.rs, Cargo.toml, crates/bd-cache*, app/"
+commands = "cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test"

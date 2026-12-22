@@ -1,0 +1,103 @@
+formula = "hexide-wave"
+description = "Work for phase e, wave 3."
+version = 1
+type = "workflow"
+
+[[steps]]
+id = "wave_pr"
+title = "Open and link wave PR"
+description = """
+Before opening the PR, ensure wave/phase-e-3 has a commit beyond wave/phase-e-2: use the cut commit if it is ahead, otherwise run `git commit --allow-empty -m "wave 3 start"` on wave/phase-e-3.
+Run `git push -u origin wave/phase-e-3` first.
+Open the PR for wave branch wave/phase-e-3, based on parent layer wave/phase-e-2 at 252ec8e6d2662e9f47fed99faa0bfb653545f688.
+Link the PR into stack 0 on trunk integrate/phase-e with /sc-gh-stack.
+Close only when /sc-gh-stack-view --stack 0 --trunk integrate/phase-e shows this wave PR linked, COHERENT and mergeable.
+"""
+assignee = "bc-lead"
+labels = ["stage:land", "phase-e"]
+[steps.metadata]
+phase = "e"
+wave = "3"
+branch = "wave/phase-e-3"
+parent_branch = "wave/phase-e-2"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+trunk = "integrate/phase-e"
+stack = 0
+template = "references/land-assignment.xml.j2"
+
+[[steps]]
+id = "e2_1"
+title = "E2.1 Writes::apply and local ids"
+description = "Writes::apply and local ids\n\nMODULE: wrt. Editable paths: app/crates/service/src/writes/, app/crates/service/src/ids.rs. Everything else is read-only.\nRECORDS: REQ-BDC-1108, REQ-BDC-1110, ADR-BDC-1103, NFR-BDC-1102. ANCHORS to pass: ANC-012.\nTASKS:\n1. Writes::apply exactly as plan 3.3: local row change and outbox insert in one transaction.\n2. apply_local enforces bd's 409 rules locally (already_claimed, not_closable, dependency_cycle, precondition_failed on client expected_version); a local 409 never reaches the outbox.\n3. Cross-issue after-edges in the same transaction (DepAdd target, parent_id, dependencies, child parent.N referencing a pending local Create).\n4. mint() as plan 3.4; a bd already_exists later is a conflict (D-2).\nSIGNATURES (new public items):\n### 3.3 Writes and the outbox (ANC-012)\n\n```rust\n// crates/service/src/write.rs\npub struct Writes<S> { store: S, ids: LocalIds, clock: Arc<dyn Clock> }\n\nimpl<S: Transactional + Send + Sync> Writes<S> {\n    /// Applies `w` to the local row and enqueues it, in one transaction.\n    /// Returns the bd-shaped response the /v0 handler serialises.\n    pub async fn apply(&self, db: &DbName, w: LocalWrite) -> Result<v0::Issue, WriteError> {\n        let now = self.clock.now();\n        let ids = self.ids.clone();\n        self.store.transaction(move |tx| Box::pin({\n            let w = w.clone(); let ids = ids.clone(); let db = db.clone();\n            async move {\n                let (row, wire) = w.apply_local(tx, &db, &ids, now).await?; // bd's rules, local\n                OutboxRow::pending(&db, &row.id, &wire, now).insert(tx).await?;\n                Ok(row.into_wire())\n            }\n        })).await.map_err(WriteError::from)\n    }\n}\n```\n\n`apply_local` enforces locally the same 409 rules bd would, so stock bd clients see bd's own problems: `already_claimed`, `not_closable`, `dependency_cycle`, `precondition_failed` on a client `expected_version`. A local 409 never reaches the outbox.\n\n\n### 3.4 Local ids (decision D-2)\n\n```rust\n// crates/service/src/ids.rs\n/// bd's scheme (internal/idgen/hash.go:55; domain/issue.go:1731): sha256 of\n/// \"title|description|creator|unix_nanos|nonce\", base36, prefix \"-\" hash.\npub fn mint(prefix: &str, title: &str, desc: &str, creator: &str, at: Timestamp,\n            known_issue_count: u64, taken: impl Fn(&str) -> bool) -> Result<BeadId, IdError> {\n    let start = adaptive_length(known_issue_count + LOCAL_MARGIN).max(MIN_LOCAL_LEN);\n    for len in start..=8 {\n        for nonce in 0..10 {\n            let id = format!(\"{prefix}-{}\", base36_short(&sha256(title, desc, creator, at, nonce), len));\n            if !taken(&id) { return Ok(BeadId::new(id)?); }\n        }\n    }\n    Err(IdError::Exhausted)\n}\n```\n\nThe cache doesn't hold the whole store, so the only uniqueness check it can make locally is against rows it holds. `known_issue_count` comes from bd's stats at the last sync. One length step of margin keeps the collision probability far below bd's own 0.25 threshold. If bd still answers `already_exists`, that is a `Refused` conflict (D-2). Child ids (`parent.N`) use the cached `child_counters`, plus a pull of the parent's children when it was not cached.\nDESIGNED RESULT:\nTests: create offline returns a minted id and one pending outbox row; a crash between is impossible (one transaction; test by failing the outbox insert and asserting no row change); each local 409 code; after-edge recorded for a dep on a pending local create.\nSOURCES TO COPY: crates/bd-cache-model (local rules), bd v1.4.2 internal/idgen/hash.go:55\nCOMMANDS (must pass): cd app && cargo test -p service writes ids\nLINE BUDGET: 1400 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bct"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr"]
+[steps.metadata]
+line_budget = 1400
+phase = "e"
+wave = "3"
+branch = "wave/phase-e-3"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "wrt"
+paths = "app/crates/service/src/writes/, app/crates/service/src/ids.rs"
+commands = "cd app && cargo test -p service writes ids"
+[[steps]]
+id = "e2_2"
+title = "E2.2 Outbox pusher: per-issue order, after-edges, retry only when unavailable"
+description = "Outbox pusher: per-issue order, after-edges, retry only when unavailable\n\nMODULE: push. Editable paths: app/crates/service/src/outbox/, app/crates/daemon/src/cron.rs. Everything else is read-only.\nRECORDS: REQ-BDC-1109, NFR-BDC-1102. ANCHORS to pass: ANC-012, ANC-014.\nTASKS:\n1. push_once exactly as plan 3.3; pending_heads honours per-issue order and after-edges.\n2. One pusher task per database, triggered by enqueue and by sc-cron.\n3. Precondition -> to_conflict (writes cache_conflicts via E2.3's API); Refused -> to_refused; Unavailable -> bump and stop.\n4. Dependants of a conflict/refused entry stay pending and are listed with it.\nSIGNATURES (new public items):\n\n\n```rust\n// crates/service/src/push.rs\npub async fn push_once<S, B>(store: &S, be: &B, db: &DbName, clock: &dyn Clock) -> Result<PushReport, PushError>\nwhere S: Transactional + Reader<OutboxRow>, B: Backend + ?Sized {\n    let mut report = PushReport::default();\n    // Strict per-issue order; a blocked issue stops only its own queue.\n    for entry in OutboxRow::pending_heads(store, db).await? {\n        match be.apply(&db.project(), &entry.write, Deadline::after(clock, PUSH_CALL)).await {\n            Ok(applied)                                   => { entry.confirm(store, applied).await?; report.pushed += 1 }\n            Err(BackendError::Precondition { theirs, .. }) => { entry.to_conflict(store, *theirs, clock.now()).await?; report.conflicts += 1 }\n            Err(BackendError::Refused { problem, .. })     => { entry.to_refused(store, *problem).await?; report.refused += 1 }\n            Err(BackendError::Unavailable(_))              => { entry.bump(store).await?; report.deferred += 1; break } // offline: stop\n        }\n    }\n    Ok(report)\n}\n```\n\nCross-issue order: `Writes::apply` records, in the same transaction, an `after` edge from the new entry to the pending `Create` of every locally created issue it references. References are a `DepAdd` target, a create's `parent_id` and `dependencies`, and a child id `parent.N`. `pending_heads` yields an entry only when it heads its issue's queue and every `after` entry is confirmed. If an `after` entry ends `conflict` or `refused`, its dependants stay pending and are listed with it in `bdc cache outbox`; nothing is sent that bd would refuse as `not_found`. A bd `not_found` is never reinterpreted as retryable, so real refusals stay visible. (Gap raised by bcs, 2026-12-22.)\n\nWhen `to_conflict` or `to_refused` runs, it writes a `cache_conflicts` row (base from `cache_issue_base`, ours = the local row, theirs = bd's row). The local row stays as served, because the agent decides. Writing the row emits a `Conflict` event to the hook (§3.5).\nDESIGNED RESULT:\nTests: the worked test below; refused entry never retried; dependants stay pending.\n**Worked test (E2.2)**, offline then conflict, keeping both:\n```rust\n#[tokio::test]\nasync fn offline_write_is_kept_then_conflict_keeps_both_copies() {\n    let (store, be, clock) = (seeded_store(issue(\"bc-a\", \"open\", rev(3))).await, FakeBackend::offline(), ManualClock::at(T0));\n    writes(&store, &clock).apply(&db(\"p\"), patch_title(\"bc-a\", \"ours\")).await.unwrap();\n    assert_eq!(push_once(&store, &be, &db(\"p\"), &clock).await.unwrap().deferred, 1);\n    let be = FakeBackend::with_issue(issue_titled(\"bc-a\", \"theirs\", rev(4)));        // bd moved meanwhile\n    assert_eq!(push_once(&store, &be, &db(\"p\"), &clock).await.unwrap().conflicts, 1);\n    let c = conflict(&store, \"bc-a\").await;\n    assert_eq!((c.base.title, c.ours.title, c.theirs.title), (\"orig\".into(), \"ours\".into(), \"theirs\".into()));\n    assert_eq!(served_title(&store, \"bc-a\").await, \"ours\"); // nothing discarded, local still served\n}\n```\nSOURCES TO COPY: crates/bd-cache-sync (outbox loop and its tests)\nCOMMANDS (must pass): cd app && cargo test -p service outbox\nLINE BUDGET: 900 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcl"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr", "e2_1", "e2_3"]
+[steps.metadata]
+line_budget = 900
+phase = "e"
+wave = "3"
+branch = "wave/phase-e-3"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "push"
+paths = "app/crates/service/src/outbox/, app/crates/daemon/src/cron.rs"
+commands = "cd app && cargo test -p service outbox"
+[[steps]]
+id = "e2_3"
+title = "E2.3 Conflicts store, admin ops and the Monty conflict hook"
+description = "Conflicts store, admin ops and the Monty conflict hook\n\nMODULE: cnfl. Editable paths: app/crates/service/src/conflicts/, app/crates/daemon/src/hooks.rs, hooks/. Everything else is read-only.\nRECORDS: REQ-BDC-1112, REQ-BDC-1113, ADR-BDC-1104, ADR-BDC-1107. ANCHORS to pass: ANC-014, ANC-015.\nTASKS:\n1. record_conflict(): cache_conflicts row (base from cache_issue_base, ours local, theirs bd's); local row stays served.\n2. resolve(ours|theirs|merged): ours re-enqueues with theirs' revision as expected; theirs overwrites local; merged takes a row file.\n3. Admin ops `bdc cache conflicts list|show|resolve` registered as typed sc-runtime ops.\n4. notify_host and hooks/conflict.py as plan 3.5; a failed hook is logged and never blocks the outbox. No ATM wording (lint_no_atm.py).\nSIGNATURES (new public items):\n```rust\npub async fn record_conflict(tx: &mut impl Tx, db: &DbName, seq: i64, ours: v0::IssueDetails, theirs: v0::IssueDetails, at: Timestamp) -> Result<ConflictId, StoreError>;\npub enum Resolution { Ours, Theirs, Merged(v0::IssueDetails) }\npub async fn resolve<S: Transactional>(s: &S, db: &DbName, id: ConflictId, how: Resolution) -> Result<(), ConflictError>;\n```\n### 3.5 Conflict hook (ANC-015)\n\n```rust\n// crates/daemon/src/hooks.rs\n/// Host function exposed to Monty scripts: runs the operator-configured notify\n/// command (argv from config, never a shell) with the message on stdin.\npub fn notify_host(cmd: NotifyCommand) -> monty_invoke::HostFn {\n    Arc::new(move |ctx, v| {\n        let to: String = field(&v, \"to\")?; let body: String = field(&v, \"body\")?;\n        run_bounded(&cmd.argv_for(&to), body.as_bytes(), ctx.deadline, ctx.cancel).map(|o| json!({\"ok\": o.success}))\n    })\n}\n```\n\nThe shipped `hooks/conflict.py` reads `input = {db, issue_id, title, ours, theirs, base}` and calls `notify(to=input[\"assignee\"] or config.default_recipient, body=...)`. Hooks run through sc-invoke as `Job{kind:\"monty\"}`. A failed hook is logged and never blocks the outbox. The owner's agent-messaging configuration for `NotifyCommand` lives in the agent tooling (`.sc/`), outside the product (D-6).\nDESIGNED RESULT:\nTests: record keeps all three rows; each resolution; hook invoked once with {db, issue_id, base, ours, theirs} through a fake HostFn; hook failure leaves the conflict recorded.\nSOURCES TO COPY: none (new)\nCOMMANDS (must pass): cd app && cargo test -p service conflicts && cargo test -p daemon hooks && python3 scripts/lint_no_atm.py\nLINE BUDGET: 800 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcs"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr"]
+[steps.metadata]
+line_budget = 800
+phase = "e"
+wave = "3"
+branch = "wave/phase-e-3"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "cnfl"
+paths = "app/crates/service/src/conflicts/, app/crates/daemon/src/hooks.rs, hooks/"
+commands = "cd app && cargo test -p service conflicts && cargo test -p daemon hooks && python3 scripts/lint_no_atm.py"
+[[steps]]
+id = "e2_4"
+title = "E2.4 /v0 writes wired to Writes with bd's 409 vocabulary"
+description = "/v0 writes wired to Writes with bd's 409 vocabulary\n\nMODULE: v0wr. Editable paths: app/crates/daemon/src/bd_v0/write/. Everything else is read-only.\nRECORDS: REQ-BDC-1104, REQ-BDC-1108. ANCHORS to pass: ANC-005, ANC-012.\nTASKS:\n1. Handlers: issues create, PATCH, :close, :reopen, :claim, :release, :heartbeat, comments, dependencies:add, each calling Writes::apply.\n2. Add the write capabilities to context; replace E1.4's 404 placeholders.\n3. Map WriteError to bd's problem codes and status (409 precondition_failed etc).\nSIGNATURES (new public items):\n```rust\nasync fn create(Extension(db): Extension<Mount>, State(w): State<Writes<SharedDb>>, Json(req): Json<v0::CreateIssueRequest>) -> Result<(StatusCode, Json<v0::Issue>), Problem>;\nasync fn issue_verb(Path(raw): Path<String>, ...) -> Result<Json<v0::Issue>, Problem>; // split_verb(raw)\n```\nDESIGNED RESULT:\nTests: each write returns 2xx with no backend call (FakeBackend records zero calls, NFR-BDC-1101); each 409 code.\nSOURCES TO COPY: bd v1.4.2 internal/httpapi write handlers\nCOMMANDS (must pass): cd app && cargo test -p daemon bd_v0\nLINE BUDGET: 900 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcs"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr", "e2_1"]
+[steps.metadata]
+line_budget = 900
+phase = "e"
+wave = "3"
+branch = "wave/phase-e-3"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "v0wr"
+paths = "app/crates/daemon/src/bd_v0/write/"
+commands = "cd app && cargo test -p daemon bd_v0"

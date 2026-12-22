@@ -1,0 +1,123 @@
+formula = "hexide-phase-end"
+description = "Phase landing, reviews and stop for e."
+version = 2
+type = "workflow"
+
+[[steps]]
+id = "land_stack"
+title = "Land stack"
+assignee = "bc-lead"
+labels = ["stage:land", "phase-e"]
+[steps.metadata]
+phase = "e"
+template = "references/land-assignment.xml.j2"
+branch = "integrate/phase-e"
+final_wave_beads = ["bdc-49h.waves-wave_4.end-hexide_wave_report", "bdc-49h.waves-wave_4.end-hexide_wave_review_1", "bdc-49h.waves-wave_4.end-hexide_wave_triage", "bdc-49h.waves-wave_4.end-quality_wave_review", "bdc-49h.waves-wave_4.wave-e3_1", "bdc-49h.waves-wave_4.wave-e3_2", "bdc-49h.waves-wave_4.wave-e3_3", "bdc-49h.waves-wave_4.wave-e3_4"]
+
+[[steps]]
+id = "create_pr"
+title = "Open phase PR"
+assignee = "bc-lead"
+labels = ["stage:land", "phase-e"]
+needs = ["land_stack"]
+[steps.metadata]
+phase = "e"
+template = "references/land-assignment.xml.j2"
+branch = "integrate/phase-e"
+base = "develop"
+
+[[steps]]
+id = "phase_review"
+title = "Phase-end review"
+assignee = "bc-qa"
+labels = ["stage:qa", "phase-e"]
+needs = ["create_pr"]
+[steps.metadata]
+phase = "e"
+template = "references/quality-wave-review-assignment.xml.j2"
+base_commit = ""
+branch = "integrate/phase-e"
+report_bead = ""
+reviewers = []
+phase_lead = "bc-lead"
+
+[[steps]]
+id = "findings_audit"
+title = "Findings audit"
+assignee = "bc-qa"
+labels = ["stage:findings-audit", "phase-e"]
+needs = ["create_pr"]
+[steps.metadata]
+phase = "e"
+template = "references/findings-audit-assignment.xml.j2"
+phase_lead = "bc-lead"
+integration_branch = "integrate/phase-e"
+
+[[steps]]
+id = "architect_final_review"
+title = "Architect final review"
+assignee = "arch-bdc"
+labels = ["stage:triage", "phase-e"]
+needs = ["create_pr"]
+[steps.metadata]
+phase = "e"
+template = "references/architect-final-review-assignment.xml.j2"
+base_commit = ""
+branch = "integrate/phase-e"
+report_bead = ""
+phase_lead = "bc-lead"
+
+[[steps]]
+id = "fixes_re_review"
+title = "Re-review integration fixes"
+assignee = "bc-qa"
+labels = ["stage:qa", "phase-e"]
+needs = ["phase_review", "findings_audit", "architect_final_review"]
+[steps.metadata]
+phase = "e"
+template = "references/quality-wave-review-assignment.xml.j2"
+base_commit = ""
+branch = "integrate/phase-e"
+report_bead = ""
+reviewers = []
+phase_lead = "bc-lead"
+
+[[steps]]
+id = "hexide_retrospective"
+title = "Hexide retrospective"
+assignee = "arch-bdc"
+labels = ["stage:review", "phase-e"]
+needs = ["phase_review", "findings_audit", "architect_final_review"]
+[steps.metadata]
+phase = "e"
+template = "references/hexide-retrospective-assignment.xml.j2"
+action = "phase_report"
+phase_lead = "bc-lead"
+hexide_bd_repo = ""
+report = "retrospective.json"
+report_requires = ["retrospective", "summary"]
+report_files = ["wave-1/architect.json", "wave-2/architect.json", "wave-3/architect.json", "wave-4/architect.json"]
+report_pr = ["retrospective.json", "index.html"]
+
+[[steps]]
+id = "complete_pr"
+title = "Complete PR to base"
+assignee = "bc-lead"
+labels = ["stage:land", "phase-e"]
+needs = ["fixes_re_review", "hexide_retrospective"]
+[steps.metadata]
+phase = "e"
+template = "references/land-assignment.xml.j2"
+branch = "integrate/phase-e"
+base = "develop"
+
+[[steps]]
+id = "stop_phase"
+title = "Stop phase"
+assignee = "bc-lead"
+labels = ["stage:land", "phase-e"]
+needs = ["complete_pr"]
+[steps.metadata]
+phase = "e"
+template = "references/land-assignment.xml.j2"
+branch = "integrate/phase-e"
