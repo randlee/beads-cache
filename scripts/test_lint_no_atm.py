@@ -240,17 +240,18 @@ class RepoTest(RepoCase):
         result = self.run_lint()
         self.assertEqual(result.returncode, 0, result.stdout)
 
-    def test_a_prohibited_word_under_docs_plans_fails(self) -> None:
-        # ADR-BDC-0012: `docs/plans/` is no longer exempt (the planted negative of b-9 AC-1).
+    def test_planning_provenance_is_excluded_but_product_roots_still_fail(self) -> None:
         self.write("docs/plans/phase-b/sprint.md", "the sprint removes the atm sender\n")
         self.write("docs/plans/phase-b/anchors/anchors.md", "said by fenix\n")
         self.write("docs/plans/deep/nested/x.toml", "clean = true\n")
+        self.write("docs/records/REQ-BDC-1101.md", "the product sends an atm message\n")
+        self.write("crates/x/src/lib.rs", "// atm send x\n")
         result = self.run_lint()
         self.assertEqual(result.returncode, 1)
         self.assertEqual(
             result.stdout.splitlines(),
-            ["docs/plans/phase-b/anchors/anchors.md:1: maintainer-handle: said by fenix",
-             "docs/plans/phase-b/sprint.md:1: atm-word: the sprint removes the atm sender"],
+            ["crates/x/src/lib.rs:1: atm-word: // atm send x",
+             "docs/records/REQ-BDC-1101.md:1: atm-word: the product sends an atm message"],
         )
 
     def test_the_maintainer_handle_in_a_fixture_fails(self) -> None:
@@ -490,14 +491,14 @@ class PathScanTest(RepoCase):
             self.write(path, "clean\n")
         self.assertEqual(self.run_lint().returncode, 0, self.run_lint().stdout)
 
-    def test_a_plans_path_is_a_path_hit(self) -> None:
-        self.write("docs/plans/atm_notes.md", "clean\n")
-        self.write("docs/plans/fenix-review.md", "clean\n")
+    def test_a_product_record_path_is_a_path_hit(self) -> None:
+        self.write("docs/records/atm_notes.md", "clean\n")
+        self.write("docs/records/fenix-review.md", "clean\n")
         result = self.run_lint()
         self.assertEqual(result.returncode, 1)
         self.assertEqual(sorted(result.stdout.splitlines()),
-                         ["docs/plans/atm_notes.md:0: atm-word: docs/plans/atm_notes.md",
-                          "docs/plans/fenix-review.md:0: maintainer-handle: docs/plans/fenix-review.md"])
+                         ["docs/records/atm_notes.md:0: atm-word: docs/records/atm_notes.md",
+                          "docs/records/fenix-review.md:0: maintainer-handle: docs/records/fenix-review.md"])
 
     def test_path_hit_annotation_has_no_line(self) -> None:
         self.write("crates/x/src/atm.rs", "clean\n")
@@ -549,9 +550,9 @@ class PathsOptionTest(RepoCase):
             with self.subTest(prefix=prefix):
                 self.assertEqual(self.run_lint("--paths", prefix).returncode, 0)
 
-    def test_docs_plans_is_scanned_through_paths_too(self) -> None:
+    def test_paths_does_not_include_planning_provenance(self) -> None:
         self.write("docs/plans/p.md", "atm send x\n")
-        self.assertEqual(self.run_lint("--paths", "docs/plans").returncode, 1)
+        self.assertEqual(self.run_lint("--paths", "docs/plans").returncode, 0)
 
     def test_count_with_paths(self) -> None:
         result = self.run_lint("--count", "--paths", "docs")
@@ -610,6 +611,17 @@ class TreeClassificationTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertTrue(lint_no_atm.in_scope(path), path)
 
+    def test_only_the_planning_root_is_classified_as_provenance(self) -> None:
+        for path in ("docs/plans/phase-e/discussion.md", "docs/plans/deep/nested/notes.html"):
+            with self.subTest(path=path):
+                self.assertEqual(lint_no_atm.out_of_scope_reason(path), lint_no_atm.PLANNING)
+        for path in ("docs/records/REQ-BDC-1101.md", "crates/x/src/lib.rs",
+                     "docs/plans.md", "docs/plans-backup/notes.md",
+                     "crates/x/docs/plans/notes.md"):
+            with self.subTest(path=path):
+                self.assertTrue(lint_no_atm.in_scope(path), path)
+                self.assertEqual([hit.rule for hit in scan_text(path, "atm send x")], ["atm-word"])
+
     def test_every_declared_entry_matches_a_tracked_path(self) -> None:
         # A declaration that matches nothing is stale: it would hide a file added later.
         tracked = self.tracked()
@@ -622,7 +634,7 @@ class TreeClassificationTest(unittest.TestCase):
         for path in ("Cargo.toml", "README.md", "rust-toolchain.toml", "LICENSE",
                      ".github/workflows/ci.yml", ".github/workflows/python.yml",
                      ".github/workflows/bd-compat.yml", "crates/bd-cache/src/lib.rs",
-                     "docs/architecture.md", "docs/plans/phase-b/anchors/anchors.json",
+                     "docs/architecture.md", "docs/records/REQ-BDC-1101.md",
                      "scripts/lint_no_atm.py"):
             with self.subTest(path=path):
                 self.assertIn(path, tracked)

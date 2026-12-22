@@ -64,4 +64,4 @@ uv run --script .codex/skills/judge-jev/scripts/jev_judge.py doctor --index .sc/
 python3 .sc/judge-jev/review/d4-d6/package_final.py
 ```
 
-A fresh import has a new generation timestamp; compare imported objects, not whole-file hashes, with the frozen index. Do not rerun live quality for accepted unchanged records. No product code or tests changed in this records-only work.
+A fresh import has a new generation timestamp; compare imported objects, not whole-file hashes, with the frozen index. Do not rerun live quality for accepted unchanged records. No Rust implementation or Rust tests changed. The boundary lint and its regression tests classify docs/plans/** as planning provenance under the architect ruling, while docs/records/** and crates/** remain scanned. All 57 lint tests pass.
