@@ -25,10 +25,14 @@ sc-runtime-db-sqlite.workspace = true
 
 sc-command.workspace = true
 serde_json.workspace = true
+sc-beads = { path = "../../../crates/sc-beads" }
+async-trait.workspace = true
+serde.workspace = true
 
 [dev-dependencies]
 
 tokio = { workspace = true, features = ["macros", "rt"] }
+sc-beads = { path = "../../../crates/sc-beads", features = ["testing"] }
 
 
 tempfile = "3"
