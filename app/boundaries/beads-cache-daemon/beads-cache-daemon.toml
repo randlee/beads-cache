@@ -1,0 +1,26 @@
+# Initial selected application inventory; consumer-owned after generation.
+boundary_id = "BOUNDARY-beads-cache-daemon"
+owner_package = "beads-cache-daemon"
+owner_crate_path = "daemon"
+name = "beads-cache-daemon"
+[public]
+facade = "daemon::instance_root"
+[implementation]
+type = "marker"
+module = "daemon"
+visibility = "public"
+constructor = "none"
+[composition]
+roots = ["instance_root"]
+[dependencies]
+allowed_dependencies = ["beads-cache-api-types", "beads-cache-service", "beads-cache-store-sqlite"]
+allowed_dependents = ["beads-cache-cli"]
+forbidden_edges = []
+[references]
+scope = "outside_owner_crate"
+forbidden = []
+[testing]
+allowed_test_double_paths = []
+forbidden_test_bypasses = []
+[status]
+state = "concrete_landed"
