@@ -1,0 +1,23 @@
+{
+  "mode": "adr",
+  "record_id": "ADR-BDC-1106",
+  "file": "docs/records/ADR-BDC-1106.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Problem: btit and beads-cache both need to read and write bd, but today each would carry its own copy of the backend code; btit's traits live inside its src-tauri app and sc-beads is an unpublished verbatim copy, so fixes drift between the two. A consumer that talks to bd over the CLI must not be forced to compile an HTTP client, and the reverse. Decision: sc-beads (trait), sc-bd-cli and sc-bd-http, published to crates.io, used by beads-cache and btit; async by default with a sync feature. Forces: btit has the same traits inside src-tauri; two backends share one trait. Rejected: one crate with both transports (forces dependencies), sync-only trait (both consumers use tokio). Consequences. Positive: btit and beads-cache share one tested backend API; a consumer links only the transport it uses; async by default matches both tokio consumers. Negative: three crates must be versioned and published together on crates.io; a trait change needs agreement with btit; the sync feature doubles the trait surface that must be tested. (Sources: ANC-009, ANC-010; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "ADR-BDC-1106",
+    "title": "Three published backend crates shared with btit",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc",
+    "decision_date": "2026-12-22"
+  },
+  "concern": "Backend crate split",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

@@ -1,0 +1,21 @@
+{
+  "concern": "Running the conflict hook when a conflict is recorded",
+  "statement_limit": 3,
+  "statements": [
+    {
+      "number": 1,
+      "source_obligation": 1,
+      "serves_concern": true
+    },
+    {
+      "number": 2,
+      "source_obligation": 2,
+      "serves_concern": true
+    },
+    {
+      "number": 3,
+      "source_obligation": 3,
+      "serves_concern": true
+    }
+  ]
+}

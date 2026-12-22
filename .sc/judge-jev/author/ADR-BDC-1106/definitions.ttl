@@ -1,0 +1,41 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:ADR-BDC-1106/shared/0> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1106> .
+
+<urn:judge-jev:attachment:ADR-BDC-1106/shared/1> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/15> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1106> .
+
+<urn:judge-jev:attachment:ADR-BDC-1106/shared/2> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/12> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1106> .
+
+<urn:judge-jev:attachment:ADR-BDC-1106/shared/3> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/13> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1106> .
+
+<urn:judge-jev:attachment:ADR-BDC-1106/shared/4> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/14> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1106> .
+
+<urn:judge-jev:attachment:ADR-BDC-1106/shared/5> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/backend-trait> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1106> .
+
+<urn:judge-jev:definition:ADR-BDC-1106/sync> a jj:Definition ;
+  jj:term "sync feature" ;
+  jj:text "The Cargo feature named sync that accompanies the default async backend trait." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:ADR-BDC-1106/sync> .
+<urn:judge-jev:attachment:ADR-BDC-1106/sync> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1106> .
+
+<urn:judge-jev:definition:ADR-BDC-1106/tokio> a jj:Definition ;
+  jj:term "tokio" ;
+  jj:text "The async runtime used by both btit and beads-cache." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:ADR-BDC-1106/tokio> .
+<urn:judge-jev:attachment:ADR-BDC-1106/tokio> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1106> .

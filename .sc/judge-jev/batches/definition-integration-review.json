@@ -1,0 +1,679 @@
+{
+  "created_at": "2026-12-22T20:07:14.888061+00:00",
+  "operation": "read-only lexical definition integration audit; no normative cross-record review",
+  "scope": {
+    "active_record_count": 26,
+    "active_records": [
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104",
+      "REQ-BDC-1105",
+      "REQ-BDC-1106",
+      "REQ-BDC-1107",
+      "REQ-BDC-1108",
+      "REQ-BDC-1109",
+      "REQ-BDC-1110",
+      "REQ-BDC-1111",
+      "REQ-BDC-1112",
+      "REQ-BDC-1114",
+      "REQ-BDC-1115",
+      "REQ-BDC-1116",
+      "REQ-BDC-1118",
+      "REQ-BDC-1119",
+      "NFR-BDC-1101",
+      "NFR-BDC-1102",
+      "NFR-BDC-1103",
+      "ADR-BDC-1101",
+      "ADR-BDC-1102",
+      "ADR-BDC-1103",
+      "ADR-BDC-1104",
+      "ADR-BDC-1105",
+      "ADR-BDC-1106"
+    ],
+    "definition_file_count": 27,
+    "selection": "Exactly one current W/definitions.ttl per brief whose target docs/records/<ID>.md currently exists, plus canonical shared.definitions.ttl. No recursive globs.",
+    "not_currently_present_records": [
+      "REQ-BDC-1113",
+      "REQ-BDC-1117",
+      "REQ-BDC-1120",
+      "ADR-BDC-1107"
+    ],
+    "excluded": "Archived attempts, private project copies, provider snapshots and W/shared.definitions.ttl evidence copies.",
+    "missing_active_definition_files": [],
+    "file_snapshots": [
+      {
+        "file": ".sc/judge-jev/batches/shared.definitions.ttl",
+        "sha256": "bbdb97325d74da7109f7836037cf22929d4f7b1e5264d3f1436c59038fc10045"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1101/definitions.ttl",
+        "sha256": "45a7e1d33ac37a923420b007e23f30e30569467da559f1c9b67012bab9885c04"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1102/definitions.ttl",
+        "sha256": "7e1b08478b44b9f1ab8ec57e889f37350789a244e972e0970af3f26d16474ff7"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1103/definitions.ttl",
+        "sha256": "ec324006a505cd4955348c4a6810f8a7a75603f6313d8adc2c05a7a9e3970e9f"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1104/definitions.ttl",
+        "sha256": "1baf818ec996e057b3206f7407dde424db0ba292e728dfe975befb06a9e1876b"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl",
+        "sha256": "0f53691abcf89fd0449a13bea2fe70b6b0a3ba986dbc89b8f825af2327569ea6"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1106/definitions.ttl",
+        "sha256": "b04d1e6eb905692d4c8817edfd5da14a97372b02e8963489a26375339162f9e0"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1107/definitions.ttl",
+        "sha256": "4010c72b6ad7d0fbbbf3fdd6467a8aac954df909606f47bcbffb86d22618ee2e"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1108/definitions.ttl",
+        "sha256": "99e8ec91e4eb16b6495b16a12cffd6d3c1f2f0713a0169d06baa1987c74adffe"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1109/definitions.ttl",
+        "sha256": "011c5a18715a937d6618e5d5d3c6e8fca092afe13819c89b588bb97e1a010abd"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1110/definitions.ttl",
+        "sha256": "40fa20ad24dfd6bc4acf3629de9e96380afc0eb55c13e3a1a5f74f2f72320548"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1111/definitions.ttl",
+        "sha256": "949027dbb138ad0c390cf2ff8062d77b323771fe64d5a572c972dcf870ff4e4e"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1112/definitions.ttl",
+        "sha256": "04f814dbbb3980deec438e4506af23b3cb6abbd41824834a2c2c66289fdf974f"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1114/definitions.ttl",
+        "sha256": "dc92b123af4d045e4d26290056cb2c70411c6972188b02a796b2d80ed297b40d"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1115/definitions.ttl",
+        "sha256": "f59a28b9b8e1d7bf1a647e0c619b2e5c1f1d49202585c0315f1dee22e01d537e"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1116/definitions.ttl",
+        "sha256": "94b86b30816c40170ee034d60f15dceb01c01b989582b222521383ab28b4a853"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1118/definitions.ttl",
+        "sha256": "38a51f55838d419f25f72b229083a8b72653d846ca39badc106ccb64dff29135"
+      },
+      {
+        "file": ".sc/judge-jev/author/REQ-BDC-1119/definitions.ttl",
+        "sha256": "68e9d912733f7e751b727050b6941fb33d5c071c05614cf18f7ce3905130b34a"
+      },
+      {
+        "file": ".sc/judge-jev/author/NFR-BDC-1101/definitions.ttl",
+        "sha256": "1ca6a127d7ac59d16d6a23b29b06404659a6d1d326b069bd6b0185a0ece3d8cf"
+      },
+      {
+        "file": ".sc/judge-jev/author/NFR-BDC-1102/definitions.ttl",
+        "sha256": "e8d1fe91cfe15b675851d79868016a5cabdf30f252ed97e0ee483b8b3ae365dd"
+      },
+      {
+        "file": ".sc/judge-jev/author/NFR-BDC-1103/definitions.ttl",
+        "sha256": "0b0a4b7bdb8c00a50fa83c31e5b647637584806d78bb6945402e590fbdbf05df"
+      },
+      {
+        "file": ".sc/judge-jev/author/ADR-BDC-1101/definitions.ttl",
+        "sha256": "3d895226957c72023a11cbdd820368d458ca45b00db386f23800b70f68c541b2"
+      },
+      {
+        "file": ".sc/judge-jev/author/ADR-BDC-1102/definitions.ttl",
+        "sha256": "245f3203d78dcbbf73303c190298dfb4b29a01f3043d56ce02662e1a83eedf05"
+      },
+      {
+        "file": ".sc/judge-jev/author/ADR-BDC-1103/definitions.ttl",
+        "sha256": "c50427b2e1dbb34b5d6e9a34fa2b99410c537cb62286fb00f338224a376c4275"
+      },
+      {
+        "file": ".sc/judge-jev/author/ADR-BDC-1104/definitions.ttl",
+        "sha256": "1b4191c10cc22a58f6ca61f1abe02fce8a5aabd1968cf608666d1234642c4ccd"
+      },
+      {
+        "file": ".sc/judge-jev/author/ADR-BDC-1105/definitions.ttl",
+        "sha256": "14a543138874301b9896286448f5b9bf8bb20ea8cf878b76af2855ea687f5216"
+      },
+      {
+        "file": ".sc/judge-jev/author/ADR-BDC-1106/definitions.ttl",
+        "sha256": "360bb8e5b8f93bfbfcc17592910b408ce7e339256cdce0e90b4333fff34d0e30"
+      }
+    ]
+  },
+  "parse_errors": [],
+  "duplicate_iris": [],
+  "duplicate_term_count": 4,
+  "proposals": [
+    {
+      "term": "Dolt",
+      "definitions": [
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/0",
+          "term": "Dolt",
+          "text": "The database whose base, ours and theirs conflict-row representation this record follows.",
+          "file": ".sc/judge-jev/author/REQ-BDC-1112/definitions.ttl",
+          "definition_line": 27,
+          "sources": [
+            "docs/plans/phase-e/plan.md"
+          ],
+          "attached_records": [
+            "REQ-BDC-1112"
+          ]
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+          "term": "Dolt",
+          "text": "The database backing bd and the model for storing conflict rows as base, ours and theirs.",
+          "file": ".sc/judge-jev/author/ADR-BDC-1104/definitions.ttl",
+          "definition_line": 27,
+          "sources": [
+            "docs/plans/phase-e/plan.md"
+          ],
+          "attached_records": [
+            "ADR-BDC-1104"
+          ]
+        }
+      ],
+      "canonical": {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+        "term": "Dolt",
+        "text": "The database backing bd and the model for storing conflict rows as base, ours and theirs.",
+        "file": ".sc/judge-jev/author/ADR-BDC-1104/definitions.ttl",
+        "definition_line": 27,
+        "sources": [
+          "docs/plans/phase-e/plan.md"
+        ],
+        "attached_records": [
+          "ADR-BDC-1104"
+        ]
+      },
+      "canonical_source_clause": "Decision: store conflicts as base, ours, theirs like Dolt and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)",
+      "basis": "Reuse the existing ADR-BDC-1104 body: its source explicitly identifies bd as backed by Dolt and selects that conflict-row model. The body already covers the narrower representation reference in REQ-BDC-1112.",
+      "rebindings": [
+        {
+          "from_iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/0",
+          "to_iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+          "affected_records": [
+            "REQ-BDC-1112"
+          ],
+          "old_text": "The database whose base, ours and theirs conflict-row representation this record follows.",
+          "new_text": "The database backing bd and the model for storing conflict rows as base, ours and theirs.",
+          "operation": "Replace the local body with consumer attachment(s) to the retained existing provider definition; retain source evidence."
+        }
+      ],
+      "record_text_edit_required": false
+    },
+    {
+      "term": "Dolt database",
+      "definitions": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+          "term": "Dolt database",
+          "text": "A named database of the bd/Dolt server that the daemon serves.",
+          "file": ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl",
+          "definition_line": 15,
+          "sources": [
+            "docs/plans/phase-e/record-briefs.json"
+          ],
+          "attached_records": [
+            "REQ-BDC-1105"
+          ]
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/2",
+          "term": "Dolt database",
+          "text": "A database served as one bd project through its own /db/<name> mount.",
+          "file": ".sc/judge-jev/author/ADR-BDC-1102/definitions.ttl",
+          "definition_line": 35,
+          "sources": [
+            "docs/plans/phase-e/plan.md"
+          ],
+          "attached_records": [
+            "ADR-BDC-1102"
+          ]
+        }
+      ],
+      "canonical": {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "term": "Dolt database",
+        "text": "A named database of the bd/Dolt server that the daemon serves.",
+        "file": ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl",
+        "definition_line": 15,
+        "sources": [
+          "docs/plans/phase-e/record-briefs.json"
+        ],
+        "attached_records": [
+          "REQ-BDC-1105"
+        ]
+      },
+      "canonical_source_clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+      "basis": "Reuse the existing REQ-BDC-1105 body, whose source concerns named databases of one bd/Dolt server. Its existing body and the existing mount-root body can provide one common protocol vocabulary.",
+      "rebindings": [
+        {
+          "from_iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/2",
+          "to_iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+          "affected_records": [
+            "ADR-BDC-1102"
+          ],
+          "old_text": "A database served as one bd project through its own /db/<name> mount.",
+          "new_text": "A named database of the bd/Dolt server that the daemon serves.",
+          "operation": "Replace the local body with consumer attachment(s) to the retained existing provider definition; retain source evidence."
+        }
+      ],
+      "record_text_edit_required": false
+    },
+    {
+      "term": "mount root",
+      "definitions": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+          "term": "mount root",
+          "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project.",
+          "file": ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl",
+          "definition_line": 31,
+          "sources": [
+            "docs/plans/phase-e/record-briefs.json"
+          ],
+          "attached_records": [
+            "REQ-BDC-1105"
+          ]
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/1",
+          "term": "mount root",
+          "text": "The /db/<name> HTTP mount assigned to one Dolt database.",
+          "file": ".sc/judge-jev/author/ADR-BDC-1102/definitions.ttl",
+          "definition_line": 27,
+          "sources": [
+            "docs/plans/phase-e/plan.md"
+          ],
+          "attached_records": [
+            "ADR-BDC-1102"
+          ]
+        }
+      ],
+      "canonical": {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+        "term": "mount root",
+        "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project.",
+        "file": ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl",
+        "definition_line": 31,
+        "sources": [
+          "docs/plans/phase-e/record-briefs.json"
+        ],
+        "attached_records": [
+          "REQ-BDC-1105"
+        ]
+      },
+      "canonical_source_clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+      "basis": "Reuse the existing REQ-BDC-1105 body, whose source assigns a separate /db/<name> root and project behavior per database. Using its existing body alongside its Dolt-database body confines both rebinding changes to ADR-BDC-1102.",
+      "rebindings": [
+        {
+          "from_iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/1",
+          "to_iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+          "affected_records": [
+            "ADR-BDC-1102"
+          ],
+          "old_text": "The /db/<name> HTTP mount assigned to one Dolt database.",
+          "new_text": "The database-specific URL root under which one Dolt database behaves as one bd serve project.",
+          "operation": "Replace the local body with consumer attachment(s) to the retained existing provider definition; retain source evidence."
+        }
+      ],
+      "record_text_edit_required": false
+    },
+    {
+      "term": "sc-runtime v0.7.0 template",
+      "definitions": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/2",
+          "term": "sc-runtime v0.7.0 template",
+          "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c.",
+          "file": ".sc/judge-jev/author/REQ-BDC-1101/definitions.ttl",
+          "definition_line": 18,
+          "sources": [
+            "docs/plans/phase-e/record-briefs.json"
+          ],
+          "attached_records": [
+            "REQ-BDC-1101"
+          ]
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/3",
+          "term": "sc-runtime v0.7.0 template",
+          "text": "The sc-runtime application scaffold at release v0.7.0 used to regenerate beads-cache.",
+          "file": ".sc/judge-jev/author/ADR-BDC-1101/definitions.ttl",
+          "definition_line": 10,
+          "sources": [
+            "docs/plans/phase-e/plan.md"
+          ],
+          "attached_records": [
+            "ADR-BDC-1101"
+          ]
+        }
+      ],
+      "canonical": {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/2",
+        "term": "sc-runtime v0.7.0 template",
+        "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c.",
+        "file": ".sc/judge-jev/author/REQ-BDC-1101/definitions.ttl",
+        "definition_line": 18,
+        "sources": [
+          "docs/plans/phase-e/record-briefs.json"
+        ],
+        "attached_records": [
+          "REQ-BDC-1101"
+        ]
+      },
+      "canonical_source_clause": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template (commit 23f4e0c) with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+      "basis": "Reuse the existing REQ-BDC-1101 body: its source clause explicitly names v0.7.0 and commit 23f4e0c. Retain the existing wording and IRI; no new definition text is proposed.",
+      "rebindings": [
+        {
+          "from_iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/3",
+          "to_iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/2",
+          "affected_records": [
+            "ADR-BDC-1101"
+          ],
+          "old_text": "The sc-runtime application scaffold at release v0.7.0 used to regenerate beads-cache.",
+          "new_text": "The sc-runtime application template at v0.7.0, commit 23f4e0c.",
+          "operation": "Replace the local body with consumer attachment(s) to the retained existing provider definition; retain source evidence."
+        }
+      ],
+      "record_text_edit_required": false
+    }
+  ],
+  "affected_request_states": [
+    {
+      "record": "ADR-BDC-1101",
+      "changed_terms": [
+        "sc-runtime v0.7.0 template"
+      ],
+      "state_definitions_before": [
+        {
+          "term": "bd",
+          "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        },
+        {
+          "term": "current crates",
+          "text": "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests."
+        },
+        {
+          "term": "daemon",
+          "text": "The beads-cache server that serves the bd /v0 HTTP API."
+        },
+        {
+          "term": "phase D",
+          "text": "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold."
+        },
+        {
+          "term": "sc-runtime",
+          "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        },
+        {
+          "term": "sc-runtime v0.7.0 template",
+          "text": "The sc-runtime application scaffold at release v0.7.0 used to regenerate beads-cache."
+        }
+      ],
+      "state_definitions_after": [
+        {
+          "term": "bd",
+          "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        },
+        {
+          "term": "current crates",
+          "text": "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests."
+        },
+        {
+          "term": "daemon",
+          "text": "The beads-cache server that serves the bd /v0 HTTP API."
+        },
+        {
+          "term": "phase D",
+          "text": "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold."
+        },
+        {
+          "term": "sc-runtime",
+          "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        },
+        {
+          "term": "sc-runtime v0.7.0 template",
+          "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c."
+        }
+      ],
+      "minimal_context_check": "One record-level quality/context check can cover all of this record’s changed term bodies. Parent decides after the full corpus is stable; no call performed by this audit."
+    },
+    {
+      "record": "ADR-BDC-1102",
+      "changed_terms": [
+        "Dolt database",
+        "mount root"
+      ],
+      "state_definitions_before": [
+        {
+          "term": "/v0",
+          "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        },
+        {
+          "term": "BDP",
+          "text": "The experimental protocol available only on bd main and deferred beyond this phase."
+        },
+        {
+          "term": "Dolt database",
+          "text": "A database served as one bd project through its own /db/<name> mount."
+        },
+        {
+          "term": "bd",
+          "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        },
+        {
+          "term": "bd connect",
+          "text": "The stock bd command that connects a bd client to a bd HTTP server."
+        },
+        {
+          "term": "cache",
+          "text": "The local beads-cache store used to answer operations and synchronize with bd."
+        },
+        {
+          "term": "daemon",
+          "text": "The beads-cache server that serves the bd /v0 HTTP API."
+        },
+        {
+          "term": "mount root",
+          "text": "The /db/<name> HTTP mount assigned to one Dolt database."
+        },
+        {
+          "term": "sc-runtime",
+          "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        },
+        {
+          "term": "split_verb",
+          "text": "The workaround needed for bd routes kept outside sc-runtime’s generated OpenAPI."
+        }
+      ],
+      "state_definitions_after": [
+        {
+          "term": "/v0",
+          "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        },
+        {
+          "term": "BDP",
+          "text": "The experimental protocol available only on bd main and deferred beyond this phase."
+        },
+        {
+          "term": "Dolt database",
+          "text": "A named database of the bd/Dolt server that the daemon serves."
+        },
+        {
+          "term": "bd",
+          "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        },
+        {
+          "term": "bd connect",
+          "text": "The stock bd command that connects a bd client to a bd HTTP server."
+        },
+        {
+          "term": "cache",
+          "text": "The local beads-cache store used to answer operations and synchronize with bd."
+        },
+        {
+          "term": "daemon",
+          "text": "The beads-cache server that serves the bd /v0 HTTP API."
+        },
+        {
+          "term": "mount root",
+          "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+        },
+        {
+          "term": "sc-runtime",
+          "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        },
+        {
+          "term": "split_verb",
+          "text": "The workaround needed for bd routes kept outside sc-runtime’s generated OpenAPI."
+        }
+      ],
+      "minimal_context_check": "One record-level quality/context check can cover all of this record’s changed term bodies. Parent decides after the full corpus is stable; no call performed by this audit."
+    },
+    {
+      "record": "REQ-BDC-1112",
+      "changed_terms": [
+        "Dolt"
+      ],
+      "state_definitions_before": [
+        {
+          "term": "Dolt",
+          "text": "The database whose base, ours and theirs conflict-row representation this record follows."
+        },
+        {
+          "term": "base",
+          "text": "The common prior issue row used to represent a local/bd conflict."
+        },
+        {
+          "term": "bd",
+          "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        },
+        {
+          "term": "both versions",
+          "text": "The local version and the colliding bd version, represented by ours and theirs."
+        },
+        {
+          "term": "cache",
+          "text": "The local beads-cache store used to answer operations and synchronize with bd."
+        },
+        {
+          "term": "conflict",
+          "text": "A collision between a local write and a bd change to the same issue, represented by base, ours and theirs rows."
+        },
+        {
+          "term": "merged row",
+          "text": "A resolution row combining the local and bd versions."
+        },
+        {
+          "term": "ours",
+          "text": "The locally changed issue row in a stored conflict."
+        },
+        {
+          "term": "theirs",
+          "text": "The bd-side issue row in a stored conflict."
+        }
+      ],
+      "state_definitions_after": [
+        {
+          "term": "Dolt",
+          "text": "The database backing bd and the model for storing conflict rows as base, ours and theirs."
+        },
+        {
+          "term": "base",
+          "text": "The common prior issue row used to represent a local/bd conflict."
+        },
+        {
+          "term": "bd",
+          "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        },
+        {
+          "term": "both versions",
+          "text": "The local version and the colliding bd version, represented by ours and theirs."
+        },
+        {
+          "term": "cache",
+          "text": "The local beads-cache store used to answer operations and synchronize with bd."
+        },
+        {
+          "term": "conflict",
+          "text": "A collision between a local write and a bd change to the same issue, represented by base, ours and theirs rows."
+        },
+        {
+          "term": "merged row",
+          "text": "A resolution row combining the local and bd versions."
+        },
+        {
+          "term": "ours",
+          "text": "The locally changed issue row in a stored conflict."
+        },
+        {
+          "term": "theirs",
+          "text": "The bd-side issue row in a stored conflict."
+        }
+      ],
+      "minimal_context_check": "One record-level quality/context check can cover all of this record’s changed term bodies. Parent decides after the full corpus is stable; no call performed by this audit."
+    }
+  ],
+  "unchanged_request_state_records": [
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119"
+  ],
+  "minimal_context_check_candidates": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "REQ-BDC-1112"
+  ],
+  "request_state_semantics": "Computed changes concern the per-record state.definitions list of exact term/text entries. Rebinding also changes definition IRI/source/digest metadata for noncanonical consumers, but provider file relocation alone does not change state.definitions when the retained body/term is identical.",
+  "actions_performed": [
+    "Read Turtle with rdflib",
+    "Resolved incoming jj:attachedTo and consumer jj:definition attachments",
+    "Compared exact lexical jj:term values and existing jj:text bodies",
+    "Read source clauses from current input.json to justify existing-body selection",
+    "Wrote this report only"
+  ],
+  "actions_not_performed": [
+    "No term file edit",
+    "No record edit",
+    "No quality call",
+    "No crosscheck call",
+    "No normative cross-record review",
+    "No git or bead mutation"
+  ],
+  "integration_note": "This is a partial active-file snapshot while remaining authors finish. Re-audit selection after all 30 records are ready before final integration; no canonical choice is applied here."
+}

@@ -1,0 +1,236 @@
+{
+  "batch": "bdc-49h.4.2",
+  "review_bead": "bdc-49h.4.6",
+  "index": ".sc/judge-jev/review/final-index-33-v5.json",
+  "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+  "definitions_sha256": "bb6fc0bfe24dff751ba18c5a645f21302d23da15c65f78efe20d802190fd00fd",
+  "records": [
+    {
+      "record_id": "REQ-BDC-1107",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1107/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": []
+    },
+    {
+      "record_id": "REQ-BDC-1108",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1108/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": []
+    },
+    {
+      "record_id": "REQ-BDC-1109",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1109/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": []
+    },
+    {
+      "record_id": "REQ-BDC-1110",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1110/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": []
+    },
+    {
+      "record_id": "REQ-BDC-1111",
+      "complete": false,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1111/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": [
+        "B2-GAP-001"
+      ]
+    },
+    {
+      "record_id": "REQ-BDC-1112",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1112/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": []
+    },
+    {
+      "record_id": "REQ-BDC-1113",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": []
+    },
+    {
+      "record_id": "REQ-BDC-1121",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1121/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": []
+    },
+    {
+      "record_id": "REQ-BDC-1122",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1122/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": []
+    },
+    {
+      "record_id": "REQ-BDC-1123",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/cross-record-review.json",
+      "compared": 32,
+      "unresolved_candidate_findings": []
+    }
+  ],
+  "nonheld_reviews_complete": 9,
+  "held": [
+    "REQ-BDC-1111"
+  ],
+  "material_findings": [
+    {
+      "id": "B2-33-GAP-001",
+      "kind": "gap",
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1109"
+      ],
+      "status": "resolved",
+      "authority": {
+        "commits": [
+          "8b672c0",
+          "c023565",
+          "b49e7bd",
+          "108ad0a"
+        ],
+        "messages": [
+          "01MAFZQRZ8N9315PDNJQK0NBMW",
+          "01MAFZPN0657PXZ01Y83NBR0PV",
+          "01MAFZS829PKCPQ32HQ1HS35WG",
+          "01MAFZVE3PHJJSM0F9Z995S65T"
+        ]
+      },
+      "final_record": "REQ-BDC-1123",
+      "clauses": [
+        "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+        "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`.",
+        "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
+      ],
+      "ordering_clause": "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+      "definition": {
+        "term": "resolved",
+        "text": "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+      },
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim, the cache replaces the local issue row with bd's current row. (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "reason": "Refusal of an admitted offline claim now sets its outbox entry resolved at refusal and replaces the local row with bd current row, so1109 confirmed-or-resolved barrier is released without creating a conflict."
+    },
+    {
+      "id": "B2-33-CONFLICT-002",
+      "kind": "conflict",
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1112"
+      ],
+      "status": "resolved",
+      "authority": {
+        "commits": [
+          "8b672c0",
+          "c023565",
+          "b49e7bd",
+          "108ad0a"
+        ],
+        "messages": [
+          "01MAFZQRZ8N9315PDNJQK0NBMW",
+          "01MAFZPN0657PXZ01Y83NBR0PV",
+          "01MAFZS829PKCPQ32HQ1HS35WG",
+          "01MAFZVE3PHJJSM0F9Z995S65T"
+        ]
+      },
+      "final_record": "REQ-BDC-1112",
+      "clauses": [
+        "For each conflict, the cache MUST store base, ours and theirs rows as Dolt does.",
+        "The cache MUST keep both versions until the conflict is resolved.",
+        "A conflict resolution MUST choose ours, theirs or a merged row as its result."
+      ],
+      "definition": {
+        "term": "conflict",
+        "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      },
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does. Writes that carry no expected revision, such as claims, never fail a precondition, so a refused claim is not a conflict (REQ-BDC-1123). (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "reason": "Conflict now explicitly means failed expected-revision precondition, including already-existing create ids. Claims have no expected revision, so refusal is outside1112/ADR1104 conflict retention even if bd row changed concurrently. Later writes based on the refused claim can fail their own expected revision and then produce a conflict."
+    }
+  ],
+  "prior_findings_archive": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/v1/batch2-summary.json",
+  "remaining_gap": "B2-GAP-001 ownerD7 positive blocker closure/local-write scope policy remains held1111",
+  "phase_accepted": false,
+  "quality_calls": 0,
+  "record_edits": 0,
+  "git_bd_PR_mutations": 0,
+  "provenance_metadata_correction": {
+    "change": "Provenance metadata only: monty-invoke jj:source now points to committed owner authority .sc/judge-jev/review/d4-d6/definition-rulings.json.",
+    "previous_definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
+    "previous_definitions_sha256": "4ec5bd43676841d7118756c64524e2bc4f55a7cfb4c38baeed4cc6a5a0295403",
+    "all33_supplied_term_text_arrays_identical_v2_v3": true,
+    "index_unchanged": true,
+    "model_calls": 0,
+    "quality_calls": 0,
+    "record_semantics_changed": false
+  },
+  "v2_summary_preserved": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/v2/batch2-summary.json",
+  "runtime_baseline_update": {
+    "authority": [
+      "48aad7b",
+      "df97a20"
+    ],
+    "runtime": "sc-runtime v0.7.1",
+    "changed_objects_and_contexts": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "other31_identical_verified": true,
+    "new_model_calls": 9,
+    "pairs_each": 3,
+    "no_skipped_or_failed_packs": true,
+    "previous_summary": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/before-runtime-071/batch2-summary.json"
+  },
+  "project_mismatch_wire_update": {
+    "source": "331038b",
+    "only_changed_object_and_context": "REQ-BDC-1105",
+    "other32_objects_and_contexts_identical_verified": true,
+    "new_model_calls": 9,
+    "pairs_each": 3,
+    "skipped": [],
+    "failed_packs": [],
+    "code": "invalid_argument",
+    "reason": "project_mismatch",
+    "previous_summary": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/before-project-mismatch/batch2-summary.json"
+  },
+  "explicit_phase_holds": [
+    {
+      "bead": "bdc-49h.16",
+      "decision": "D7",
+      "scope": "REQ-BDC-1111 positive blocker closure and local-write scope exception",
+      "state": "held;1111 unchanged/incomplete; noA modelcalls or acceptance"
+    },
+    {
+      "bead": "bdc-49h.17",
+      "scope": "Align/relock ANC-001 statement and provenance with owner sc-runtime v0.7.1 baseline, preserving original quote",
+      "assignee": "arch-bdc",
+      "state": "Pending source-file alignment; current ANC-001 literally remains v0.7.0. Explicit owner df97a20/48aad7b controls current records. Not a new record-comparison blocker; no claim that anchor is updated."
+    }
+  ],
+  "project_enforce_capability_update": {
+    "source": "b3efa7e",
+    "only_changed_object_and_context": "REQ-BDC-1106",
+    "other32_objects_and_contexts_identical_verified": true,
+    "new_model_calls": 9,
+    "pairs_each": 3,
+    "skipped": [],
+    "failed_packs": [],
+    "new_findings": [],
+    "capability_not_route_or_write": true,
+    "previous_summary": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/before-project-enforce/batch2-summary.json"
+  }
+}

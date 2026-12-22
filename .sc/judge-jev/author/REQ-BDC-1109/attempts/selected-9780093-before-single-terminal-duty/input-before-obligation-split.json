@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1109",
+  "file": "docs/records/REQ-BDC-1109.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "The pusher delivers outbox entries for one issue in commit order. An entry with an after-edge to a pending local create is not delivered before that create. Only an entry that failed because bd was unavailable is retried; an entry refused by bd or failing its precondition stays in the outbox as refused or conflict. (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1109",
+    "title": "Outbox delivery order and retry",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "The order and retry of outbox delivery to bd",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

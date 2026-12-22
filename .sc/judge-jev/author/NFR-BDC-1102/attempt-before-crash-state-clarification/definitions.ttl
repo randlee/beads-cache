@@ -1,0 +1,17 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/bd> a jj:Attachment ;
+ jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+ jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/daemon> a jj:Attachment ;
+ jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+ jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:definition:phase-e/NFR-BDC-1102/acknowledged-write> a jj:Definition ;
+ jj:term "acknowledged write" ;
+ jj:text "A write for which the client has received an acknowledgement." ;
+ jj:source "docs/plans/phase-e/plan.md" ;
+ jj:attachedTo <urn:judge-jev:attachment:phase-e/NFR-BDC-1102/acknowledged-write> .
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1102/acknowledged-write> a jj:Attachment ;
+ jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .

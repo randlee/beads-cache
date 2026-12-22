@@ -1,0 +1,48 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "REQ-BDC-1111",
+    "outcome": "blocked",
+    "quality_ready": true,
+    "file": "docs/records/REQ-BDC-1111.md",
+    "sha256": "f0361f1912a543403083ebf819d320a8d00fe5200dd33218f852835d09374678",
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "minimum_gating_median": 0.92,
+    "borderline": false,
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1111-1-r1",
+        "file": ".sc/judge-jev/author/REQ-BDC-1111/1-r1.json"
+      },
+      {
+        "run": "REQ-BDC-1111-1-r2",
+        "file": ".sc/judge-jev/author/REQ-BDC-1111/1-r2.json"
+      },
+      {
+        "run": "REQ-BDC-1111-1-r3",
+        "file": ".sc/judge-jev/author/REQ-BDC-1111/1-r3.json"
+      }
+    ],
+    "gate": ".sc/judge-jev/author/REQ-BDC-1111/gate.json",
+    "private_import": {
+      "index": ".sc/judge-jev/author/REQ-BDC-1111/index.json",
+      "records": 1,
+      "issues": 0,
+      "byte_identical_to_target": true
+    },
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": [],
+      "reason": "Parent-coordinated complete-corpus review is pending; private single-record quality corpus is not acceptance."
+    },
+    "blocking_question": "Can the parent provide the final stable full-corpus import for cross-record review?",
+    "source_coverage": "One storage-set restriction faithfully preserves only members or direct/transitive blockers; no completeness obligation added."
+  },
+  "error": null
+}

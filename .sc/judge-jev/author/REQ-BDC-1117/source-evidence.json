@@ -1,0 +1,12 @@
+{
+  "source": ".sc/judge-jev/author/REQ-BDC-1117/input.json",
+  "anchors": [
+    "ANC-009",
+    "ANC-011"
+  ],
+  "plan_refs": [
+    "docs/plans/phase-e/plan.md:343",
+    "docs/plans/phase-e/plan.md:354"
+  ],
+  "note": "Only supplied source clause used; publication/shared consumer duties remain context, not additional obligations."
+}

@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T19:56:44.595957+00:00",
+    "files": 1,
+    "records": 1
+  },
+  "requirements": [
+    {
+      "id": "NFR-BDC-1103",
+      "title": "Deterministic tests",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load."
+          },
+          {
+            "modal": "Must",
+            "text": "Each test MUST pass the same way on every run."
+          }
+        ]
+      },
+      "rationale": "The phase intent and owner rule require deterministic tests. Controlled inputs keep test behavior independent of scheduling and host load. This record follows the new-record authoring process in ANC-019.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspect each test's drivers and verify that they are controlled inputs with no sleep, real-time, race, event-loop-ordering or load dependency.",
+            "checked": false
+          },
+          {
+            "text": "Review each test's controlled-input execution and verify that its passing behavior is the same on every run.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "decisions": [],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 1,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}

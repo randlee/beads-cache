@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": false,
+    "pairs": 3,
+    "requests": 1,
+    "skipped": [],
+    "entries": [
+      {
+        "item": "REQ-BDC-1123",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 1,
+        "statement": "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.02,
+          "unrelated": 0.98
+        }
+      },
+      {
+        "item": "REQ-BDC-1123",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 2,
+        "statement": "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.05,
+          "unrelated": 0.94
+        }
+      },
+      {
+        "item": "REQ-BDC-1123",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 3,
+        "statement": "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.09,
+          "unrelated": 0.9
+        }
+      }
+    ],
+    "model": "jev-1.14.0",
+    "models": [
+      "jev-1.14.0"
+    ]
+  }
+}

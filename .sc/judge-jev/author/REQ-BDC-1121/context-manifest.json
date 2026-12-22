@@ -1,0 +1,21 @@
+{
+  "record_id": "REQ-BDC-1121",
+  "file": "docs/records/REQ-BDC-1121.md",
+  "gate_path": ".sc/judge-jev/author/REQ-BDC-1121/gate.json",
+  "index_path": ".sc/judge-jev/author/REQ-BDC-1121/index.json",
+  "definitions_paths": [
+    ".sc/judge-jev/batches/shared.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1109/definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1121/definitions.ttl"
+  ],
+  "raw_run_paths": [
+    ".sc/judge-jev/author/REQ-BDC-1121/1-r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1121/1-r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1121/1-r3.json"
+  ],
+  "input_brief_path": ".sc/judge-jev/author/REQ-BDC-1121/input.json",
+  "result_path": ".sc/judge-jev/author/REQ-BDC-1121/author-result.json",
+  "private_record_path": ".sc/judge-jev/author/REQ-BDC-1121/project/docs/records/REQ-BDC-1121.md",
+  "record_sha256": "bea7d2520e830878d3d51ddfd5dd2ed935a3fa464125ce4a55473919101a8e79",
+  "target_private_identical": true
+}

@@ -1,0 +1,31 @@
+{
+  "record_id": "ADR-BDC-1101",
+  "outcome": "quality-ready",
+  "file": "docs/records/ADR-BDC-1101.md",
+  "sha256": "5c2c0edb2bff3004b8b42684704bcc752e7e1146bd2eaec4ef9d1ef3de44643b",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/index.json",
+  "gate": ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/definitions.ttl",
+    ".sc/judge-jev/review/d4-d6/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/r1.json",
+    ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/r2.json",
+    ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 1.0,
+  "borderline": false,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "cross_record_review_complete": false
+}

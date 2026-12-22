@@ -1,0 +1,16 @@
+{
+  "concern": "Test determinism",
+  "statement_limit": 2,
+  "statements": [
+    {
+      "index": 1,
+      "duty": "Drive tested logic with controlled inputs; enumerated excluded mechanisms constrain that one driver duty."
+    },
+    {
+      "index": 2,
+      "duty": "Preserve passing behavior across runs."
+    }
+  ],
+  "source": "Exact supplied source.clause in input.json; Phase E intent and owner test rule.",
+  "metadata_preserved": true
+}

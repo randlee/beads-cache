@@ -1,0 +1,136 @@
+[
+  {
+    "record_id": "REQ-BDC-1112",
+    "outcome": "quality-ready",
+    "file": "docs/records/REQ-BDC-1112.md",
+    "sha256": "09dd00212d6033a6a43f43ca409b652d00bea49d9198e25c3b2a9ac00e9d1342",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does. Writes that carry no expected revision, such as claims, never fail a precondition, so a refused claim is not a conflict (REQ-BDC-1123). (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.88,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review_complete": false,
+    "private_context": [
+      {
+        "term": "Dolt",
+        "text": "The database backing bd and the model for storing conflict rows as base, ours and theirs."
+      },
+      {
+        "term": "base",
+        "text": "The common prior issue row used to represent a local/bd conflict."
+      },
+      {
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      },
+      {
+        "term": "both versions",
+        "text": "The local version and the colliding bd version, represented by ours and theirs."
+      },
+      {
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd."
+      },
+      {
+        "term": "conflict",
+        "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      },
+      {
+        "term": "merged row",
+        "text": "A resolution row combining the local and bd versions."
+      },
+      {
+        "term": "ours",
+        "text": "The locally changed issue row in a stored conflict."
+      },
+      {
+        "term": "theirs",
+        "text": "The bd-side issue row in a stored conflict."
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1123",
+    "outcome": "quality-ready",
+    "file": "docs/records/REQ-BDC-1123.md",
+    "sha256": "d435332ded24939c99b41d51fa22d9112eb08d787b0e4d92e695e7bd303d0aee",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim, the cache replaces the local issue row with bd's current row. (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers-boundary.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.96,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final frozen corpus review after boundary source changes."
+    },
+    "blocking_question": null,
+    "private_context": [
+      {
+        "term": "/v0 write",
+        "text": "A request to one of the supported write operations issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.add, issues.claim, issues.release or issues.heartbeat that the daemon accepts after its project check and local validation. A request answered with 400, 404 or 409 is not a write: it commits nothing and enqueues nothing."
+      },
+      {
+        "term": "admitted /v0 claim",
+        "text": "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon\u2019s request validation, including the Bd-Project-Id check of REQ-BDC-1105."
+      },
+      {
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      },
+      {
+        "term": "conflict",
+        "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      },
+      {
+        "term": "local store",
+        "text": "The local database in which beads-cache commits writes before their later delivery to bd."
+      },
+      {
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state."
+      },
+      {
+        "term": "resolved",
+        "text": "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+      }
+    ]
+  }
+]

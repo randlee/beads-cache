@@ -1,0 +1,31 @@
+{
+  "record_id": "REQ-BDC-1120",
+  "id_valid": true,
+  "statement_limit": 2,
+  "independent_duties": [
+    {
+      "source": "Each Dolt database has its own SQLite file",
+      "duty": "Provide a separate SQLite file for each Dolt database.",
+      "concern": "SQLite file ownership per database"
+    },
+    {
+      "source": "opened on first use",
+      "duty": "Open the database SQLite file on first use.",
+      "concern": "SQLite file opening lifecycle"
+    },
+    {
+      "source": "closed after 1 hour with no request",
+      "duty": "Close the database SQLite file after one hour with no request.",
+      "concern": "SQLite file idle-close lifecycle"
+    }
+  ],
+  "all_serve_named_concern": true,
+  "named_concern": "SQLite file lifecycle per database",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Each Dolt database has its own SQLite file, opened on first use and closed after 1 hour with no request. (Sources: decision D-4 (bdc-49h.1, recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "decision": "blocked before authoring: three independent duties exceed explicit ceiling two",
+  "target_created": false,
+  "jev_calls": 0
+}

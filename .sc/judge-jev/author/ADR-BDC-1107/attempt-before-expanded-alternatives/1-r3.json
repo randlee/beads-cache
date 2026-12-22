@@ -1,0 +1,113 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": false,
+    "results": [
+      {
+        "record": {
+          "id": "ADR-BDC-1107",
+          "kind": "adr",
+          "source": {
+            "raptor_index": ".sc/judge-jev/author/ADR-BDC-1107/index.json"
+          }
+        },
+        "tree": {
+          "id": "quality-adr",
+          "sha256": "2ee15b3641c6e3effae3eb7892151a110f0eda740080f83a0a1be9e2cd257fc1",
+          "source": "shipped",
+          "path": ".codex/skills/judge-jev/assets/questions/quality-adr.json"
+        },
+        "definitions": [
+          {
+            "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1107/3",
+            "term": "agent tooling",
+            "digest": "2fef5e4229e9f2d479ab430ce5171b4a7a11a684420d21be3462f8afec00f651"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1107/4",
+            "term": "boundary lint",
+            "digest": "37f055d78ca1980478f6a100e29be704c8db4e4ae492185c1057236f7fd4bf61"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1107/1",
+            "term": "conflict hook",
+            "digest": "a8de6fac1868c19824a6eb7c7a28b6c2de7499c51d76e221851b55d853d66d00"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1107/2",
+            "term": "notify command",
+            "digest": "975d82c301c23b0c272ee95b7f5e5eb298e7a7355a3ce03583f3f4a3897c6470"
+          }
+        ],
+        "verdict": "no",
+        "path": [
+          "wave-1"
+        ],
+        "waves": [
+          {
+            "node": "wave-1",
+            "request_id": "quality/ADR-BDC-1107/wave-1/r1",
+            "reason": [
+              {
+                "id": "context",
+                "text": "`item.text` is one architecture decision record as JSON. Does its context name the problem and the forces behind the decision?",
+                "choice": "problem and forces",
+                "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+                "confidence": 0.89,
+                "probabilities": {
+                  "background only": 0.06,
+                  "missing": 0.01,
+                  "problem and forces": 0.93
+                },
+                "runner_up": {
+                  "choice": "background only",
+                  "probability": 0.06,
+                  "criterion": "Gives background but no problem. Fix: state the problem."
+                }
+              },
+              {
+                "id": "alternatives",
+                "text": "`item.text` is one architecture decision record as JSON. Does it name the alternatives considered?",
+                "choice": "none",
+                "criterion": "Names no alternative. Fix: add alternatives.",
+                "confidence": 0.4,
+                "probabilities": {
+                  "named only": 0.01,
+                  "named with reasons rejected": 0.39,
+                  "none": 0.6
+                },
+                "runner_up": {
+                  "choice": "named with reasons rejected",
+                  "probability": 0.39,
+                  "criterion": "Names alternatives and why each was rejected."
+                }
+              },
+              {
+                "id": "consequences",
+                "text": "`item.text` is one architecture decision record as JSON. Does it name the decision's consequences?",
+                "choice": "positive and negative",
+                "criterion": "Names benefits and costs.",
+                "confidence": 1.0,
+                "probabilities": {
+                  "missing": 0.0,
+                  "positive and negative": 1.0,
+                  "positive only": 0.0
+                },
+                "runner_up": null
+              }
+            ],
+            "next": null,
+            "verdict": "no",
+            "models": [
+              "jev-1.14.0"
+            ]
+          }
+        ]
+      }
+    ],
+    "log": {
+      "run": "ADR-BDC-1107-1-r3"
+    }
+  }
+}

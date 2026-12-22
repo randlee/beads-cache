@@ -1,0 +1,23 @@
+{
+  "record_id": "REQ-BDC-1112",
+  "attempt": 3,
+  "source_input": ".sc/judge-jev/author/REQ-BDC-1112/input-3.json",
+  "record": "docs/records/REQ-BDC-1112.md",
+  "record_snapshot": ".sc/judge-jev/author/REQ-BDC-1112/record-3.md",
+  "record_sha256": "6d166f8db6b0f84fd81b02e3badf1f5f6d658fa758f9adedefd3676413a31541",
+  "index": ".sc/judge-jev/author/REQ-BDC-1112/index-3.json",
+  "providers": [
+    ".sc/judge-jev/author/REQ-BDC-1112/provider-3.definitions.ttl"
+  ],
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1112/definitions-3.ttl"
+  ],
+  "runs": [
+    ".sc/judge-jev/author/REQ-BDC-1112/3-r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1112/3-r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1112/3-r3.json"
+  ],
+  "gate": ".sc/judge-jev/author/REQ-BDC-1112/gate-3.json",
+  "record_unchanged_after_judgment": true,
+  "cross_record_review_pending": true
+}

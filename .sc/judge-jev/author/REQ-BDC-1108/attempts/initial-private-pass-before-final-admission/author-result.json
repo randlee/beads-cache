@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "REQ-BDC-1108",
+    "quality_ready": true,
+    "outcome": "blocked",
+    "file": "docs/records/REQ-BDC-1108.md",
+    "sha256": "92f9cac8b0708389b4208e82f902e208284fc51bc4eb567704aae44cce83eb53",
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "minimum_gating_median": 0.96,
+    "borderline": false,
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1108-1-r1",
+        "result": ".sc/judge-jev/author/REQ-BDC-1108/1-r1.json"
+      },
+      {
+        "run": "REQ-BDC-1108-1-r2",
+        "result": ".sc/judge-jev/author/REQ-BDC-1108/1-r2.json"
+      },
+      {
+        "run": "REQ-BDC-1108-1-r3",
+        "result": ".sc/judge-jev/author/REQ-BDC-1108/1-r3.json"
+      }
+    ],
+    "gate": ".sc/judge-jev/author/REQ-BDC-1108/gate.json",
+    "private_import": {
+      "records": 1,
+      "issues": 0,
+      "index": ".sc/judge-jev/author/REQ-BDC-1108/index.json",
+      "target_byte_identical": true
+    },
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": [],
+      "evidence": null
+    },
+    "blocking_question": "Complete-corpus cross-record review is pending parent orchestration after all record attempts stabilize."
+  },
+  "error": null
+}

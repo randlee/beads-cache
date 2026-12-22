@@ -1,0 +1,35 @@
+{
+  "record_id": "REQ-BDC-1103",
+  "outcome": "quality-ready",
+  "file": "docs/records/REQ-BDC-1103.md",
+  "sha256": "50ca8c402b061f4b8df5f2a4c7a06fc6e3cbbab3bd66d5c32d17168d5de32f35",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters), except the issues.is_blocked column. (2) The store has no is_blocked column, because ready and blocked are calculated and never stored (owner decision D-1; REQ-BDC-1114). (3) beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004, ANC-017, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/index.json",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/definitions.ttl",
+    ".sc/judge-jev/review/d4-d6/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.98,
+  "borderline": false,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent coordinates final full-corpus review after all source-authorized rewrites."
+  },
+  "blocking_question": null
+}

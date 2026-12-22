@@ -1,0 +1,2218 @@
+{
+  "complete": true,
+  "record_id": "REQ-BDC-1101",
+  "index": ".sc/judge-jev/review/final-index-33-v3.json",
+  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123"
+  ],
+  "candidate_record": {
+    "id": "REQ-BDC-1101",
+    "title": "Workspace generated from the sc-runtime v0.7.1 template",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc",
+    "supersedes": null,
+    "superseded_by": null,
+    "requirement_statement": {
+      "text": "",
+      "statements": [
+        {
+          "modal": "Must",
+          "text": "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`."
+        },
+        {
+          "modal": "Must",
+          "text": "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        }
+      ]
+    },
+    "rationale": "ANC-001 and ANC-020 establish the workspace origin and the ownership of runtime services. The owner selected a clean sc-runtime v0.7.1 install; generation uses the specified template variables, while sc-runtime supplies the daemon, config, logging, transport and storage.",
+    "success_criteria": {
+      "text": "",
+      "acceptance_criteria": [
+        {
+          "text": "Generation evidence identifies the sc-runtime v0.7.1 template, `just new`, and variables `db=sqlite`, `mcp=true`, `cron=true`, `ui=none`.",
+          "checked": false
+        },
+        {
+          "text": "Inspection of the generated workspace finds daemon, config, logging, transport and storage provided by sc-runtime crates rather than beads-cache implementations.",
+          "checked": false
+        }
+      ],
+      "test_evidence": []
+    },
+    "dependencies": {
+      "text": "",
+      "requires": [],
+      "related": []
+    },
+    "product_applicability": {
+      "text": "",
+      "applies_to": [],
+      "does_not_apply_to": []
+    },
+    "implementation_notes": {
+      "text": "",
+      "key_considerations": []
+    },
+    "test_strategy": {
+      "text": "",
+      "test_types": []
+    },
+    "related_documents": {
+      "text": "",
+      "requirements": [],
+      "architecture_decisions": [],
+      "design_documents": [],
+      "work_items": [],
+      "external_references": []
+    }
+  },
+  "source": {
+    "briefs": ".sc/judge-jev/review/owner-design-final/runtime-briefs-v3.json",
+    "brief": {
+      "mode": "req",
+      "record_id": "REQ-BDC-1101",
+      "file": "docs/records/REQ-BDC-1101.md",
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "vars": {
+        "id": "REQ-BDC-1101",
+        "title": "Workspace generated from the sc-runtime v0.7.1 template",
+        "status": "Approved",
+        "version": "1.0.0",
+        "created": "2026-12-22",
+        "last_updated": "2026-12-22",
+        "owner": "arch-bdc"
+      },
+      "concern": "The workspace origin and which code provides runtime services",
+      "statement_limit": 2,
+      "project": "beads-cache",
+      "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+    },
+    "plan_snapshot": ".sc/judge-jev/review/d4-d6/plan-frozen-v1.md",
+    "records_vs_design": "docs/plans/phase-e/records-vs-design.md",
+    "discussion": "docs/plans/phase-e/discussion.md",
+    "source_commit": "48aad7b",
+    "coverage": "Current v0.7.1 brief, owner baseline ruling and all candidate sections read. E0.1 records the exact generation commit; no obsolete23f4e0c pin remains in the current imported object.",
+    "known_design_parameter_note": "records-vs-design.md labels the exact template commit and vars as minor architect-supplied detail; they remain explicit in the current brief. This review does not claim those exact values are owner verbatim.",
+    "runtime_baseline_authority": [
+      "48aad7b",
+      "df97a20",
+      "lead message01MAG0N561XTV95F0N2Q413DQT",
+      "architect message01MAG0RMVDRWRZ7N88YSQHD9RF"
+    ],
+    "anchor_alignment": {
+      "status": "source_alignment_pending",
+      "source": "docs/plans/phase-e/anchors.json#ANC-001",
+      "observed_statement": "The locked ANC-001 statement still names sc-runtime v0.7.0.",
+      "current_authority": [
+        "48aad7b",
+        "df97a20",
+        "lead message01MAG0N561XTV95F0N2Q413DQT",
+        "architect message01MAG0RMVDRWRZ7N88YSQHD9RF"
+      ],
+      "resolution": "Explicit owner selection of clean v0.7.1 supersedes the old baseline; current briefs and imported REQ1101/ADR1101 agree. Exact generation commit is recorded in E0.1 when generating. Anchor text has not been edited by this reviewer and is not claimed aligned.",
+      "blocks_record_comparison": false,
+      "phase_acceptance_asserted": false
+    }
+  },
+  "definitions_review": {
+    "complete": true,
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
+    "all_record_contexts_read": [
+      "ADR-BDC-1101",
+      "ADR-BDC-1102",
+      "ADR-BDC-1103",
+      "ADR-BDC-1104",
+      "ADR-BDC-1105",
+      "ADR-BDC-1106",
+      "ADR-BDC-1107",
+      "NFR-BDC-1101",
+      "NFR-BDC-1102",
+      "NFR-BDC-1103",
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104",
+      "REQ-BDC-1105",
+      "REQ-BDC-1106",
+      "REQ-BDC-1107",
+      "REQ-BDC-1108",
+      "REQ-BDC-1109",
+      "REQ-BDC-1110",
+      "REQ-BDC-1111",
+      "REQ-BDC-1112",
+      "REQ-BDC-1113",
+      "REQ-BDC-1114",
+      "REQ-BDC-1115",
+      "REQ-BDC-1116",
+      "REQ-BDC-1117",
+      "REQ-BDC-1118",
+      "REQ-BDC-1119",
+      "REQ-BDC-1120",
+      "REQ-BDC-1121",
+      "REQ-BDC-1122",
+      "REQ-BDC-1123"
+    ],
+    "distinct_term_text_pairs_read": 117,
+    "candidate": [
+      {
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API."
+      },
+      {
+        "term": "just new",
+        "text": "The command used to generate the workspace from the template."
+      },
+      {
+        "term": "sc-runtime",
+        "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+      },
+      {
+        "term": "sc-runtime crates",
+        "text": "The sc-runtime framework crates providing the daemon, config, logging, transport and storage."
+      },
+      {
+        "term": "sc-runtime v0.7.1 template",
+        "text": "The sc-runtime application template at v0.7.1."
+      },
+      {
+        "term": "workspace",
+        "text": "The beads-cache workspace generated for this phase."
+      }
+    ],
+    "assessment": "Current definitions narrow conflict to failed revision preconditions (including already_exists); no-expected-revision claims are excluded. Admitted claims pass project validation. Canonical monty-invoke is consistent with backend versus consumer-hook roles. No additional conflict, overlap or source gap identified.",
+    "final_context_review": "All33 original contexts read at v1; changed term/text states conflict, admitted /v0 claim and canonical monty-invoke read at v2. Every v2/v3 per-record term/text array is equal; v3 source metadata was read.",
+    "metadata_only_v3_verified": true,
+    "runtime_delta": {
+      "changed_contexts": [
+        "REQ-BDC-1101",
+        "ADR-BDC-1101"
+      ],
+      "other31_contexts_identical_to_v3": true,
+      "current_template_definition": "The sc-runtime application template at v0.7.1.",
+      "authority": [
+        "48aad7b",
+        "df97a20",
+        "lead message01MAG0N561XTV95F0N2Q413DQT",
+        "architect message01MAG0RMVDRWRZ7N88YSQHD9RF"
+      ]
+    }
+  },
+  "model_evidence": {
+    "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-dry.json",
+    "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck.json",
+    "run_name": "owner-design-final-REQ-BDC-1101",
+    "model": "jev-1.14.0",
+    "models": [
+      "jev-1.14.0"
+    ],
+    "pairs": 69,
+    "requests": 9,
+    "skipped": [],
+    "scope": "Fresh runtime refresh plus preserved prior proof; every32 peers current, probabilities only leads.",
+    "v1_full": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-dry.json",
+      "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck.json",
+      "run_name": "owner-design-final-REQ-BDC-1101",
+      "model": "jev-1.14.0",
+      "models": [
+        "jev-1.14.0"
+      ],
+      "pairs": 69,
+      "requests": 9,
+      "skipped": [],
+      "scope": "Fresh --against-all --split over all32peers; probabilities were leads only, no threshold filtering."
+    },
+    "delta": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v2-dry.json",
+      "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v2.json",
+      "run_name": "owner-design-final-v2-REQ-BDC-1101",
+      "model": "jev-1.14.0",
+      "models": [
+        "jev-1.14.0"
+      ],
+      "pairs": 6,
+      "requests": 1,
+      "skipped": [],
+      "compared_records": [
+        "REQ-BDC-1112",
+        "REQ-BDC-1123"
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e"
+    },
+    "runtime_refresh": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3-dry.json",
+      "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "run_name": "owner-design-final-v3-REQ-BDC-1101",
+      "model": "jev-1.14.0",
+      "models": [
+        "jev-1.14.0"
+      ],
+      "pairs": 69,
+      "requests": 9,
+      "skipped": [],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "scope": "All32 peers, fresh full split call"
+    },
+    "historical_v1_pairs": 69,
+    "current_effective_pairs": 69
+  },
+  "table": [
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "ADR-BDC-1101",
+      "shared_concern": "template provenance and runtime-service ownership; fresh-scaffold decision and deferred domain-code estimate",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Decision: regenerate beads-cache from the sc-runtime v0.7.1 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source_snapshot": ".sc/judge-jev/review/owner-design-final/runtime-briefs-v3.json#ADR-BDC-1101"
+      },
+      "review": "Both select clean sc-runtime v0.7.1. The ADR owns regeneration/reference-only/abandoned-phase decision and consequences; REQ1101 adds exact generator variables and runtime-service ownership. Compatible refinement; deleting either loses obligations or decision context.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "ADR-BDC-1101",
+          "statement_index": null,
+          "statement": null,
+          "overlap_p": 0.62,
+          "relation": {
+            "A restricts B": 0.08,
+            "B restricts A": 0.03,
+            "both": 0.01,
+            "compatible": 0.86,
+            "unrelated": 0.02
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "ADR-BDC-1102",
+      "shared_concern": "template provenance and runtime-service ownership; HTTP protocol and per-database mount decision",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Decision: serve bd's /v0 API on one daemon with a /db/<name> mount per Dolt database. Forces: bd connect takes a mount root; bd serves one project per server; 30-50 databases, 5-10 active. Rejected: one daemon per database (process count), own API (stock bd could not connect), BDP now (only on bd main, experimental; deferred). Consequences. Positive: stock bd connect works against the cache with no bd change; one process serves all databases; bd's OpenAPI document is the contract. Negative: the daemon must follow bd's /v0 wire changes on every bd upgrade; bd's routes stay out of sc-runtime's generated OpenAPI and need their own spec path and the split_verb workaround; BDP clients are not served until a later phase. (Sources: ANC-005, ANC-006, ANC-016, ANC-018; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs HTTP protocol and per-database mount decision. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "ADR-BDC-1102",
+          "statement_index": null,
+          "statement": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.05,
+            "B restricts A": 0.02,
+            "both": 0.01,
+            "compatible": 0.27,
+            "unrelated": 0.65
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "ADR-BDC-1103",
+      "shared_concern": "template provenance and runtime-service ownership; local source-of-truth/outbox decision",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Decision: the cache is the local source of truth; writes commit locally and a transactional outbox delivers them. Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). Consequences. Positive: reads and writes answer without waiting on bd and keep working when the VPN or Wi-Fi drops; an acknowledged write survives a crash because the outbox row commits with it. Negative: bd sees local writes late, so other bd users read stale data until the pusher delivers; the cache can diverge from bd, which creates conflicts that someone must resolve; the outbox, pusher and conflict tables are code and storage the cache must own and test. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs local source-of-truth/outbox decision. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "ADR-BDC-1103",
+          "statement_index": null,
+          "statement": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.03,
+            "B restricts A": 0.01,
+            "both": 0.01,
+            "compatible": 0.2,
+            "unrelated": 0.75
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "ADR-BDC-1104",
+      "shared_concern": "template provenance and runtime-service ownership; Dolt-shaped conflict decision",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Decision: store conflicts as base, ours, theirs like Dolt and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs Dolt-shaped conflict decision. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "ADR-BDC-1104",
+          "statement_index": null,
+          "statement": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "ADR-BDC-1105",
+      "shared_concern": "template provenance and runtime-service ownership; CLI-first transport, remote HTTP and rejected Monty bd calls",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope); HTTP only; calling bd through monty-invoke (declined by the owner: Monty is for scripted jobs and hooks such as the conflict hook and sync rules, not for calling bd). Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs CLI-first transport, remote HTTP and rejected Monty bd calls. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "ADR-BDC-1105",
+          "statement_index": null,
+          "statement": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.04,
+            "B restricts A": 0.02,
+            "both": 0.01,
+            "compatible": 0.24,
+            "unrelated": 0.69
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "ADR-BDC-1106",
+      "shared_concern": "template provenance and runtime-service ownership; shared published backend-crate ownership",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Problem: btit and beads-cache both need to read and write bd, but today each would carry its own copy of the backend code; btit's traits live inside its src-tauri app and sc-beads is an unpublished verbatim copy, so fixes drift between the two. A consumer that talks to bd over the CLI must not be forced to compile an HTTP client, and the reverse. Decision: sc-beads (trait), sc-bd-cli and sc-bd-http, published to crates.io, used by beads-cache and btit; async by default with a sync feature. Forces: btit has the same traits inside src-tauri; two backends share one trait. Rejected: one crate with both transports (forces dependencies), sync-only trait (both consumers use tokio). Consequences. Positive: btit and beads-cache share one tested backend API; a consumer links only the transport it uses; async by default matches both tokio consumers. Negative: three crates must be versioned and published together on crates.io; a trait change needs agreement with btit; the sync feature doubles the trait surface that must be tested. (Sources: ANC-009, ANC-010; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs shared published backend-crate ownership. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "ADR-BDC-1106",
+          "statement_index": null,
+          "statement": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.14,
+            "B restricts A": 0.01,
+            "both": 0.02,
+            "compatible": 0.18,
+            "unrelated": 0.65
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "ADR-BDC-1107",
+      "shared_concern": "template provenance and runtime-service ownership; consumer-configured job/run-host extension point",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Decision: the conflict hook is an extension point for consumers, as sc-cron jobs are. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function (argv from configuration, never a shell). The product ships no hook script and its code names no consumer, carrying ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. The first consumer's hook, kept in its agent tooling outside the product, sends an agent message through monty-invoke and may render it with sc-compose. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not, and each consumer wants to react differently. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A shipped hook script with a single notify command: it fixes what a consumer can do (one message to one recipient) when consumers want different actions. (3) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (4) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and pile up, since nothing is discarded. (5) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: any consumer can act on conflicts its own way with no product change; the hook uses the same job model operators already configure for cron; lint_no_atm.py enforces neutrality mechanically. Negative: a consumer that wants notifications must write and configure a hook script; the product offers no notification out of the box. (Sources: ANC-015, ADR-BDC-0010, D-6 decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "D-6 configures a consumer sc-invoke job and generic run-host extension through the framework. It does not require beads-cache to reimplement runtime services or ship consumer-specific scripts.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "ADR-BDC-1107",
+          "statement_index": null,
+          "statement": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.06,
+            "unrelated": 0.91
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "NFR-BDC-1101",
+      "shared_concern": "template provenance and runtime-service ownership; local answers independent of bd connectivity",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+          "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Reads and writes on /v0 are answered from the local store without waiting on bd; when bd is unreachable they still answer. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs local answers independent of bd connectivity. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "NFR-BDC-1101",
+          "statement_index": 1,
+          "statement": "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.15,
+            "unrelated": 0.82
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "NFR-BDC-1101",
+          "statement_index": 2,
+          "statement": "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.12,
+            "unrelated": 0.85
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "NFR-BDC-1102",
+      "shared_concern": "template provenance and runtime-service ownership; preserved writes/outbox state after crash",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state.",
+          "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Two separate obligations, one statement each. (1) After a daemon crash and restart, every write that was acknowledged to a client is still in the local store, with its outbox entry in the state it had before the crash. (2) After restart, outbox entries in state pending are delivered to bd under REQ-BDC-1109's rules; entries in state refused or conflict are not sent again (REQ-BDC-1109). (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs preserved writes/outbox state after crash. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "NFR-BDC-1102",
+          "statement_index": 1,
+          "statement": "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.23,
+            "unrelated": 0.75
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "NFR-BDC-1102",
+          "statement_index": 2,
+          "statement": "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.05,
+            "unrelated": 0.95
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "NFR-BDC-1103",
+      "shared_concern": "template provenance and runtime-service ownership; deterministic test inputs",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Tests drive logic with controlled inputs and use no sleeps, real time, races, event-loop ordering or load; a test passes the same way on every run. (Sources: intent.md, owner rule; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs deterministic test inputs. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "NFR-BDC-1103",
+          "statement_index": 1,
+          "statement": "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.03,
+            "unrelated": 0.97
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "NFR-BDC-1103",
+          "statement_index": 2,
+          "statement": "Each test MUST pass the same way on every run.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.07,
+            "unrelated": 0.93
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1102",
+      "shared_concern": "template provenance and runtime-service ownership; pinned schema, wire-type and fixture provenance",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The store schema MUST be taken from bd v1.4.2.",
+          "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+          "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) The store schema is taken from bd v1.4.2. (2) The /v0 wire types are generated from bd v1.4.2's openapi.v0.yaml. (3) The conformance fixtures are bd v1.4.2's recorded --json output. (Sources: ANC-003; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs pinned schema, wire-type and fixture provenance. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1102",
+          "statement_index": 1,
+          "statement": "The store schema MUST be taken from bd v1.4.2.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.05,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.16,
+            "unrelated": 0.77
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1102",
+          "statement_index": 2,
+          "statement": "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.03,
+            "unrelated": 0.97
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1102",
+          "statement_index": 3,
+          "statement": "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1103",
+      "shared_concern": "template provenance and runtime-service ownership; schema layout with the D-1 blocked-state exclusion",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.",
+          "The store MUST NOT have an is_blocked column.",
+          "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters), except the issues.is_blocked column. (2) The store has no is_blocked column, because ready and blocked are calculated and never stored (owner decision D-1; REQ-BDC-1114). (3) beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004, ANC-017, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "sc-runtime provides the storage runtime; product migrations describe domain tables with the explicit D-1 exception. Domain schema content is not a replacement storage runtime.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1103",
+          "statement_index": 1,
+          "statement": "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.1,
+            "unrelated": 0.87
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1103",
+          "statement_index": 2,
+          "statement": "The store MUST NOT have an is_blocked column.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.08,
+            "unrelated": 0.91
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1103",
+          "statement_index": 3,
+          "statement": "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.08,
+            "unrelated": 0.91
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1104",
+      "shared_concern": "template provenance and runtime-service ownership; pinned bd HTTP contract and stock-client acceptance",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+          "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "The daemon serves bd's /v0 HTTP API as defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml (handshake api_version v0, wire_revision 2, problem+json errors), so that stock bd 1.4.2 bd connect accepts it. (Sources: ANC-005; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs pinned bd HTTP contract and stock-client acceptance. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1104",
+          "statement_index": 1,
+          "statement": "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.04,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.16,
+            "unrelated": 0.79
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1104",
+          "statement_index": 2,
+          "statement": "Stock bd v1.4.2 `bd connect` MUST accept the daemon.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.04,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.08,
+            "unrelated": 0.87
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1105",
+      "shared_concern": "template provenance and runtime-service ownership; database/project mounts and daemon process topology",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
+          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
+          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs database/project mounts and daemon process topology. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1105",
+          "statement_index": 1,
+          "statement": "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.03,
+            "B restricts A": 0.01,
+            "both": 0.01,
+            "compatible": 0.24,
+            "unrelated": 0.71
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1105",
+          "statement_index": 2,
+          "statement": "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1105",
+          "statement_index": 3,
+          "statement": "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.93
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1106",
+      "shared_concern": "template provenance and runtime-service ownership; MVP capabilities and unsupported-operation responses",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
+          "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
+          "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs MVP capabilities and unsupported-operation responses. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1106",
+          "statement_index": 1,
+          "statement": "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1106",
+          "statement_index": 2,
+          "statement": "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.09,
+            "unrelated": 0.89
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1106",
+          "statement_index": 3,
+          "statement": "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.1,
+            "unrelated": 0.89
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1107",
+      "shared_concern": "template provenance and runtime-service ownership; CLI command ownership",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
+          "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "bd verbs, including bd create, run through the stock bd CLI connected to the daemon. The bdc CLI holds only the bdc cache and bdc daemon command groups. (Sources: ANC-008; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs CLI command ownership. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1107",
+          "statement_index": 1,
+          "statement": "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.03,
+            "both": 0.0,
+            "compatible": 0.2,
+            "unrelated": 0.76
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1107",
+          "statement_index": 2,
+          "statement": "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.2,
+            "unrelated": 0.77
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1108",
+      "shared_concern": "template provenance and runtime-service ownership; admitted local writes and atomic outbox insertion",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Every /v0 write MUST be committed to the local store.",
+          "The daemon MUST answer a /v0 write without contacting bd.",
+          "A /v0 write\u2019s outbox entry MUST be inserted in the same transaction as the write."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) Every /v0 write is committed to the local store. (2) The daemon answers a /v0 write without contacting bd. (3) A /v0 write's outbox entry is inserted in the same transaction as the write. Definition: a /v0 write is a request to one of the write operations REQ-BDC-1106 lists that the daemon accepts after its project check and local validation; a request answered with 400, 404 or 409 is not a /v0 write. (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs admitted local writes and atomic outbox insertion. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1108",
+          "statement_index": 1,
+          "statement": "Every /v0 write MUST be committed to the local store.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.07,
+            "unrelated": 0.91
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1108",
+          "statement_index": 2,
+          "statement": "The daemon MUST answer a /v0 write without contacting bd.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.03,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.32,
+            "unrelated": 0.63
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1108",
+          "statement_index": 3,
+          "statement": "A /v0 write\u2019s outbox entry MUST be inserted in the same transaction as the write.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.05,
+            "unrelated": 0.95
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1109",
+      "shared_concern": "template provenance and runtime-service ownership; delivery prerequisites, retry and no resend after refusal",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+          "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+          "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) Order: the pusher delivers a pending outbox entry only after every earlier entry for the same issue, and every entry it has an after-edge to, is confirmed by bd or is in state resolved. (2) Retry: an entry whose delivery failed because bd was unavailable is sent again on the next push. (3) Kept state: an entry refused by bd, or failing its precondition, is never sent again. (Keeping that entry and its conflict rows is REQ-BDC-1112's obligation.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs delivery prerequisites, retry and no resend after refusal. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1109",
+          "statement_index": 1,
+          "statement": "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1109",
+          "statement_index": 2,
+          "statement": "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1109",
+          "statement_index": 3,
+          "statement": "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.0,
+            "unrelated": 1.0
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1110",
+      "shared_concern": "template provenance and runtime-service ownership; final local issue identifiers and collision handling",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Each issue created locally MUST receive an id minted with bd's algorithm.",
+          "If bd already holds the id when the create is delivered, the create MUST be recorded as a conflict.",
+          "A locally minted id MUST NOT change after delivery to bd."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) An issue created locally receives an id minted with bd's algorithm (sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix). (2) A locally minted id is never changed after delivery to bd. (3) If bd already holds that id when the create is delivered, the create is recorded as a conflict. (Sources: plan.md 3.4, decision D-2; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs final local issue identifiers and collision handling. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1110",
+          "statement_index": 1,
+          "statement": "Each issue created locally MUST receive an id minted with bd's algorithm.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1110",
+          "statement_index": 2,
+          "statement": "If bd already holds the id when the create is delivered, the create MUST be recorded as a conflict.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1110",
+          "statement_index": 3,
+          "statement": "A locally minted id MUST NOT change after delivery to bd.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1111",
+      "shared_concern": "template provenance and runtime-service ownership; held cache-membership/positive-closure contract",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "A bead stored in the cache MUST be a member of a configured scope or block such a member, directly or transitively."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Two separate obligations, one statement each. (1) A pull stores every bead that matches a configured scope, and every bead that blocks such a bead, directly or transitively. (2) The cache stores no bead that is neither a member of a configured scope nor a bead blocking such a member, directly or transitively. Worked case: a (in scope) is blocked by b, b is blocked by c (both out of scope); after a pull the cache holds a, b and c. (Owner decision D-7, bdc-49h.16, may add an exception for beads with pending local writes; the brief is held until it is decided.) (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs held cache-membership/positive-closure contract. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership. This peer remains held underD7; the missing positive-closure duty and pending-local-write membership exception are not claimed resolved.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1111",
+          "statement_index": 1,
+          "statement": "A bead stored in the cache MUST be a member of a configured scope or block such a member, directly or transitively.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.06,
+            "unrelated": 0.94
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1112",
+      "shared_concern": "template provenance and runtime-service ownership; collision representation and resolution selection",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "For each conflict, the cache MUST store base, ours and theirs rows as Dolt does.",
+          "The cache MUST keep both versions until the conflict is resolved.",
+          "A conflict resolution MUST choose ours, theirs or a merged row as its result."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does. Writes that carry no expected revision, such as claims, never fail a precondition, so a refused claim is not a conflict (REQ-BDC-1123). (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source_snapshot": ".sc/judge-jev/review/owner-design-final/changed-peer-briefs-v2.json#REQ-BDC-1112"
+      },
+      "review": "Whole changed imported object, acceptance criteria, rationale, source clause and attached terms read. Failed revision conflicts and admitted offline claims govern separate conditions; no new conflict, duplicated obligation or missing source duty with this candidate.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1112",
+          "statement_index": 1,
+          "statement": "For each conflict, the cache MUST store base, ours and theirs rows as Dolt does.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.95
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1112",
+          "statement_index": 2,
+          "statement": "The cache MUST keep both versions until the conflict is resolved.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1112",
+          "statement_index": 3,
+          "statement": "A conflict resolution MUST choose ours, theirs or a merged row as its result.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.0,
+            "unrelated": 1.0
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1113",
+      "shared_concern": "template provenance and runtime-service ownership; configured conflict-job invocation and failure isolation",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs rows.",
+          "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+          "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base, ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs configured conflict-job invocation and failure isolation. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1113",
+          "statement_index": 1,
+          "statement": "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs rows.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.95
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1113",
+          "statement_index": 2,
+          "statement": "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1113",
+          "statement_index": 3,
+          "statement": "A conflict hook job that fails or times out MUST NOT stop outbox delivery.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1114",
+      "shared_concern": "template provenance and runtime-service ownership; computed ready/blocked answers without stored state",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs computed ready/blocked answers without stored state. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1114",
+          "statement_index": 1,
+          "statement": "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1114",
+          "statement_index": 2,
+          "statement": "The store MUST NOT keep materialized ready or blocked state.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.05,
+            "unrelated": 0.94
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1115",
+      "shared_concern": "template provenance and runtime-service ownership; backend API with list_page and feature-gated blocking",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`.",
+          "The backend trait\u2019s methods MUST be async (tokio) by default.",
+          "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) The sc-beads crate defines the backend trait with methods context, list_page, get_many, dependencies and apply. (2) The trait's methods are async (tokio) by default. (3) A blocking variant of the trait exists only when the cargo feature named sync is enabled, as in sc-storage. sc-beads, sc-bd-cli and sc-bd-http are published to crates.io and used by beads-cache and btit (context; ADR-BDC-1106 records it). (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The current list_page backend interface is a domain API, not a competing application runtime. The fresh brief supplies the method set; no old list_scope obligation remains.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1115",
+          "statement_index": 1,
+          "statement": "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.07,
+            "B restricts A": 0.01,
+            "both": 0.01,
+            "compatible": 0.16,
+            "unrelated": 0.75
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1115",
+          "statement_index": 2,
+          "statement": "The backend trait\u2019s methods MUST be async (tokio) by default.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.05,
+            "unrelated": 0.94
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1115",
+          "statement_index": 3,
+          "statement": "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.04,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.06,
+            "unrelated": 0.9
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1116",
+      "shared_concern": "template provenance and runtime-service ownership; CLI backend implementation/default selection",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+          "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Two separate obligations, one statement each. (1) The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json. (2) When no remote bd server URL is configured, the daemon uses sc-bd-cli as its transport to bd. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106, not here. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "A domain-specific bd CLI adapter can use sc-runtime services without replacing runtime transport infrastructure.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1116",
+          "statement_index": 1,
+          "statement": "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.06,
+            "unrelated": 0.91
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1116",
+          "statement_index": 2,
+          "statement": "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.05,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.25,
+            "unrelated": 0.68
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1117",
+      "shared_concern": "template provenance and runtime-service ownership; remote HTTP backend without bd child-server supervision",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+          "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+          "The daemon MUST NOT start or supervise a `bd serve` process."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each. (1) The sc-bd-http crate implements the sc-beads backend trait over a remote bd serve /v0 API. (2) The daemon uses sc-bd-http only when a remote bd server URL is configured. (3) The daemon never starts or supervises a bd serve process. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The remote bd adapter is an outbound domain transport; runtime HTTP/process infrastructure remains sc-runtime-owned.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1117",
+          "statement_index": 1,
+          "statement": "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.06,
+            "B restricts A": 0.01,
+            "both": 0.01,
+            "compatible": 0.08,
+            "unrelated": 0.84
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1117",
+          "statement_index": 2,
+          "statement": "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.04,
+            "B restricts A": 0.05,
+            "both": 0.01,
+            "compatible": 0.58,
+            "unrelated": 0.32
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1117",
+          "statement_index": 3,
+          "statement": "The daemon MUST NOT start or supervise a `bd serve` process.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.04,
+            "both": 0.0,
+            "compatible": 0.49,
+            "unrelated": 0.45
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1118",
+      "shared_concern": "template provenance and runtime-service ownership; thin Python client ownership",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+          "The Python package MUST NOT contain cache, store or sync logic."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "The Python package is a thin HTTP client of the daemon's /v0 API; it holds no cache, store or sync logic. (Sources: plan.md 2, task E3.2; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs thin Python client ownership. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1118",
+          "statement_index": 1,
+          "statement": "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.14,
+            "unrelated": 0.83
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1118",
+          "statement_index": 2,
+          "statement": "The Python package MUST NOT contain cache, store or sync logic.",
+          "overlap_p": 0.01,
+          "relation": {
+            "A restricts B": 0.04,
+            "B restricts A": 0.03,
+            "both": 0.02,
+            "compatible": 0.59,
+            "unrelated": 0.32
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1119",
+      "shared_concern": "template provenance and runtime-service ownership; generated typed-admin MCP tools",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "The daemon's MCP tools are generated from the typed admin operation list registered with sc-runtime; no MCP tool is written by hand. (Sources: plan.md task E3.4; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs generated typed-admin MCP tools. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1119",
+          "statement_index": 1,
+          "statement": "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.74,
+            "unrelated": 0.23
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1120",
+      "shared_concern": "template provenance and runtime-service ownership; database file open/idle-close/reopen lifecycle",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Each Dolt database MUST have its own SQLite file in the data directory.",
+          "A Dolt database\u2019s SQLite file MUST be opened on the first request for that database.",
+          "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database.",
+          "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Four separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (4) A request for a database whose file was closed reopens the file and is answered from it. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs database file open/idle-close/reopen lifecycle. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1120",
+          "statement_index": 1,
+          "statement": "Each Dolt database MUST have its own SQLite file in the data directory.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.04,
+            "B restricts A": 0.03,
+            "both": 0.01,
+            "compatible": 0.17,
+            "unrelated": 0.75
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1120",
+          "statement_index": 2,
+          "statement": "A Dolt database\u2019s SQLite file MUST be opened on the first request for that database.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.18,
+            "unrelated": 0.79
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1120",
+          "statement_index": 3,
+          "statement": "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.12,
+            "unrelated": 0.86
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1120",
+          "statement_index": 4,
+          "statement": "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.05,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.06,
+            "unrelated": 0.88
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1121",
+      "shared_concern": "template provenance and runtime-service ownership; atomic after-edge recording and dependent retention",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+          "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Two separate obligations, one statement each. (1) In the same transaction as a /v0 write, the cache records an after-edge from the write's outbox entry to the pending outbox create of every locally created issue the write references: a dependency target, a create's parent_id or dependencies, or a child id of the form parent.N. (2) An outbox entry with an after-edge to an entry in state refused or conflict stays pending. (Delivery order over these edges is REQ-BDC-1109's obligation.) (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs atomic after-edge recording and dependent retention. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1121",
+          "statement_index": 1,
+          "statement": "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.03,
+            "unrelated": 0.97
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1121",
+          "statement_index": 2,
+          "statement": "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.0,
+            "unrelated": 1.0
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1122",
+      "shared_concern": "template provenance and runtime-service ownership; post-conflict outbox progression",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "Resolving a conflict MUST set its outbox entry to state `resolved`.",
+          "After a conflict is resolved, each later pending outbox entry for that issue MUST be sent with theirs' revision as its expected revision."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Two separate obligations, one statement each. (1) Resolving a conflict sets its outbox entry to state resolved. (The local version itself is kept by REQ-BDC-1112.) (2) After a conflict is resolved, later pending outbox entries for that issue are sent with theirs' revision as their expected revision. (Choosing ours, theirs or merged is REQ-BDC-1112; delivery order is REQ-BDC-1109.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "review": "The candidate governs template provenance and runtime-service ownership; the peer governs post-conflict outbox progression. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1122",
+          "statement_index": 1,
+          "statement": "Resolving a conflict MUST set its outbox entry to state `resolved`.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1122",
+          "statement_index": 2,
+          "statement": "After a conflict is resolved, each later pending outbox entry for that issue MUST be sent with theirs' revision as its expected revision.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.0,
+            "unrelated": 1.0
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1123",
+      "shared_concern": "template provenance and runtime-service ownership; offline claim success, no conflict on refusal and next-pull replacement",
+      "finding": "none",
+      "status": "reviewed",
+      "evidence": {
+        "candidate_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_clauses": [
+          "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+          "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`.",
+          "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
+        ],
+        "candidate_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim, the cache replaces the local issue row with bd's current row. (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source_snapshot": ".sc/judge-jev/review/owner-design-final/changed-peer-briefs-v2.json#REQ-BDC-1123"
+      },
+      "review": "Whole changed imported object, acceptance criteria, rationale, source clause and attached terms read. Failed revision conflicts and admitted offline claims govern separate conditions; no new conflict, duplicated obligation or missing source duty with this candidate.",
+      "model_entries": [
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1123",
+          "statement_index": 1,
+          "statement": "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.03,
+            "unrelated": 0.96
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1123",
+          "statement_index": 2,
+          "statement": "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "item": "REQ-BDC-1101",
+          "partner": "REQ-BDC-1123",
+          "statement_index": 3,
+          "statement": "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row.",
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        }
+      ],
+      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/crosscheck-v3.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+    }
+  ],
+  "findings": [],
+  "known_external_findings": [
+    {
+      "kind": "gap",
+      "records": [
+        "REQ-BDC-1111",
+        "REQ-BDC-1108"
+      ],
+      "status": "held",
+      "bead": "bdc-49h.16",
+      "description": "Positive scope/blocker closure is not expressed by the unchanged1111 constraint, and D-7 must decide the pending-local-write membership interaction. The owner has not authorized rewriting1111; this review does not resolve it."
+    },
+    {
+      "kind": "gap",
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1109"
+      ],
+      "status": "resolved",
+      "description": "1123s2 now sets the refused claim outbox entry to resolved. This satisfies1109's prior-entry release condition;1123s3 replaces the issue row immediately with bd current row. Refused claims carry no expected revision and are outside1112 conflict. Later expected-revision writes may separately conflict.",
+      "owner_authority": [
+        "c023565",
+        "8b672c0",
+        "b49e7bd",
+        "108ad0a"
+      ],
+      "source_snapshot": ".sc/judge-jev/review/owner-design-final/changed-peer-briefs-v2.json",
+      "resolved_clause": "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`."
+    }
+  ],
+  "phase_accepted": false,
+  "record_acceptance_asserted": false,
+  "review_method": "Read all33 whole current imported objects/all sections, current frozen source clauses, and all33 attached-definition contexts. No Markdown record reads, record edits or quality calls.",
+  "runtime_freeze_verification": {
+    "changed_objects": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "changed_definition_contexts": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "other31_objects_and_contexts_identical": true,
+    "previous_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/cross-record-review-v2-v3.json",
+    "source_cleanup": {
+      "status": "source_alignment_pending",
+      "source": "docs/plans/phase-e/anchors.json#ANC-001",
+      "observed_statement": "The locked ANC-001 statement still names sc-runtime v0.7.0.",
+      "current_authority": [
+        "48aad7b",
+        "df97a20",
+        "lead message01MAG0N561XTV95F0N2Q413DQT",
+        "architect message01MAG0RMVDRWRZ7N88YSQHD9RF"
+      ],
+      "resolution": "Explicit owner selection of clean v0.7.1 supersedes the old baseline; current briefs and imported REQ1101/ADR1101 agree. Exact generation commit is recorded in E0.1 when generating. Anchor text has not been edited by this reviewer and is not claimed aligned.",
+      "blocks_record_comparison": false,
+      "phase_acceptance_asserted": false
+    }
+  },
+  "prior_v2_freeze_verification": {
+    "changed_objects_from_v1": [
+      "REQ-BDC-1112",
+      "REQ-BDC-1123"
+    ],
+    "unchanged_objects": 31,
+    "all_six_candidates_unchanged": true,
+    "definition_v2_v3_term_text_arrays_identical": true,
+    "owner_source_commits_read": [
+      "108ad0a",
+      "8b672c0",
+      "c023565",
+      "b49e7bd"
+    ],
+    "definition_authority": ".sc/judge-jev/review/d4-d6/definition-rulings.json",
+    "v1_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/cross-record-review-v1.json"
+  }
+}

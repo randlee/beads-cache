@@ -1,0 +1,940 @@
+{
+  "candidate": "REQ-BDC-1114",
+  "complete": true,
+  "index": ".sc/judge-jev/review/final-index-32-v2.json",
+  "index_sha256": "7e556746535247c11ec968a33d35ebb8d0e26ddcde52555b43e3bc8a2983acb6",
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T21:14:05.575924+00:00",
+    "files": 32,
+    "records": 32
+  },
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122"
+  ],
+  "crosscheck": {
+    "dry": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full-dry.json",
+    "actual": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json",
+    "pairs": 58,
+    "requests": 8,
+    "skipped": []
+  },
+  "manual_record_scope": "All original30 complete imported records were read; the final three changed whole objects and two new complete records were then read. All32 final subjects covered. Own candidates equal their selected private imports; old-versus-final normative clauses confirm exactly the declared delta.",
+  "source_coverage": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "findings": [],
+  "review_table": [
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "ADR-BDC-1101",
+      "shared_concern": "read-time ready/blocked computation / platform choice",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Regenerate beads-cache from the sc-runtime v0.7.0 template. The current crates are reference only for working module implementations and tests; phase D on `integrate/phase-d` is abandoned."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and platform choice impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "ADR-BDC-1102",
+      "shared_concern": "read-time ready/blocked computation / protocol and mount choice",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and protocol and mount choice impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "ADR-BDC-1103",
+      "shared_concern": "read-time ready/blocked computation / local source-of-truth choice",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and local source-of-truth choice impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "ADR-BDC-1104",
+      "shared_concern": "read-time ready/blocked computation / conflict-model choice",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and conflict-model choice impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "ADR-BDC-1105",
+      "shared_concern": "read-time ready/blocked computation / upstream transport choice",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and upstream transport choice impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "ADR-BDC-1106",
+      "shared_concern": "read-time ready/blocked computation / published backend crate choice",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and published backend crate choice impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "ADR-BDC-1107",
+      "shared_concern": "read-time ready/blocked computation / consumer-neutral notification choice",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and consumer-neutral notification choice impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "NFR-BDC-1101",
+      "shared_concern": "read-time ready/blocked computation / local-store answer availability",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+          "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "Ready/blocked computation uses locally stored issue/dependency rows; local answers need not be materialized or wait for bd.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "NFR-BDC-1102",
+      "shared_concern": "read-time ready/blocked computation / acknowledged-write crash durability",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state.",
+          "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "Recovery preserves the local write and prior outbox state, then resumes REQ1109 rules instead of unconditionally resending terminal entries. This is compatible with local computation, backend adapters, the thin Python client and persistent SQLite files.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-delta.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "NFR-BDC-1103",
+      "shared_concern": "read-time ready/blocked computation / deterministic test drivers",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and deterministic test drivers impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1101",
+      "shared_concern": "read-time ready/blocked computation / framework scaffold",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.0 template at commit `23f4e0c` with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and framework scaffold impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1102",
+      "shared_concern": "read-time ready/blocked computation / bd release provenance",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "The store schema MUST be taken from bd v1.4.2.",
+          "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+          "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and bd release provenance impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1103",
+      "shared_concern": "read-time ready/blocked computation / store schema",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for `issues`, `dependencies`, `labels`, `comments`, `events`, `config`, `metadata` and `child_counters`.",
+          "The application MUST NOT ship a migration from the BD-CACHE v3 schema."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "Schema names can match bd while ready/blocked values remain unmaterialized; a column layout does not require using a materialized answer.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1104",
+      "shared_concern": "read-time ready/blocked computation / bd wire conformance",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+          "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and bd wire conformance impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1105",
+      "shared_concern": "read-time ready/blocked computation / mount and process topology",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
+          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
+          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and mount and process topology impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1106",
+      "shared_concern": "read-time ready/blocked computation / operation capabilities",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
+          "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
+          "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and operation capabilities impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1107",
+      "shared_concern": "read-time ready/blocked computation / CLI command ownership",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
+          "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and CLI command ownership impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1108",
+      "shared_concern": "read-time ready/blocked computation / local write acknowledgement",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Every /v0 write MUST be committed to the local store.",
+          "The daemon MUST answer a /v0 write without contacting bd.",
+          "A /v0 write\u2019s outbox entry MUST be inserted in the same transaction as the write."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "governing_peer_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) Every /v0 write is committed to the local store. (2) The daemon answers a /v0 write without contacting bd. (3) A /v0 write's outbox entry is inserted in the same transaction as the write. Definition: a /v0 write is a request to one of the write operations REQ-BDC-1106 lists that the daemon accepts after its project check and local validation; a request answered with 400, 404 or 409 is not a /v0 write. (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "Daemon-local writes supply issue/dependency rows for read-time ready/blocked computation; no materialized answer state or bd wait is required.",
+      "status": "reviewed against final v2 source: compatible responsibilities",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-1108.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1109",
+      "shared_concern": "read-time ready/blocked computation / outbox delivery outcomes",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+          "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+          "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "Background delivery order/retry permits confirmed or resolved prerequisites and does not resend refused entries. It is a separate concern from incoming local answers, interface shape, adapter choice, client-only Python, generated tools and file-handle lifetime.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-delta.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1110",
+      "shared_concern": "read-time ready/blocked computation / local identifiers",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Each issue created locally MUST receive an id minted with bd's algorithm.",
+          "If bd already holds the id when the create is delivered, the create MUST be recorded as a conflict.",
+          "A locally minted id MUST NOT change after delivery to bd."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and local identifiers impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1111",
+      "shared_concern": "read-time ready/blocked computation / scope membership",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "A bead stored in the cache MUST be a member of a configured scope or block such a member, directly or transitively."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and scope membership impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "external_hold": "D7 positive-closure source gap is owner-held in bdc-49h.16. This comparison uses unchanged1111 target; it does not waive that hold or claim the phase complete.",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1112",
+      "shared_concern": "read-time ready/blocked computation / conflict state",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "When a local write and a bd change to the same issue collide, the cache MUST store base, ours and theirs rows as Dolt does.",
+          "The cache MUST keep both versions until the conflict is resolved.",
+          "A conflict resolution MUST choose ours, theirs or a merged row as its result."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "The cache server owns collision recording, retention and selection. Client-only Python does not implement these duties, and backend/file/interface duties do not duplicate them. REQ1122 separately owns outbox progression after resolution.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-delta.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1113",
+      "shared_concern": "read-time ready/blocked computation / conflict hook",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Recording a conflict MUST invoke the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows.",
+          "A conflict hook that fails or times out MUST NOT stop outbox delivery."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and conflict hook impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1115",
+      "shared_concern": "read-time ready/blocked computation / backend trait shape",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "`sc-beads` MUST define the backend trait with methods `context`, `list_scope`, `get_many`, `dependencies` and `apply`.",
+          "The backend trait methods MUST be async on Tokio by default.",
+          "The blocking variant of the backend trait MUST be gated by the Cargo feature `sync`."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and backend trait shape impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1116",
+      "shared_concern": "read-time ready/blocked computation / CLI upstream backend",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+          "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and CLI upstream backend impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1117",
+      "shared_concern": "read-time ready/blocked computation / remote HTTP upstream backend",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+          "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+          "The daemon MUST NOT start or supervise a `bd serve` process."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and remote HTTP upstream backend impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1118",
+      "shared_concern": "read-time ready/blocked computation / Python client boundary",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+          "The Python package MUST NOT contain cache, store or sync logic."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and Python client boundary impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1119",
+      "shared_concern": "read-time ready/blocked computation / MCP tool generation",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and MCP tool generation impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1120",
+      "shared_concern": "read-time ready/blocked computation / SQLite handle lifecycle",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Each Dolt database MUST have its own SQLite file in the data directory.",
+          "A Dolt database's SQLite file MUST be opened on the first request for that database.",
+          "A Dolt database's SQLite file MUST be closed after 1 hour with no request for that database."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "review": "read-time ready/blocked computation and SQLite handle lifecycle impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
+      "status": "reviewed: compatible or distinct obligations",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1121",
+      "shared_concern": "Local state and background write delivery",
+      "evidence": {
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+          "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+        ]
+      },
+      "finding": "none",
+      "status": "reviewed: compatible or distinct obligations",
+      "review": "The cache server atomically records cross-issue after-edges and retains blocked dependants. These are durable write/delivery duties, compatible with local read computation, backend adapters, thin Python delegation and per-database files.",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-delta.json"
+    },
+    {
+      "candidate": "REQ-BDC-1114",
+      "compared_record": "REQ-BDC-1122",
+      "shared_concern": "Local state and background write delivery",
+      "evidence": {
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "candidate_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "compared_clauses": [
+          "Resolving a conflict MUST set its outbox entry to state `resolved`.",
+          "After a conflict is resolved, each later pending outbox entry for that issue MUST be sent with theirs' revision as its expected revision."
+        ]
+      },
+      "finding": "none",
+      "status": "reviewed: compatible or distinct obligations",
+      "review": "Resolution changes outbox state and expected revision for later typed writes. It does not change the backend interface/selection, client ownership, generated MCP or ready/blocked calculation; closing a SQLite handle does not erase the durable states.",
+      "comparison_evidence": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-delta.json"
+    }
+  ],
+  "definitions_review": {
+    "complete": true,
+    "graph": ".sc/judge-jev/review/final-definitions-32-v3.ttl",
+    "graph_sha256": "94393fd167f4eaa638ac78dbb8941b92c60c389131b7fa6d22216d2eb240c794",
+    "reviewed_snapshot": ".sc/judge-jev/review/final-definitions-32-v3.ttl",
+    "per_record_export_snapshot": ".sc/judge-jev/review/final-definitions-by-record-v3.json",
+    "candidate_definitions": [
+      {
+        "term": "dependencies",
+        "text": "The relationships between issues used to compute ready and blocked answers."
+      },
+      {
+        "term": "issues",
+        "text": "The bd issue rows used to compute ready and blocked answers."
+      },
+      {
+        "term": "materialized ready or blocked state",
+        "text": "Ready or blocked answer state kept in the store rather than computed for the read."
+      },
+      {
+        "term": "read time",
+        "text": "When a ready or blocked read is performed."
+      },
+      {
+        "term": "ready and blocked answers",
+        "text": "The results returned by the ready and blocked read operations."
+      },
+      {
+        "term": "store",
+        "text": "The beads-cache persistence layer holding issues and dependencies."
+      }
+    ],
+    "method": "All unique final term/text bodies and record attachments read, with selected clauses and owner definition rulings. The accepted-write boundary includes project/local validation, leaving400/404/409 outside committed writes. Actor/layer distinctions explain probability leads; probabilities are not findings.",
+    "per_record_export": ".sc/judge-jev/review/final-definitions-by-record-v3.json",
+    "all32_client_term_text_states_identical_to_reviewed_v2": true,
+    "prior_term_text_read_snapshot": ".sc/judge-jev/batches/batch-3/final-definitions-reviewed.ttl",
+    "prior_export_term_text_snapshot": ".sc/judge-jev/batches/batch-3/final-definitions-reviewed.json"
+  },
+  "outside_candidate_source_concern_reported": {
+    "records": [
+      "NFR-BDC-1102",
+      "REQ-BDC-1109"
+    ],
+    "status": "Resolved in frozen32: recovery preserves states and resumes policy; terminal entries are not resent."
+  },
+  "source_coverage_review": "Two duties cover read-time computation from issues/dependencies and exclusion of materialized answer state. Neither is lost: computing each answer does not itself forbid separately persisted derived state.",
+  "original_full30_index_identity": {
+    "index": ".sc/judge-jev/review/full-index.json",
+    "sha256": "bac928da0a36130822a44341731de65beedb4500e88394364f543c33b8394226",
+    "metadata": {
+      "repository": "urn:raptor:repo:beads-cache",
+      "generated": "2026-12-22T20:13:56.069600+00:00",
+      "files": 30,
+      "records": 30
+    }
+  },
+  "comparison_evidence": {
+    "unchanged26_peer_ids": [
+      "ADR-BDC-1101",
+      "ADR-BDC-1102",
+      "ADR-BDC-1103",
+      "ADR-BDC-1104",
+      "ADR-BDC-1105",
+      "ADR-BDC-1106",
+      "ADR-BDC-1107",
+      "NFR-BDC-1101",
+      "NFR-BDC-1103",
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104",
+      "REQ-BDC-1105",
+      "REQ-BDC-1106",
+      "REQ-BDC-1107",
+      "REQ-BDC-1108",
+      "REQ-BDC-1110",
+      "REQ-BDC-1111",
+      "REQ-BDC-1113",
+      "REQ-BDC-1115",
+      "REQ-BDC-1116",
+      "REQ-BDC-1117",
+      "REQ-BDC-1118",
+      "REQ-BDC-1119",
+      "REQ-BDC-1120"
+    ],
+    "initial_all29_dry": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full-dry.json",
+    "initial_all29_actual": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-full.json",
+    "final_delta5_peer_ids": [
+      "NFR-BDC-1102",
+      "REQ-BDC-1109",
+      "REQ-BDC-1112",
+      "REQ-BDC-1121",
+      "REQ-BDC-1122"
+    ],
+    "delta_dry": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-delta-dry.json",
+    "delta_actual": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-delta.json",
+    "delta_pairs": 12,
+    "delta_requests": 2,
+    "skipped": [],
+    "final_1108_refresh": {
+      "peer": "REQ-BDC-1108",
+      "source_revision": "a1e8346",
+      "dry": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-1108-dry.json",
+      "actual": ".sc/judge-jev/author/REQ-BDC-1114/crosscheck-final-1108.json",
+      "pairs": 3,
+      "requests": 1,
+      "skipped": []
+    },
+    "unchanged25_initial_peer_ids": [
+      "ADR-BDC-1101",
+      "ADR-BDC-1102",
+      "ADR-BDC-1103",
+      "ADR-BDC-1104",
+      "ADR-BDC-1105",
+      "ADR-BDC-1106",
+      "ADR-BDC-1107",
+      "NFR-BDC-1101",
+      "NFR-BDC-1103",
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104",
+      "REQ-BDC-1105",
+      "REQ-BDC-1106",
+      "REQ-BDC-1107",
+      "REQ-BDC-1110",
+      "REQ-BDC-1111",
+      "REQ-BDC-1113",
+      "REQ-BDC-1115",
+      "REQ-BDC-1116",
+      "REQ-BDC-1117",
+      "REQ-BDC-1118",
+      "REQ-BDC-1119",
+      "REQ-BDC-1120"
+    ]
+  },
+  "known_phase_hold": {
+    "record": "REQ-BDC-1111",
+    "bead": "bdc-49h.16",
+    "decision": "D7 positive-closure gap remains owner-held; unchanged target reviewed.",
+    "whole_phase_complete": false
+  },
+  "final_result": "No own unresolved conflict, overlap or selected-source coverage gap. Candidate review complete; known phase hold is not waived.",
+  "previous_freeze32_v1": {
+    "index": ".sc/judge-jev/review/final-index-32-v1.json",
+    "index_sha256": "de4d8b59e90be9f0f20e5fa0de0796bc854f1872386d1556456b6c5ae88a645a",
+    "definitions_graph": ".sc/judge-jev/definitions.ttl",
+    "definitions_sha256": "d0b36e57df0955cd3d41ae7c311d5127a4d71261b3f8a2924dba316c405eba7d",
+    "definitions_snapshot": ".sc/judge-jev/batches/batch-3/final-definitions-reviewed.ttl"
+  },
+  "manual_final_1108_review": {
+    "complete": true,
+    "whole_object_changed_only": [
+      "REQ-BDC-1108"
+    ],
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) Every /v0 write is committed to the local store. (2) The daemon answers a /v0 write without contacting bd. (3) A /v0 write's outbox entry is inserted in the same transaction as the write. Definition: a /v0 write is a request to one of the write operations REQ-BDC-1106 lists that the daemon accepts after its project check and local validation; a request answered with 400, 404 or 409 is not a /v0 write. (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "meaning": "Three separately stated duties preserve local commitment, bd-independent response and the shared write/outbox transaction. The accepted-write definition and all32 definition client states are unchanged."
+  }
+}

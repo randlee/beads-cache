@@ -1,0 +1,23 @@
+{
+  "mode": "adr",
+  "record_id": "ADR-BDC-1105",
+  "file": "docs/records/ADR-BDC-1105.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope), HTTP only. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "ADR-BDC-1105",
+    "title": "CLI transport first, HTTP only for remote",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc",
+    "decision_date": "2026-12-22"
+  },
+  "concern": "Transport to bd",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

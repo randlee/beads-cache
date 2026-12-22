@@ -1,0 +1,31 @@
+{
+  "record_id": "ADR-BDC-1105",
+  "outcome": "quality-ready",
+  "file": "docs/records/ADR-BDC-1105.md",
+  "sha256": "cbb26295204c709a79d5deaedd42514763b77e79d56f9babdec9fa7b947aa29e",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope); HTTP only; calling bd through monty-invoke (declined by the owner: Monty is for scripted jobs and hooks such as the conflict hook and sync rules, not for calling bd). Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/index.json",
+  "gate": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/definitions.ttl",
+    ".sc/judge-jev/review/d4-d6/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/r1.json",
+    ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/r2.json",
+    ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.72,
+  "borderline": false,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "cross_record_review_complete": false
+}

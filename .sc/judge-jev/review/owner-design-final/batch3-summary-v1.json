@@ -1,0 +1,97 @@
+{
+  "complete": true,
+  "batch": "batch3",
+  "candidates": [
+    {
+      "record_id": "REQ-BDC-1114",
+      "complete": true,
+      "compared_records": 32,
+      "own_unresolved_findings": 0,
+      "evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1114/cross-record-review.json"
+    },
+    {
+      "record_id": "REQ-BDC-1115",
+      "complete": true,
+      "compared_records": 32,
+      "own_unresolved_findings": 0,
+      "evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1115/cross-record-review.json"
+    },
+    {
+      "record_id": "REQ-BDC-1116",
+      "complete": true,
+      "compared_records": 32,
+      "own_unresolved_findings": 0,
+      "evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1116/cross-record-review.json"
+    },
+    {
+      "record_id": "REQ-BDC-1117",
+      "complete": true,
+      "compared_records": 32,
+      "own_unresolved_findings": 0,
+      "evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1117/cross-record-review.json"
+    },
+    {
+      "record_id": "REQ-BDC-1118",
+      "complete": true,
+      "compared_records": 32,
+      "own_unresolved_findings": 0,
+      "evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1118/cross-record-review.json"
+    },
+    {
+      "record_id": "REQ-BDC-1119",
+      "complete": true,
+      "compared_records": 32,
+      "own_unresolved_findings": 0,
+      "evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1119/cross-record-review.json"
+    },
+    {
+      "record_id": "REQ-BDC-1120",
+      "complete": true,
+      "compared_records": 32,
+      "own_unresolved_findings": 0,
+      "evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1120/cross-record-review.json"
+    }
+  ],
+  "index": ".sc/judge-jev/review/final-index-33-v1.json",
+  "index_sha256": "c0568c054ecd02dd4617c44defda2d12322a51e841a8db3573f369c920af6ca2",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v1.ttl",
+  "definitions_sha256": "c5e78537e53c5e3bdc2dad15b99d448101cbf18d12484650db954a25b5d42d02",
+  "corpus_records": 33,
+  "directed_record_pairs": 224,
+  "all_current_full_crosscheck_calls_success": true,
+  "own_unresolved_findings": [],
+  "external_findings_reported": [
+    {
+      "kind": "scope conflict/ambiguity",
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1105"
+      ],
+      "clauses": {
+        "claim": "A /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+        "project_refusal": "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`."
+      },
+      "source": "D1/ANC012 versus ANC006/016",
+      "blocking_question": "Does /v0 claim mean a request admitted after project/local validation, or does offline success override project_mismatch?",
+      "status": "Owner approved admitted-claim correction108ad0a/message01MAFZVE3PHJJSM0F9Z995S65T; fresh targets pending, so v1 contradiction is not silently marked resolved."
+    }
+  ],
+  "other_parent_reported_findings": [
+    {
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1109"
+      ],
+      "status": "Parent owns refused-claim queue-release gap; owner correctionc023565 in progress."
+    },
+    {
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1112"
+      ],
+      "status": "Parent owns conflict-boundary correction8b672c0; fresh target pending."
+    }
+  ],
+  "held_record": "REQ-BDC-1111/D7 remains owner-held. No held candidate model calls were made.",
+  "phase_accepted": false
+}

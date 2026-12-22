@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "NFR-BDC-1101",
+    "outcome": "QUALITY_READY",
+    "file": "docs/records/NFR-BDC-1101.md",
+    "quality": {
+      "pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.89,
+      "borderline": false,
+      "gate": ".sc/judge-jev/author/NFR-BDC-1101/gate.json",
+      "deciding_runs": [
+        ".sc/judge-jev/author/NFR-BDC-1101/1-r1.json",
+        ".sc/judge-jev/author/NFR-BDC-1101/1-r2.json",
+        ".sc/judge-jev/author/NFR-BDC-1101/1-r3.json"
+      ]
+    },
+    "import": {
+      "records": 1,
+      "issues": 0,
+      "index": ".sc/judge-jev/author/NFR-BDC-1101/index.json",
+      "target_byte_identical": true
+    },
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": [],
+      "blocking_question": "Complete the parent-coordinated fresh full-corpus cross-record review before acceptance."
+    },
+    "edits": [],
+    "source": "input.json source.clause / ANC-012"
+  },
+  "error": null
+}

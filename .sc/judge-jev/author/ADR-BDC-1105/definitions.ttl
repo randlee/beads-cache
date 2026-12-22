@@ -1,0 +1,29 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1105/1> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1105> .
+
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1105/2> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/5> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1105> .
+
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1105/3> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1105> .
+
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1105/4> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/13> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1105> .
+
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1105/5> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/14> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1105> .
+
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1105/6> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/9> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1105> .
+
+<urn:judge-jev:attachment:phase-e/ADR-BDC-1105/7> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/10> ;
+  jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1105> .

@@ -1,0 +1,828 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": false,
+    "pairs": 58,
+    "requests": 8,
+    "skipped": [],
+    "entries": [
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "NFR-BDC-1101",
+        "statement_index": 1,
+        "statement": "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.14,
+          "unrelated": 0.84
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "NFR-BDC-1101",
+        "statement_index": 2,
+        "statement": "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.02,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.14,
+          "unrelated": 0.83
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "NFR-BDC-1102",
+        "statement_index": 1,
+        "statement": "The daemon MUST retain each acknowledged write across a crash.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.02,
+          "both": 0.0,
+          "compatible": 0.24,
+          "unrelated": 0.73
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "NFR-BDC-1102",
+        "statement_index": 2,
+        "statement": "The daemon MUST deliver each acknowledged write to bd after restarting.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.32,
+          "unrelated": 0.66
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "NFR-BDC-1103",
+        "statement_index": 1,
+        "statement": "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.03,
+          "unrelated": 0.97
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "NFR-BDC-1103",
+        "statement_index": 2,
+        "statement": "Each test MUST pass the same way on every run.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.08,
+          "unrelated": 0.91
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1102",
+        "statement_index": 1,
+        "statement": "The store schema MUST be taken from bd v1.4.2.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.03,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.17,
+          "unrelated": 0.79
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1102",
+        "statement_index": 2,
+        "statement": "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.02,
+          "unrelated": 0.98
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1102",
+        "statement_index": 3,
+        "statement": "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.02,
+          "unrelated": 0.98
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1103",
+        "statement_index": 1,
+        "statement": "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for `issues`, `dependencies`, `labels`, `comments`, `events`, `config`, `metadata` and `child_counters`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.02,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.12,
+          "unrelated": 0.85
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1103",
+        "statement_index": 2,
+        "statement": "The application MUST NOT ship a migration from the BD-CACHE v3 schema.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.11,
+          "unrelated": 0.87
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1104",
+        "statement_index": 1,
+        "statement": "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.02,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.17,
+          "unrelated": 0.8
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1104",
+        "statement_index": 2,
+        "statement": "Stock bd v1.4.2 `bd connect` MUST accept the daemon.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.03,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.08,
+          "unrelated": 0.88
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 1,
+        "statement": "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.02,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.17,
+          "unrelated": 0.8
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 2,
+        "statement": "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.02,
+          "unrelated": 0.98
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 3,
+        "statement": "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.06,
+          "unrelated": 0.93
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1106",
+        "statement_index": 1,
+        "statement": "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1106",
+        "statement_index": 2,
+        "statement": "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.07,
+          "unrelated": 0.92
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1106",
+        "statement_index": 3,
+        "statement": "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.07,
+          "unrelated": 0.91
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1107",
+        "statement_index": 1,
+        "statement": "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.02,
+          "both": 0.0,
+          "compatible": 0.19,
+          "unrelated": 0.78
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1107",
+        "statement_index": 2,
+        "statement": "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.11,
+          "unrelated": 0.87
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1108",
+        "statement_index": 1,
+        "statement": "For every `/v0` write, the daemon MUST commit the write and its outbox entry in one transaction in the local store.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.05,
+          "unrelated": 0.95
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1108",
+        "statement_index": 2,
+        "statement": "The daemon MUST return the response to each `/v0` write without contacting bd while handling that write.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.22,
+          "unrelated": 0.76
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1109",
+        "statement_index": 1,
+        "statement": "The pusher MUST deliver a pending outbox entry only after every earlier entry for the same issue and every entry it has an after-edge to is confirmed by bd.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.0,
+          "unrelated": 1.0
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1109",
+        "statement_index": 2,
+        "statement": "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1109",
+        "statement_index": 3,
+        "statement": "An outbox entry refused by bd or failing its precondition MUST remain an outbox entry with state `refused` or `conflict` without ever being sent again.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1110",
+        "statement_index": 1,
+        "statement": "Each issue created locally MUST receive an id minted with bd's algorithm.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.02,
+          "unrelated": 0.98
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1110",
+        "statement_index": 2,
+        "statement": "If bd already holds the id when the create is delivered, the create MUST be recorded as a conflict.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1110",
+        "statement_index": 3,
+        "statement": "A locally minted id MUST NOT change after delivery to bd.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.02,
+          "unrelated": 0.98
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1111",
+        "statement_index": 1,
+        "statement": "A bead stored in the cache MUST be a member of a configured scope or block such a member, directly or transitively.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.06,
+          "unrelated": 0.94
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1112",
+        "statement_index": 1,
+        "statement": "When a local write and a bd change to the same issue collide, the cache MUST store base, ours and theirs rows as Dolt does.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.03,
+          "unrelated": 0.97
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1112",
+        "statement_index": 2,
+        "statement": "The cache MUST keep both versions until the conflict is resolved.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.02,
+          "unrelated": 0.98
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1112",
+        "statement_index": 3,
+        "statement": "A conflict resolution MUST select its result from ours, theirs or a merged row.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1113",
+        "statement_index": 1,
+        "statement": "Recording a conflict MUST invoke the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1113",
+        "statement_index": 2,
+        "statement": "A conflict hook that fails or times out MUST NOT stop outbox delivery.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1114",
+        "statement_index": 1,
+        "statement": "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1114",
+        "statement_index": 2,
+        "statement": "The store MUST NOT keep materialized ready or blocked state.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.06,
+          "unrelated": 0.93
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1115",
+        "statement_index": 1,
+        "statement": "`sc-beads` MUST define the backend trait with methods `context`, `list_scope`, `get_many`, `dependencies` and `apply`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.05,
+          "B restricts A": 0.01,
+          "both": 0.01,
+          "compatible": 0.11,
+          "unrelated": 0.82
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1115",
+        "statement_index": 2,
+        "statement": "The backend trait methods MUST be async on Tokio by default.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.04,
+          "unrelated": 0.96
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1115",
+        "statement_index": 3,
+        "statement": "The blocking variant of the backend trait MUST be gated by the Cargo feature `sync`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.03,
+          "unrelated": 0.96
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1116",
+        "statement_index": 1,
+        "statement": "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.03,
+          "unrelated": 0.96
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1116",
+        "statement_index": 2,
+        "statement": "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.06,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.24,
+          "unrelated": 0.69
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1117",
+        "statement_index": 1,
+        "statement": "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.04,
+          "B restricts A": 0.01,
+          "both": 0.01,
+          "compatible": 0.07,
+          "unrelated": 0.87
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1117",
+        "statement_index": 2,
+        "statement": "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.05,
+          "B restricts A": 0.05,
+          "both": 0.01,
+          "compatible": 0.54,
+          "unrelated": 0.35
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1117",
+        "statement_index": 3,
+        "statement": "The daemon MUST NOT start or supervise a `bd serve` process.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.04,
+          "both": 0.01,
+          "compatible": 0.4,
+          "unrelated": 0.54
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1118",
+        "statement_index": 1,
+        "statement": "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.11,
+          "unrelated": 0.88
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1118",
+        "statement_index": 2,
+        "statement": "The Python package MUST NOT contain cache, store or sync logic.",
+        "overlap_p": 0.02,
+        "relation": {
+          "A restricts B": 0.03,
+          "B restricts A": 0.02,
+          "both": 0.01,
+          "compatible": 0.47,
+          "unrelated": 0.47
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1119",
+        "statement_index": 1,
+        "statement": "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime.",
+        "overlap_p": 0.01,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.02,
+          "both": 0.0,
+          "compatible": 0.66,
+          "unrelated": 0.31
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1120",
+        "statement_index": 1,
+        "statement": "Each Dolt database MUST have its own SQLite file in the data directory.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.03,
+          "B restricts A": 0.03,
+          "both": 0.01,
+          "compatible": 0.17,
+          "unrelated": 0.76
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1120",
+        "statement_index": 2,
+        "statement": "A Dolt database's SQLite file MUST be opened on the first request for that database.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.02,
+          "both": 0.0,
+          "compatible": 0.18,
+          "unrelated": 0.79
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "REQ-BDC-1120",
+        "statement_index": 3,
+        "statement": "A Dolt database's SQLite file MUST be closed after 1 hour with no request for that database.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.05,
+          "unrelated": 0.94
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "ADR-BDC-1101",
+        "statement_index": null,
+        "statement": null,
+        "overlap_p": 0.44,
+        "relation": {
+          "A restricts B": 0.11,
+          "B restricts A": 0.03,
+          "both": 0.01,
+          "compatible": 0.84,
+          "unrelated": 0.01
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "ADR-BDC-1102",
+        "statement_index": null,
+        "statement": null,
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.03,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.23,
+          "unrelated": 0.73
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "ADR-BDC-1103",
+        "statement_index": null,
+        "statement": null,
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.03,
+          "B restricts A": 0.01,
+          "both": 0.01,
+          "compatible": 0.18,
+          "unrelated": 0.77
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "ADR-BDC-1104",
+        "statement_index": null,
+        "statement": null,
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "ADR-BDC-1105",
+        "statement_index": null,
+        "statement": null,
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.04,
+          "B restricts A": 0.02,
+          "both": 0.01,
+          "compatible": 0.26,
+          "unrelated": 0.67
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "ADR-BDC-1106",
+        "statement_index": null,
+        "statement": null,
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.17,
+          "B restricts A": 0.02,
+          "both": 0.03,
+          "compatible": 0.2,
+          "unrelated": 0.58
+        }
+      },
+      {
+        "item": "REQ-BDC-1101",
+        "partner": "ADR-BDC-1107",
+        "statement_index": null,
+        "statement": null,
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.05,
+          "unrelated": 0.93
+        }
+      }
+    ],
+    "model": "jev-1.14.0",
+    "models": [
+      "jev-1.14.0"
+    ]
+  }
+}

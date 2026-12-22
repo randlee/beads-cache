@@ -1,0 +1,3 @@
+REQ-BDC-1122 quality FAILED in145seconds; votes no/yes/no, minimum gate0.345. Target deleted, no polishing or extra calls. Exact full per-run criteria, probabilities, runner-up criteria and d_* answers attached.
+Blocking_question: Can owner provide a fresh brief addressing Jev's S1 joined_by=and-list and split-per-item criterion?
+S1 joined_by and-list r1/r3 confidence0.34/0.35; criterion: A list of items joined by and or commas. Fix: split into one statement per item. Runner-up none P0.35 both; criterion: One obligation; nothing is joined. Checkable yes0.98 allruns; exact d_* in attachment.

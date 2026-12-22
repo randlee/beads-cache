@@ -1,0 +1,28 @@
+{
+  "record_id": "REQ-BDC-1113",
+  "brief_revision": "d16e26c",
+  "source_input": ".sc/judge-jev/author/REQ-BDC-1113/input.json",
+  "statement_limit": 2,
+  "concern_check": [
+    {
+      "statement": 1,
+      "duty": "Invoke configured hook on conflict recording with the required argument fields.",
+      "serves_concern": true
+    },
+    {
+      "statement": 2,
+      "duty": "Prevent hook failure or timeout from stopping outbox delivery.",
+      "serves_concern": true
+    }
+  ],
+  "scope_reassigned": {
+    "conflict_retention": "REQ-BDC-1112",
+    "notify_behavior_and_product_neutrality": "ADR-BDC-1107",
+    "logging": "not a requirement here"
+  },
+  "prior_attempts": [
+    ".sc/judge-jev/author/REQ-BDC-1113/attempts/initial-hook-neutrality-brief",
+    ".sc/judge-jev/author/REQ-BDC-1113/attempts/corrected-763ac83-ceiling-two"
+  ],
+  "private_copy_identical": true
+}

@@ -1,0 +1,153 @@
+{
+  "record_id": "REQ-BDC-1116",
+  "quality_ready": true,
+  "acceptance": "pending parent full-corpus review",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1116/gate.json",
+  "index": ".sc/judge-jev/author/REQ-BDC-1116/index.json",
+  "result": ".sc/judge-jev/author/REQ-BDC-1116/result.json",
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1116/1-r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1116/1-r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1116/1-r3.json"
+  ],
+  "run_names": [
+    "REQ-BDC-1116-corrected-1-r1",
+    "REQ-BDC-1116-corrected-1-r2",
+    "REQ-BDC-1116-corrected-1-r3"
+  ],
+  "definitions_files": [
+    ".sc/judge-jev/batches/shared.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1116/definitions.ttl"
+  ],
+  "source_input": ".sc/judge-jev/author/REQ-BDC-1116/input.json",
+  "source_revision": "cc12411",
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1116/template-draft.md",
+  "attempt_archives": [
+    ".sc/judge-jev/author/REQ-BDC-1116/attempt-1"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.98,
+  "borderline": false,
+  "target": "docs/records/REQ-BDC-1116.md",
+  "target_sha256": "59b093fc60461055157cfd5a5f9162452d185ac653d2856a8bce0634a10312d9",
+  "private_target": ".sc/judge-jev/author/REQ-BDC-1116/project/docs/records/REQ-BDC-1116.md",
+  "private_target_byte_identical": true,
+  "raw_definition_metadata": [
+    [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/1",
+        "term": "--json",
+        "digest": "6a80f31b9679539fd7de0bb666e5765ab599a7b457458505f8c7e5314e448c52"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+        "term": "backend trait",
+        "digest": "eb4cf3763bc1ef328a62c73f0c39f9feb08fc1817c8c1155deae87a43ea7dfac"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2",
+        "term": "remote bd server URL",
+        "digest": "f88f1337f8a620e19ac1848b67842e0607eee4ad757a7fa57dd870d0f67c259f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/13",
+        "term": "sc-bd-cli",
+        "digest": "1f0f6ee18c242d1c7b0e938415f8764f1f3f21460ecf6512de8ca851665acac5"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/12",
+        "term": "sc-beads",
+        "digest": "178a05981bdcf2c96a037fa9e3e07f18a7e81aa1b1a00642a69ba54098323707"
+      }
+    ],
+    [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/1",
+        "term": "--json",
+        "digest": "6a80f31b9679539fd7de0bb666e5765ab599a7b457458505f8c7e5314e448c52"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+        "term": "backend trait",
+        "digest": "eb4cf3763bc1ef328a62c73f0c39f9feb08fc1817c8c1155deae87a43ea7dfac"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2",
+        "term": "remote bd server URL",
+        "digest": "f88f1337f8a620e19ac1848b67842e0607eee4ad757a7fa57dd870d0f67c259f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/13",
+        "term": "sc-bd-cli",
+        "digest": "1f0f6ee18c242d1c7b0e938415f8764f1f3f21460ecf6512de8ca851665acac5"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/12",
+        "term": "sc-beads",
+        "digest": "178a05981bdcf2c96a037fa9e3e07f18a7e81aa1b1a00642a69ba54098323707"
+      }
+    ],
+    [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/1",
+        "term": "--json",
+        "digest": "6a80f31b9679539fd7de0bb666e5765ab599a7b457458505f8c7e5314e448c52"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+        "term": "backend trait",
+        "digest": "eb4cf3763bc1ef328a62c73f0c39f9feb08fc1817c8c1155deae87a43ea7dfac"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2",
+        "term": "remote bd server URL",
+        "digest": "f88f1337f8a620e19ac1848b67842e0607eee4ad757a7fa57dd870d0f67c259f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/13",
+        "term": "sc-bd-cli",
+        "digest": "1f0f6ee18c242d1c7b0e938415f8764f1f3f21460ecf6512de8ca851665acac5"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/12",
+        "term": "sc-beads",
+        "digest": "178a05981bdcf2c96a037fa9e3e07f18a7e81aa1b1a00642a69ba54098323707"
+      }
+    ]
+  ],
+  "manifest_only_no_new_judgments": true
+}

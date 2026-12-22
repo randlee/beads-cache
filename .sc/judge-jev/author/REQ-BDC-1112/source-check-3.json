@@ -1,0 +1,13 @@
+{
+  "record_id": "REQ-BDC-1112",
+  "source": "input-3.json",
+  "source_duties": 3,
+  "statement_limit": 3,
+  "concern_check": [
+    "store conflict rows",
+    "retain versions until resolution",
+    "choose resolution result"
+  ],
+  "same_concern": true,
+  "outbox_effects": "REQ-BDC-1122"
+}

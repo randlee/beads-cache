@@ -1,0 +1,27 @@
+{
+  "record_id": "REQ-BDC-1120",
+  "outcome": "quality-ready",
+  "file": "docs/records/REQ-BDC-1120.md",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/gate.json",
+  "index": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/index.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/definitions.ttl",
+    ".sc/judge-jev/review/d4-d6/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.84,
+  "borderline": false,
+  "sha256": "4c541df0c7b7450d92684aeb21072b241604334a583e1d31d39e8f4b9ff6f9f4",
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "cross_record_review_complete": false
+}

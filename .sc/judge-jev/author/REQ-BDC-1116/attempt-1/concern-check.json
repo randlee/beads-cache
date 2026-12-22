@@ -1,0 +1,27 @@
+{
+  "record_id": "REQ-BDC-1116",
+  "explicit_statement_limit": 2,
+  "duties": [
+    {
+      "concern": "CLI implementation of the backend trait",
+      "source": "The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json",
+      "duty": "Implement the backend trait using the bd CLI with --json."
+    },
+    {
+      "concern": "Default transport selection",
+      "source": "and is the default transport to bd",
+      "duty": "Use sc-bd-cli as the default transport to bd."
+    },
+    {
+      "concern": "Publication",
+      "source": "It is published to crates.io",
+      "duty": "Publish sc-bd-cli to crates.io."
+    },
+    {
+      "concern": "Shared consumer adoption",
+      "source": "and used by beads-cache and btit",
+      "duty": "Use sc-bd-cli in beads-cache and btit."
+    }
+  ],
+  "decision": "blocked before authoring; no obligations joined, dropped or moved into definitions"
+}

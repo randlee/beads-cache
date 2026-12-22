@@ -1,0 +1,10 @@
+{
+  "previous_context_median": 0.62,
+  "previous_lowest": 0.62,
+  "previous_borderline": true,
+  "new_context_median": 1.0,
+  "new_lowest": 1.0,
+  "new_borderline": false,
+  "coordinator_selects_candidate": true,
+  "previous_candidate_preserved": "attempt-before-problem-clarification"
+}

@@ -1,0 +1,3 @@
+[docs/phase-e-records 42acc85] docs(cli): restore scenario example used by harness test
+ 2 files changed, 153 insertions(+)
+ create mode 100644 .sc/judge-jev/review/d4-d6/scenario-test.txt

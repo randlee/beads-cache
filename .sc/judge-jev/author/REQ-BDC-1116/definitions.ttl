@@ -1,0 +1,37 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1116/shared/1> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/13> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1116> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1116/shared/2> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/12> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1116> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1116/shared/3> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/backend-trait> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1116> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1116/shared/4> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1116> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1116/shared/5> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1116> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/1> a jj:Definition ;
+  jj:term "--json" ;
+  jj:text "The bd CLI flag required on invocations made by sc-bd-cli." ;
+  jj:source ".sc/judge-jev/author/REQ-BDC-1116/input.json" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1116/local/1> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1116/local/1> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1116> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2> a jj:Definition ;
+  jj:term "remote bd server URL" ;
+  jj:text "The configured URL of a remote bd server, whose absence selects the CLI transport." ;
+  jj:source ".sc/judge-jev/author/REQ-BDC-1116/input.json" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1116/local/2> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1116/local/2> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1116> .

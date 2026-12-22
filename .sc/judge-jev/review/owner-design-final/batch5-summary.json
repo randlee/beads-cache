@@ -1,0 +1,97 @@
+{
+  "complete": true,
+  "index": ".sc/judge-jev/review/final-index-33-v5.json",
+  "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+  "definitions_sha256": "bb6fc0bfe24dff751ba18c5a645f21302d23da15c65f78efe20d802190fd00fd",
+  "phase_accepted": false,
+  "global_holds": [
+    {
+      "record": "REQ-BDC-1111",
+      "decision": "D-7",
+      "bead": "bdc-49h.16",
+      "status": "held by owner; no acceptance"
+    },
+    {
+      "anchor": "ANC-001",
+      "bead": "bdc-49h.17",
+      "status": "owner follow-up remains open; no phase acceptance"
+    }
+  ],
+  "reviews": [
+    {
+      "record_id": "ADR-BDC-1103",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": []
+    },
+    {
+      "record_id": "ADR-BDC-1104",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": [
+        "CONFLICT002"
+      ]
+    },
+    {
+      "record_id": "ADR-BDC-1105",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": []
+    },
+    {
+      "record_id": "ADR-BDC-1106",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1106/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": []
+    },
+    {
+      "record_id": "ADR-BDC-1107",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1107/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": []
+    }
+  ],
+  "unresolved_batch_findings": [],
+  "record_pairs": 160,
+  "statement_pairs": 350,
+  "runtime_baseline_update": {
+    "source": "48aad7b / df97a20",
+    "objects": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "new_pairs": 15,
+    "new_unresolved_findings": [],
+    "other31_objects_and_contexts_identical_verified": true
+  },
+  "project_mismatch_update": {
+    "source": "331038b",
+    "object": "REQ-BDC-1105",
+    "new_pairs": 15,
+    "new_unresolved_findings": [],
+    "other32_objects_and_contexts_identical_verified": true
+  },
+  "capability_update": {
+    "source": "b3efa7e",
+    "object": "REQ-BDC-1106",
+    "new_pairs": 15,
+    "new_unresolved_findings": [],
+    "other32_objects_and_contexts_identical_verified": true
+  }
+}

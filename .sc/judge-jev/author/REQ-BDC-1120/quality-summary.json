@@ -1,0 +1,121 @@
+{
+  "record_id": "REQ-BDC-1120",
+  "quality_ready": true,
+  "outcome": "blocked",
+  "acceptance": "pending parent full-corpus review",
+  "source_version": "763ac83",
+  "input": ".sc/judge-jev/author/REQ-BDC-1120/input.json",
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1120/template-draft.md",
+  "target": "docs/records/REQ-BDC-1120.md",
+  "private_target": ".sc/judge-jev/author/REQ-BDC-1120/project/docs/records/REQ-BDC-1120.md",
+  "index": ".sc/judge-jev/author/REQ-BDC-1120/index.json",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1120/gate.json",
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1120/1-r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1120/1-r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1120/1-r3.json"
+  ],
+  "definition_files": [
+    ".sc/judge-jev/batches/shared.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1120/definitions.ttl"
+  ],
+  "definition_dependency": "Reuse existing Dolt database provider urn:judge-jev:definition:phase-e/REQ-BDC-1105/1 through explicit third REQ1105 definitions file; coordinator/parent authorized.",
+  "result": ".sc/judge-jev/author/REQ-BDC-1120/result.json",
+  "cross_record_review": ".sc/judge-jev/author/REQ-BDC-1120/cross-record-review.json",
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.82,
+  "borderline": false,
+  "target_private_byte_identical": true,
+  "sha256": "b48fab800b58dfbbc78401af346cae91d334a2e018ad96ce5abc70358ab0a6b5",
+  "archives": [
+    ".sc/judge-jev/author/REQ-BDC-1120/attempt-1"
+  ],
+  "edits_after_initial_text": [],
+  "source_provenance": {
+    "brief": ".sc/judge-jev/author/REQ-BDC-1120/input.json",
+    "decision": "D-4 recommended value explicitly authorized",
+    "plan_lines": [
+      122,
+      346,
+      358,
+      386
+    ],
+    "note": "Plan122 supplies meaning of <data> for data directory; no file naming obligation added."
+  },
+  "run_names": [
+    "REQ-BDC-1120-763ac83-1-r1",
+    "REQ-BDC-1120-763ac83-1-r2",
+    "REQ-BDC-1120-763ac83-1-r3"
+  ],
+  "definitions_files": [
+    ".sc/judge-jev/batches/shared.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1120/definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl"
+  ],
+  "source_input": ".sc/judge-jev/author/REQ-BDC-1120/input.json",
+  "source_revision": "763ac83",
+  "attempt_archives": [
+    ".sc/judge-jev/author/REQ-BDC-1120/attempt-1"
+  ],
+  "target_sha256": "b48fab800b58dfbbc78401af346cae91d334a2e018ad96ce5abc70358ab0a6b5",
+  "private_target_byte_identical": true,
+  "raw_definition_metadata": [
+    [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "term": "Dolt database",
+        "digest": "f5834065d181d5884ee6de5b41f537d6fb38ac9e6250da449ef70c5dd749f8ff"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/1",
+        "term": "SQLite file",
+        "digest": "71ed188d2a4b9e8d9d81765179b6c11f86a271b5ac49b49634a2d9b0bca52892"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/2",
+        "term": "data directory",
+        "digest": "7984363c9aa6a139d876b1e6dc58287b42f4f9a912a3ac835503245aafdefc7a"
+      }
+    ],
+    [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "term": "Dolt database",
+        "digest": "f5834065d181d5884ee6de5b41f537d6fb38ac9e6250da449ef70c5dd749f8ff"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/1",
+        "term": "SQLite file",
+        "digest": "71ed188d2a4b9e8d9d81765179b6c11f86a271b5ac49b49634a2d9b0bca52892"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/2",
+        "term": "data directory",
+        "digest": "7984363c9aa6a139d876b1e6dc58287b42f4f9a912a3ac835503245aafdefc7a"
+      }
+    ],
+    [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "term": "Dolt database",
+        "digest": "f5834065d181d5884ee6de5b41f537d6fb38ac9e6250da449ef70c5dd749f8ff"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/1",
+        "term": "SQLite file",
+        "digest": "71ed188d2a4b9e8d9d81765179b6c11f86a271b5ac49b49634a2d9b0bca52892"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/2",
+        "term": "data directory",
+        "digest": "7984363c9aa6a139d876b1e6dc58287b42f4f9a912a3ac835503245aafdefc7a"
+      }
+    ]
+  ],
+  "manifest_only_no_new_judgments": true
+}

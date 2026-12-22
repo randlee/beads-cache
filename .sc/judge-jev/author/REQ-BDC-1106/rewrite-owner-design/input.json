@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1106",
+  "file": "docs/records/REQ-BDC-1106.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Four separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (4) GET /db/<name>/healthz answers 200 while the daemon serves that database. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1106",
+    "title": "MVP operation set; unimplemented operations answer bd's 404",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "Which /v0 operations are advertised and how an unimplemented one answers",
+  "statement_limit": 4,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

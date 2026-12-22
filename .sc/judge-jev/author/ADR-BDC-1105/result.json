@@ -1,0 +1,264 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "ADR-BDC-1105",
+    "outcome": "quality_ready",
+    "file": "docs/records/ADR-BDC-1105.md",
+    "source_revision": "252ec8e",
+    "imported_record": {
+      "id": "ADR-BDC-1105",
+      "title": "CLI transport first, HTTP only for remote",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "The cache needs a transport to bd that works today without managing a local bd server process. The bd CLI works today; bd connect HTTP mode is experimental in 1.4.0.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "Source: ANC-011 and the corrected Phase E record brief.\n\nRejected alternatives:\n\n- Supervising a local bd serve: it requires process management outside the invocation scope.\n- HTTP only: the CLI transport works today, while bd connect HTTP mode is experimental in 1.4.0.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "",
+        "positive": [
+          "The bd CLI transport works today, with no server to start.",
+          "HTTP is used only where a remote server already exists.",
+          "The daemon manages no child server process."
+        ],
+        "negative": [
+          "Each bd CLI call spawns a process and is slow; the cache hides this cost from callers, but the pusher still pays it.",
+          "The two transports must pass one contract suite.",
+          "A local bd serve, if present, is not used."
+        ],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": []
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    "quality": {
+      "pass": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "minimum_gating_median": 0.74,
+      "borderline": false
+    },
+    "deciding_runs": [
+      {
+        "run": "ADR-BDC-1105-1-r1",
+        "verdict": "yes",
+        "answers": [
+          {
+            "id": "context",
+            "text": "`item.text` is one architecture decision record as JSON. Does its context name the problem and the forces behind the decision?",
+            "choice": "problem and forces",
+            "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+            "confidence": 0.74,
+            "probabilities": {
+              "background only": 0.14,
+              "missing": 0.03,
+              "problem and forces": 0.83
+            },
+            "runner_up": {
+              "choice": "background only",
+              "probability": 0.14,
+              "criterion": "Gives background but no problem. Fix: state the problem."
+            }
+          },
+          {
+            "id": "alternatives",
+            "text": "`item.text` is one architecture decision record as JSON. Does it name the alternatives considered?",
+            "choice": "named with reasons rejected",
+            "criterion": "Names alternatives and why each was rejected.",
+            "confidence": 1.0,
+            "probabilities": {
+              "named only": 0.0,
+              "named with reasons rejected": 1.0,
+              "none": 0.0
+            },
+            "runner_up": null
+          },
+          {
+            "id": "consequences",
+            "text": "`item.text` is one architecture decision record as JSON. Does it name the decision's consequences?",
+            "choice": "positive and negative",
+            "criterion": "Names benefits and costs.",
+            "confidence": 1.0,
+            "probabilities": {
+              "missing": 0.0,
+              "positive and negative": 1.0,
+              "positive only": 0.0
+            },
+            "runner_up": null
+          }
+        ],
+        "file": ".sc/judge-jev/author/ADR-BDC-1105/1-r1.json"
+      },
+      {
+        "run": "ADR-BDC-1105-1-r2",
+        "verdict": "yes",
+        "answers": [
+          {
+            "id": "context",
+            "text": "`item.text` is one architecture decision record as JSON. Does its context name the problem and the forces behind the decision?",
+            "choice": "problem and forces",
+            "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+            "confidence": 0.77,
+            "probabilities": {
+              "background only": 0.13,
+              "missing": 0.02,
+              "problem and forces": 0.85
+            },
+            "runner_up": {
+              "choice": "background only",
+              "probability": 0.13,
+              "criterion": "Gives background but no problem. Fix: state the problem."
+            }
+          },
+          {
+            "id": "alternatives",
+            "text": "`item.text` is one architecture decision record as JSON. Does it name the alternatives considered?",
+            "choice": "named with reasons rejected",
+            "criterion": "Names alternatives and why each was rejected.",
+            "confidence": 1.0,
+            "probabilities": {
+              "named only": 0.0,
+              "named with reasons rejected": 1.0,
+              "none": 0.0
+            },
+            "runner_up": null
+          },
+          {
+            "id": "consequences",
+            "text": "`item.text` is one architecture decision record as JSON. Does it name the decision's consequences?",
+            "choice": "positive and negative",
+            "criterion": "Names benefits and costs.",
+            "confidence": 1.0,
+            "probabilities": {
+              "missing": 0.0,
+              "positive and negative": 1.0,
+              "positive only": 0.0
+            },
+            "runner_up": null
+          }
+        ],
+        "file": ".sc/judge-jev/author/ADR-BDC-1105/1-r2.json"
+      },
+      {
+        "run": "ADR-BDC-1105-1-r3",
+        "verdict": "yes",
+        "answers": [
+          {
+            "id": "context",
+            "text": "`item.text` is one architecture decision record as JSON. Does its context name the problem and the forces behind the decision?",
+            "choice": "problem and forces",
+            "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+            "confidence": 0.7,
+            "probabilities": {
+              "background only": 0.17,
+              "missing": 0.03,
+              "problem and forces": 0.8
+            },
+            "runner_up": {
+              "choice": "background only",
+              "probability": 0.17,
+              "criterion": "Gives background but no problem. Fix: state the problem."
+            }
+          },
+          {
+            "id": "alternatives",
+            "text": "`item.text` is one architecture decision record as JSON. Does it name the alternatives considered?",
+            "choice": "named with reasons rejected",
+            "criterion": "Names alternatives and why each was rejected.",
+            "confidence": 1.0,
+            "probabilities": {
+              "named only": 0.0,
+              "named with reasons rejected": 1.0,
+              "none": 0.0
+            },
+            "runner_up": null
+          },
+          {
+            "id": "consequences",
+            "text": "`item.text` is one architecture decision record as JSON. Does it name the decision's consequences?",
+            "choice": "positive and negative",
+            "criterion": "Names benefits and costs.",
+            "confidence": 1.0,
+            "probabilities": {
+              "missing": 0.0,
+              "positive and negative": 1.0,
+              "positive only": 0.0
+            },
+            "runner_up": null
+          }
+        ],
+        "file": ".sc/judge-jev/author/ADR-BDC-1105/1-r3.json"
+      }
+    ],
+    "import": {
+      "records": 1,
+      "issues": 0,
+      "index": ".sc/judge-jev/author/ADR-BDC-1105/index.json",
+      "root_private_byte_identical": true
+    },
+    "sha256": "9a20ec110e659af5e09948450c8431abc332366eea02042934467be4563043fb",
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "record_id": "ADR-BDC-1105",
+      "compared_records": [],
+      "findings": [],
+      "reason": "The private one-record import is only the parallel authoring fixture. Full replacement corpus review is parent-coordinated after all batch attempts stabilize; this is not acceptance."
+    },
+    "blocking_question": null,
+    "evidence": [
+      ".sc/judge-jev/author/ADR-BDC-1105/gate.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/1-r1.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/1-r2.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/1-r3.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/index.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/definitions.ttl",
+      ".sc/judge-jev/author/ADR-BDC-1105/doctor.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/source-check.json"
+    ]
+  },
+  "error": null
+}

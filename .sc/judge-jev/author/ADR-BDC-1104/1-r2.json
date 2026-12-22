@@ -1,0 +1,128 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": false,
+    "results": [
+      {
+        "record": {
+          "id": "ADR-BDC-1104",
+          "kind": "adr",
+          "source": {
+            "raptor_index": ".sc/judge-jev/author/ADR-BDC-1104/index.json"
+          }
+        },
+        "tree": {
+          "id": "quality-adr",
+          "sha256": "2ee15b3641c6e3effae3eb7892151a110f0eda740080f83a0a1be9e2cd257fc1",
+          "source": "shipped",
+          "path": ".codex/skills/judge-jev/assets/questions/quality-adr.json"
+        },
+        "definitions": [
+          {
+            "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+            "term": "Dolt",
+            "digest": "b9522acf5d761e6fcfa464a9fff2c787e2fd84d5ff3c812f7027726b9dca627b"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/17",
+            "term": "base",
+            "digest": "2e13d661e670306a002719e8db3001320456eeb2e8923dcbe596e011dd318ed6"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/1",
+            "term": "bd",
+            "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/5",
+            "term": "cache",
+            "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/16",
+            "term": "conflict",
+            "digest": "cacdf92d98868c8b17fc11206fe7ccc48e29b568752647ca59565a17af5065b8"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/18",
+            "term": "ours",
+            "digest": "520053e48c80d690454a36ee0d59d96b1080708f6c5106aead5fab4015ed75a6"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/19",
+            "term": "theirs",
+            "digest": "430fb716fba35abbb635b9ba90a1b016c2d440211f915c938be7e7ca5caac2f9"
+          }
+        ],
+        "verdict": "yes",
+        "path": [
+          "wave-1"
+        ],
+        "waves": [
+          {
+            "node": "wave-1",
+            "request_id": "quality/ADR-BDC-1104/wave-1/r1",
+            "reason": [
+              {
+                "id": "context",
+                "text": "`item.text` is one architecture decision record as JSON. Does its context name the problem and the forces behind the decision?",
+                "choice": "problem and forces",
+                "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+                "confidence": 0.8,
+                "probabilities": {
+                  "background only": 0.11,
+                  "missing": 0.02,
+                  "problem and forces": 0.87
+                },
+                "runner_up": {
+                  "choice": "background only",
+                  "probability": 0.11,
+                  "criterion": "Gives background but no problem. Fix: state the problem."
+                }
+              },
+              {
+                "id": "alternatives",
+                "text": "`item.text` is one architecture decision record as JSON. Does it name the alternatives considered?",
+                "choice": "named with reasons rejected",
+                "criterion": "Names alternatives and why each was rejected.",
+                "confidence": 0.97,
+                "probabilities": {
+                  "named only": 0.0,
+                  "named with reasons rejected": 0.98,
+                  "none": 0.02
+                },
+                "runner_up": {
+                  "choice": "none",
+                  "probability": 0.02,
+                  "criterion": "Names no alternative. Fix: add alternatives."
+                }
+              },
+              {
+                "id": "consequences",
+                "text": "`item.text` is one architecture decision record as JSON. Does it name the decision's consequences?",
+                "choice": "positive and negative",
+                "criterion": "Names benefits and costs.",
+                "confidence": 1.0,
+                "probabilities": {
+                  "missing": 0.0,
+                  "positive and negative": 1.0,
+                  "positive only": 0.0
+                },
+                "runner_up": null
+              }
+            ],
+            "next": null,
+            "verdict": "yes",
+            "models": [
+              "jev-1.14.0"
+            ]
+          }
+        ]
+      }
+    ],
+    "log": {
+      "run": "ADR-BDC-1104-1-r2"
+    }
+  }
+}

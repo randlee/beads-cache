@@ -1,0 +1,46 @@
+{
+  "REQ-BDC-1112": {
+    "mode": "req",
+    "record_id": "REQ-BDC-1112",
+    "file": "docs/records/REQ-BDC-1112.md",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does. Writes that carry no expected revision, such as claims, never fail a precondition, so a refused claim is not a conflict (REQ-BDC-1123). (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "vars": {
+      "id": "REQ-BDC-1112",
+      "title": "Conflicts stored as base, ours and theirs",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc"
+    },
+    "concern": "Recording and resolving a write collision",
+    "statement_limit": 3,
+    "project": "beads-cache",
+    "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+  },
+  "REQ-BDC-1123": {
+    "mode": "req",
+    "record_id": "REQ-BDC-1123",
+    "file": "docs/records/REQ-BDC-1123.md",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim, the cache replaces the local issue row with bd's current row. (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "vars": {
+      "id": "REQ-BDC-1123",
+      "title": "Offline claims stand locally; a later refusal is not a conflict",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc"
+    },
+    "concern": "Claims made while bd is unreachable",
+    "statement_limit": 3,
+    "project": "beads-cache",
+    "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+  }
+}

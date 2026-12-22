@@ -1,0 +1,8 @@
+{
+  "only_one_source_triple_changed": true,
+  "all_term_text_and_attachment_triples_identical": true,
+  "subject": "urn:judge-jev:definition:beads-cache/shared/monty-invoke",
+  "previous_source": "sc-runtime v0.7.0 crates/monty-invoke/README.md; owner ruling 01MAFZTYSCJ471ENGW8ME22X6B",
+  "source": ".sc/judge-jev/review/d4-d6/definition-rulings.json",
+  "no_additional_model_calls": true
+}

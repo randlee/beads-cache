@@ -1,0 +1,88 @@
+{
+  "complete": true,
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+  "phase_accepted": false,
+  "global_holds": [
+    {
+      "record": "REQ-BDC-1111",
+      "decision": "D-7",
+      "status": "held by owner; no acceptance"
+    },
+    {
+      "anchor": "ANC-001",
+      "status": "owner follow-up remains open; no phase acceptance"
+    }
+  ],
+  "reviews": [
+    {
+      "record_id": "ADR-BDC-1103",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": []
+    },
+    {
+      "record_id": "ADR-BDC-1104",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": [
+        "CONFLICT002"
+      ]
+    },
+    {
+      "record_id": "ADR-BDC-1105",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": []
+    },
+    {
+      "record_id": "ADR-BDC-1106",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1106/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": []
+    },
+    {
+      "record_id": "ADR-BDC-1107",
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1107/cross-record-review.json",
+      "complete": true,
+      "compared_count": 32,
+      "selected_pairs": 70,
+      "unresolved_findings": [],
+      "resolved_findings": []
+    }
+  ],
+  "unresolved_batch_findings": [],
+  "record_pairs": 160,
+  "statement_pairs": 350,
+  "runtime_baseline_update": {
+    "source": "48aad7b / df97a20",
+    "objects": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "new_pairs": 15,
+    "new_unresolved_findings": [],
+    "other31_objects_and_contexts_identical_verified": true
+  },
+  "project_mismatch_update": {
+    "source": "331038b",
+    "object": "REQ-BDC-1105",
+    "new_pairs": 15,
+    "new_unresolved_findings": [],
+    "other32_objects_and_contexts_identical_verified": true
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "ADR-BDC-1107",
+  "title": "Consumer-neutral product with a generic notify hook",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc",
+  "decision_date": "2026-12-22",
+  "context": "A recorded conflict needs a person or agent to resolve it, so someone must be notified. The current deployment uses an agent-messaging system, while other consumers and plain bd users do not; the product must remain usable by all of them.",
+  "decision": "Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.",
+  "rationale": "This carries ADR-BDC-0010 forward: consumer-specific messaging belongs outside product code, and the boundary lint enforces that separation mechanically. Sources: ANC-015 and D-6 (recommended) in the Phase E plan and locked anchors.",
+  "positive": [
+    "The product stays usable by any consumer.",
+    "Consumer-specific messaging changes do not touch product code.",
+    "The boundary lint enforces consumer neutrality mechanically."
+  ],
+  "negative": [
+    "A consumer that wants agent messaging must configure a notify command or hook script itself.",
+    "The product cannot offer a built-in agent notification."
+  ],
+  "alternatives": [
+    {
+      "name": "Built-in agent-messaging call",
+      "description": "Call the current deployment's agent-messaging system from the product.",
+      "pros": [],
+      "cons": [
+        "Couples the product to one consumer and breaks ADR-BDC-0010."
+      ],
+      "why_rejected": "It couples the product to one consumer and breaks ADR-BDC-0010."
+    },
+    {
+      "name": "Compiled plugin interface per messaging system",
+      "description": "Compile a plugin interface into the daemon for each messaging system.",
+      "pros": [],
+      "cons": [
+        "Every new consumer would need a product change and release."
+      ],
+      "why_rejected": "Every new consumer would need a product change and release."
+    },
+    {
+      "name": "No notification; users poll the conflicts list",
+      "description": "Provide no notification and leave users to poll `bdc cache conflicts list`.",
+      "pros": [],
+      "cons": [
+        "Conflicts would go unnoticed and accumulate because nothing is discarded."
+      ],
+      "why_rejected": "Conflicts would go unnoticed and, because nothing is discarded, pile up."
+    },
+    {
+      "name": "Reuse bd hooks",
+      "description": "Use bd's own hooks for cache conflict notifications.",
+      "pros": [],
+      "cons": [
+        "bd no longer runs hooks for this and never sees the cache's local conflicts."
+      ],
+      "why_rejected": "bd no longer runs hooks for this, and bd never sees the cache's local conflicts."
+    }
+  ]
+}

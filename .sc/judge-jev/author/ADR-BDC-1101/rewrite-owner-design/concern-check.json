@@ -1,0 +1,7 @@
+{
+  "concern": "Platform basis of phase E",
+  "decision_concern_check": "The chosen scaffold, reference-only old crates and abandoned phase D all describe the platform basis of phase E.",
+  "statement_limit": 2,
+  "kind": "ADR; one decision with context/alternatives/consequences",
+  "source_only": true
+}

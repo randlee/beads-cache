@@ -1,0 +1,1 @@
+This directory preserves the superseded first attempt. Its files were moved here unchanged after the owner supplied a corrected brief. Paths inside historical raw evidence retain their original locations; files with the same names in this directory are the archived counterparts. Active selected evidence is listed in the parent quality-summary.json.

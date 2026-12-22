@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "REQ-BDC-1123",
+    "outcome": "blocked",
+    "file": "docs/records/REQ-BDC-1123.md",
+    "deciding_runs": [],
+    "edits": [],
+    "cross_record_review": {
+      "complete": false
+    },
+    "proposed_division": [
+      {
+        "concern": "Claims made while bd is unreachable",
+        "obligations": [
+          "A /v0 claim is answered from the local store and succeeds while bd is unreachable.",
+          "When bd later refuses that claim, the cache records the outbox entry as refused.",
+          "When bd later refuses that claim, the cache records no conflict.",
+          "The next pull replaces the local row with bd's."
+        ]
+      }
+    ],
+    "blocking_question": "May the owner provide a corrected brief with statement_limit 4 and the refusal-state, no-conflict, and next-pull replacement duties as separate obligations?"
+  },
+  "error": null,
+  "metadata": {
+    "jev_calls": 0,
+    "render_count": 0
+  }
+}

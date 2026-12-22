@@ -1,0 +1,25 @@
+{
+  "record_id": "REQ-BDC-1122",
+  "brief_revision": "a38f8d8",
+  "statement_limit": 2,
+  "concern": "What resolving a conflict does to the outbox",
+  "duties": [
+    {
+      "statement": 1,
+      "source": "clause(1)",
+      "serves_concern": true,
+      "obligation": "Set the outbox entry state upon conflict resolution; no payload-retention duty."
+    },
+    {
+      "statement": 2,
+      "source": "clause(2)",
+      "serves_concern": true,
+      "obligation": "Deliver later pending entries with the specified expected revision."
+    }
+  ],
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Two separate obligations, one statement each. (1) Resolving a conflict sets its outbox entry to state resolved. (The local version itself is kept by REQ-BDC-1112.) (2) After a conflict is resolved, later pending outbox entries for that issue are sent with theirs' revision as their expected revision. (Choosing ours, theirs or merged is REQ-BDC-1112; delivery order is REQ-BDC-1109.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "start_utc": "2026-12-22T20:46:50Z"
+}

@@ -1,0 +1,14 @@
+{
+  "record_id": "ADR-BDC-1106",
+  "concern": "Backend crate split",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: sc-beads (trait), sc-bd-cli and sc-bd-http, published to crates.io, used by beads-cache and btit; async by default with a sync feature. Forces: btit has the same traits inside src-tauri; two backends share one trait. Rejected: one crate with both transports (forces dependencies), sync-only trait (both consumers use tokio). Consequences. Positive: btit and beads-cache share one tested backend API; a consumer links only the transport it uses; async by default matches both tokio consumers. Negative: three crates must be versioned and published together on crates.io; a trait change needs agreement with btit; the sync feature doubles the trait surface that must be tested. (Sources: ANC-009, ANC-010; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "source_revision": "252ec8e",
+  "metadata_match": true,
+  "scaffold_preserved": true,
+  "edits": [],
+  "terms_source": "docs/plans/phase-e/record-briefs.json ADR-BDC-1106 clause",
+  "cross_record_review": "pending full corpus"
+}

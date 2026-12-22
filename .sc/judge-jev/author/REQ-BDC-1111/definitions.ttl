@@ -1,0 +1,13 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1111/0> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/5> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1111/1> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/21> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1111/2> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/22> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .

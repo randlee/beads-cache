@@ -1,0 +1,62 @@
+{
+  "record_id": "REQ-BDC-1108",
+  "source_commit": "a1e8346",
+  "input": ".sc/judge-jev/author/REQ-BDC-1108/input-admitted.json",
+  "record": "docs/records/REQ-BDC-1108.md",
+  "record_snapshot": ".sc/judge-jev/author/REQ-BDC-1108/record-admitted.md",
+  "record_sha256": "786b7acea4e1082ab5a0d1dcfac839ede789381e9b49d0c5c20c1d3fa4d1e761",
+  "private_record": ".sc/judge-jev/author/REQ-BDC-1108/project-admitted/docs/records/REQ-BDC-1108.md",
+  "private_record_sha256": "786b7acea4e1082ab5a0d1dcfac839ede789381e9b49d0c5c20c1d3fa4d1e761",
+  "index": ".sc/judge-jev/author/REQ-BDC-1108/index-admitted.json",
+  "index_sha256": "4aef31b7774bcc86fa82b784cba9b50c7a7401b5ebe50e19bd7f9256a046f02e",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1108/gate-admitted.json",
+  "definitions": ".sc/judge-jev/author/REQ-BDC-1108/definitions-admitted.ttl",
+  "definitions_paths": [
+    ".sc/judge-jev/review/providers-for-fresh-1108.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1108/definitions-admitted.ttl"
+  ],
+  "provider_snapshot": ".sc/judge-jev/author/REQ-BDC-1108/provider-admitted.definitions.ttl",
+  "provider_sha256": "2e3081cc87a82e20c7088a8f99e57074bd60caf4c8e437abf8f27195d1351194",
+  "raw_runs": [
+    ".sc/judge-jev/author/REQ-BDC-1108/admitted-r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1108/admitted-r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1108/admitted-r3.json"
+  ],
+  "result": ".sc/judge-jev/author/REQ-BDC-1108/author-result-admitted.json",
+  "quality_pass": true,
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.96,
+  "borderline": false,
+  "started_at": "2026-12-22T21:09:48+00:00",
+  "completed_at": "2026-12-22T21:10:57.600256+00:00",
+  "elapsed_seconds": 69.600256,
+  "prior_attempt_paths": [
+    ".sc/judge-jev/author/REQ-BDC-1108/attempts/initial-private-pass-before-final-admission",
+    ".sc/judge-jev/author/REQ-BDC-1108/final-admission-context-failure"
+  ],
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent-coordinated final32 crossreview pending; quality-ready only."
+  },
+  "concern_checks": [
+    {
+      "statement": 1,
+      "concern": "When a /v0 write is acknowledged",
+      "source_duty": "local commitment"
+    },
+    {
+      "statement": 2,
+      "concern": "When a /v0 write is acknowledged",
+      "source_duty": "answer without contacting bd"
+    },
+    {
+      "statement": 3,
+      "concern": "When a /v0 write is acknowledged",
+      "source_duty": "outbox insertion in write transaction"
+    }
+  ]
+}

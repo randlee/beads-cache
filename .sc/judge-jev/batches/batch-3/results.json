@@ -1,0 +1,143 @@
+{
+  "bead": "bdc-49h.4.3",
+  "records": {
+    "REQ-BDC-1114": {
+      "quality_ready": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "lowest_gating_median": 0.97,
+      "borderline": false,
+      "source_revision": "a2cf449",
+      "acceptance": "pending full-corpus review",
+      "quality_summary": ".sc/judge-jev/author/REQ-BDC-1114/quality-summary.json",
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1114/result.json"
+    },
+    "REQ-BDC-1115": {
+      "quality_ready": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "lowest_gating_median": 0.98,
+      "borderline": false,
+      "source_revision": "cc12411",
+      "acceptance": "pending full-corpus review",
+      "quality_summary": ".sc/judge-jev/author/REQ-BDC-1115/quality-summary.json",
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1115/result.json",
+      "superseded_attempt": {
+        "quality_ready": true,
+        "verdicts": [
+          "yes",
+          "yes",
+          "yes"
+        ],
+        "lowest_gating_median": 1.0,
+        "borderline": false,
+        "acceptance": "pending full-corpus review",
+        "evidence": ".sc/judge-jev/author/REQ-BDC-1115/attempt-1/result.json",
+        "active_status": "superseded by owner corrected brief cc12411; fresh author pending"
+      }
+    },
+    "REQ-BDC-1116": {
+      "quality_ready": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "lowest_gating_median": 0.98,
+      "borderline": false,
+      "source_revision": "cc12411",
+      "acceptance": "pending full-corpus review",
+      "quality_summary": ".sc/judge-jev/author/REQ-BDC-1116/quality-summary.json",
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1116/result.json",
+      "superseded_attempt": {
+        "quality_ready": false,
+        "outcome": "blocked",
+        "target_created": false,
+        "jev_calls": 0,
+        "blocking_question": "Should this brief be split by concern, or should its explicit statement_limit be raised to four so the CLI implementation, default selection, publication, and shared-consumer obligations can each be stated without joining or dropping duties?",
+        "evidence": ".sc/judge-jev/author/REQ-BDC-1116/attempt-1/result.json",
+        "active_status": "corrected brief cc12411 pending parent input refresh"
+      }
+    },
+    "REQ-BDC-1117": {
+      "quality_ready": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "lowest_gating_median": 0.66,
+      "borderline": false,
+      "source_revision": "cc12411",
+      "acceptance": "pending full-corpus review",
+      "quality_summary": ".sc/judge-jev/author/REQ-BDC-1117/quality-summary.json",
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1117/result.json",
+      "superseded_attempt": {
+        "quality_ready": false,
+        "outcome": "blocked",
+        "target_created": false,
+        "jev_calls": 0,
+        "blocking_question": "Should the brief be split into HTTP implementation, configured transport selection, and daemon process-lifecycle concerns, or should the owner confirm they belong together and raise the explicit statement_limit to three so none is joined or dropped?",
+        "evidence": ".sc/judge-jev/author/REQ-BDC-1117/attempt-1/result.json",
+        "active_status": "corrected brief cc12411 pending parent input refresh"
+      }
+    },
+    "REQ-BDC-1118": {
+      "quality_ready": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "lowest_gating_median": 0.98,
+      "borderline": false,
+      "source_revision": "a2cf449",
+      "acceptance": "pending full-corpus review",
+      "quality_summary": ".sc/judge-jev/author/REQ-BDC-1118/quality-summary.json",
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1118/result.json"
+    },
+    "REQ-BDC-1119": {
+      "quality_ready": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "lowest_gating_median": 0.98,
+      "borderline": false,
+      "source_revision": "a2cf449",
+      "acceptance": "pending full-corpus review",
+      "quality_summary": ".sc/judge-jev/author/REQ-BDC-1119/quality-summary.json",
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1119/result.json"
+    },
+    "REQ-BDC-1120": {
+      "quality_ready": true,
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "lowest_gating_median": 0.82,
+      "borderline": false,
+      "source_revision": "763ac83",
+      "acceptance": "pending full-corpus review",
+      "quality_summary": ".sc/judge-jev/author/REQ-BDC-1120/quality-summary.json",
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1120/result.json",
+      "superseded_attempt": {
+        "quality_ready": false,
+        "outcome": "blocked-superseded",
+        "target_created": false,
+        "jev_calls": 0,
+        "blocking_question": "Should the explicit statement_limit be raised to three for the per-database file, first-use opening, and one-hour idle closing duties, or should the owner split the brief so each duty can be preserved without joining or dropping obligations?",
+        "evidence": ".sc/judge-jev/author/REQ-BDC-1120/attempt-1/result.json",
+        "active_status": "corrected763ac83 input ready for fresh author"
+      }
+    }
+  }
+}

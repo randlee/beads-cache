@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1108",
+  "file": "docs/records/REQ-BDC-1108.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Every /v0 write commits to the local store and returns its response without contacting bd. The outbox entry that will deliver the write is inserted in the same transaction as the write. (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1108",
+    "title": "/v0 writes commit locally without contacting bd",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "When a /v0 write is acknowledged",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

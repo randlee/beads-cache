@@ -1,0 +1,277 @@
+{
+  "data": {
+    "band": {
+      "lower": 0.55,
+      "upper": 0.65
+    },
+    "failed": 1,
+    "passed": 0,
+    "records": [
+      {
+        "answers": [
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "none",
+            "confidences": [
+              0.42,
+              0.42,
+              0.4
+            ],
+            "criterion": "Names no alternative. Fix: add alternatives.",
+            "gating": true,
+            "median": 0.42,
+            "question": "alternatives",
+            "runner_up": {
+              "choice": "named with reasons rejected",
+              "criterion": "Names alternatives and why each was rejected.",
+              "probability": 0.38
+            },
+            "runs": [
+              {
+                "choice": "none",
+                "confidence": 0.42,
+                "criterion": "Names no alternative. Fix: add alternatives.",
+                "runner_up": {
+                  "choice": "named with reasons rejected",
+                  "criterion": "Names alternatives and why each was rejected.",
+                  "probability": 0.37
+                }
+              },
+              {
+                "choice": "none",
+                "confidence": 0.42,
+                "criterion": "Names no alternative. Fix: add alternatives.",
+                "runner_up": {
+                  "choice": "named with reasons rejected",
+                  "criterion": "Names alternatives and why each was rejected.",
+                  "probability": 0.38
+                }
+              },
+              {
+                "choice": "none",
+                "confidence": 0.4,
+                "criterion": "Names no alternative. Fix: add alternatives.",
+                "runner_up": {
+                  "choice": "named with reasons rejected",
+                  "criterion": "Names alternatives and why each was rejected.",
+                  "probability": 0.39
+                }
+              }
+            ],
+            "statement": null
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "positive and negative",
+            "confidences": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "criterion": "Names benefits and costs.",
+            "gating": true,
+            "median": 1.0,
+            "question": "consequences",
+            "runner_up": null,
+            "runs": [
+              {
+                "choice": "positive and negative",
+                "confidence": 1.0,
+                "criterion": "Names benefits and costs.",
+                "runner_up": null
+              },
+              {
+                "choice": "positive and negative",
+                "confidence": 1.0,
+                "criterion": "Names benefits and costs.",
+                "runner_up": null
+              },
+              {
+                "choice": "positive and negative",
+                "confidence": 1.0,
+                "criterion": "Names benefits and costs.",
+                "runner_up": null
+              }
+            ],
+            "statement": null
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "problem and forces",
+            "confidences": [
+              0.92,
+              0.92,
+              0.89
+            ],
+            "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+            "gating": true,
+            "median": 0.92,
+            "question": "context",
+            "runner_up": {
+              "choice": "background only",
+              "criterion": "Gives background but no problem. Fix: state the problem.",
+              "probability": 0.04
+            },
+            "runs": [
+              {
+                "choice": "problem and forces",
+                "confidence": 0.92,
+                "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+                "runner_up": {
+                  "choice": "background only",
+                  "criterion": "Gives background but no problem. Fix: state the problem.",
+                  "probability": 0.04
+                }
+              },
+              {
+                "choice": "problem and forces",
+                "confidence": 0.92,
+                "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+                "runner_up": {
+                  "choice": "background only",
+                  "criterion": "Gives background but no problem. Fix: state the problem.",
+                  "probability": 0.04
+                }
+              },
+              {
+                "choice": "problem and forces",
+                "confidence": 0.89,
+                "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+                "runner_up": {
+                  "choice": "background only",
+                  "criterion": "Gives background but no problem. Fix: state the problem.",
+                  "probability": 0.06
+                }
+              }
+            ],
+            "statement": null
+          }
+        ],
+        "borderline": false,
+        "borderline_answers": [],
+        "comparable": true,
+        "id": "ADR-BDC-1107",
+        "kind": "adr",
+        "low": [
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "none",
+            "confidences": [
+              0.42,
+              0.42,
+              0.4
+            ],
+            "criterion": "Names no alternative. Fix: add alternatives.",
+            "gating": true,
+            "median": 0.42,
+            "question": "alternatives",
+            "runner_up": {
+              "choice": "named with reasons rejected",
+              "criterion": "Names alternatives and why each was rejected.",
+              "probability": 0.38
+            },
+            "runs": [
+              {
+                "choice": "none",
+                "confidence": 0.42,
+                "criterion": "Names no alternative. Fix: add alternatives.",
+                "runner_up": {
+                  "choice": "named with reasons rejected",
+                  "criterion": "Names alternatives and why each was rejected.",
+                  "probability": 0.37
+                }
+              },
+              {
+                "choice": "none",
+                "confidence": 0.42,
+                "criterion": "Names no alternative. Fix: add alternatives.",
+                "runner_up": {
+                  "choice": "named with reasons rejected",
+                  "criterion": "Names alternatives and why each was rejected.",
+                  "probability": 0.38
+                }
+              },
+              {
+                "choice": "none",
+                "confidence": 0.4,
+                "criterion": "Names no alternative. Fix: add alternatives.",
+                "runner_up": {
+                  "choice": "named with reasons rejected",
+                  "criterion": "Names alternatives and why each was rejected.",
+                  "probability": 0.39
+                }
+              }
+            ],
+            "statement": null
+          }
+        ],
+        "lowest": {
+          "asked": 3,
+          "borderline": false,
+          "choice": "none",
+          "confidences": [
+            0.42,
+            0.42,
+            0.4
+          ],
+          "criterion": "Names no alternative. Fix: add alternatives.",
+          "gating": true,
+          "median": 0.42,
+          "question": "alternatives",
+          "runner_up": {
+            "choice": "named with reasons rejected",
+            "criterion": "Names alternatives and why each was rejected.",
+            "probability": 0.38
+          },
+          "runs": [
+            {
+              "choice": "none",
+              "confidence": 0.42,
+              "criterion": "Names no alternative. Fix: add alternatives.",
+              "runner_up": {
+                "choice": "named with reasons rejected",
+                "criterion": "Names alternatives and why each was rejected.",
+                "probability": 0.37
+              }
+            },
+            {
+              "choice": "none",
+              "confidence": 0.42,
+              "criterion": "Names no alternative. Fix: add alternatives.",
+              "runner_up": {
+                "choice": "named with reasons rejected",
+                "criterion": "Names alternatives and why each was rejected.",
+                "probability": 0.38
+              }
+            },
+            {
+              "choice": "none",
+              "confidence": 0.4,
+              "criterion": "Names no alternative. Fix: add alternatives.",
+              "runner_up": {
+                "choice": "named with reasons rejected",
+                "criterion": "Names alternatives and why each was rejected.",
+                "probability": 0.39
+              }
+            }
+          ],
+          "statement": null
+        },
+        "pass": false,
+        "verdicts": [
+          "no",
+          "no",
+          "no"
+        ]
+      }
+    ],
+    "runs": 3,
+    "threshold": 0.6
+  },
+  "error": null,
+  "success": true
+}

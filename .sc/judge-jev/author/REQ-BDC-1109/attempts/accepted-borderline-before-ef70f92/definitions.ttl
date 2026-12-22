@@ -1,0 +1,61 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:REQ-BDC-1109/shared/1> a jj:Attachment ;
+ jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+ jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1109> .
+
+<urn:judge-jev:attachment:REQ-BDC-1109/shared/2> a jj:Attachment ;
+ jj:definition <urn:judge-jev:definition:phase-e/shared/8> ;
+ jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1109> .
+
+<urn:judge-jev:attachment:REQ-BDC-1109/shared/3> a jj:Attachment ;
+ jj:definition <urn:judge-jev:definition:phase-e/shared/16> ;
+ jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1109> .
+
+<urn:judge-jev:definition:REQ-BDC-1109/1> a jj:Definition ;
+ jj:term "pusher" ;
+ jj:text "The component that delivers outbox entries to bd." ;
+ jj:source "docs/plans/phase-e/plan.md" ;
+ jj:attachedTo <urn:judge-jev:attachment:REQ-BDC-1109/own/1> .
+<urn:judge-jev:attachment:REQ-BDC-1109/own/1> a jj:Attachment ;
+ jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1109> .
+
+<urn:judge-jev:definition:REQ-BDC-1109/2> a jj:Definition ;
+ jj:term "after-edge" ;
+ jj:text "A dependency from one outbox entry to another entry that bd must confirm before the dependent entry is delivered." ;
+ jj:source "docs/plans/phase-e/plan.md" ;
+ jj:attachedTo <urn:judge-jev:attachment:REQ-BDC-1109/own/2> .
+<urn:judge-jev:attachment:REQ-BDC-1109/own/2> a jj:Attachment ;
+ jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1109> .
+
+<urn:judge-jev:definition:REQ-BDC-1109/3> a jj:Definition ;
+ jj:term "pending" ;
+ jj:text "The outbox state in which an entry remains eligible for a later delivery attempt." ;
+ jj:source "docs/plans/phase-e/plan.md" ;
+ jj:attachedTo <urn:judge-jev:attachment:REQ-BDC-1109/own/3> .
+<urn:judge-jev:attachment:REQ-BDC-1109/own/3> a jj:Attachment ;
+ jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1109> .
+
+<urn:judge-jev:definition:REQ-BDC-1109/4> a jj:Definition ;
+ jj:term "next push" ;
+ jj:text "The next execution of the pusher that delivers pending outbox entries." ;
+ jj:source "docs/plans/phase-e/plan.md" ;
+ jj:attachedTo <urn:judge-jev:attachment:REQ-BDC-1109/own/4> .
+<urn:judge-jev:attachment:REQ-BDC-1109/own/4> a jj:Attachment ;
+ jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1109> .
+
+<urn:judge-jev:definition:REQ-BDC-1109/5> a jj:Definition ;
+ jj:term "refused" ;
+ jj:text "The retained outbox state for an entry bd refused." ;
+ jj:source "docs/plans/phase-e/plan.md" ;
+ jj:attachedTo <urn:judge-jev:attachment:REQ-BDC-1109/own/5> .
+<urn:judge-jev:attachment:REQ-BDC-1109/own/5> a jj:Attachment ;
+ jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1109> .
+
+<urn:judge-jev:definition:REQ-BDC-1109/6> a jj:Definition ;
+ jj:term "confirmed by bd" ;
+ jj:text "Accepted by bd after delivery." ;
+ jj:source "docs/plans/phase-e/plan.md" ;
+ jj:attachedTo <urn:judge-jev:attachment:REQ-BDC-1109/own/6> .
+<urn:judge-jev:attachment:REQ-BDC-1109/own/6> a jj:Attachment ;
+ jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1109> .

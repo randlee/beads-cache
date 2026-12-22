@@ -1,0 +1,9 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:phase-e/NFR-BDC-1103/controlled-inputs> a jj:Definition ;
+  jj:term "controlled inputs" ;
+  jj:text "Inputs explicitly supplied by the test to drive the logic, without dependence on sleeps, real time, races, event-loop ordering or load." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/NFR-BDC-1103/controlled-inputs> .
+<urn:judge-jev:attachment:phase-e/NFR-BDC-1103/controlled-inputs> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1103> .

@@ -1,0 +1,1518 @@
+{
+  "complete": true,
+  "record_id": "NFR-BDC-1103",
+  "index": ".sc/judge-jev/review/final-index-33-v5.json",
+  "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+  "definitions_sha256": "bb6fc0bfe24dff751ba18c5a645f21302d23da15c65f78efe20d802190fd00fd",
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123"
+  ],
+  "candidate_record": {
+    "id": "NFR-BDC-1103",
+    "title": "Deterministic tests",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc",
+    "supersedes": null,
+    "superseded_by": null,
+    "requirement_statement": {
+      "text": "",
+      "statements": [
+        {
+          "modal": "Must",
+          "text": "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load."
+        },
+        {
+          "modal": "Must",
+          "text": "Each test MUST pass the same way on every run."
+        }
+      ]
+    },
+    "rationale": "The phase intent and owner rule require deterministic tests. Controlled inputs keep test behavior independent of scheduling and host load. This record follows the new-record authoring process in ANC-019.",
+    "success_criteria": {
+      "text": "",
+      "acceptance_criteria": [
+        {
+          "text": "Inspect each test's drivers and verify that they are controlled inputs with no sleep, real-time, race, event-loop-ordering or load dependency.",
+          "checked": false
+        },
+        {
+          "text": "Review each test's controlled-input execution and verify that its passing behavior is the same on every run.",
+          "checked": false
+        }
+      ],
+      "test_evidence": []
+    },
+    "dependencies": {
+      "text": "",
+      "requires": [],
+      "related": []
+    },
+    "product_applicability": {
+      "text": "",
+      "applies_to": [],
+      "does_not_apply_to": []
+    },
+    "implementation_notes": {
+      "text": "",
+      "key_considerations": []
+    },
+    "test_strategy": {
+      "text": "",
+      "test_types": []
+    },
+    "related_documents": {
+      "text": "",
+      "requirements": [],
+      "architecture_decisions": [],
+      "design_documents": [],
+      "work_items": [],
+      "external_references": []
+    }
+  },
+  "source": {
+    "brief_file": "docs/plans/phase-e/record-briefs.json",
+    "source_revision": "df97a20",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Tests drive logic with controlled inputs and use no sleeps, real time, races, event-loop ordering or load; a test passes the same way on every run. (Sources: intent.md, owner rule; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "concern": "Test determinism",
+    "coverage": "Whole final record and supplied clause read; no candidate-source omission found.",
+    "final_source_revisions": [
+      "108ad0a",
+      "8b672c0",
+      "c023565",
+      "b49e7bd"
+    ],
+    "candidate_source_unchanged": true,
+    "runtime_baseline_authority": [
+      "48aad7b",
+      "df97a20"
+    ],
+    "project_mismatch_peer_authority": "331038b",
+    "capability_peer_authority": "b3efa7e"
+  },
+  "definitions_review": {
+    "complete": true,
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v6.json",
+    "export_sha256": "49186a7dc247b260e3b3e9ec1582be6062d8c6c18cfae6a17b1a06c745b45adc",
+    "attached_record_count": 33,
+    "all33_attachment_scopes_and_term_bodies_read": true,
+    "read_method": "Full prior record/definition scope retained; whole final REQ1106, its attached terms and ownerb3efa7e approved brief read. Only1106 object/context changed; other32 verified identical.",
+    "candidate_definitions": [
+      {
+        "term": "controlled inputs",
+        "text": "Inputs explicitly supplied by the test to drive the logic, without dependence on sleeps, real time, races, event-loop ordering or load."
+      }
+    ],
+    "candidate_term_text_states_unchanged": true,
+    "v2_v3_all33_term_text_states_identical": true,
+    "duplicate_lexical_definition_subjects": [],
+    "global_definition_findings": [
+      {
+        "id": "GLOBAL-MONTY-TERM-001",
+        "kind": "overlap",
+        "records": [
+          "ADR-BDC-1105",
+          "ADR-BDC-1107"
+        ],
+        "status": "resolved",
+        "scope": "shared definition ownership, not an own-candidate normative conflict",
+        "source": "ADR-BDC-1105 rejects bd invocation through monty-invoke; ADR-BDC-1107 uses monty-invoke for a consumer-owned hook.",
+        "blocking_question": null,
+        "resolution_authority": "01MAFZTYSCJ471ENGW8ME22X6B",
+        "approved_resolution": "the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers.",
+        "historical_evidence": [
+          {
+            "term": "monty-invoke",
+            "variants": [
+              {
+                "text": "The Monty invocation mechanism considered here for calling bd.",
+                "records": [
+                  "ADR-BDC-1105"
+                ]
+              },
+              {
+                "text": "The tool used by the first consumer's external hook to send an agent message.",
+                "records": [
+                  "ADR-BDC-1107"
+                ]
+              }
+            ]
+          }
+        ],
+        "resolution_source_revisions": [
+          "108ad0a",
+          "8b672c0",
+          "c023565",
+          "b49e7bd"
+        ],
+        "resolution": "Final v3 graph uses one intrinsic monty-invoke definition attached to both consumers; metadata points to the committed owner ruling.",
+        "evidence": {
+          "definition": [
+            {
+              "term": "monty-invoke",
+              "text": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+            }
+          ],
+          "second_consumer_definition": [
+            {
+              "term": "monty-invoke",
+              "text": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+            }
+          ],
+          "authority_file": ".sc/judge-jev/review/d4-d6/definition-rulings.json"
+        }
+      }
+    ],
+    "metadata_only_correction": "monty-invoke source URI points to committed definition-rulings.json; no term/text change.",
+    "v3_v4_changed_contexts": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "other31_contexts_identical": true,
+    "v4_v5_changed_contexts": [
+      "REQ-BDC-1105"
+    ],
+    "other32_contexts_identical": true,
+    "v5_v6_changed_contexts": [
+      "REQ-BDC-1106"
+    ]
+  },
+  "model_evidence": {
+    "prior_index_v4_proof": {
+      "prior_index_v3_proof": {
+        "prior_index_v2_proof": {
+          "full_v1": {
+            "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-dry.json",
+            "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck.json",
+            "run_name": "owner-design-final-NFR-BDC-1103",
+            "pairs": 69,
+            "requests": 9,
+            "skipped": [],
+            "model": "jev-1.14.0",
+            "scope": "--against-all --split over every other32record; probabilities used only as reading leads."
+          },
+          "delta_v2": {
+            "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-delta-v2-dry.json",
+            "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-delta-v2.json",
+            "run_name": "owner-design-final-v2-delta-NFR-BDC-1103",
+            "pairs": 6,
+            "requests": 1,
+            "skipped": [],
+            "compared_records": [
+              "REQ-BDC-1112",
+              "REQ-BDC-1123"
+            ]
+          },
+          "unchanged_proof": {
+            "source_index": ".sc/judge-jev/review/final-index-33-v1.json",
+            "final_index": ".sc/judge-jev/review/final-index-33-v2.json",
+            "changed_objects": [
+              "REQ-BDC-1112",
+              "REQ-BDC-1123"
+            ],
+            "other_objects_identical": 31,
+            "candidate_identical": true,
+            "retained_peer_objects_identical": 30
+          },
+          "scope": "All32 peers: retained full v1 proof for30 unchanged peers plus final v2 targeted crosscheck for1112/1123. Probabilities are reading leads only."
+        },
+        "runtime_v3": {
+          "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-runtime-v3-dry.json",
+          "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-runtime-v3-actual.json",
+          "run_name": "owner-design-runtime-v3-NFR-BDC-1103",
+          "pairs": 3,
+          "requests": 1,
+          "skipped": [],
+          "scope": "--against REQ-BDC-1101 --against ADR-BDC-1101 --split (3 comparisons)"
+        },
+        "unchanged_proof": {
+          "previous_index": ".sc/judge-jev/review/final-index-33-v2.json",
+          "changed_objects": [
+            "REQ-BDC-1101",
+            "ADR-BDC-1101"
+          ],
+          "other_objects_and_contexts_identical": 31,
+          "retained_unchanged_peer_count": 30
+        },
+        "interpretation": "Probabilities are reading leads, never acceptance thresholds."
+      },
+      "project_mismatch_v4": {
+        "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-project-mismatch-v4-dry.json",
+        "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-project-mismatch-v4-actual.json",
+        "run_name": "owner-design-project-mismatch-v4-NFR-BDC-1103",
+        "pairs": 3,
+        "requests": 1,
+        "skipped": [],
+        "compared_records": [
+          "REQ-BDC-1105"
+        ]
+      },
+      "unchanged_proof": {
+        "previous_index": ".sc/judge-jev/review/final-index-33-v3.json",
+        "changed_objects": [
+          "REQ-BDC-1105"
+        ],
+        "other_objects_and_contexts_identical": 32,
+        "retained_unchanged_peer_count": 31,
+        "candidate_identical": true
+      },
+      "interpretation": "Probabilities are reading leads only; all three clauses, whole record, definitions and current source reviewed manually."
+    },
+    "capabilities_v5": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-capabilities-v5-dry.json",
+      "result": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/crosscheck-capabilities-v5-actual.json",
+      "run_name": "owner-design-capabilities-v5-NFR-BDC-1103",
+      "pairs": 3,
+      "requests": 1,
+      "skipped": [],
+      "compared_records": [
+        "REQ-BDC-1106"
+      ]
+    },
+    "unchanged_proof": {
+      "previous_index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "changed_objects": [
+        "REQ-BDC-1106"
+      ],
+      "other_objects_and_contexts_identical": 32,
+      "retained_unchanged_peer_count": 31,
+      "candidate_identical": true
+    },
+    "interpretation": "Probabilities are reading leads only; whole final record, all attached definitions and approved owner brief manually reviewed."
+  },
+  "table": [
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "ADR-BDC-1101",
+      "shared_concern": "framework platform decision",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
+        ],
+        "peer_rationale": {
+          "text": "The sc-runtime platform owns runtime services while beads-cache keeps its domain code. The current crates provide implementation and test references without passing their design to the new application. Sources: ANC-001, ANC-002 and ANC-020; the owner’s Q23 places the size estimate after the design is final.",
+          "benefits": [],
+          "trade_offs": []
+        },
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.1 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible platform and behavioral duties: regeneration from v0.7.1, old crates as references and abandoning phase D do not remove or alter this candidate’s domain/runtime obligations.",
+      "global_dependencies": [],
+      "proof": "runtime-v3-delta-and-manual-review",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "ADR-BDC-1102",
+      "shared_concern": "incoming protocol and database mounts",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
+        ],
+        "peer_rationale": {
+          "text": "ANC-005, ANC-006, ANC-016 and ANC-018 establish the protocol and mount layout. The `/v0` API lets stock `bd connect` use the cache, and one daemon avoids a process for each database. bd's OpenAPI document remains the contract; BDP is deferred.",
+          "benefits": [],
+          "trade_offs": []
+        },
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Decision: serve bd's /v0 API on one daemon with a /db/<name> mount per Dolt database. Forces: bd connect takes a mount root; bd serves one project per server; 30-50 databases, 5-10 active. Rejected: one daemon per database (process count), own API (stock bd could not connect), BDP now (only on bd main, experimental; deferred). Consequences. Positive: stock bd connect works against the cache with no bd change; one process serves all databases; bd's OpenAPI document is the contract. Negative: the daemon must follow bd's /v0 wire changes on every bd upgrade; bd's routes stay out of sc-runtime's generated OpenAPI and need their own spec path and the split_verb workaround; BDP clients are not served until a later phase. (Sources: ANC-005, ANC-006, ANC-016, ANC-018; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs incoming protocol and database mounts, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "ADR-BDC-1103",
+      "shared_concern": "local source-of-truth decision",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd."
+        ],
+        "peer_rationale": {
+          "text": "ANC-012 makes local completion independent of bd latency and connectivity. Write-through to bd was rejected because it blocks on bd. A queue outside the write transaction was rejected because it can lose writes on a crash.",
+          "benefits": [],
+          "trade_offs": []
+        },
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Decision: the cache is the local source of truth; writes commit locally and a transactional outbox delivers them. Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). Consequences. Positive: reads and writes answer without waiting on bd and keep working when the VPN or Wi-Fi drops; an acknowledged write survives a crash because the outbox row commits with it. Negative: bd sees local writes late, so other bd users read stale data until the pusher delivers; the cache can diverge from bd, which creates conflicts that someone must resolve; the outbox, pusher and conflict tables are code and storage the cache must own and test. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs local source-of-truth decision, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "ADR-BDC-1104",
+      "shared_concern": "conflict representation decision",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution."
+        ],
+        "peer_rationale": {
+          "text": "ANC-014 supplies the conflict model. Last-writer-wins is rejected because it loses data. Refuse-on-conflict is rejected because it blocks offline work.",
+          "benefits": [],
+          "trade_offs": []
+        },
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Decision: store conflicts as base, ours, theirs like Dolt and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs conflict representation decision, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "ADR-BDC-1105",
+      "shared_concern": "upstream transport decision",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve."
+        ],
+        "peer_rationale": {
+          "text": "The default transport uses the working bd CLI, while HTTP is reserved for an already configured remote bd server. Monty is reserved for scripted jobs and hooks rather than calling bd. Source: ANC-011 and the owner-approved Phase E transport brief.",
+          "benefits": [],
+          "trade_offs": []
+        },
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope); HTTP only; calling bd through monty-invoke (declined by the owner: Monty is for scripted jobs and hooks such as the conflict hook and sync rules, not for calling bd). Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs upstream transport decision, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself. The transport decision rejects Monty as the bd backend; external consumer hook scripts are a separate use of the invocation tool.",
+      "global_dependencies": [
+        "GLOBAL-MONTY-TERM-001"
+      ],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {
+        "GLOBAL-MONTY-TERM-001": "resolved"
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "ADR-BDC-1106",
+      "shared_concern": "shared backend packaging decision",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
+        ],
+        "peer_rationale": {
+          "text": "A shared backend trait gives btit and beads-cache one tested backend API, while separate transport crates let a consumer link only the transport it uses. The async default matches both tokio consumers.\n\nRejected alternative: one crate with both transports. It was rejected because it forces transport dependencies on consumers that do not use them.\n\nRejected alternative: sync-only trait. It was rejected because both consumers use tokio.\n\nSources: ANC-009 and ANC-010, and the clarified backend-crate brief in the Phase E plan.",
+          "benefits": [],
+          "trade_offs": []
+        },
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Problem: btit and beads-cache both need to read and write bd, but today each would carry its own copy of the backend code; btit's traits live inside its src-tauri app and sc-beads is an unpublished verbatim copy, so fixes drift between the two. A consumer that talks to bd over the CLI must not be forced to compile an HTTP client, and the reverse. Decision: sc-beads (trait), sc-bd-cli and sc-bd-http, published to crates.io, used by beads-cache and btit; async by default with a sync feature. Forces: btit has the same traits inside src-tauri; two backends share one trait. Rejected: one crate with both transports (forces dependencies), sync-only trait (both consumers use tokio). Consequences. Positive: btit and beads-cache share one tested backend API; a consumer links only the transport it uses; async by default matches both tokio consumers. Negative: three crates must be versioned and published together on crates.io; a trait change needs agreement with btit; the sync feature doubles the trait surface that must be tested. (Sources: ANC-009, ANC-010; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs shared backend packaging decision, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "ADR-BDC-1107",
+      "shared_concern": "consumer-neutral notification decision",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose."
+        ],
+        "peer_rationale": {
+          "text": "Consumers need different reactions to recorded conflicts without product changes. Keeping hook scripts and messaging in consumer tooling carries ADR-BDC-0010 forward; scripts/lint_no_atm.py enforces the product boundary mechanically. Sources: ANC-015 and the owner's D-6 decision dated 2026-12-22.",
+          "benefits": [],
+          "trade_offs": []
+        },
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Decision: the conflict hook is an extension point for consumers, as sc-cron jobs are. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function (argv from configuration, never a shell). The product ships no hook script and its code names no consumer, carrying ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. The first consumer's hook, kept in its agent tooling outside the product, sends an agent message through monty-invoke and may render it with sc-compose. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not, and each consumer wants to react differently. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A shipped hook script with a single notify command: it fixes what a consumer can do (one message to one recipient) when consumers want different actions. (3) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (4) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and pile up, since nothing is discarded. (5) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: any consumer can act on conflicts its own way with no product change; the hook uses the same job model operators already configure for cron; lint_no_atm.py enforces neutrality mechanically. Negative: a consumer that wants notifications must write and configure a hook script; the product offers no notification out of the box. (Sources: ANC-015, ADR-BDC-0010, D-6 decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs consumer-neutral notification decision, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself. The consumer now supplies its own optional hook job/script; product code supplies a generic configured run host using argv without a shell.",
+      "global_dependencies": [
+        "GLOBAL-MONTY-TERM-001"
+      ],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {
+        "GLOBAL-MONTY-TERM-001": "resolved"
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "NFR-BDC-1101",
+      "shared_concern": "local availability",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+          "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+        ],
+        "peer_rationale": "ANC-012 makes the local store the source of answers independently of bd connectivity. Reads and writes remain available when bd cannot be reached.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Reads and writes on /v0 are answered from the local store without waiting on bd; when bd is unreachable they still answer. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs local availability, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "NFR-BDC-1102",
+      "shared_concern": "crash durability and resumed state",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state.",
+          "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+        ],
+        "peer_rationale": "ANC-012 and plan §3.3 require acknowledged local writes to survive a daemon crash together with their outbox state. Recovery preserves delivery state rather than converting every acknowledged write into a new pending delivery. REQ-BDC-1109 governs resumed delivery: pending entries follow its rules, while refused or conflict entries are not sent again.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Two separate obligations, one statement each. (1) After a daemon crash and restart, every write that was acknowledged to a client is still in the local store, with its outbox entry in the state it had before the crash. (2) After restart, outbox entries in state pending are delivered to bd under REQ-BDC-1109's rules; entries in state refused or conflict are not sent again (REQ-BDC-1109). (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible test design: crash/restart outcomes can be driven with controlled persistence/daemon/backend inputs; the NFR does not require sleeping, host load, or event-loop ordering.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1101",
+      "shared_concern": "framework generation and runtime ownership",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+          "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+        ],
+        "peer_rationale": "ANC-001 and ANC-020 establish the workspace origin and the ownership of runtime services. The owner selected a clean sc-runtime v0.7.1 install; generation uses the specified template variables, while sc-runtime supplies the daemon, config, logging, transport and storage.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible platform and behavioral duties: generating on v0.7.1 and sourcing runtime services from sc-runtime neither changes nor prevents this candidate’s obligations. The baseline update preserves domain behavior.",
+      "global_dependencies": [],
+      "proof": "runtime-v3-delta-and-manual-review",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1102",
+      "shared_concern": "pinned schema/wire/fixture provenance",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The store schema MUST be taken from bd v1.4.2.",
+          "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+          "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+        ],
+        "peer_rationale": "ANC-003 pins the store schema, /v0 wire types and conformance fixtures to the same bd release. The corrected source brief assigns each artifact its own provenance obligation.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) The store schema is taken from bd v1.4.2. (2) The /v0 wire types are generated from bd v1.4.2's openapi.v0.yaml. (3) The conformance fixtures are bd v1.4.2's recorded --json output. (Sources: ANC-003; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs pinned schema/wire/fixture provenance, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1103",
+      "shared_concern": "local schema and migration boundary",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.",
+          "The store MUST NOT have an is_blocked column.",
+          "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
+        ],
+        "peer_rationale": "ANC-004 and ANC-017 pin the schema names and exclude migration from the previous cache schema. Owner decision D-1 requires ready and blocked to be calculated, never stored; REQ-BDC-1114 owns those calculations.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters), except the issues.is_blocked column. (2) The store has no is_blocked column, because ready and blocked are calculated and never stored (owner decision D-1; REQ-BDC-1114). (3) beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004, ANC-017, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs local schema and migration boundary, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1104",
+      "shared_concern": "incoming bd HTTP protocol",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+          "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+        ],
+        "peer_rationale": "ANC-005 requires the daemon to expose bd's own HTTP API so the stock bd client accepts it. The pinned OpenAPI document supplies the protocol contract, including its handshake values and error bodies.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "The daemon serves bd's /v0 HTTP API as defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml (handshake api_version v0, wire_revision 2, problem+json errors), so that stock bd 1.4.2 bd connect accepts it. (Sources: ANC-005; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs incoming bd HTTP protocol, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1105",
+      "shared_concern": "database addressing and daemon topology",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
+        ],
+        "peer_rationale": "ANC-006 and ANC-016 map each Dolt database to its own bd serve project while one daemon serves the databases of one bd/Dolt server. The pinned bd 1.4.2 project-mismatch response distinguishes its invalid_argument code from its project_mismatch reason.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "peer_definitions": [
+          {
+            "term": "Bd-Project-Id",
+            "text": "The request header that names the project addressed by the request."
+          },
+          {
+            "term": "Dolt database",
+            "text": "A named database of the bd/Dolt server that the daemon serves."
+          },
+          {
+            "term": "bd",
+            "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+          },
+          {
+            "term": "bd serve",
+            "text": "The bd HTTP server command."
+          },
+          {
+            "term": "bd's problem body",
+            "text": "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+          },
+          {
+            "term": "bd/Dolt server",
+            "text": "One bd server whose Dolt databases are all served by one beads-cache daemon."
+          },
+          {
+            "term": "daemon",
+            "text": "The beads-cache server that serves the bd /v0 HTTP API."
+          },
+          {
+            "term": "invalid_argument",
+            "text": "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
+          },
+          {
+            "term": "mount root",
+            "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+          },
+          {
+            "term": "project",
+            "text": "The bd serve project corresponding to a Dolt database at its mount root."
+          },
+          {
+            "term": "project_mismatch",
+            "text": "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
+          }
+        ],
+        "source_authority": "331038b"
+      },
+      "assessment": "Compatible execution and protocol duties: asynchronous runtime execution can serve database mounts and return the specified mismatch error through one daemon. None of the corrected clauses requires blocking I/O.",
+      "global_dependencies": [],
+      "proof": "project-mismatch-v4-delta-and-manual-whole-object-review",
+      "global_dependency_status": {},
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1106",
+      "shared_concern": "implemented operation boundary",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "`GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`.",
+          "A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`.",
+          "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
+        ],
+        "peer_rationale": "ANC-007 and plan §3.6 define the advertised capabilities and the response to an unimplemented operation. project.enforce is advertised because the daemon refuses a mismatched Bd-Project-Id under REQ-BDC-1105; it does not add a separate HTTP operation.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat, and project.enforce (the daemon refuses a mismatched Bd-Project-Id, REQ-BDC-1105, and bd's spec says such a server advertises project.enforce). (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "peer_definitions": [
+          {
+            "term": "/v0",
+            "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+          },
+          {
+            "term": "Bd-Project-Id",
+            "text": "The request header that names the project addressed by the request."
+          },
+          {
+            "term": "GET /v0/beads/context",
+            "text": "The HTTP request that returns the daemon capability list."
+          },
+          {
+            "term": "bd",
+            "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+          },
+          {
+            "term": "bd's 404 problem body",
+            "text": "The HTTP 404 problem response body bd returns for an unimplemented operation."
+          },
+          {
+            "term": "capabilities",
+            "text": "The capability names listed by GET /v0/beads/context."
+          },
+          {
+            "term": "daemon",
+            "text": "The beads-cache server that serves the bd /v0 HTTP API."
+          },
+          {
+            "term": "project.enforce",
+            "text": "The capability advertised when the daemon refuses a mismatched Bd-Project-Id, as required by REQ-BDC-1105."
+          }
+        ],
+        "source_authority": "b3efa7e"
+      },
+      "assessment": "Compatible execution and API-surface duties: the exact capability list, omitted unsupported operations and 404 body can be served asynchronously. Advertising project.enforce adds no HTTP route or blocking I/O obligation.",
+      "global_dependencies": [],
+      "proof": "capabilities-v5-delta-and-manual-whole-object-review",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1107",
+      "shared_concern": "client command ownership",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
+          "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
+        ],
+        "peer_rationale": "ANC-008 assigns bd verbs, including `bd create`, to stock bd connected to the daemon. It reserves `bdc` for the cache and daemon command groups.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "bd verbs, including bd create, run through the stock bd CLI connected to the daemon. The bdc CLI holds only the bdc cache and bdc daemon command groups. (Sources: ANC-008; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs client command ownership, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1108",
+      "shared_concern": "atomic local write acknowledgement",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Every /v0 write MUST be committed to the local store.",
+          "The daemon MUST answer a /v0 write without contacting bd.",
+          "A /v0 write’s outbox entry MUST be inserted in the same transaction as the write."
+        ],
+        "peer_rationale": "ANC-012 and plan.md §3.3 require local commitment and an outbox entry without contacting bd when acknowledging a /v0 write. REQ-BDC-1106 identifies the supported write operations.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) Every /v0 write is committed to the local store. (2) The daemon answers a /v0 write without contacting bd. (3) A /v0 write's outbox entry is inserted in the same transaction as the write. Definition: a /v0 write is a request to one of the write operations REQ-BDC-1106 lists that the daemon accepts after its project check and local validation; a request answered with 400, 404 or 409 is not a /v0 write. (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible production/test distinction: the three write duties can be checked through controlled store, transaction and bd-call inputs; none requires sleeps, real-time races or host load.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1109",
+      "shared_concern": "background delivery state and prerequisites",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+          "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+          "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+        ],
+        "peer_rationale": "ANC-012 and ANC-014, together with plan §3.3, define delivery of locally committed writes. Earlier same-issue entries and after-edge targets stop blocking delivery when bd confirms them or their state is `resolved`. Unavailable delivery is retried on the next push, while refusal or a failed precondition prevents sending that entry again. Keeping the entry and its conflict rows belongs to REQ-BDC-1112, as assigned by the fresh source brief.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) Order: the pusher delivers a pending outbox entry only after every earlier entry for the same issue, and every entry it has an after-edge to, is confirmed by bd or is in state resolved. (2) Retry: an entry whose delivery failed because bd was unavailable is sent again on the next push. (3) Kept state: an entry refused by bd, or failing its precondition, is never sent again. (Keeping that entry and its conflict rows is REQ-BDC-1112's obligation.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible controlled-state testing: queue order, unavailable results and refused/precondition outcomes are all explicit input states; production delivery does not require nondeterministic tests.",
+      "global_dependencies": [
+        "GLOBAL-OFFLINE-CLAIM-QUEUE-001"
+      ],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {
+        "GLOBAL-OFFLINE-CLAIM-QUEUE-001": "resolved"
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1110",
+      "shared_concern": "local identifiers and collision outcome",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Each issue created locally MUST receive an id minted with bd's algorithm.",
+          "If bd already holds the id when the create is delivered, the create MUST be recorded as a conflict.",
+          "A locally minted id MUST NOT change after delivery to bd."
+        ],
+        "peer_rationale": "Phase E plan §3.4 and decision D-2 require locally minted bd-compatible identifiers to remain final after delivery. Recording an existing-id create as a conflict preserves the collision outcome rather than changing that identifier; this is consistent with the conflict-preservation concern of ANC-014.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) An issue created locally receives an id minted with bd's algorithm (sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix). (2) A locally minted id is never changed after delivery to bd. (3) If bd already holds that id when the create is delivered, the create is recorded as a conflict. (Sources: plan.md 3.4, decision D-2; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible production/test distinction: the identifier algorithm can receive controlled timestamp/nonce inputs in tests; specifying an algorithm does not require a race, load, or real-time dependency.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1111",
+      "shared_concern": "stored issue set",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "A bead stored in the cache MUST be a member of a configured scope or block such a member, directly or transitively."
+        ],
+        "peer_rationale": "ANC-013 and Phase E plan section 4, wave 2, limit the stored set to configured scope members and their direct or transitive blockers. A bead unrelated to every configured scope member is outside this set.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Two separate obligations, one statement each. (1) A pull stores every bead that matches a configured scope, and every bead that blocks such a bead, directly or transitively. (2) The cache stores no bead that is neither a member of a configured scope nor a bead blocking such a member, directly or transitively. Worked case: a (in scope) is blocked by b, b is blocked by c (both out of scope); after a pull the cache holds a, b and c. (Owner decision D-7, bdc-49h.16, may add an exception for beads with pending local writes; the brief is held until it is decided.) (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs stored issue set, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself. The present peer text only constrains the stored set; its positive closure and D7 policy are explicitly held globally and are not supplied or treated as resolved by this candidate.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1112",
+      "shared_concern": "failed-precondition conflict duties",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "For each conflict, the cache MUST store base, ours and theirs rows as Dolt does.",
+          "The cache MUST keep both versions until the conflict is resolved.",
+          "A conflict resolution MUST choose ours, theirs or a merged row as its result."
+        ],
+        "peer_rationale": "ANC-014 and plan §3.3 require Dolt-shaped recording, retention and resolution of failed-precondition conflicts. A claim carries no expected revision, so a refused claim is not a conflict; REQ-BDC-1123 governs that case. REQ-BDC-1122 governs the outbox effects of resolving a conflict.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does. Writes that carry no expected revision, such as claims, never fail a precondition, so a refused claim is not a conflict (REQ-BDC-1123). (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible distinct concerns: asynchronous execution constrains how conflict storage and resolution run, without changing the three required conflict results. Controlled input can test these effects deterministically.",
+      "global_dependencies": [
+        "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001"
+      ],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {
+        "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001": "resolved"
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1113",
+      "shared_concern": "conflict notification and delivery progress",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict’s database, issue id, base, ours and theirs rows.",
+          "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+          "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
+        ],
+        "peer_rationale": "ANC-015 and decision D-6 establish the conflict hook as a configured reaction to a recorded conflict. The hook’s absence or failure does not stop delivery. Keeping conflicts belongs to REQ-BDC-1112; consumer actions belong to ADR-BDC-1107.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base, ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs conflict notification and delivery progress, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself. The final source makes the job optional: configured jobs run once with the database and conflict rows; absence runs nothing; failures do not stop delivery.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1114",
+      "shared_concern": "local derived read answers",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+          "The store MUST NOT keep materialized ready or blocked state."
+        ],
+        "peer_rationale": "ANC-017 specifies how ready and blocked answers are produced and excludes materialized ready or blocked state from the store.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs local derived read answers, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1115",
+      "shared_concern": "backend interface contract",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`.",
+          "The backend trait’s methods MUST be async (tokio) by default.",
+          "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
+        ],
+        "peer_rationale": "ANC-009 and ANC-010 establish the shared backend trait. The Phase E brief defines its methods, async default and sync feature. Publication and use by beads-cache and btit are recorded by ADR-BDC-1106.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) The sc-beads crate defines the backend trait with methods context, list_page, get_many, dependencies and apply. (2) The trait's methods are async (tokio) by default. (3) A blocking variant of the trait exists only when the cargo feature named sync is enabled, as in sc-storage. sc-beads, sc-bd-cli and sc-bd-http are published to crates.io and used by beads-cache and btit (context; ADR-BDC-1106 records it). (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs backend interface contract, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself. The final backend method is list_page, not the superseded list_scope name; this candidate does not impose a conflicting backend signature.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1116",
+      "shared_concern": "CLI background transport",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+          "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+        ],
+        "peer_rationale": "ANC-009 assigns the CLI implementation to the shared backend trait. ANC-011 assigns the default transport role to the CLI implementation. The corrected brief states these as two separate obligations; publication and sharing with other consumers are outside this record’s concern.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Two separate obligations, one statement each. (1) The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json. (2) When no remote bd server URL is configured, the daemon uses sc-bd-cli as its transport to bd. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106, not here. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs CLI background transport, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1117",
+      "shared_concern": "remote background transport",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+          "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+          "The daemon MUST NOT start or supervise a `bd serve` process."
+        ],
+        "peer_rationale": "Sources: ANC-009 and ANC-011. The HTTP implementation is one transport for the shared backend trait. Its selection requires a configured remote bd server URL, while process supervision stays outside the daemon. Publication and consumer sharing are context recorded by ADR-BDC-1106.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) The sc-bd-http crate implements the sc-beads backend trait over a remote bd serve /v0 API. (2) The daemon uses sc-bd-http only when a remote bd server URL is configured. (3) The daemon never starts or supervises a bd serve process. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs remote background transport, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1118",
+      "shared_concern": "Python client/daemon boundary",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+          "The Python package MUST NOT contain cache, store or sync logic."
+        ],
+        "peer_rationale": "Phase E plan §2 and task E3.2 place the Python package on the daemon's HTTP surface. The brief assigns cache, store and sync implementation outside that package, keeping it a thin client.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "The Python package is a thin HTTP client of the daemon's /v0 API; it holds no cache, store or sync logic. (Sources: plan.md 2, task E3.2; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs Python client/daemon boundary, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1119",
+      "shared_concern": "generated admin tools",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+        ],
+        "peer_rationale": "Source: Phase E plan task E3.4. The supplied clause makes the typed admin operation list registered with sc-runtime the source of every MCP tool; no MCP tool is written by hand.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "The daemon's MCP tools are generated from the typed admin operation list registered with sc-runtime; no MCP tool is written by hand. (Sources: plan.md task E3.4; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs generated admin tools, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1120",
+      "shared_concern": "local file lifecycle and controlled-clock testing",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Each Dolt database MUST have its own SQLite file in the data directory.",
+          "A Dolt database’s SQLite file MUST be opened on the first request for that database.",
+          "A Dolt database’s SQLite file MUST be closed after 1 hour with no request for that database.",
+          "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
+        ],
+        "peer_rationale": "Decision D-4 sets the SQLite file lifecycle per Dolt database: a separate file, opened on demand, closed after one hour without requests, and reopened to answer the next request. The owner decided this lifecycle on 2026-12-22.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Four separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (4) A request for a database whose file was closed reopens the file and is answered from it. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible production/test distinction: the production one-hour idle-close requirement is tested using the peer acceptance criteria’s controlled elapsed-time/request inputs, not real-time waits. The owner-decided idle-close lifecycle explicitly reopens the same file to answer a later request; test time is controlled.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1121",
+      "shared_concern": "atomic prerequisite edges and blocked dependants",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+          "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+        ],
+        "peer_rationale": "ANC-012 and plan §3.3 require cross-issue prerequisites to be recorded atomically with the local write. The referenced local issues are a dependency target, a create's `parent_id` or `dependencies`, or a child id of the form `parent.N`. A refused or conflicted prerequisite leaves the dependent entry pending. REQ-BDC-1109 governs delivery order over the recorded edges.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Two separate obligations, one statement each. (1) In the same transaction as a /v0 write, the cache records an after-edge from the write's outbox entry to the pending outbox create of every locally created issue the write references: a dependency target, a create's parent_id or dependencies, or a child id of the form parent.N. (2) An outbox entry with an after-edge to an entry in state refused or conflict stays pending. (Delivery order over these edges is REQ-BDC-1109's obligation.) (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible/disjoint: the peer governs atomic prerequisite edges and blocked dependants, while this NFR governs automated test drivers and repeatable outcomes; it does not prohibit the product behavior itself.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1122",
+      "shared_concern": "post-resolution outbox state and expected revision",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "Resolving a conflict MUST set its outbox entry to state `resolved`.",
+          "After a conflict is resolved, each later pending outbox entry for that issue MUST be sent with theirs' revision as its expected revision."
+        ],
+        "peer_rationale": "ANC-012, ANC-014 and plan §3.3 define what conflict resolution does to the outbox. This record requires the resolved state transition and the expected revision used for later pending entries. REQ-BDC-1112 keeps the local version and governs the choice of ours, theirs or a merged row; REQ-BDC-1109 governs delivery order.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Two separate obligations, one statement each. (1) Resolving a conflict sets its outbox entry to state resolved. (The local version itself is kept by REQ-BDC-1112.) (2) After a conflict is resolved, later pending outbox entries for that issue are sent with theirs' revision as their expected revision. (Choosing ours, theirs or merged is REQ-BDC-1112; delivery order is REQ-BDC-1109.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible testability: resolved-state output and expected-revision arguments can be checked with controlled conflict and delivery inputs.",
+      "global_dependencies": [],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    },
+    {
+      "candidate": "NFR-BDC-1103",
+      "compared_record": "REQ-BDC-1123",
+      "shared_concern": "admitted offline claim; refusal resolves outbox entry and replaces row",
+      "finding": "none",
+      "status": "reviewed-compatible",
+      "evidence": {
+        "candidate_clauses": [
+          "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+          "Each test MUST pass the same way on every run."
+        ],
+        "peer_clauses": [
+          "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+          "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim’s outbox entry to state `resolved`.",
+          "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd’s current row."
+        ],
+        "peer_rationale": "ANC-012 and owner decision D-1 establish that an admitted offline claim stands locally. The owner’s words are “if claim succeeds offline, we move on.” A later refusal resolves the claim’s entry and replaces the local row with bd’s current row. REQ-BDC-1112 defines why a refused claim is not a conflict. The resolved state releases later entries under REQ-BDC-1109; an entry based on the refused claim can then meet bd’s newer revision and become a conflict under REQ-BDC-1112.",
+        "final_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim, the cache replaces the local issue row with bd's current row. (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "assessment": "Compatible distinct concerns: asynchronous execution does not prevent local offline claim success, later resolved transition or current-row replacement. None requires blocking runtime I/O.",
+      "global_dependencies": [
+        "GLOBAL-OFFLINE-CLAIM-QUEUE-001",
+        "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001"
+      ],
+      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "global_dependency_status": {
+        "GLOBAL-OFFLINE-CLAIM-QUEUE-001": "resolved",
+        "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001": "resolved"
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
+    }
+  ],
+  "findings": [],
+  "global_findings": [
+    {
+      "id": "GLOBAL-MONTY-TERM-001",
+      "kind": "overlap",
+      "records": [
+        "ADR-BDC-1105",
+        "ADR-BDC-1107"
+      ],
+      "status": "resolved",
+      "scope": "shared definition ownership, not an own-candidate normative conflict",
+      "source": "ADR-BDC-1105 rejects bd invocation through monty-invoke; ADR-BDC-1107 uses monty-invoke for a consumer-owned hook.",
+      "blocking_question": null,
+      "resolution_authority": "01MAFZTYSCJ471ENGW8ME22X6B",
+      "approved_resolution": "the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers.",
+      "historical_evidence": [
+        {
+          "term": "monty-invoke",
+          "variants": [
+            {
+              "text": "The Monty invocation mechanism considered here for calling bd.",
+              "records": [
+                "ADR-BDC-1105"
+              ]
+            },
+            {
+              "text": "The tool used by the first consumer's external hook to send an agent message.",
+              "records": [
+                "ADR-BDC-1107"
+              ]
+            }
+          ]
+        }
+      ],
+      "resolution_source_revisions": [
+        "108ad0a",
+        "8b672c0",
+        "c023565",
+        "b49e7bd"
+      ],
+      "resolution": "Final v3 graph uses one intrinsic monty-invoke definition attached to both consumers; metadata points to the committed owner ruling.",
+      "evidence": {
+        "definition": [
+          {
+            "term": "monty-invoke",
+            "text": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+          }
+        ],
+        "second_consumer_definition": [
+          {
+            "term": "monty-invoke",
+            "text": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+          }
+        ],
+        "authority_file": ".sc/judge-jev/review/d4-d6/definition-rulings.json"
+      }
+    },
+    {
+      "id": "GLOBAL-OFFLINE-CLAIM-QUEUE-001",
+      "kind": "gap",
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1109"
+      ],
+      "status": "resolved",
+      "scope": "global source gap reported by batch2",
+      "blocking_question": null,
+      "historical_evidence": {
+        "claim_pull": "After bd refuses that claim, the next pull MUST replace the local issue row with bd's row.",
+        "ordering": "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+        "conflict_only_transition": "Resolving a conflict MUST set its outbox entry to state `resolved`."
+      },
+      "resolution_source_revisions": [
+        "108ad0a",
+        "8b672c0",
+        "c023565",
+        "b49e7bd"
+      ],
+      "resolution": "REQ-BDC-1123 now explicitly resolves the refused claim entry, satisfying the resolved predecessor condition in REQ-BDC-1109 and replacing the row when refusal occurs.",
+      "evidence": {
+        "current_claim_clauses": [
+          "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+          "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim’s outbox entry to state `resolved`.",
+          "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd’s current row."
+        ],
+        "ordering_clauses": [
+          "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+          "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+          "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim, the cache replaces the local issue row with bd's current row. (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      }
+    },
+    {
+      "id": "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001",
+      "kind": "gap",
+      "records": [
+        "REQ-BDC-1112",
+        "REQ-BDC-1123"
+      ],
+      "status": "resolved",
+      "scope": "global source classification boundary reported to parent",
+      "blocking_question": null,
+      "historical_evidence": {
+        "collision": "When a local write and a bd change to the same issue collide, the cache MUST store base, ours and theirs rows as Dolt does.",
+        "no_claim_conflict": "When bd later refuses that claim, the cache MUST NOT record a conflict for it."
+      },
+      "resolution_source_revisions": [
+        "108ad0a",
+        "8b672c0",
+        "c023565",
+        "b49e7bd"
+      ],
+      "resolution": "The final conflict definition limits conflicts to failed expected-revision preconditions (including already_exists creates). Claims carry no expected revision, so refused claims follow REQ-BDC-1123 rather than conflict resolution.",
+      "evidence": {
+        "definition": [
+          {
+            "term": "conflict",
+            "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+          }
+        ],
+        "current_conflict_clauses": [
+          "For each conflict, the cache MUST store base, ours and theirs rows as Dolt does.",
+          "The cache MUST keep both versions until the conflict is resolved.",
+          "A conflict resolution MUST choose ours, theirs or a merged row as its result."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does. Writes that carry no expected revision, such as claims, never fail a precondition, so a refused claim is not a conflict (REQ-BDC-1123). (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      }
+    }
+  ],
+  "global_holds": [
+    {
+      "id": "REQ-BDC-1111",
+      "decision_bead": "bdc-49h.16",
+      "status": "held by owner; no rewrite or final acceptance"
+    }
+  ],
+  "phase_accepted": false,
+  "acceptance": "Own candidate cross-record review complete with no new normative pair finding. Runtime anchor cleanup remains explicit; D7/REQ1111 held. No phase acceptance.",
+  "source_alignment": {
+    "status": "owner override authoritative; locked-anchor cleanup outstanding",
+    "records": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "anchor_id": "ANC-001",
+    "anchor_file": "docs/plans/phase-e/anchors.json",
+    "current_anchor_statement": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template with just new; its daemon, config, logging, transport and storage come from sc-runtime crates, not from beads-cache code.",
+    "current_owner_baseline": "sc-runtime v0.7.1 clean install; E0.1 records actual generation commit",
+    "authority_revisions": [
+      "48aad7b",
+      "df97a20"
+    ],
+    "assessment": "Current imported records, briefs and shared template definition agree on v0.7.1. Locked ANC-001 still says v0.7.0; this is a source-document alignment issue pending architect cleanup, not a normative pair conflict. No phase acceptance is claimed."
+  },
+  "global_followups": [
+    "D7 / REQ-BDC-1111 / bdc-49h.16 remains held",
+    "bdc-49h.17 remains explicit; source/anchor followup is not treated as completed"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "ADR-BDC-1103",
+    "outcome": "blocked",
+    "file": "docs/records/ADR-BDC-1103.md",
+    "quality_ready": false,
+    "deciding_runs": [],
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": [],
+      "evidence": null
+    },
+    "proposed_division": [],
+    "blocking_question": "What negative consequence or cost of the chosen local-source-of-truth transactional-outbox approach should this ADR state? The supplied clause gives forces and drawbacks of rejected alternatives, but no negative consequence of the chosen approach.",
+    "source_assessment": {
+      "concern": "Write path",
+      "context_and_forces": "supplied",
+      "decision": "supplied",
+      "rejected_alternatives_with_reasons": "supplied",
+      "positive_consequences": "local availability without blocking on bd; transactional outbox avoids the rejected queue-outside-transaction crash loss",
+      "negative_consequences": "not supplied; not invented"
+    },
+    "target_absent": true
+  },
+  "error": null,
+  "metadata": {
+    "rounds": 0,
+    "jev_calls": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1112",
+  "file": "docs/records/REQ-BDC-1112.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) When a local write and a bd change to the same issue collide, the cache stores base, ours and theirs rows, as Dolt does. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1112",
+    "title": "Conflicts stored as base, ours and theirs",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "Recording and resolving a write collision",
+  "statement_limit": 3,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

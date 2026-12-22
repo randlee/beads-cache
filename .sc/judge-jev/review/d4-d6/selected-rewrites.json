@@ -1,0 +1,506 @@
+[
+  {
+    "record_id": "REQ-BDC-1113",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1113.md",
+    "sha256": "61856803e49cd2dd93bbb86eba13b3731f2dd53c0f439c6610ecda11fe8e2efc",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base, ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1113/rewrite-d4-d6/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1113/rewrite-d4-d6/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1113/rewrite-d4-d6/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1113/rewrite-d4-d6/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1113/rewrite-d4-d6/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1113/rewrite-d4-d6/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.97,
+    "borderline": false,
+    "record_edited_after_render": false,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final corpus review after three fresh rewrites."
+    },
+    "blocking_question": null,
+    "private_context": [
+      {
+        "term": "base",
+        "text": "The common prior issue row used to represent a local/bd conflict."
+      },
+      {
+        "term": "conflict",
+        "text": "A collision between a local write and a bd change to the same issue, represented by base, ours and theirs rows."
+      },
+      {
+        "term": "conflict hook job",
+        "text": "The configured job run when a conflict is recorded."
+      },
+      {
+        "term": "ours",
+        "text": "The locally changed issue row in a stored conflict."
+      },
+      {
+        "term": "outbox delivery",
+        "text": "Delivery of stored outbox entries to bd."
+      },
+      {
+        "term": "theirs",
+        "text": "The bd-side issue row in a stored conflict."
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1120",
+    "outcome": "quality-ready",
+    "file": "docs/records/REQ-BDC-1120.md",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/gate.json",
+    "index": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/index.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.84,
+    "borderline": false,
+    "sha256": "4c541df0c7b7450d92684aeb21072b241604334a583e1d31d39e8f4b9ff6f9f4",
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review_complete": false,
+    "private_context": [
+      {
+        "term": "Dolt database",
+        "text": "A named database of the bd/Dolt server that the daemon serves."
+      },
+      {
+        "term": "SQLite file",
+        "text": "A file containing a SQLite database."
+      },
+      {
+        "term": "data directory",
+        "text": "The directory denoted by <data> in the plan's <data>/<db>.sqlite file layout."
+      }
+    ]
+  },
+  {
+    "record_id": "ADR-BDC-1107",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/ADR-BDC-1107.md",
+    "sha256": "36428b5c27c46797c72bae55691bc85e969b9c1a4e7fe49c7c3bb651f53d2e71",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Decision: the conflict hook is an extension point for consumers, as sc-cron jobs are. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function (argv from configuration, never a shell). The product ships no hook script and its code names no consumer, carrying ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. The first consumer's hook, kept in its agent tooling outside the product, sends an agent message through monty-invoke and may render it with sc-compose. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not, and each consumer wants to react differently. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A shipped hook script with a single notify command: it fixes what a consumer can do (one message to one recipient) when consumers want different actions. (3) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (4) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and pile up, since nothing is discarded. (5) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: any consumer can act on conflicts its own way with no product change; the hook uses the same job model operators already configure for cron; lint_no_atm.py enforces neutrality mechanically. Negative: a consumer that wants notifications must write and configure a hook script; the product offers no notification out of the box. (Sources: ANC-015, ADR-BDC-0010, D-6 decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/ADR-BDC-1107/rewrite-d4-d6/index.json",
+    "gate": ".sc/judge-jev/author/ADR-BDC-1107/rewrite-d4-d6/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/ADR-BDC-1107/rewrite-d4-d6/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/ADR-BDC-1107/rewrite-d4-d6/r1.json",
+      ".sc/judge-jev/author/ADR-BDC-1107/rewrite-d4-d6/r2.json",
+      ".sc/judge-jev/author/ADR-BDC-1107/rewrite-d4-d6/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.83,
+    "borderline": false,
+    "record_edited_after_render": false,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final corpus review after fresh rewrites."
+    },
+    "blocking_question": null,
+    "private_context": [
+      {
+        "term": "Monty",
+        "text": "The script runtime used for configured jobs and hooks."
+      },
+      {
+        "term": "agent messaging",
+        "text": "Messaging a consumer uses to notify a person or agent about a recorded conflict."
+      },
+      {
+        "term": "agent tooling",
+        "text": "Consumer-specific tooling where agent messaging lives outside the product code."
+      },
+      {
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      },
+      {
+        "term": "bd hooks",
+        "text": "The hooks provided by bd, considered here as an alternative notification path for cache conflicts."
+      },
+      {
+        "term": "bdc cache conflicts list",
+        "text": "The cache administration command that lists recorded conflicts."
+      },
+      {
+        "term": "conflict",
+        "text": "A collision between a local write and a bd change to the same issue, represented by base, ours and theirs rows."
+      },
+      {
+        "term": "conflict hook",
+        "text": "A consumer-configured sc-invoke job run when a conflict is recorded."
+      },
+      {
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API."
+      },
+      {
+        "term": "monty-invoke",
+        "text": "The tool used by the first consumer's external hook to send an agent message."
+      },
+      {
+        "term": "product code",
+        "text": "The beads-cache implementation, as distinct from consumer-specific agent tooling."
+      },
+      {
+        "term": "run host function",
+        "text": "A host function through which a consumer's Monty script calls commands named in configuration, using configured argv without a shell."
+      },
+      {
+        "term": "sc-compose",
+        "text": "The tool the first consumer may use to render an agent message."
+      },
+      {
+        "term": "sc-cron",
+        "text": "The jobs whose configuration model is also used for the conflict hook."
+      },
+      {
+        "term": "sc-invoke job",
+        "text": "The configured job model used for the conflict hook and cron."
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1115",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1115.md",
+    "sha256": "baf20f797e769648a804394852463c744ed6c480b1e5db7a986762c884744cf3",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) The sc-beads crate defines the backend trait with methods context, list_page, get_many, dependencies and apply. (2) The trait's methods are async (tokio) by default. (3) A blocking variant of the trait exists only when the cargo feature named sync is enabled, as in sc-storage. sc-beads, sc-bd-cli and sc-bd-http are published to crates.io and used by beads-cache and btit (context; ADR-BDC-1106 records it). (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.98,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent freezes final four rewritten records before review."
+    },
+    "private_context": [
+      {
+        "term": "backend trait",
+        "text": "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http."
+      },
+      {
+        "term": "sc-beads",
+        "text": "The shared crate that defines the backend trait used by beads-cache and btit."
+      },
+      {
+        "term": "sc-storage",
+        "text": "The storage crate used as the reference for the sync Cargo feature."
+      },
+      {
+        "term": "sync",
+        "text": "The Cargo feature that gates the blocking variant of the backend trait."
+      },
+      {
+        "term": "tokio",
+        "text": "The async runtime used by both btit and beads-cache."
+      }
+    ]
+  },
+  {
+    "record_id": "ADR-BDC-1101",
+    "outcome": "quality-ready",
+    "file": "docs/records/ADR-BDC-1101.md",
+    "sha256": "5c2c0edb2bff3004b8b42684704bcc752e7e1146bd2eaec4ef9d1ef3de44643b",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/index.json",
+    "gate": ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/r1.json",
+      ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/r2.json",
+      ".sc/judge-jev/author/ADR-BDC-1101/rewrite-owner-design/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 1.0,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review_complete": false,
+    "private_context": [
+      {
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      },
+      {
+        "term": "current crates",
+        "text": "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests."
+      },
+      {
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API."
+      },
+      {
+        "term": "phase D",
+        "text": "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold."
+      },
+      {
+        "term": "sc-runtime",
+        "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+      },
+      {
+        "term": "sc-runtime v0.7.0 template",
+        "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c."
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1103",
+    "outcome": "quality-ready",
+    "file": "docs/records/REQ-BDC-1103.md",
+    "sha256": "50ca8c402b061f4b8df5f2a4c7a06fc6e3cbbab3bd66d5c32d17168d5de32f35",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters), except the issues.is_blocked column. (2) The store has no is_blocked column, because ready and blocked are calculated and never stored (owner decision D-1; REQ-BDC-1114). (3) beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004, ANC-017, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.98,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final full-corpus review after all source-authorized rewrites."
+    },
+    "blocking_question": null,
+    "private_context": [
+      {
+        "term": "BD-CACHE v3 schema",
+        "text": "The prior version 3 cache schema that is excluded as a migration source."
+      },
+      {
+        "term": "bd v1.4.2 schema v74",
+        "text": "The table and column layout of bd release v1.4.2 at schema version v74."
+      },
+      {
+        "term": "is_blocked",
+        "text": "The stored blocked-state column excluded from the cache by decision D-1."
+      },
+      {
+        "term": "store",
+        "text": "The beads-cache persistence layer holding issues and dependencies."
+      },
+      {
+        "term": "store-sqlite migrations",
+        "text": "The migrations that establish the beads-cache SQLite store schema."
+      }
+    ]
+  },
+  {
+    "record_id": "ADR-BDC-1105",
+    "outcome": "quality-ready",
+    "file": "docs/records/ADR-BDC-1105.md",
+    "sha256": "cbb26295204c709a79d5deaedd42514763b77e79d56f9babdec9fa7b947aa29e",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope); HTTP only; calling bd through monty-invoke (declined by the owner: Monty is for scripted jobs and hooks such as the conflict hook and sync rules, not for calling bd). Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/index.json",
+    "gate": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/r1.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/r2.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.72,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review_complete": false,
+    "private_context": [
+      {
+        "term": "Monty",
+        "text": "The script runtime used for configured jobs and hooks."
+      },
+      {
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      },
+      {
+        "term": "bd connect",
+        "text": "The stock bd command that connects a bd client to a bd HTTP server."
+      },
+      {
+        "term": "bd serve",
+        "text": "The bd HTTP server command."
+      },
+      {
+        "term": "contract suite",
+        "text": "The test suite that both bd transports must pass."
+      },
+      {
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API."
+      },
+      {
+        "term": "monty-invoke",
+        "text": "The Monty invocation mechanism considered here for calling bd."
+      },
+      {
+        "term": "pusher",
+        "text": "The component that delivers outbox entries to bd."
+      },
+      {
+        "term": "sc-bd-cli",
+        "text": "The crate implementing the shared backend trait by invoking the bd command-line interface."
+      },
+      {
+        "term": "sc-bd-http",
+        "text": "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+      },
+      {
+        "term": "sc-invoke",
+        "text": "The invocation component whose scope excludes process management for a local bd serve."
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1123",
+    "outcome": "quality-ready",
+    "file": "docs/records/REQ-BDC-1123.md",
+    "sha256": "0cb2651e5afc2f4bd315a7d100122656c65ff87f0dc04a14e9c4623eb38706e6",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) A /v0 claim made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the cache records no conflict for it. (3) After bd refuses that claim, the next pull replaces the local issue row with bd's row. (That the refused outbox entry is kept and never resent is REQ-BDC-1109's obligation.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.96,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review_complete": false,
+    "private_context": [
+      {
+        "term": "/v0 claim",
+        "text": "A claim made through the cache's /v0 API."
+      },
+      {
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      },
+      {
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd."
+      },
+      {
+        "term": "conflict",
+        "text": "A collision between a local write and a bd change to the same issue, represented by base, ours and theirs rows."
+      },
+      {
+        "term": "local store",
+        "text": "The local database in which beads-cache commits writes before their later delivery to bd."
+      },
+      {
+        "term": "pull",
+        "text": "The operation that brings bd's issue rows into the local store."
+      }
+    ]
+  }
+]

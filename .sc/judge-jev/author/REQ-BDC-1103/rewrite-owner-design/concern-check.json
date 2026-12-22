@@ -1,0 +1,19 @@
+{
+  "concern": "The store's table and column layout",
+  "statement_limit": 3,
+  "obligations": [
+    {
+      "duty": "reproduce the named schema layout except issues.is_blocked",
+      "serves_concern": true
+    },
+    {
+      "duty": "exclude is_blocked from store",
+      "serves_concern": true
+    },
+    {
+      "duty": "ship no migration from BD-CACHE v3 schema",
+      "serves_concern": true
+    }
+  ],
+  "unrelated": []
+}

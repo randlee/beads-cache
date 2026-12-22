@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1103",
+  "file": "docs/records/REQ-BDC-1103.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters). beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1103",
+    "title": "Store schema matches bd v1.4.2 (v74)",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "The store's table and column layout",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

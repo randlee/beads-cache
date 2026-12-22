@@ -1,0 +1,27 @@
+{
+  "record_id": "REQ-BDC-1105",
+  "concern": "How databases map to mount roots on one daemon",
+  "statement_limit": 3,
+  "statements": [
+    {
+      "statement": 1,
+      "text": "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
+      "source_obligation": 1,
+      "serves_concern": true
+    },
+    {
+      "statement": 2,
+      "text": "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
+      "source_obligation": 2,
+      "serves_concern": true
+    },
+    {
+      "statement": 3,
+      "text": "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port.",
+      "source_obligation": 3,
+      "serves_concern": true
+    }
+  ],
+  "source": "input.json source.clause (corrected brief cc12411)",
+  "no_omitted_obligations": true
+}

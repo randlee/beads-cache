@@ -1,0 +1,241 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "ADR-BDC-1107",
+    "outcome": "blocked",
+    "quality": {
+      "pass": false,
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "failing_answers": [
+        {
+          "asked": 3,
+          "borderline": false,
+          "choice": "none",
+          "confidences": [
+            0.42,
+            0.42,
+            0.4
+          ],
+          "criterion": "Names no alternative. Fix: add alternatives.",
+          "gating": true,
+          "median": 0.42,
+          "question": "alternatives",
+          "runner_up": {
+            "choice": "named with reasons rejected",
+            "criterion": "Names alternatives and why each was rejected.",
+            "probability": 0.38
+          },
+          "runs": [
+            {
+              "choice": "none",
+              "confidence": 0.42,
+              "criterion": "Names no alternative. Fix: add alternatives.",
+              "runner_up": {
+                "choice": "named with reasons rejected",
+                "criterion": "Names alternatives and why each was rejected.",
+                "probability": 0.37
+              }
+            },
+            {
+              "choice": "none",
+              "confidence": 0.42,
+              "criterion": "Names no alternative. Fix: add alternatives.",
+              "runner_up": {
+                "choice": "named with reasons rejected",
+                "criterion": "Names alternatives and why each was rejected.",
+                "probability": 0.38
+              }
+            },
+            {
+              "choice": "none",
+              "confidence": 0.4,
+              "criterion": "Names no alternative. Fix: add alternatives.",
+              "runner_up": {
+                "choice": "named with reasons rejected",
+                "criterion": "Names alternatives and why each was rejected.",
+                "probability": 0.39
+              }
+            }
+          ],
+          "statement": null
+        }
+      ],
+      "runs": [
+        {
+          "run": "ADR-BDC-1107-1-r1",
+          "verdict": "no",
+          "answers": [
+            {
+              "id": "context",
+              "text": "`item.text` is one architecture decision record as JSON. Does its context name the problem and the forces behind the decision?",
+              "choice": "problem and forces",
+              "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+              "confidence": 0.92,
+              "probabilities": {
+                "background only": 0.04,
+                "missing": 0.01,
+                "problem and forces": 0.95
+              },
+              "runner_up": {
+                "choice": "background only",
+                "probability": 0.04,
+                "criterion": "Gives background but no problem. Fix: state the problem."
+              }
+            },
+            {
+              "id": "alternatives",
+              "text": "`item.text` is one architecture decision record as JSON. Does it name the alternatives considered?",
+              "choice": "none",
+              "criterion": "Names no alternative. Fix: add alternatives.",
+              "confidence": 0.42,
+              "probabilities": {
+                "named only": 0.02,
+                "named with reasons rejected": 0.37,
+                "none": 0.61
+              },
+              "runner_up": {
+                "choice": "named with reasons rejected",
+                "probability": 0.37,
+                "criterion": "Names alternatives and why each was rejected."
+              }
+            },
+            {
+              "id": "consequences",
+              "text": "`item.text` is one architecture decision record as JSON. Does it name the decision's consequences?",
+              "choice": "positive and negative",
+              "criterion": "Names benefits and costs.",
+              "confidence": 1.0,
+              "probabilities": {
+                "missing": 0.0,
+                "positive and negative": 1.0,
+                "positive only": 0.0
+              },
+              "runner_up": null
+            }
+          ],
+          "diagnostic_answers": "unavailable: no d_* answers in quality result"
+        },
+        {
+          "run": "ADR-BDC-1107-1-r2",
+          "verdict": "no",
+          "answers": [
+            {
+              "id": "context",
+              "text": "`item.text` is one architecture decision record as JSON. Does its context name the problem and the forces behind the decision?",
+              "choice": "problem and forces",
+              "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+              "confidence": 0.92,
+              "probabilities": {
+                "background only": 0.04,
+                "missing": 0.01,
+                "problem and forces": 0.95
+              },
+              "runner_up": {
+                "choice": "background only",
+                "probability": 0.04,
+                "criterion": "Gives background but no problem. Fix: state the problem."
+              }
+            },
+            {
+              "id": "alternatives",
+              "text": "`item.text` is one architecture decision record as JSON. Does it name the alternatives considered?",
+              "choice": "none",
+              "criterion": "Names no alternative. Fix: add alternatives.",
+              "confidence": 0.42,
+              "probabilities": {
+                "named only": 0.01,
+                "named with reasons rejected": 0.38,
+                "none": 0.61
+              },
+              "runner_up": {
+                "choice": "named with reasons rejected",
+                "probability": 0.38,
+                "criterion": "Names alternatives and why each was rejected."
+              }
+            },
+            {
+              "id": "consequences",
+              "text": "`item.text` is one architecture decision record as JSON. Does it name the decision's consequences?",
+              "choice": "positive and negative",
+              "criterion": "Names benefits and costs.",
+              "confidence": 1.0,
+              "probabilities": {
+                "missing": 0.0,
+                "positive and negative": 1.0,
+                "positive only": 0.0
+              },
+              "runner_up": null
+            }
+          ],
+          "diagnostic_answers": "unavailable: no d_* answers in quality result"
+        },
+        {
+          "run": "ADR-BDC-1107-1-r3",
+          "verdict": "no",
+          "answers": [
+            {
+              "id": "context",
+              "text": "`item.text` is one architecture decision record as JSON. Does its context name the problem and the forces behind the decision?",
+              "choice": "problem and forces",
+              "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+              "confidence": 0.89,
+              "probabilities": {
+                "background only": 0.06,
+                "missing": 0.01,
+                "problem and forces": 0.93
+              },
+              "runner_up": {
+                "choice": "background only",
+                "probability": 0.06,
+                "criterion": "Gives background but no problem. Fix: state the problem."
+              }
+            },
+            {
+              "id": "alternatives",
+              "text": "`item.text` is one architecture decision record as JSON. Does it name the alternatives considered?",
+              "choice": "none",
+              "criterion": "Names no alternative. Fix: add alternatives.",
+              "confidence": 0.4,
+              "probabilities": {
+                "named only": 0.01,
+                "named with reasons rejected": 0.39,
+                "none": 0.6
+              },
+              "runner_up": {
+                "choice": "named with reasons rejected",
+                "probability": 0.39,
+                "criterion": "Names alternatives and why each was rejected."
+              }
+            },
+            {
+              "id": "consequences",
+              "text": "`item.text` is one architecture decision record as JSON. Does it name the decision's consequences?",
+              "choice": "positive and negative",
+              "criterion": "Names benefits and costs.",
+              "confidence": 1.0,
+              "probabilities": {
+                "missing": 0.0,
+                "positive and negative": 1.0,
+                "positive only": 0.0
+              },
+              "runner_up": null
+            }
+          ],
+          "diagnostic_answers": "unavailable: no d_* answers in quality result"
+        }
+      ]
+    },
+    "blocking_question": "Which alternatives and rejection reasons should the corrected brief provide to address Jev’s alternatives failure?",
+    "target_removed": true,
+    "failed_draft": ".sc/judge-jev/author/ADR-BDC-1107/failed-draft.md",
+    "source_revision": "252ec8e",
+    "edits": [],
+    "cross_record_review": {
+      "complete": false
+    }
+  }
+}

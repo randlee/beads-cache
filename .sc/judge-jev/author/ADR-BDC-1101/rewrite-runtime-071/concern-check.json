@@ -1,0 +1,11 @@
+{
+  "concern": "Platform basis of phase E",
+  "source_only": true,
+  "decision_elements": [
+    "v0.7.1 regeneration",
+    "current crates reference only",
+    "phase D abandoned"
+  ],
+  "all_serve_named_concern": true,
+  "future_size_estimate_only": "owner Q23; no figure"
+}

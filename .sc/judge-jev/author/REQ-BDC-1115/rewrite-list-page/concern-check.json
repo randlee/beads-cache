@@ -1,0 +1,22 @@
+{
+  "concern": "The shape of the shared backend trait",
+  "statement_limit": 3,
+  "statements": [
+    {
+      "number": 1,
+      "serves_concern": true,
+      "scope": "trait method set"
+    },
+    {
+      "number": 2,
+      "serves_concern": true,
+      "scope": "trait default execution mode"
+    },
+    {
+      "number": 3,
+      "serves_concern": true,
+      "scope": "trait optional blocking mode"
+    }
+  ],
+  "context_not_obligation": "Publication belongs to ADR-BDC-1106."
+}

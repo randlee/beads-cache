@@ -1,0 +1,30 @@
+{
+  "sc-runtime v0.7.0 template": [
+    {
+      "record": "REQ-BDC-1101",
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/2",
+      "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c.",
+      "file": ".sc/judge-jev/author/REQ-BDC-1101/definitions.ttl"
+    },
+    {
+      "record": "ADR-BDC-1101",
+      "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/3",
+      "text": "The sc-runtime application scaffold at release v0.7.0 used to regenerate beads-cache.",
+      "file": ".sc/judge-jev/author/ADR-BDC-1101/definitions.ttl"
+    }
+  ],
+  "Dolt": [
+    {
+      "record": "ADR-BDC-1104",
+      "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+      "text": "The database backing bd and the model for storing conflict rows as base, ours and theirs.",
+      "file": ".sc/judge-jev/author/ADR-BDC-1104/definitions.ttl"
+    },
+    {
+      "record": "REQ-BDC-1112",
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/0",
+      "text": "The database whose base, ours and theirs conflict-row representation this record follows.",
+      "file": ".sc/judge-jev/author/REQ-BDC-1112/definitions.ttl"
+    }
+  ]
+}

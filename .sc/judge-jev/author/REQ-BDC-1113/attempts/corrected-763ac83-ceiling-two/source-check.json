@@ -1,0 +1,27 @@
+{
+  "record_id": "REQ-BDC-1113",
+  "brief_revision": "763ac83",
+  "statement_limit": 2,
+  "independent_source_duties": [
+    {
+      "duty": "On conflict recording, invoke the configured Monty hook with issue id and base/ours/theirs rows.",
+      "source_item": 1
+    },
+    {
+      "duty": "Log a hook failure or timeout.",
+      "source_item": 2
+    },
+    {
+      "duty": "Do not undo the recorded conflict after hook failure or timeout.",
+      "source_item": 2
+    },
+    {
+      "duty": "Do not stop outbox delivery after hook failure or timeout.",
+      "source_item": 2
+    }
+  ],
+  "target_created": false,
+  "jev_calls": 0,
+  "blocking_question": "May the corrected brief permit four statements (hook invocation, failure logging, retaining the recorded conflict after failure, and continuing outbox delivery after failure), rather than joining the last three independent outcomes under statement_limit 2?",
+  "reason": "The second numbered source item separately requires logging, preserving persisted conflict state, and preserving outbox progress. A common failure condition does not merge separately required actions/outcomes."
+}

@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "REQ-BDC-1105",
+    "outcome": "blocked",
+    "quality_ready": true,
+    "quality_pass": true,
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1105.md",
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1105-batch1-1-r1",
+        "verdict": "yes"
+      },
+      {
+        "run": "REQ-BDC-1105-batch1-1-r2",
+        "verdict": "yes"
+      },
+      {
+        "run": "REQ-BDC-1105-batch1-1-r3",
+        "verdict": "yes"
+      }
+    ],
+    "minimum_gating_median": 0.94,
+    "borderline": false,
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "candidate": "REQ-BDC-1105",
+      "compared_records": [],
+      "findings": [],
+      "reason": "Full replacement corpus is still being authored; parent coordinates final cross-record review before acceptance."
+    },
+    "blocking_question": "Can the completed replacement corpus be supplied for final cross-record review?",
+    "evidence_directory": ".sc/judge-jev/author/REQ-BDC-1105",
+    "sha256": "fe5cef8aae4e4dca9b1fbd40d248b80e17a2cb5055e1f215879f05289374d64c",
+    "source": "input.json source.clause corrected brief cc12411; ANC-006, ANC-016",
+    "completed_at": "2026-12-22T20:04:32.790478+00:00",
+    "completed_within_cutoff": true
+  },
+  "error": null
+}

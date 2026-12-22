@@ -1,0 +1,2 @@
+REQ-BDC-1109 blocked before writing/Jev; no target. Exact req-author blocking_question: May this brief use at least three statements, or be divided into separate records, so delivery ordering/prerequisites, unavailable-only retry, and retained refused/conflict state are not joined under the explicit statement_limit of 2?
+A corrected brief is required; batch proceeds to next record.

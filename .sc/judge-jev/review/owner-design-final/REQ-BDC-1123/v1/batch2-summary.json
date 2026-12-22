@@ -1,0 +1,225 @@
+{
+  "batch": "bdc-49h.4.2",
+  "review_bead": "bdc-49h.4.6",
+  "index": ".sc/judge-jev/review/final-index-33-v1.json",
+  "index_sha256": "c0568c054ecd02dd4617c44defda2d12322a51e841a8db3573f369c920af6ca2",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v1.ttl",
+  "definitions_sha256": "c5e78537e53c5e3bdc2dad15b99d448101cbf18d12484650db954a25b5d42d02",
+  "records": [
+    {
+      "record_id": "REQ-BDC-1107",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1107/cross-record-review.json",
+      "findings": [],
+      "comparison_count": 32
+    },
+    {
+      "record_id": "REQ-BDC-1108",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1108/cross-record-review.json",
+      "findings": [],
+      "comparison_count": 32
+    },
+    {
+      "record_id": "REQ-BDC-1109",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1109/cross-record-review.json",
+      "findings": [
+        {
+          "id": "B2-33-GAP-001",
+          "status": "owner_source_resolved_frozen_record_rewrite_pending"
+        }
+      ],
+      "comparison_count": 32
+    },
+    {
+      "record_id": "REQ-BDC-1110",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1110/cross-record-review.json",
+      "findings": [],
+      "comparison_count": 32
+    },
+    {
+      "record_id": "REQ-BDC-1111",
+      "complete": false,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1111/cross-record-review.json",
+      "findings": [
+        {
+          "id": "B2-GAP-001",
+          "status": "held_owner_D7"
+        }
+      ],
+      "comparison_count": 32
+    },
+    {
+      "record_id": "REQ-BDC-1112",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1112/cross-record-review.json",
+      "findings": [
+        {
+          "id": "B2-33-CONFLICT-002",
+          "status": "pending_owner_exception_boundary"
+        }
+      ],
+      "comparison_count": 32
+    },
+    {
+      "record_id": "REQ-BDC-1113",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1113/cross-record-review.json",
+      "findings": [],
+      "comparison_count": 32
+    },
+    {
+      "record_id": "REQ-BDC-1121",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1121/cross-record-review.json",
+      "findings": [],
+      "comparison_count": 32
+    },
+    {
+      "record_id": "REQ-BDC-1122",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1122/cross-record-review.json",
+      "findings": [],
+      "comparison_count": 32
+    },
+    {
+      "record_id": "REQ-BDC-1123",
+      "complete": true,
+      "review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/cross-record-review.json",
+      "findings": [
+        {
+          "id": "B2-33-GAP-001",
+          "status": "owner_source_resolved_frozen_record_rewrite_pending"
+        },
+        {
+          "id": "B2-33-CONFLICT-002",
+          "status": "pending_owner_exception_boundary"
+        }
+      ],
+      "comparison_count": 32
+    }
+  ],
+  "nonheld_reviews_complete": 9,
+  "held": [
+    "REQ-BDC-1111"
+  ],
+  "material_findings": [
+    {
+      "id": "B2-33-GAP-001",
+      "kind": "gap",
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1109"
+      ],
+      "status": "owner_source_resolved_frozen_record_rewrite_pending",
+      "shared_concern": "Forward progress after refusal of an offline claim",
+      "same_condition": "An offline claim is locally successful, later refused by bd, and another pending write exists for the same issue.",
+      "evidence": {
+        "REQ-BDC-1123": [
+          "A /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+          "After bd refuses that claim, the next pull MUST replace the local issue row with bd's row.",
+          "When bd later refuses that claim, the cache MUST NOT record a conflict for it."
+        ],
+        "REQ-BDC-1109": [
+          "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+          "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+          "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+        ],
+        "supporting_REQ-BDC-1122": [
+          "Resolving a conflict MUST set its outbox entry to state `resolved`.",
+          "After a conflict is resolved, each later pending outbox entry for that issue MUST be sent with theirs' revision as its expected revision."
+        ]
+      },
+      "governing_source": {
+        "claim": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) A /v0 claim made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the cache records no conflict for it. (3) After bd refuses that claim, the next pull replaces the local issue row with bd's row. (That the refused outbox entry is kept and never resent is REQ-BDC-1109's obligation.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "ordering": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) Order: the pusher delivers a pending outbox entry only after every earlier entry for the same issue, and every entry it has an after-edge to, is confirmed by bd or is in state resolved. (2) Retry: an entry whose delivery failed because bd was unavailable is sent again on the next push. (3) Kept state: an entry refused by bd, or failing its precondition, is never sent again. (Keeping that entry and its conflict rows is REQ-BDC-1112's obligation.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "why": "Frozen1123 forbids recording a conflict and replaces the row only on the next pull; it supplies no transition to resolved.1109 requires earlier same-issue entries confirmed or resolved; refused entry cannot be sent again.1122 supplies resolved only upon conflict resolution. Thus frozen sources leave no release transition for the no-conflict refusal path.",
+      "blocking_question": "After a refused offline claim, which state/condition releases later same-issue entries?",
+      "owner_response": {
+        "source_commit": "c023565",
+        "message_id": "01MAFZPN0657PXZ01Y83NBR0PV",
+        "ruling": "Refused offline claim entry becomes resolved; no conflict; immediately fetch/replace bd row.",
+        "application": "Source ruling closes question, but frozen final33v1 candidate has not yet been rewritten/reimported; do not claim implemented in this reviewed artifact."
+      }
+    },
+    {
+      "id": "B2-33-CONFLICT-002",
+      "kind": "conflict",
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1112"
+      ],
+      "related_record": "ADR-BDC-1104",
+      "status": "pending_owner_exception_boundary",
+      "same_condition": "A local offline claim writes assignee A while bd changes the same issue to assignee B; bd later refuses the local claim. Both a same-issue local/bd collision and a refused offline claim are present.",
+      "evidence": {
+        "REQ-BDC-1123": [
+          "A /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+          "After bd refuses that claim, the next pull MUST replace the local issue row with bd's row.",
+          "When bd later refuses that claim, the cache MUST NOT record a conflict for it."
+        ],
+        "REQ-BDC-1112": [
+          "When a local write and a bd change to the same issue collide, the cache MUST store base, ours and theirs rows as Dolt does.",
+          "The cache MUST keep both versions until the conflict is resolved.",
+          "A conflict resolution MUST choose ours, theirs or a merged row as its result."
+        ],
+        "ADR-BDC-1104": [
+          "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution."
+        ]
+      },
+      "governing_source": {
+        "claim": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) A /v0 claim made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the cache records no conflict for it. (3) After bd refuses that claim, the next pull replaces the local issue row with bd's row. (That the refused outbox entry is kept and never resent is REQ-BDC-1109's obligation.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "collision": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) When a local write and a bd change to the same issue collide, the cache stores base, ours and theirs rows, as Dolt does. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "decision": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Decision: store conflicts as base, ours, theirs like Dolt and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "why": "1123 forbids recording a conflict and replaces the local row with bd row;1112 requires storing both colliding versions until resolution, and ADR1104 says neither is discarded. A refusal alone is not asserted to be a collision; this finding uses the explicit concurrent same-issue change case. D1 appears to intend a claim exception, but the frozen collision terms/1112/ADR1104 do not state that boundary.",
+      "blocking_question": "Does ownerD1 exclude this exact offline-claim/refusal collision from1112/ADR1104 retention, and where is that exception stated in governing source or definitions?"
+    }
+  ],
+  "existing_held_finding": {
+    "id": "B2-GAP-001",
+    "kind": "gap",
+    "records": [
+      "REQ-BDC-1111",
+      "REQ-BDC-1114"
+    ],
+    "status": "held_owner_D7",
+    "evidence": {
+      "REQ-BDC-1111": [
+        "A bead stored in the cache MUST be a member of a configured scope or block such a member, directly or transitively."
+      ],
+      "REQ-BDC-1114": [
+        "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+        "The store MUST NOT keep materialized ready or blocked state."
+      ]
+    },
+    "governing_source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Two separate obligations, one statement each. (1) A pull stores every bead that matches a configured scope, and every bead that blocks such a bead, directly or transitively. (2) The cache stores no bead that is neither a member of a configured scope nor a bead blocking such a member, directly or transitively. Worked case: a (in scope) is blocked by b, b is blocked by c (both out of scope); after a pull the cache holds a, b and c. (Owner decision D-7, bdc-49h.16, may add an exception for beads with pending local writes; the brief is held until it is decided.) (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "why": "Permitted-set exclusion plus computed reads does not require acquiring every transitive blocker. Corrected positive-closure brief remains held pending D7 local-write scope exception.",
+    "blocking_question": "OwnerD7 decision and released1111 brief required; no rewrite or model comparison as A authorized."
+  },
+  "phase_accepted": false,
+  "quality_calls": 0,
+  "record_edits": 0,
+  "git_bd_PR_mutations": 0
+}

@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1120",
+  "file": "docs/records/REQ-BDC-1120.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Each Dolt database has its own SQLite file, opened on first use and closed after 1 hour with no request. (Sources: decision D-4 (bdc-49h.1, recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1120",
+    "title": "Per-database SQLite file with idle close",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "SQLite file lifecycle per database",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

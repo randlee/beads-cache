@@ -1,0 +1,31 @@
+{
+  "record_id": "REQ-BDC-1123",
+  "outcome": "quality-ready",
+  "file": "docs/records/REQ-BDC-1123.md",
+  "sha256": "0cb2651e5afc2f4bd315a7d100122656c65ff87f0dc04a14e9c4623eb38706e6",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) A /v0 claim made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the cache records no conflict for it. (3) After bd refuses that claim, the next pull replaces the local issue row with bd's row. (That the refused outbox entry is kept and never resent is REQ-BDC-1109's obligation.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/index.json",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/definitions.ttl",
+    ".sc/judge-jev/review/d4-d6/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1123/rewrite-owner-design-corrected/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.96,
+  "borderline": false,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "cross_record_review_complete": false
+}

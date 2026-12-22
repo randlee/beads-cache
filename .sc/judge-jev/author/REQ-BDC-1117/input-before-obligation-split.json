@@ -1,0 +1,22 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1117",
+  "file": "docs/records/REQ-BDC-1117.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "The sc-bd-http crate implements the sc-beads backend trait over a remote bd serve /v0 API and is used only when a remote bd server URL is configured. The daemon never starts or supervises bd serve. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1117",
+    "title": "sc-bd-http implements the trait over a remote bd serve",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "The HTTP implementation of the backend trait",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+}

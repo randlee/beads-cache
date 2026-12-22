@@ -1,0 +1,27 @@
+{
+  "record_id": "REQ-BDC-1113",
+  "paths": {
+    "selected_gate": ".sc/judge-jev/author/REQ-BDC-1113/gate.json",
+    "index": ".sc/judge-jev/author/REQ-BDC-1113/index.json",
+    "definitions": [
+      ".sc/judge-jev/batches/shared.definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1113/definitions.ttl"
+    ],
+    "definition_snapshot": ".sc/judge-jev/author/REQ-BDC-1113/shared-used.definitions.ttl",
+    "input_brief": ".sc/judge-jev/author/REQ-BDC-1113/input.json",
+    "template_draft": ".sc/judge-jev/author/REQ-BDC-1113/template-draft.md",
+    "raw_runs": [
+      ".sc/judge-jev/author/REQ-BDC-1113/1-r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1113/1-r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1113/1-r3.json"
+    ],
+    "private_target": ".sc/judge-jev/author/REQ-BDC-1113/project/docs/records/REQ-BDC-1113.md",
+    "prior_attempts": [
+      ".sc/judge-jev/author/REQ-BDC-1113/attempts/initial-hook-neutrality-brief",
+      ".sc/judge-jev/author/REQ-BDC-1113/attempts/corrected-763ac83-ceiling-two"
+    ]
+  },
+  "provider_sha256": "bbdb97325d74da7109f7836037cf22929d4f7b1e5264d3f1436c59038fc10045",
+  "own_definitions_sha256": "6921edb33821d9e9bacd58ac28e478c63375af4ab1cca761e709686529d4fefa",
+  "record_sha256": "0750c37c8ff4588e019e99c6764577017ff1fe200352888cebaf8c97af2cec0b"
+}

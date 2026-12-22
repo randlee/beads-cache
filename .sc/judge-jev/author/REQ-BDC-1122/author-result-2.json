@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "data": {
+    "record_id": "REQ-BDC-1122",
+    "outcome": "blocked",
+    "quality_ready": true,
+    "file": "docs/records/REQ-BDC-1122.md",
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "minimum_gating_median": 0.98,
+    "borderline": false,
+    "raptor_issues": 0,
+    "context_manifest": ".sc/judge-jev/author/REQ-BDC-1122/context-2.json",
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1122-2-r1",
+        "file": ".sc/judge-jev/author/REQ-BDC-1122/2-r1.json"
+      },
+      {
+        "run": "REQ-BDC-1122-2-r2",
+        "file": ".sc/judge-jev/author/REQ-BDC-1122/2-r2.json"
+      },
+      {
+        "run": "REQ-BDC-1122-2-r3",
+        "file": ".sc/judge-jev/author/REQ-BDC-1122/2-r3.json"
+      }
+    ],
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": []
+    },
+    "blocking_question": "When the complete replacement corpus and final definitions are frozen, can the parent complete cross-record review before acceptance?",
+    "edits": []
+  },
+  "error": null
+}

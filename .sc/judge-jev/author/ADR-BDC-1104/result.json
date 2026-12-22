@@ -1,0 +1,29 @@
+{
+  "record_id": "ADR-BDC-1104",
+  "outcome": "quality_ready",
+  "source_revision": "252ec8e",
+  "file": "docs/records/ADR-BDC-1104.md",
+  "quality": {
+    "pass": true,
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "minimum_gating_median": 0.82,
+    "borderline": false,
+    "gate": ".sc/judge-jev/author/ADR-BDC-1104/gate.json"
+  },
+  "import": {
+    "records": 1,
+    "issues": 0,
+    "root_private_byte_identical": true
+  },
+  "edits": [],
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Full replacement corpus remains in parallel authoring; parent coordinates final fresh-index review."
+  },
+  "blocking_question": null,
+  "definition_note": "Record-specific Dolt definition used source clause; shared bd/cache/conflict/base/ours/theirs definitions attached by consumer references."
+}

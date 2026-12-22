@@ -1,0 +1,20 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/0> a jj:Attachment ; jj:definition <urn:judge-jev:definition:phase-e/shared/1> ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1112> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/1> a jj:Attachment ; jj:definition <urn:judge-jev:definition:phase-e/shared/5> ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1112> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/2> a jj:Attachment ; jj:definition <urn:judge-jev:definition:phase-e/shared/17> ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1112> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/3> a jj:Attachment ; jj:definition <urn:judge-jev:definition:phase-e/shared/18> ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1112> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/4> a jj:Attachment ; jj:definition <urn:judge-jev:definition:phase-e/shared/19> ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1112> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/5> a jj:Attachment ; jj:definition <urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt> ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1112> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/6> a jj:Attachment ; jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/1> ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1112> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/7> a jj:Attachment ; jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/2> ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1112> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> a jj:Definition ; jj:term "conflict" ; jj:text "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict." ; jj:source "docs/plans/phase-e/record-briefs.json" ; jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/conflict> .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/conflict> a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1112> .

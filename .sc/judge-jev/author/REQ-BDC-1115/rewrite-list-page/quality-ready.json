@@ -1,0 +1,35 @@
+{
+  "record_id": "REQ-BDC-1115",
+  "outcome": "quality-ready",
+  "accepted": false,
+  "file": "docs/records/REQ-BDC-1115.md",
+  "sha256": "baf20f797e769648a804394852463c744ed6c480b1e5db7a986762c884744cf3",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) The sc-beads crate defines the backend trait with methods context, list_page, get_many, dependencies and apply. (2) The trait's methods are async (tokio) by default. (3) A blocking variant of the trait exists only when the cargo feature named sync is enabled, as in sc-storage. sc-beads, sc-bd-cli and sc-bd-http are published to crates.io and used by beads-cache and btit (context; ADR-BDC-1106 records it). (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/index.json",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/definitions.ttl",
+    ".sc/judge-jev/review/d4-d6/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.98,
+  "borderline": false,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent freezes final four rewritten records before review."
+  }
+}

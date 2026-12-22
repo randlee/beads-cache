@@ -1,0 +1,16 @@
+{
+  "concern": "SQLite file lifecycle per database",
+  "statement_limit": 4,
+  "source_obligations": 4,
+  "all_four_serve_concern": true,
+  "mapping": [
+    "Separate per-database file",
+    "Open on first request",
+    "Close after one hour without request",
+    "Reopen and answer request after close"
+  ],
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Four separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (4) A request for a database whose file was closed reopens the file and is answered from it. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
+  }
+}

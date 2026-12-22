@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "ADR-BDC-1104",
+    "outcome": "blocked",
+    "file": "docs/records/ADR-BDC-1104.md",
+    "document": null,
+    "deciding_runs": [],
+    "edits": [],
+    "cross_record_review": {
+      "complete": false,
+      "compared_records": [],
+      "findings": []
+    },
+    "proposed_division": [],
+    "blocking_question": "What negative consequence or cost of storing conflicts as base, ours and theirs until resolution should this ADR state?",
+    "source_preflight": {
+      "id_validated": true,
+      "target_created": false,
+      "jev_calls": 0,
+      "missing_fact": "The brief gives the decision, forces and rejected alternatives, but does not state a negative consequence of the chosen approach."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "rounds": 0,
+    "jev_calls": 0
+  }
+}

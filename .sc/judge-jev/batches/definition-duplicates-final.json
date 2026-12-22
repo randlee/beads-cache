@@ -1,0 +1,86 @@
+{
+  "sc-runtime v0.7.0 template": [
+    {
+      "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/3",
+      "file": ".sc/judge-jev/author/ADR-BDC-1101/definitions.ttl",
+      "text": "The sc-runtime application scaffold at release v0.7.0 used to regenerate beads-cache.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/2",
+      "file": ".sc/judge-jev/author/REQ-BDC-1101/definitions.ttl",
+      "text": "The sc-runtime application template at v0.7.0, commit 23f4e0c.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    }
+  ],
+  "mount root": [
+    {
+      "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/1",
+      "file": ".sc/judge-jev/author/ADR-BDC-1102/definitions.ttl",
+      "text": "The /db/<name> HTTP mount assigned to one Dolt database.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+      "file": ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl",
+      "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    }
+  ],
+  "Dolt database": [
+    {
+      "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/2",
+      "file": ".sc/judge-jev/author/ADR-BDC-1102/definitions.ttl",
+      "text": "A database served as one bd project through its own /db/<name> mount.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+      "file": ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl",
+      "text": "A named database of the bd/Dolt server that the daemon serves.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    }
+  ],
+  "Dolt": [
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+      "file": ".sc/judge-jev/author/ADR-BDC-1104/definitions.ttl",
+      "text": "The database backing bd and the model for storing conflict rows as base, ours and theirs.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/0",
+      "file": ".sc/judge-jev/author/REQ-BDC-1112/definitions.ttl",
+      "text": "The database whose base, ours and theirs conflict-row representation this record follows.",
+      "source": "docs/plans/phase-e/plan.md"
+    }
+  ],
+  "conflict hook": [
+    {
+      "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/2",
+      "file": ".sc/judge-jev/author/ADR-BDC-1107/definitions.ttl",
+      "text": "The configured hook that notifies a consumer about a recorded cache conflict.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1113/conflict-hook",
+      "file": ".sc/judge-jev/author/REQ-BDC-1113/definitions.ttl",
+      "text": "The configured Monty hook invoked when a conflict is recorded.",
+      "source": "docs/plans/phase-e/plan.md"
+    }
+  ],
+  "--json": [
+    {
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6",
+      "file": ".sc/judge-jev/author/REQ-BDC-1102/attempt2/definitions.ttl",
+      "text": "The bd flag whose output is recorded as conformance fixtures in this record.",
+      "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/1",
+      "file": ".sc/judge-jev/author/REQ-BDC-1116/definitions.ttl",
+      "text": "The bd CLI flag required on invocations made by sc-bd-cli.",
+      "source": ".sc/judge-jev/author/REQ-BDC-1116/input.json"
+    }
+  ]
+}

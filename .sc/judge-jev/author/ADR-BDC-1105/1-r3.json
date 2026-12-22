@@ -1,0 +1,124 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": false,
+    "results": [
+      {
+        "record": {
+          "id": "ADR-BDC-1105",
+          "kind": "adr",
+          "source": {
+            "raptor_index": ".sc/judge-jev/author/ADR-BDC-1105/index.json"
+          }
+        },
+        "tree": {
+          "id": "quality-adr",
+          "sha256": "2ee15b3641c6e3effae3eb7892151a110f0eda740080f83a0a1be9e2cd257fc1",
+          "source": "shipped",
+          "path": ".codex/skills/judge-jev/assets/questions/quality-adr.json"
+        },
+        "definitions": [
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/1",
+            "term": "bd",
+            "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/9",
+            "term": "bd connect",
+            "digest": "2e2c89a389ac8a58c8452989e9dcb11fba3b047f6370f66498d19ec32158ba7c"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/10",
+            "term": "bd serve",
+            "digest": "b04b50e5072ebddb7e9f9b2fdd3f02e1db6dfae70a5ffce1e5fa819ce591f2b8"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/5",
+            "term": "cache",
+            "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/3",
+            "term": "daemon",
+            "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/13",
+            "term": "sc-bd-cli",
+            "digest": "1f0f6ee18c242d1c7b0e938415f8764f1f3f21460ecf6512de8ca851665acac5"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/14",
+            "term": "sc-bd-http",
+            "digest": "43cb666531f194f545f16eae24808a0adec604a627fce431f9cff25d72322076"
+          }
+        ],
+        "verdict": "yes",
+        "path": [
+          "wave-1"
+        ],
+        "waves": [
+          {
+            "node": "wave-1",
+            "request_id": "quality/ADR-BDC-1105/wave-1/r1",
+            "reason": [
+              {
+                "id": "context",
+                "text": "`item.text` is one architecture decision record as JSON. Does its context name the problem and the forces behind the decision?",
+                "choice": "problem and forces",
+                "criterion": "Names the problem and the forces or constraints that shaped the decision.",
+                "confidence": 0.7,
+                "probabilities": {
+                  "background only": 0.17,
+                  "missing": 0.03,
+                  "problem and forces": 0.8
+                },
+                "runner_up": {
+                  "choice": "background only",
+                  "probability": 0.17,
+                  "criterion": "Gives background but no problem. Fix: state the problem."
+                }
+              },
+              {
+                "id": "alternatives",
+                "text": "`item.text` is one architecture decision record as JSON. Does it name the alternatives considered?",
+                "choice": "named with reasons rejected",
+                "criterion": "Names alternatives and why each was rejected.",
+                "confidence": 1.0,
+                "probabilities": {
+                  "named only": 0.0,
+                  "named with reasons rejected": 1.0,
+                  "none": 0.0
+                },
+                "runner_up": null
+              },
+              {
+                "id": "consequences",
+                "text": "`item.text` is one architecture decision record as JSON. Does it name the decision's consequences?",
+                "choice": "positive and negative",
+                "criterion": "Names benefits and costs.",
+                "confidence": 1.0,
+                "probabilities": {
+                  "missing": 0.0,
+                  "positive and negative": 1.0,
+                  "positive only": 0.0
+                },
+                "runner_up": null
+              }
+            ],
+            "next": null,
+            "verdict": "yes",
+            "models": [
+              "jev-1.14.0"
+            ]
+          }
+        ]
+      }
+    ],
+    "log": {
+      "run": "ADR-BDC-1105-1-r3"
+    }
+  }
+}

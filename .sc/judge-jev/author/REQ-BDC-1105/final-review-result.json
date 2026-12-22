@@ -1,0 +1,14 @@
+{
+  "record_id": "REQ-BDC-1105",
+  "review_complete": true,
+  "compared_peers": 31,
+  "effective_pairs": 62,
+  "new_unresolved_candidate_findings": 0,
+  "resolved_findings": 0,
+  "known_external_hold": "REQ-BDC-1111 / D7 / bdc-49h.16 remains unresolved",
+  "evidence": ".sc/judge-jev/author/REQ-BDC-1105/cross-record-review.json",
+  "table": ".sc/judge-jev/author/REQ-BDC-1105/cross-record-review-table.md",
+  "index_sha256": "7e556746535247c11ec968a33d35ebb8d0e26ddcde52555b43e3bc8a2983acb6",
+  "definitions_sha256": "94393fd167f4eaa638ac78dbb8941b92c60c389131b7fa6d22216d2eb240c794",
+  "authoritative_freeze": ".sc/judge-jev/review/final-freeze.json"
+}

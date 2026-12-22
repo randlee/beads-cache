@@ -1,0 +1,57 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1104/shared-1> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1104/shared-2> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/2> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1104/shared-3> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1104/shared-4> a jj:Attachment ;
+  jj:definition <urn:judge-jev:definition:phase-e/shared/9> ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1104/1> a jj:Definition ;
+  jj:term "internal/httpapi/spec/openapi.v0.yaml" ;
+  jj:text "The OpenAPI document in bd v1.4.2 that defines its /v0 HTTP API." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-1> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-1> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1104/2> a jj:Definition ;
+  jj:term "handshake" ;
+  jj:text "The client/server handshake governed by the pinned bd OpenAPI document." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-2> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-2> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1104/3> a jj:Definition ;
+  jj:term "api_version" ;
+  jj:text "The handshake field whose value is v0 in the pinned bd protocol." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-3> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-3> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1104/4> a jj:Definition ;
+  jj:term "wire_revision" ;
+  jj:text "The handshake field whose value is 2 in the pinned bd protocol." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-4> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-4> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1104/5> a jj:Definition ;
+  jj:term "problem+json" ;
+  jj:text "The JSON problem error-body format required by the pinned bd protocol." ;
+  jj:source "docs/plans/phase-e/plan.md" ;
+  jj:attachedTo <urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-5> .
+<urn:judge-jev:attachment:phase-e/REQ-BDC-1104/own-5> a jj:Attachment ;
+  jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .

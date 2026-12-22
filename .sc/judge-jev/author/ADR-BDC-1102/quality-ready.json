@@ -1,0 +1,45 @@
+{
+  "record_id": "ADR-BDC-1102",
+  "outcome": "QUALITY_READY",
+  "file": "docs/records/ADR-BDC-1102.md",
+  "quality": {
+    "pass": true,
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "minimum_gating_median": 0.83,
+    "borderline": false,
+    "gate": ".sc/judge-jev/author/ADR-BDC-1102/gate.json",
+    "deciding_runs": [
+      "ADR-BDC-1102-1-r1",
+      "ADR-BDC-1102-1-r2",
+      "ADR-BDC-1102-1-r3"
+    ]
+  },
+  "import": {
+    "records": 1,
+    "issues": 0,
+    "index": ".sc/judge-jev/author/ADR-BDC-1102/index.json",
+    "target_byte_identical": true
+  },
+  "source": {
+    "clause": ".sc/judge-jev/author/ADR-BDC-1102/input.json:7",
+    "anchors": [
+      "ANC-005",
+      "ANC-006",
+      "ANC-016",
+      "ANC-018"
+    ],
+    "definitions": "Shared terms reused through provider attachments; mount root, Dolt database, BDP and split_verb meanings taken only from this supplied clause."
+  },
+  "sha256": "ea70e585a1afc85248381f5795940f36f81558e15b87468fb043fb4b3537904d",
+  "edits": [],
+  "cross_record_review": {
+    "complete": false,
+    "compared_records": [],
+    "findings": [],
+    "blocking_question": "Parent-coordinated fresh full-corpus cross-record review must complete before acceptance."
+  }
+}

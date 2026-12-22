@@ -1,0 +1,247 @@
+{
+  "batch": 4,
+  "complete": true,
+  "index": ".sc/judge-jev/review/final-index-33-v3.json",
+  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "candidate_count": 5,
+  "peer_rows": 160,
+  "records": [
+    {
+      "record_id": "NFR-BDC-1101",
+      "complete": true,
+      "peer_count": 32,
+      "path": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1101/cross-record-review.json",
+      "pairs": 69,
+      "requests": 9,
+      "own_findings": 0,
+      "delta_pairs": 6,
+      "delta_requests": 1,
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 3,
+      "runtime_refresh_requests": 1
+    },
+    {
+      "record_id": "NFR-BDC-1102",
+      "complete": true,
+      "peer_count": 32,
+      "path": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1102/cross-record-review.json",
+      "pairs": 69,
+      "requests": 9,
+      "own_findings": 0,
+      "delta_pairs": 6,
+      "delta_requests": 1,
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 3,
+      "runtime_refresh_requests": 1
+    },
+    {
+      "record_id": "NFR-BDC-1103",
+      "complete": true,
+      "peer_count": 32,
+      "path": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/cross-record-review.json",
+      "pairs": 69,
+      "requests": 9,
+      "own_findings": 0,
+      "delta_pairs": 6,
+      "delta_requests": 1,
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 3,
+      "runtime_refresh_requests": 1
+    },
+    {
+      "record_id": "ADR-BDC-1101",
+      "complete": true,
+      "peer_count": 32,
+      "path": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/cross-record-review.json",
+      "pairs": 70,
+      "requests": 9,
+      "own_findings": 0,
+      "delta_pairs": 6,
+      "delta_requests": 1,
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 70,
+      "runtime_refresh_requests": 9
+    },
+    {
+      "record_id": "ADR-BDC-1102",
+      "complete": true,
+      "peer_count": 32,
+      "path": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/cross-record-review.json",
+      "pairs": 70,
+      "requests": 9,
+      "own_findings": 0,
+      "delta_pairs": 6,
+      "delta_requests": 1,
+      "delta_skipped": [],
+      "runtime_refresh_pairs": 3,
+      "runtime_refresh_requests": 1
+    }
+  ],
+  "findings": [],
+  "global_findings": [
+    {
+      "id": "GLOBAL-MONTY-TERM-001",
+      "kind": "overlap",
+      "records": [
+        "ADR-BDC-1105",
+        "ADR-BDC-1107"
+      ],
+      "status": "resolved",
+      "scope": "shared definition ownership, not an own-candidate normative conflict",
+      "source": "ADR-BDC-1105 rejects bd invocation through monty-invoke; ADR-BDC-1107 uses monty-invoke for a consumer-owned hook.",
+      "blocking_question": null,
+      "resolution_authority": "01MAFZTYSCJ471ENGW8ME22X6B",
+      "approved_resolution": "the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers.",
+      "historical_evidence": [
+        {
+          "term": "monty-invoke",
+          "variants": [
+            {
+              "text": "The Monty invocation mechanism considered here for calling bd.",
+              "records": [
+                "ADR-BDC-1105"
+              ]
+            },
+            {
+              "text": "The tool used by the first consumer's external hook to send an agent message.",
+              "records": [
+                "ADR-BDC-1107"
+              ]
+            }
+          ]
+        }
+      ],
+      "resolution_source_revisions": [
+        "108ad0a",
+        "8b672c0",
+        "c023565",
+        "b49e7bd"
+      ],
+      "resolution": "Final v3 graph uses one intrinsic monty-invoke definition attached to both consumers; metadata points to the committed owner ruling.",
+      "evidence": {
+        "definition": [
+          {
+            "term": "monty-invoke",
+            "text": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+          }
+        ],
+        "second_consumer_definition": [
+          {
+            "term": "monty-invoke",
+            "text": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+          }
+        ],
+        "authority_file": ".sc/judge-jev/review/d4-d6/definition-rulings.json"
+      }
+    },
+    {
+      "id": "GLOBAL-OFFLINE-CLAIM-QUEUE-001",
+      "kind": "gap",
+      "records": [
+        "REQ-BDC-1123",
+        "REQ-BDC-1109"
+      ],
+      "status": "resolved",
+      "scope": "global source gap reported by batch2",
+      "blocking_question": null,
+      "historical_evidence": {
+        "claim_pull": "After bd refuses that claim, the next pull MUST replace the local issue row with bd's row.",
+        "ordering": "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+        "conflict_only_transition": "Resolving a conflict MUST set its outbox entry to state `resolved`."
+      },
+      "resolution_source_revisions": [
+        "108ad0a",
+        "8b672c0",
+        "c023565",
+        "b49e7bd"
+      ],
+      "resolution": "REQ-BDC-1123 now explicitly resolves the refused claim entry, satisfying the resolved predecessor condition in REQ-BDC-1109 and replacing the row when refusal occurs.",
+      "evidence": {
+        "current_claim_clauses": [
+          "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+          "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim’s outbox entry to state `resolved`.",
+          "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd’s current row."
+        ],
+        "ordering_clauses": [
+          "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+          "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+          "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim, the cache replaces the local issue row with bd's current row. (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      }
+    },
+    {
+      "id": "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001",
+      "kind": "gap",
+      "records": [
+        "REQ-BDC-1112",
+        "REQ-BDC-1123"
+      ],
+      "status": "resolved",
+      "scope": "global source classification boundary reported to parent",
+      "blocking_question": null,
+      "historical_evidence": {
+        "collision": "When a local write and a bd change to the same issue collide, the cache MUST store base, ours and theirs rows as Dolt does.",
+        "no_claim_conflict": "When bd later refuses that claim, the cache MUST NOT record a conflict for it."
+      },
+      "resolution_source_revisions": [
+        "108ad0a",
+        "8b672c0",
+        "c023565",
+        "b49e7bd"
+      ],
+      "resolution": "The final conflict definition limits conflicts to failed expected-revision preconditions (including already_exists creates). Claims carry no expected revision, so refused claims follow REQ-BDC-1123 rather than conflict resolution.",
+      "evidence": {
+        "definition": [
+          {
+            "term": "conflict",
+            "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+          }
+        ],
+        "current_conflict_clauses": [
+          "For each conflict, the cache MUST store base, ours and theirs rows as Dolt does.",
+          "The cache MUST keep both versions until the conflict is resolved.",
+          "A conflict resolution MUST choose ours, theirs or a merged row as its result."
+        ],
+        "source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does. Writes that carry no expected revision, such as claims, never fail a precondition, so a refused claim is not a conflict (REQ-BDC-1123). (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      }
+    }
+  ],
+  "held_record": {
+    "id": "REQ-BDC-1111",
+    "decision_bead": "bdc-49h.16",
+    "status": "held by owner; no rewrite or final acceptance"
+  },
+  "phase_accepted": false,
+  "status": "Final index33v3 / definitions33v4 review complete; no new normative pair findings. ANC001 cleanup pending and D7 held; no phase acceptance.",
+  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
+  "delta_pairs": 30,
+  "delta_requests": 5,
+  "no_extra_model_or_quality_calls_for_metadata_v3": true,
+  "source_alignment": {
+    "status": "owner override authoritative; locked-anchor cleanup outstanding",
+    "records": [
+      "REQ-BDC-1101",
+      "ADR-BDC-1101"
+    ],
+    "anchor_id": "ANC-001",
+    "anchor_file": "docs/plans/phase-e/anchors.json",
+    "current_anchor_statement": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template with just new; its daemon, config, logging, transport and storage come from sc-runtime crates, not from beads-cache code.",
+    "current_owner_baseline": "sc-runtime v0.7.1 clean install; E0.1 records actual generation commit",
+    "authority_revisions": [
+      "48aad7b",
+      "df97a20"
+    ],
+    "assessment": "Current imported records, briefs and shared template definition agree on v0.7.1. Locked ANC-001 still says v0.7.0; this is a source-document alignment issue pending architect cleanup, not a normative pair conflict. No phase acceptance is claimed."
+  },
+  "runtime_refresh_pairs": 82,
+  "runtime_refresh_requests": 13
+}

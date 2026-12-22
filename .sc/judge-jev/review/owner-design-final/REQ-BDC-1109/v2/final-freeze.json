@@ -1,0 +1,28 @@
+{
+  "index": ".sc/judge-jev/review/final-index-33-v2.json",
+  "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
+  "definitions_sha256": "4ec5bd43676841d7118756c64524e2bc4f55a7cfb4c38baeed4cc6a5a0295403",
+  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v2.json",
+  "record_count": 33,
+  "normative_object_changes_from_index_v1": [
+    "REQ-BDC-1112",
+    "REQ-BDC-1123"
+  ],
+  "quality_context_reverification_required": [
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1107",
+    "REQ-BDC-1110",
+    "REQ-BDC-1113",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122"
+  ],
+  "held_record": {
+    "id": "REQ-BDC-1111",
+    "decision_bead": "bdc-49h.16",
+    "status": "held; unchanged; no acceptance"
+  },
+  "phase_accepted": false
+}

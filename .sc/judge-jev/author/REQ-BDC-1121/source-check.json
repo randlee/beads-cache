@@ -1,0 +1,10 @@
+{
+  "record_id": "REQ-BDC-1121",
+  "statement_count": 2,
+  "source_duties": [
+    "atomic prerequisite-edge recording",
+    "dependent pending-state retention"
+  ],
+  "concern_check": "Both duties govern recording and retaining cross-issue prerequisites.",
+  "statement_limit": 2
+}
