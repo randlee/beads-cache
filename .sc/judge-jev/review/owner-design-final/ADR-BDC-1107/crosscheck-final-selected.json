@@ -203,48 +203,6 @@
       },
       {
         "item": "ADR-BDC-1107",
-        "partner": "REQ-BDC-1106",
-        "statement_index": 1,
-        "statement": "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
-        "overlap_p": 0.0,
-        "relation": {
-          "A restricts B": 0.0,
-          "B restricts A": 0.0,
-          "both": 0.0,
-          "compatible": 0.0,
-          "unrelated": 1.0
-        }
-      },
-      {
-        "item": "ADR-BDC-1107",
-        "partner": "REQ-BDC-1106",
-        "statement_index": 2,
-        "statement": "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
-        "overlap_p": 0.0,
-        "relation": {
-          "A restricts B": 0.0,
-          "B restricts A": 0.01,
-          "both": 0.0,
-          "compatible": 0.02,
-          "unrelated": 0.97
-        }
-      },
-      {
-        "item": "ADR-BDC-1107",
-        "partner": "REQ-BDC-1106",
-        "statement_index": 3,
-        "statement": "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body.",
-        "overlap_p": 0.0,
-        "relation": {
-          "A restricts B": 0.0,
-          "B restricts A": 0.0,
-          "both": 0.0,
-          "compatible": 0.01,
-          "unrelated": 0.99
-        }
-      },
-      {
-        "item": "ADR-BDC-1107",
         "partner": "REQ-BDC-1107",
         "statement_index": 1,
         "statement": "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
@@ -984,15 +942,57 @@
           "compatible": 0.01,
           "unrelated": 0.99
         }
+      },
+      {
+        "item": "ADR-BDC-1107",
+        "partner": "REQ-BDC-1106",
+        "statement_index": 1,
+        "statement": "`GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.0,
+          "unrelated": 1.0
+        }
+      },
+      {
+        "item": "ADR-BDC-1107",
+        "partner": "REQ-BDC-1106",
+        "statement_index": 2,
+        "statement": "A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "ADR-BDC-1107",
+        "partner": "REQ-BDC-1106",
+        "statement_index": 3,
+        "statement": "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
       }
     ]
   },
   "provenance": {
-    "previous_selected": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1107/v3/crosscheck-final-selected.json",
-    "delta": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1107/crosscheck-v4-delta-actual.json",
+    "previous_selected": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1107/v4/crosscheck-final-selected.json",
+    "delta": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1107/crosscheck-v5-delta-actual.json",
     "unchanged_peers": 31,
-    "index": ".sc/judge-jev/review/final-index-33-v4.json",
-    "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+    "index": ".sc/judge-jev/review/final-index-33-v5.json",
+    "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
     "note": "Selected union only; no additional model call."
   }
 }

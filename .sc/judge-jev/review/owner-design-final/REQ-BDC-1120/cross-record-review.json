@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "REQ-BDC-1120",
-  "index": ".sc/judge-jev/review/final-index-33-v4.json",
-  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+  "index": ".sc/judge-jev/review/final-index-33-v5.json",
+  "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+  "definitions_sha256": "bb6fc0bfe24dff751ba18c5a645f21302d23da15c65f78efe20d802190fd00fd",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1102",
@@ -128,7 +128,7 @@
   },
   "definitions_review": {
     "complete": true,
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v6.json",
     "candidate_attached_definitions": [
       {
         "term": "Dolt database",
@@ -177,6 +177,13 @@
       "source_revision": "331038b",
       "whole_object_and_attached_context_changed_only_here": true,
       "other32_objects_and_contexts_exactly_identical": true
+    },
+    "capability_delta": {
+      "record": "REQ-BDC-1106",
+      "source_revision": "b3efa7e",
+      "new_name": "project.enforce",
+      "meaning": "Advertisement of existing1105 enforcement, not a route.",
+      "other32_objects_and_request_contexts_identical": true
     }
   },
   "model_evidence": {
@@ -225,6 +232,16 @@
       "skipped": [],
       "other31_peer_evidence": "All prior selected proofs retained without rerunning unchanged pairs.",
       "previous_report": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1120/cross-record-review-before-invalid-argument.json"
+    },
+    "project_enforce_capability_delta": {
+      "peer": "REQ-BDC-1106",
+      "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1120/crosscheck-project-enforce-final-dry.json",
+      "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1120/crosscheck-project-enforce-final.json",
+      "pairs": 3,
+      "requests": 1,
+      "skipped": [],
+      "other31_peer_proof": "Prior selected proofs retained unchanged.",
+      "previous_report": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1120/cross-record-review-before-project-enforce.json"
     }
   },
   "table": [
@@ -633,18 +650,23 @@
           "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
         ],
         "compared_clauses": [
-          "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
-          "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
+          "`GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`.",
+          "A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`.",
           "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
         ],
         "governing_candidate_source": {
           "prd": "docs/plans/phase-e/plan.md",
           "clause": "Four separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (4) A request for a database whose file was closed reopens the file and is answered from it. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
-        }
+        },
+        "governing_peer_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat, and project.enforce (the daemon refuses a mismatched Bd-Project-Id, REQ-BDC-1105, and bd's spec says such a server advertises project.enforce). (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "owner_source_revision": "b3efa7e"
       },
-      "review": "SQLite handle lifecycle and operation capabilities impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
-      "status": "reviewed: compatible/refining or distinct responsibilities",
-      "model_evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1120/crosscheck.json"
+      "review": "project.enforce advertises the existing REQ1105 project-header enforcement; it is not a new HTTP route, backend-trait method or MCP tool. The sixteen-name context list and unsupported-operation404 policy do not change this candidate\u2019s calculation, adapter/client boundary, generation or per-database file lifecycle.",
+      "status": "reviewed: compatible capability advertisement",
+      "model_evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1120/crosscheck-project-enforce-final.json"
     },
     {
       "candidate": "REQ-BDC-1120",

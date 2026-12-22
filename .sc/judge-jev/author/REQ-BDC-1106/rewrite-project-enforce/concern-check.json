@@ -1,0 +1,24 @@
+{
+  "record_id": "REQ-BDC-1106",
+  "concern": "Which /v0 operations are advertised and how an unimplemented one answers",
+  "statement_limit": 3,
+  "obligations": [
+    {
+      "statement": 1,
+      "duty": "Return the exact capability list, including project.enforce.",
+      "serves_concern": true
+    },
+    {
+      "statement": 2,
+      "duty": "Omit an unimplemented operation from advertised capabilities.",
+      "serves_concern": true
+    },
+    {
+      "statement": 3,
+      "duty": "Return the specified response for an unimplemented operation.",
+      "serves_concern": true
+    }
+  ],
+  "project_header_refusal_owned_by": "REQ-BDC-1105",
+  "render_count": 1
+}

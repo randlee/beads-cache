@@ -33,9 +33,13 @@ if (W / 'selected-runtime-rewrites.json').exists():
     rewrites.update({r['record_id']: r for r in read(W / 'selected-runtime-rewrites.json')})
 if (W / 'selected-project-mismatch-rewrites.json').exists():
     rewrites.update({r['record_id']: r for r in read(W / 'selected-project-mismatch-rewrites.json')})
+if (W / 'selected-project-enforce-rewrites.json').exists():
+    rewrites.update({r['record_id']: r for r in read(W / 'selected-project-enforce-rewrites.json')})
 context_gate = {r['id']: r for r in read(W / 'boundary-context-gate.json')['data']['records']}
 prior_rows = {r['record_id']: r for r in prior['records']}
 rows, acceptances = [], []
+final_import = read(ROOT / freeze['index'])
+final_records = {r['id']: r for r in final_import['requirements'] + final_import['decisions']}
 for rid in sorted(set(prior_rows) | set(rewrites)):
     if rid in rewrites:
         prior_row = prior_rows.get(rid, {})
@@ -60,6 +64,20 @@ for rid in sorted(set(prior_rows) | set(rewrites)):
         row['final_definitions'] = freeze['definitions']
         row['metadata_only_definition_source_rebinding'] = True
     row.pop('private_context', None)
+    actual = []
+    for path in row['raw_results']:
+        raw = read(ROOT / path)
+        assert raw['success'] and raw['data']['dry_run'] is False, (rid, path)
+        actual.append(next(r for r in raw['data']['results'] if r['record']['id'] == rid))
+    signature = lambda r: (r['tree']['sha256'], r['definitions'], r['record'])
+    assert all(signature(r) == signature(actual[0]) for r in actual), rid
+    actual_index = actual[0]['record']['source']['raptor_index']
+    imported = read(ROOT / actual_index)
+    assert next(r for r in imported['requirements'] + imported['decisions'] if r['id'] == rid) == final_records[rid], rid
+    row['selected_quality_index'] = actual_index
+    row['final_index'] = freeze['index']
+    row['selected_request_definition_references'] = actual[0]['definitions']
+    row['selected_input_identity_verified_across_three_actual_runs'] = True
     review_path = P / 'review/owner-design-final' / rid / 'cross-record-review.json'
     review = read(review_path)
     assert review['index_sha256'] == freeze['index_sha256'], rid

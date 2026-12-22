@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["rdflib"]
 # ///
-"""Freeze the owner's v0.7.1 rewrite, without altering other consumers."""
+"""Freeze source-authorized record corrections without changing other consumers."""
 import hashlib
 import json
 import argparse
@@ -13,15 +13,22 @@ P = ROOT / '.sc/judge-jev'
 W = P / 'review/d4-d6'
 JJ = Namespace('urn:judge-jev:ontology#')
 parser = argparse.ArgumentParser()
-parser.add_argument('--project-mismatch', action='store_true')
-MODE = parser.parse_args().project_mismatch
-IDS = ['REQ-BDC-1105'] if MODE else ['REQ-BDC-1101', 'ADR-BDC-1101']
-OLD_INDEX = 'final-index-33-v3.json' if MODE else 'final-index-33-v2.json'
-NEW_INDEX = 'final-index-33-v4.json' if MODE else 'final-index-33-v3.json'
-OLD_GRAPH = 'final-definitions-33-v4.ttl' if MODE else 'final-definitions-33-v3.ttl'
-NEW_GRAPH = 'final-definitions-33-v5.ttl' if MODE else 'final-definitions-33-v4.ttl'
-NEW_EXPORT = 'final-definitions-by-record-33-v5.json' if MODE else 'final-definitions-by-record-33-v4.json'
-ATTEMPT = 'rewrite-project-mismatch' if MODE else 'rewrite-runtime-071'
+group = parser.add_mutually_exclusive_group()
+group.add_argument('--project-mismatch', dest='mode', action='store_const', const='project-mismatch')
+group.add_argument('--project-enforce', dest='mode', action='store_const', const='project-enforce')
+parser.set_defaults(mode='runtime')
+MODE = parser.parse_args().mode
+profiles = {
+    'runtime': (['REQ-BDC-1101', 'ADR-BDC-1101'], 2, 3, 3, 4, 'rewrite-runtime-071'),
+    'project-mismatch': (['REQ-BDC-1105'], 3, 4, 4, 5, 'rewrite-project-mismatch'),
+    'project-enforce': (['REQ-BDC-1106'], 4, 5, 5, 6, 'rewrite-project-enforce'),
+}
+IDS, old_i, new_i, old_g, new_g, ATTEMPT = profiles[MODE]
+OLD_INDEX = f'final-index-33-v{old_i}.json'
+NEW_INDEX = f'final-index-33-v{new_i}.json'
+OLD_GRAPH = f'final-definitions-33-v{old_g}.ttl'
+NEW_GRAPH = f'final-definitions-33-v{new_g}.ttl'
+NEW_EXPORT = f'final-definitions-by-record-33-v{new_g}.json'
 
 
 def read(path):
@@ -106,7 +113,7 @@ freeze = {'index': str(new_path.relative_to(ROOT)), 'index_sha256': sha(new_path
           'runtime_baseline': 'sc-runtime v0.7.1 clean install; generation records exact commit in E0.1',
           'held_record': {'id': 'REQ-BDC-1111', 'decision_bead': 'bdc-49h.16', 'status': 'held; unchanged; no acceptance'},
           'phase_accepted': False}
-write(W / ('project-mismatch-freeze.json' if MODE else 'runtime-freeze.json'), freeze)
+write(W / f'{MODE}-freeze.json', freeze)
 write(P / 'review/final-freeze.json', freeze)
-write(W / ('selected-project-mismatch-rewrites.json' if MODE else 'selected-runtime-rewrites.json'), selected)
+write(W / f'selected-{MODE}-rewrites.json', selected)
 print('Frozen candidates:', IDS, '; unchanged object/context count:', 33 - len(IDS))

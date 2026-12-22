@@ -1,10 +1,10 @@
 {
   "batch": "bdc-49h.4.2",
   "review_bead": "bdc-49h.4.6",
-  "index": ".sc/judge-jev/review/final-index-33-v4.json",
-  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+  "index": ".sc/judge-jev/review/final-index-33-v5.json",
+  "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+  "definitions_sha256": "bb6fc0bfe24dff751ba18c5a645f21302d23da15c65f78efe20d802190fd00fd",
   "records": [
     {
       "record_id": "REQ-BDC-1107",
@@ -206,5 +206,31 @@
     "code": "invalid_argument",
     "reason": "project_mismatch",
     "previous_summary": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/before-project-mismatch/batch2-summary.json"
+  },
+  "explicit_phase_holds": [
+    {
+      "bead": "bdc-49h.16",
+      "decision": "D7",
+      "scope": "REQ-BDC-1111 positive blocker closure and local-write scope exception",
+      "state": "held;1111 unchanged/incomplete; noA modelcalls or acceptance"
+    },
+    {
+      "bead": "bdc-49h.17",
+      "scope": "Align/relock ANC-001 statement and provenance with owner sc-runtime v0.7.1 baseline, preserving original quote",
+      "assignee": "arch-bdc",
+      "state": "Pending source-file alignment; current ANC-001 literally remains v0.7.0. Explicit owner df97a20/48aad7b controls current records. Not a new record-comparison blocker; no claim that anchor is updated."
+    }
+  ],
+  "project_enforce_capability_update": {
+    "source": "b3efa7e",
+    "only_changed_object_and_context": "REQ-BDC-1106",
+    "other32_objects_and_contexts_identical_verified": true,
+    "new_model_calls": 9,
+    "pairs_each": 3,
+    "skipped": [],
+    "failed_packs": [],
+    "new_findings": [],
+    "capability_not_route_or_write": true,
+    "previous_summary": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/before-project-enforce/batch2-summary.json"
   }
 }

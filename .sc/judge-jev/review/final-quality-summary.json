@@ -43,6 +43,36 @@
       "cross_record_review_complete": false,
       "input": ".sc/judge-jev/author/ADR-BDC-1101/rewrite-runtime-071/input.json",
       "result": ".sc/judge-jev/author/ADR-BDC-1101/rewrite-runtime-071/quality-ready.json",
+      "selected_quality_index": ".sc/judge-jev/author/ADR-BDC-1101/rewrite-runtime-071/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/2",
+          "term": "current crates",
+          "digest": "7e1dffc106ffda26be2f11d69d579fe1a225f1a377d9473b63230dca83b97624"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/1",
+          "term": "phase D",
+          "digest": "4e6a413b9366e8c91b73609875ca22328b998c3329731fc4cd3699bd2bef275b"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/11",
+          "term": "sc-runtime",
+          "digest": "0949426ecb77ade6337d175ffbdeb62aa9500c4eabf08cd8788b37d7cb019ec2"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template",
+          "term": "sc-runtime v0.7.1 template",
+          "digest": "076a259adb100762550f6a8e9e0c4e1e3ba553ef0215c3e0f884f1fd4b15bda8"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/cross-record-review.json",
       "review_complete": true,
       "compared_peer_count": 32,
@@ -82,14 +112,69 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/review/final-index-32-v1.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/2",
+          "term": "/v0",
+          "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/3",
+          "term": "BDP",
+          "digest": "5dbdbcfe2aaf18dc351075b7d0016dbe0308251f6d5bb746bd7d095948b0e7a9"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+          "term": "Dolt database",
+          "digest": "f5834065d181d5884ee6de5b41f537d6fb38ac9e6250da449ef70c5dd749f8ff"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/9",
+          "term": "bd connect",
+          "digest": "2e2c89a389ac8a58c8452989e9dcb11fba3b047f6370f66498d19ec32158ba7c"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/5",
+          "term": "cache",
+          "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+          "term": "mount root",
+          "digest": "9a5e4bb3b6a02d2eb891647c4b07f71a3ae7843269b89f0d0b0832af114a8381"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/11",
+          "term": "sc-runtime",
+          "digest": "0949426ecb77ade6337d175ffbdeb62aa9500c4eabf08cd8788b37d7cb019ec2"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/4",
+          "term": "split_verb",
+          "digest": "bd83bf93d14380829f711356516d01ee3fa4a5eee859f39d8c1396e495de50c9"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "ADR-BDC-1103",
       "batch": 5,
       "file": "docs/records/ADR-BDC-1103.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index": ".sc/judge-jev/review/final-index-33-v5.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [],
       "raw_results": [
@@ -120,15 +205,50 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/ADR-BDC-1103/index.json",
       "private_definitions": ".sc/judge-jev/author/ADR-BDC-1103/definitions.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-      "metadata_only_definition_source_rebinding": true
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+      "metadata_only_definition_source_rebinding": true,
+      "selected_quality_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/5",
+          "term": "cache",
+          "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+          "term": "conflict",
+          "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/7",
+          "term": "durable outbox",
+          "digest": "97a7e1f80f4165d0d6f3c50084d5ec75a77d4ddfc987581fdf3c5abbc6c5b9d8"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/6",
+          "term": "local store",
+          "digest": "bf3448ece6e96a87b2402b02fd3d8dcd093afe0e384efdff7ddd6a099075fe93"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/8",
+          "term": "outbox entry",
+          "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "ADR-BDC-1104",
       "batch": 5,
       "file": "docs/records/ADR-BDC-1104.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index": ".sc/judge-jev/review/final-index-33-v5.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [],
       "raw_results": [
@@ -159,8 +279,48 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/ADR-BDC-1104/index.json",
       "private_definitions": ".sc/judge-jev/author/ADR-BDC-1104/definitions.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-      "metadata_only_definition_source_rebinding": true
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+      "metadata_only_definition_source_rebinding": true,
+      "selected_quality_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+          "term": "Dolt",
+          "digest": "b9522acf5d761e6fcfa464a9fff2c787e2fd84d5ff3c812f7027726b9dca627b"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/17",
+          "term": "base",
+          "digest": "2e13d661e670306a002719e8db3001320456eeb2e8923dcbe596e011dd318ed6"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/5",
+          "term": "cache",
+          "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+          "term": "conflict",
+          "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/18",
+          "term": "ours",
+          "digest": "520053e48c80d690454a36ee0d59d96b1080708f6c5106aead5fab4015ed75a6"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/19",
+          "term": "theirs",
+          "digest": "430fb716fba35abbb635b9ba90a1b016c2d440211f915c938be7e7ca5caac2f9"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "ADR-BDC-1105",
@@ -172,7 +332,7 @@
         "prd": "docs/plans/phase-e/plan.md",
         "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope); HTTP only; calling bd through monty-invoke (declined by the owner: Monty is for scripted jobs and hooks such as the conflict hook and sync rules, not for calling bd). Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
-      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index": ".sc/judge-jev/review/final-index-33-v5.json",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "raw_results": [
@@ -197,8 +357,68 @@
         ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/definitions.ttl",
         ".sc/judge-jev/review/d4-d6/providers.ttl"
       ],
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
       "metadata_only_definition_source_rebinding": true,
+      "selected_quality_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/20",
+          "term": "Monty",
+          "digest": "b95c7a0d8b4e2e11162c3e6b889d17efbad3a8e3d47a750cb93f6a8943489a54"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/9",
+          "term": "bd connect",
+          "digest": "2e2c89a389ac8a58c8452989e9dcb11fba3b047f6370f66498d19ec32158ba7c"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/10",
+          "term": "bd serve",
+          "digest": "b04b50e5072ebddb7e9f9b2fdd3f02e1db6dfae70a5ffce1e5fa819ce591f2b8"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1105/owner-design/2",
+          "term": "contract suite",
+          "digest": "c947ea6cd2f52eeee910a4b865abbef45818d5fc9c135e81ccb4410347b5c106"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/shared/monty-invoke",
+          "term": "monty-invoke",
+          "digest": "8d9da5bc85fc76099eff556129233125d17515abe494f6a72e585bceac453109"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/1",
+          "term": "pusher",
+          "digest": "cf4e37a7421c2f9f939e02a5e57106904c12ad8241e069a7b2ba4f1c09621a5c"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/13",
+          "term": "sc-bd-cli",
+          "digest": "1f0f6ee18c242d1c7b0e938415f8764f1f3f21460ecf6512de8ca851665acac5"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/14",
+          "term": "sc-bd-http",
+          "digest": "43cb666531f194f545f16eae24808a0adec604a627fce431f9cff25d72322076"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1105/owner-design/1",
+          "term": "sc-invoke",
+          "digest": "78e3523e231cf63697fde3b19b268b6ff49439710c1ca7707b26f6e6a10184e8"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/cross-record-review.json",
       "review_complete": true,
       "compared_peer_count": 32,
@@ -238,7 +458,52 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1106/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/ADR-BDC-1106/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+          "term": "backend trait",
+          "digest": "eb4cf3763bc1ef328a62c73f0c39f9feb08fc1817c8c1155deae87a43ea7dfac"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/15",
+          "term": "btit",
+          "digest": "9f4662da804ba16f71a4d3d7c514d39aa0d9d99aede4f43a6c62a4febf255a3b"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/13",
+          "term": "sc-bd-cli",
+          "digest": "1f0f6ee18c242d1c7b0e938415f8764f1f3f21460ecf6512de8ca851665acac5"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/14",
+          "term": "sc-bd-http",
+          "digest": "43cb666531f194f545f16eae24808a0adec604a627fce431f9cff25d72322076"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/12",
+          "term": "sc-beads",
+          "digest": "178a05981bdcf2c96a037fa9e3e07f18a7e81aa1b1a00642a69ba54098323707"
+        },
+        {
+          "iri": "urn:judge-jev:definition:ADR-BDC-1106/sync",
+          "term": "sync feature",
+          "digest": "cbe49d7355a7a3f18ea829b1af1e156e00595f294027c7f47f8e0666a015a581"
+        },
+        {
+          "iri": "urn:judge-jev:definition:ADR-BDC-1106/tokio",
+          "term": "tokio",
+          "digest": "8f9c1ed300a8f9c34ea81144c4cc750e14836e3eb42ab0a5500cc451a29c3d15"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "ADR-BDC-1107",
@@ -251,7 +516,7 @@
         "prd": "docs/plans/phase-e/plan.md",
         "clause": "Decision: the conflict hook is an extension point for consumers, as sc-cron jobs are. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function (argv from configuration, never a shell). The product ships no hook script and its code names no consumer, carrying ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. The first consumer's hook, kept in its agent tooling outside the product, sends an agent message through monty-invoke and may render it with sc-compose. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not, and each consumer wants to react differently. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A shipped hook script with a single notify command: it fixes what a consumer can do (one message to one recipient) when consumers want different actions. (3) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (4) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and pile up, since nothing is discarded. (5) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: any consumer can act on conflicts its own way with no product change; the hook uses the same job model operators already configure for cron; lint_no_atm.py enforces neutrality mechanically. Negative: a consumer that wants notifications must write and configure a hook script; the product offers no notification out of the box. (Sources: ANC-015, ADR-BDC-0010, D-6 decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
-      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index": ".sc/judge-jev/review/final-index-33-v5.json",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "raw_results": [
@@ -276,8 +541,88 @@
         ".sc/judge-jev/author/ADR-BDC-1107/rewrite-d4-d6/definitions.ttl",
         ".sc/judge-jev/review/d4-d6/providers.ttl"
       ],
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
       "metadata_only_definition_source_rebinding": true,
+      "selected_quality_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/20",
+          "term": "Monty",
+          "digest": "b95c7a0d8b4e2e11162c3e6b889d17efbad3a8e3d47a750cb93f6a8943489a54"
+        },
+        {
+          "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/4",
+          "term": "agent messaging",
+          "digest": "6082ab368b465923bbd6ab710d5351d4358a78b0d1eab74a2a4fb20d68c3a00e"
+        },
+        {
+          "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/3",
+          "term": "agent tooling",
+          "digest": "b4d096aed9b5dc3198c80f896e929904426429ff167a09a570570238c5465838"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/8",
+          "term": "bd hooks",
+          "digest": "6741382ef38e6057d85cdfbb008d3e5732573b50e69e64959dcefcc8c5163a9f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/7",
+          "term": "bdc cache conflicts list",
+          "digest": "540f9e8f3f1b351799c7bd3e255703af06d9acea79956efd885d0437fb70ac7e"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+          "term": "conflict",
+          "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/0",
+          "term": "conflict hook",
+          "digest": "033c562d77cee3a3cdebe318295704e7de3e5361e6c591929834cd697e3f1c20"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/shared/monty-invoke",
+          "term": "monty-invoke",
+          "digest": "8d9da5bc85fc76099eff556129233125d17515abe494f6a72e585bceac453109"
+        },
+        {
+          "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/6",
+          "term": "product code",
+          "digest": "7229818c5b80809255c8815b1e25ec174407dbfab7d0f70835fe424bf2d4c73f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/3",
+          "term": "run host function",
+          "digest": "0b2cfcf88c5a650440c1b4b811fa5598715a69f91dd8d89962a81c22d759d620"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/5",
+          "term": "sc-compose",
+          "digest": "dd695bb0a5eb9299f2dd42e4508bbbb2faee689cee70106edaf2550049b2ba60"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/2",
+          "term": "sc-cron",
+          "digest": "1a666a5207c915f70a4246e4bccac3068d780506b572aa09fc08b7053e3fe798"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/1",
+          "term": "sc-invoke job",
+          "digest": "09d40cf56a30cc00cb4e62f4e2f0b8e36e747fb04c894cc145df23f8c400c2db"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "review_complete": true,
       "compared_peer_count": 32,
       "acceptance": "accepted candidate",
@@ -316,7 +661,27 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1101/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/NFR-BDC-1101/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/2",
+          "term": "/v0",
+          "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/6",
+          "term": "local store",
+          "digest": "bf3448ece6e96a87b2402b02fd3d8dcd093afe0e384efdff7ddd6a099075fe93"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "NFR-BDC-1102",
@@ -351,7 +716,47 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1102/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/review/final-index-32-v1.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-3",
+          "term": "REQ-BDC-1109's delivery rules",
+          "digest": "c66ffa046907c233fde98d98bb710b9ddba6bd864ae7a13ca04a06bc1df45ad2"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-1",
+          "term": "acknowledged write",
+          "digest": "1d886cdaf3c9cf8670126361343bef6e9ed839192caf726290938059fef94950"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/6",
+          "term": "local store",
+          "digest": "bf3448ece6e96a87b2402b02fd3d8dcd093afe0e384efdff7ddd6a099075fe93"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/8",
+          "term": "outbox entry",
+          "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-2",
+          "term": "preserved state",
+          "digest": "9a11ed5ebede1d460a6ecd84c9f75c432bcf2c3ef8c9839900571d9cdfdfc646"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "NFR-BDC-1103",
@@ -386,7 +791,17 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/NFR-BDC-1103/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/NFR-BDC-1103/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/NFR-BDC-1103/controlled-inputs",
+          "term": "controlled inputs",
+          "digest": "0dba14933ae72ea2193bb678be5b5b2f82609de323521868239a3f9a395ef258"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1101",
@@ -422,6 +837,41 @@
       "blocking_question": null,
       "input": ".sc/judge-jev/author/REQ-BDC-1101/rewrite-runtime-071/input.json",
       "result": ".sc/judge-jev/author/REQ-BDC-1101/rewrite-runtime-071/quality-ready.json",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1101/rewrite-runtime-071/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/3",
+          "term": "just new",
+          "digest": "359c9ab8661e597405f879ef18df86916bd0bdd2684adc0a0406837d53c4940f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/11",
+          "term": "sc-runtime",
+          "digest": "0949426ecb77ade6337d175ffbdeb62aa9500c4eabf08cd8788b37d7cb019ec2"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/4",
+          "term": "sc-runtime crates",
+          "digest": "1e1c20ab732b4e719f3a07112b9bb8d45c21e59f418bdf9f0a96e3f7b971eb79"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template",
+          "term": "sc-runtime v0.7.1 template",
+          "digest": "076a259adb100762550f6a8e9e0c4e1e3ba553ef0215c3e0f884f1fd4b15bda8"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/1",
+          "term": "workspace",
+          "digest": "7c8264e98bf3a6702955a9d6dc9e3b98c11bde5dd51f6cc43aeb2226cbc0659f"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1101/cross-record-review.json",
       "review_complete": true,
       "compared_peer_count": 32,
@@ -461,7 +911,52 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1102/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/review/final-index-32-v1.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6",
+          "term": "--json",
+          "digest": "2fbda6e46010af0e25aeaa4174fd0ab1c7a272a3cbee9d248da0a0f8ad1252cd"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/2",
+          "term": "/v0",
+          "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/2",
+          "term": "/v0 wire types",
+          "digest": "152764008f1d42fe7081a58fc23e17db3be2e239fac7863b02ea993afd77bf78"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/4",
+          "term": "bd v1.4.2",
+          "digest": "5c15c798a2c8df6df409c0f91f238bd8f7f05e70b14c6d25c96abafa67d45f88"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/3",
+          "term": "conformance fixtures",
+          "digest": "5bb9a32e125511490e0b2153c8c6deb3e6cea903bded7cdf71ff78a42665b7fa"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/5",
+          "term": "openapi.v0.yaml",
+          "digest": "f4151839a41ea15c9bbb15b500c9eafa8ccbf83a707364430b32128008dc34a2"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/1",
+          "term": "store schema",
+          "digest": "f2833912c2421b93b74e891e6e5be12d6a5831d772b469e8acd90cbe0f9cb573"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1103",
@@ -497,6 +992,36 @@
       "blocking_question": null,
       "input": ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/input.json",
       "result": ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/quality-ready.json",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1103/rewrite-owner-design/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1103/3",
+          "term": "BD-CACHE v3 schema",
+          "digest": "d4050fff3e10955ef8fff64e2466ed6d65b5e1074febdb56671d4a3538280de2"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1103/2",
+          "term": "bd v1.4.2 schema v74",
+          "digest": "bddb44984edff47dec7888de4a3660f99e5bb1a8dced2328ff2a5f18bfa3321a"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1103/owner-design/is_blocked",
+          "term": "is_blocked",
+          "digest": "9dd61713e344e1383250f95cb99474dc1032fa27aa96b369df094ba5c1574b6e"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1114/5",
+          "term": "store",
+          "digest": "df88b03fd8c15da3fe8067db5a63a7034207063557aa1ff34ee6f6a35cc924e3"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1103/1",
+          "term": "store-sqlite migrations",
+          "digest": "4276bf885d67289098d8cdd18e0928aa55068a936c3786e088a42f03b54c8501"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "review_complete": true,
       "compared_peer_count": 32,
       "acceptance": "accepted candidate",
@@ -535,7 +1060,57 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1104/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1104/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/2",
+          "term": "/v0",
+          "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/3",
+          "term": "api_version",
+          "digest": "d7a71d97cb6c2af95690d4c2594857573f86bbb834ed1d3b329038c095951d59"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/9",
+          "term": "bd connect",
+          "digest": "2e2c89a389ac8a58c8452989e9dcb11fba3b047f6370f66498d19ec32158ba7c"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/2",
+          "term": "handshake",
+          "digest": "1b07093540b55b4eb127760b37a32b0c7b0c900affdf5ab5024beb90b094c00b"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/1",
+          "term": "internal/httpapi/spec/openapi.v0.yaml",
+          "digest": "f803784e3cfeaf630c3f2e584d80e0b1e560b7d6e75bd60e8314a21f0030077d"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/5",
+          "term": "problem+json",
+          "digest": "9db2f76884d7e010e9edc576b2d1ccb9722510f9427ce4f7c5ad738a0e1ac39b"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/4",
+          "term": "wire_revision",
+          "digest": "c779ab5c51c29eded1c184df7cb8621bbf94268e4a50974e82f693acf4277542"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1105",
@@ -572,6 +1147,66 @@
       "blocking_question": null,
       "input": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/input.json",
       "result": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/quality-ready.json",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/5",
+          "term": "Bd-Project-Id",
+          "digest": "6e70972e9b722aeac65b2825e3e7bb3343fcc97a0353c4957a3eb869aa0d1bb7"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+          "term": "Dolt database",
+          "digest": "f5834065d181d5884ee6de5b41f537d6fb38ac9e6250da449ef70c5dd749f8ff"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/10",
+          "term": "bd serve",
+          "digest": "b04b50e5072ebddb7e9f9b2fdd3f02e1db6dfae70a5ffce1e5fa819ce591f2b8"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2",
+          "term": "bd's problem body",
+          "digest": "79c5e8c861656606d03a871dec3478389b55072d71cb6462ab65a887adbdc776"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/7",
+          "term": "bd/Dolt server",
+          "digest": "d934b39375a008b0740a9caddf6b038e0c006e142bcd8bcb036cb4e0e64ec534"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1",
+          "term": "invalid_argument",
+          "digest": "7f374676cd93c06ebba43ccbc87a72a1300867f956db399e06e000b6c50a9bf7"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+          "term": "mount root",
+          "digest": "9a5e4bb3b6a02d2eb891647c4b07f71a3ae7843269b89f0d0b0832af114a8381"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/4",
+          "term": "project",
+          "digest": "7452011af4618c9472620aa472f96c5e0055e25094c9d3904d70baf375f6b33a"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0",
+          "term": "project_mismatch",
+          "digest": "6cc9556232512b5094efa03aa65e765dce5ac24476080d4fe6fc81bf5baa26a7"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "review_complete": true,
       "compared_peer_count": 32,
       "acceptance": "accepted candidate",
@@ -580,24 +1215,25 @@
     {
       "record_id": "REQ-BDC-1106",
       "batch": 1,
+      "outcome": "quality-ready",
+      "accepted": false,
       "file": "docs/records/REQ-BDC-1106.md",
-      "gate": ".sc/judge-jev/author/REQ-BDC-1106/gate.json",
-      "index": ".sc/judge-jev/author/REQ-BDC-1106/index.json",
-      "definitions": ".sc/judge-jev/author/REQ-BDC-1106/definitions.ttl",
-      "definition_files": [],
+      "sha256": "7458c80dfef72231e81eaf9de109df0c76d9bd665a0aca7351d2a01dc2d55168",
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat, and project.enforce (the daemon refuses a mismatched Bd-Project-Id, REQ-BDC-1105, and bd's spec says such a server advertises project.enforce). (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "index": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-project-enforce/index.json",
+      "gate": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-project-enforce/gate.json",
+      "definitions": [
+        ".sc/judge-jev/author/REQ-BDC-1106/rewrite-project-enforce/definitions.ttl",
+        ".sc/judge-jev/review/d4-d6/providers-runtime-071.ttl"
+      ],
       "raw_results": [
-        ".sc/judge-jev/author/REQ-BDC-1106/1-r1.json",
-        ".sc/judge-jev/author/REQ-BDC-1106/1-r2.json",
-        ".sc/judge-jev/author/REQ-BDC-1106/1-r3.json"
+        ".sc/judge-jev/author/REQ-BDC-1106/rewrite-project-enforce/r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1106/rewrite-project-enforce/r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1106/rewrite-project-enforce/r3.json"
       ],
-      "run_names": [
-        "REQ-BDC-1106-batch1-1-r1",
-        "REQ-BDC-1106-batch1-1-r2",
-        "REQ-BDC-1106-batch1-1-r3"
-      ],
-      "result": ".sc/judge-jev/author/REQ-BDC-1106/result.json",
-      "input": ".sc/judge-jev/author/REQ-BDC-1106/input.json",
-      "source_manifest": ".sc/judge-jev/batches/batch-1/quality-summary.json",
       "verdicts": [
         "yes",
         "yes",
@@ -605,12 +1241,61 @@
       ],
       "lowest_gating_median": 0.98,
       "borderline": false,
-      "sha256": "02bbc2c4b11a2182872ba7f871c440643845371adaba944a4352332b5aa5cdd9",
-      "final_context_basis": "Frozen final-context gate; object and term/text unchanged",
+      "render_count": 1,
+      "record_edits_after_render": 0,
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1106/cross-record-review.json",
-      "compared_peer_count": 32,
+      "blocking_question": null,
+      "input": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-project-enforce/input.json",
+      "result": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-project-enforce/quality-ready.json",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-project-enforce/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/2",
+          "term": "/v0",
+          "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/5",
+          "term": "Bd-Project-Id",
+          "digest": "6e70972e9b722aeac65b2825e3e7bb3343fcc97a0353c4957a3eb869aa0d1bb7"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1106/1",
+          "term": "GET /v0/beads/context",
+          "digest": "0f890800a4a0d440b2923f008d1f2e97c3e01effc229ad35a61fc95b980d57cb"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1106/3",
+          "term": "bd's 404 problem body",
+          "digest": "32ae3fc82e3185c4ed027db3f59781ce7f07cc11cfb817f247f8f8a1405321ea"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/capabilities",
+          "term": "capabilities",
+          "digest": "9bce1a267fa0f8f386464742778e1445b1cfae3bb102403be83e0d6e87fa1c63"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/project-enforce",
+          "term": "project.enforce",
+          "digest": "5d5b78b3f679762842b284f7ba7b9845f915bebb912e47a4632a176164effd78"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "compared_peer_count": 32,
+      "acceptance": "accepted candidate",
+      "final_context_basis": "Fresh private runs; final supplied term/text identical"
     },
     {
       "record_id": "REQ-BDC-1107",
@@ -648,7 +1333,47 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1107/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1107/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1107/4",
+          "term": "bd create",
+          "digest": "3a42a5c4cd3a2a2bf76171eab2113fd35c7182e2177cc19672e3b1491f0621cd"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1107/1",
+          "term": "bd verbs",
+          "digest": "37eae786a2fedfd998992565d24de353e7549e324890427f559ff23a0ec82ec4"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/4",
+          "term": "bdc",
+          "digest": "314ac09232bcc07087ad28310287ac9c98a3b6aec2cf025076eba6e70ccedeb5"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1107/2",
+          "term": "bdc cache",
+          "digest": "775c4ca7b60f63dfa5b0073deff51bf39b979bfdd86bfffa9a23d891cfbc30f8"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1107/3",
+          "term": "bdc daemon",
+          "digest": "06a58f6c9ab1276b4ceedba37dae50a89f4b8ba9846c7ef61ddbbf7a2ac19412"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1108",
@@ -686,7 +1411,42 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1108/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1108/index-admitted.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/2",
+          "term": "/v0",
+          "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1108/v0-write",
+          "term": "/v0 write",
+          "digest": "5d1d7ab6f3153250ad935f76b39ec7d93d9b892444bd7eb53d0b2d64098b128a"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/6",
+          "term": "local store",
+          "digest": "bf3448ece6e96a87b2402b02fd3d8dcd093afe0e384efdff7ddd6a099075fe93"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/8",
+          "term": "outbox entry",
+          "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1109",
@@ -724,14 +1484,59 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1109/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/review/final-index-32-v1.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/2",
+          "term": "after-edge",
+          "digest": "cce77d2647db5a76480c7d1fc7326d868053e506fd205383bca0a5e02d5014d1"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/6",
+          "term": "confirmed by bd",
+          "digest": "862cf89e55f6dbad9845395f3fd2a4854a78dd572f1e19b2035394a4a37be496"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/4",
+          "term": "next push",
+          "digest": "321563dff6c119bcb59b48344b0db4f947363f2aa3530bce9f6a310bea376f00"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/8",
+          "term": "outbox entry",
+          "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/3",
+          "term": "pending",
+          "digest": "a78a390d8f044980c76c3a2f86e2b0c02fa252273f9db8ba6f1e8388eb32636a"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/1",
+          "term": "pusher",
+          "digest": "cf4e37a7421c2f9f939e02a5e57106904c12ad8241e069a7b2ba4f1c09621a5c"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+          "term": "resolved",
+          "digest": "68f5d5a541fe85931f54ed5c0514db3d7eac422d9ab56d6c03af2bc4d460a552"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1110",
       "batch": 2,
       "file": "docs/records/REQ-BDC-1110.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index": ".sc/judge-jev/review/final-index-33-v5.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [
         ".sc/judge-jev/batches/shared.definitions.ttl",
@@ -765,8 +1570,43 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/REQ-BDC-1110/index.json",
       "private_definitions": ".sc/judge-jev/author/REQ-BDC-1110/definitions.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-      "metadata_only_definition_source_rebinding": true
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+      "metadata_only_definition_source_rebinding": true,
+      "selected_quality_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/2",
+          "term": "bd's algorithm",
+          "digest": "9f02661a23694dbb3a40846dff77389b7c376c30a1d49dcd0cda91fca62d9992"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+          "term": "conflict",
+          "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/4",
+          "term": "create",
+          "digest": "ee7a44b800fb505a9cda2a0774135340fbb12d368ac9fc2443df798d980fcb7b"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/1",
+          "term": "id",
+          "digest": "99be59572041a583f29128b6997a5bf730da8c79675c6898c54f37e81d267862"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/3",
+          "term": "locally minted id",
+          "digest": "3676c5e8ba7f50e7edafef2741841f0fb3f6907f53adff03bfce0b3a7a672e65"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1111",
@@ -804,7 +1644,27 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1111/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": false,
-      "acceptance": "held D7"
+      "acceptance": "held D7",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1111/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/22",
+          "term": "bead",
+          "digest": "00c5566331f8702234e6bdfc3db48f503f60562c0e16afe3cc4658ebc35a0fb4"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/5",
+          "term": "cache",
+          "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/21",
+          "term": "scope",
+          "digest": "8efe417e0d2898106ca7e9e11657bd3d62c31e3a8862a4e70d296ce73680fb53"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1112",
@@ -839,6 +1699,56 @@
       "cross_record_review_complete": false,
       "input": ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/input.json",
       "result": ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/quality-ready.json",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1112/rewrite-conflict-boundary/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+          "term": "Dolt",
+          "digest": "b9522acf5d761e6fcfa464a9fff2c787e2fd84d5ff3c812f7027726b9dca627b"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/17",
+          "term": "base",
+          "digest": "2e13d661e670306a002719e8db3001320456eeb2e8923dcbe596e011dd318ed6"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/1",
+          "term": "both versions",
+          "digest": "74407a9181318953934528f1a66d9c35d0d75817600167e31231e333026a6e1f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/5",
+          "term": "cache",
+          "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+          "term": "conflict",
+          "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/2",
+          "term": "merged row",
+          "digest": "9892c4e678b0ff05d225b61fabfa6fc6018db4301cb961146236c1f08fc936bd"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/18",
+          "term": "ours",
+          "digest": "520053e48c80d690454a36ee0d59d96b1080708f6c5106aead5fab4015ed75a6"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/19",
+          "term": "theirs",
+          "digest": "430fb716fba35abbb635b9ba90a1b016c2d440211f915c938be7e7ca5caac2f9"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1112/cross-record-review.json",
       "review_complete": true,
       "compared_peer_count": 32,
@@ -856,7 +1766,7 @@
         "prd": "docs/plans/phase-e/plan.md",
         "clause": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base, ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
-      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index": ".sc/judge-jev/review/final-index-33-v5.json",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "raw_results": [
@@ -881,8 +1791,43 @@
         ".sc/judge-jev/author/REQ-BDC-1113/rewrite-d4-d6/definitions.ttl",
         ".sc/judge-jev/review/d4-d6/providers.ttl"
       ],
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
       "metadata_only_definition_source_rebinding": true,
+      "selected_quality_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/17",
+          "term": "base",
+          "digest": "2e13d661e670306a002719e8db3001320456eeb2e8923dcbe596e011dd318ed6"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+          "term": "conflict",
+          "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job",
+          "term": "conflict hook job",
+          "digest": "08c224f3055583efd4852dce5592143d24eaea29d3dc68a5330c0c371c84a088"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/18",
+          "term": "ours",
+          "digest": "520053e48c80d690454a36ee0d59d96b1080708f6c5106aead5fab4015ed75a6"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1113/outbox-delivery",
+          "term": "outbox delivery",
+          "digest": "bf40d8e3cb35ce36f4ceaa259b236afe87cfc6b5e0da7ae79a52bf5577cc9746"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/19",
+          "term": "theirs",
+          "digest": "430fb716fba35abbb635b9ba90a1b016c2d440211f915c938be7e7ca5caac2f9"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "review_complete": true,
       "compared_peer_count": 32,
       "acceptance": "accepted candidate",
@@ -924,7 +1869,42 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1114/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1114/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1114/4",
+          "term": "dependencies",
+          "digest": "dd14f1fde83f3052e33fb6792a9a626df784cbad4b1d74d7f8193d957cd2edf4"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1114/3",
+          "term": "issues",
+          "digest": "94b46e48421f93765ddfff3a03bea778ce96b7514bdd14bf926c2e6094a1e3ea"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1114/6",
+          "term": "materialized ready or blocked state",
+          "digest": "ebb294de2e37c5ae2065452b56e6035b6e3f257a115667507b433a1d343f76fc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1114/2",
+          "term": "read time",
+          "digest": "ac9d03bcbe117c50f276c2e0782467feaff203431b14a0d415100353079cf9f5"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1114/1",
+          "term": "ready and blocked answers",
+          "digest": "332061ab00caefc63e8a1283b65e26bf2f17abb246834f92ab094546212a845e"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1114/5",
+          "term": "store",
+          "digest": "df88b03fd8c15da3fe8067db5a63a7034207063557aa1ff34ee6f6a35cc924e3"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1115",
@@ -960,6 +1940,36 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1115/cross-record-review.json",
       "input": ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/input.json",
       "result": ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/quality-ready.json",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1115/rewrite-list-page/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+          "term": "backend trait",
+          "digest": "eb4cf3763bc1ef328a62c73f0c39f9feb08fc1817c8c1155deae87a43ea7dfac"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/12",
+          "term": "sc-beads",
+          "digest": "178a05981bdcf2c96a037fa9e3e07f18a7e81aa1b1a00642a69ba54098323707"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1115/list-page/sc-storage",
+          "term": "sc-storage",
+          "digest": "615d1d212c61d0ce8c7f01484c6f0f965e5e303a0b918700b81770ce30b0d06f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1115/2",
+          "term": "sync",
+          "digest": "8a04a27adbc0396597603b4a5296071da328bd47be30dfc3a7018d85137ebf43"
+        },
+        {
+          "iri": "urn:judge-jev:definition:ADR-BDC-1106/tokio",
+          "term": "tokio",
+          "digest": "8f9c1ed300a8f9c34ea81144c4cc750e14836e3eb42ab0a5500cc451a29c3d15"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "review_complete": true,
       "compared_peer_count": 32,
       "acceptance": "accepted candidate",
@@ -1001,7 +2011,47 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1116/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/review/final-index-32-v1.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6",
+          "term": "--json",
+          "digest": "2fbda6e46010af0e25aeaa4174fd0ab1c7a272a3cbee9d248da0a0f8ad1252cd"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+          "term": "backend trait",
+          "digest": "eb4cf3763bc1ef328a62c73f0c39f9feb08fc1817c8c1155deae87a43ea7dfac"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2",
+          "term": "remote bd server URL",
+          "digest": "f88f1337f8a620e19ac1848b67842e0607eee4ad757a7fa57dd870d0f67c259f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/13",
+          "term": "sc-bd-cli",
+          "digest": "1f0f6ee18c242d1c7b0e938415f8764f1f3f21460ecf6512de8ca851665acac5"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/12",
+          "term": "sc-beads",
+          "digest": "178a05981bdcf2c96a037fa9e3e07f18a7e81aa1b1a00642a69ba54098323707"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1117",
@@ -1040,7 +2090,52 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1117/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1117/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/2",
+          "term": "/v0",
+          "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+          "term": "backend trait",
+          "digest": "eb4cf3763bc1ef328a62c73f0c39f9feb08fc1817c8c1155deae87a43ea7dfac"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/10",
+          "term": "bd serve",
+          "digest": "b04b50e5072ebddb7e9f9b2fdd3f02e1db6dfae70a5ffce1e5fa819ce591f2b8"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2",
+          "term": "remote bd server URL",
+          "digest": "f88f1337f8a620e19ac1848b67842e0607eee4ad757a7fa57dd870d0f67c259f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/14",
+          "term": "sc-bd-http",
+          "digest": "43cb666531f194f545f16eae24808a0adec604a627fce431f9cff25d72322076"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/12",
+          "term": "sc-beads",
+          "digest": "178a05981bdcf2c96a037fa9e3e07f18a7e81aa1b1a00642a69ba54098323707"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1118",
@@ -1078,7 +2173,32 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1118/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1118/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/2",
+          "term": "/v0",
+          "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/python-package",
+          "term": "Python package",
+          "digest": "c813aa0379282fdb9a965c9e72bafcca052bdff52329262d8586390629c986fb"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/excluded-logic",
+          "term": "cache, store or sync logic",
+          "digest": "973d88bb0dc54f5ef3a0138673227a1c2c06e4bddb80c678574ff6e200fdb90f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1119",
@@ -1116,7 +2236,32 @@
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1119/cross-record-review.json",
       "compared_peer_count": 32,
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "acceptance": "accepted candidate",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1119/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1119/mcp-tool",
+          "term": "MCP tool",
+          "digest": "546e73c3e782dfc25444452aa24cd5bf92dac7e4c943d666598f288026a8eb2e"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/3",
+          "term": "daemon",
+          "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/11",
+          "term": "sc-runtime",
+          "digest": "0949426ecb77ade6337d175ffbdeb62aa9500c4eabf08cd8788b37d7cb019ec2"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1119/typed-admin-operation-list",
+          "term": "typed admin operation list",
+          "digest": "14d986a656e84c77e17161954fbf3d03e56df801c0d45e3efcb1aa6a36581b4d"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1120",
@@ -1147,6 +2292,26 @@
       "cross_record_review_complete": false,
       "input": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/input.json",
       "result": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/quality-ready.json",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-d4-d6/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+          "term": "Dolt database",
+          "digest": "f5834065d181d5884ee6de5b41f537d6fb38ac9e6250da449ef70c5dd749f8ff"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/1",
+          "term": "SQLite file",
+          "digest": "71ed188d2a4b9e8d9d81765179b6c11f86a271b5ac49b49634a2d9b0bca52892"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/2",
+          "term": "data directory",
+          "digest": "7984363c9aa6a139d876b1e6dc58287b42f4f9a912a3ac835503245aafdefc7a"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1120/cross-record-review.json",
       "review_complete": true,
       "compared_peer_count": 32,
@@ -1158,7 +2323,7 @@
       "batch": 2,
       "file": "docs/records/REQ-BDC-1121.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index": ".sc/judge-jev/review/final-index-33-v5.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [
         ".sc/judge-jev/batches/shared.definitions.ttl",
@@ -1193,15 +2358,80 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/REQ-BDC-1121/index.json",
       "private_definitions": ".sc/judge-jev/author/REQ-BDC-1121/definitions.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-      "metadata_only_definition_source_rebinding": true
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+      "metadata_only_definition_source_rebinding": true,
+      "selected_quality_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/2",
+          "term": "/v0",
+          "digest": "eed7b9468791ba23842a0475302ffa04544120af727d1abd1fbbd3e2cc508ccc"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/v0-write",
+          "term": "/v0 write",
+          "digest": "5d1d7ab6f3153250ad935f76b39ec7d93d9b892444bd7eb53d0b2d64098b128a"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/2",
+          "term": "after-edge",
+          "digest": "cce77d2647db5a76480c7d1fc7326d868053e506fd205383bca0a5e02d5014d1"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/5",
+          "term": "cache",
+          "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+          "term": "conflict",
+          "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1121/1",
+          "term": "locally created issue",
+          "digest": "3f1d3664b6de7622ea6c4d1f8d8017f61fc8ef3fe8d72aa2fdb9726ad5e9df0e"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/8",
+          "term": "outbox entry",
+          "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/3",
+          "term": "pending",
+          "digest": "a78a390d8f044980c76c3a2f86e2b0c02fa252273f9db8ba6f1e8388eb32636a"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1121/0",
+          "term": "pending outbox create",
+          "digest": "8d78f866b9020e8fceb3cee69ec0669cf99d9a91539f90d18e8d4d6c5be7ae23"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1121/2",
+          "term": "references",
+          "digest": "c5618adb21f2d7b370ffe5a70b3a1c65b135d2c8d608bea9b045ededfd09224d"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/5",
+          "term": "refused",
+          "digest": "6c408ea302a9d8fe9ccff8ded1101643dbbe784b84a750f528481c218823167e"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1122",
       "batch": 2,
       "file": "docs/records/REQ-BDC-1122.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index": ".sc/judge-jev/review/final-index-33-v5.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [
         ".sc/judge-jev/author/REQ-BDC-1122/provider-common-2.definitions.ttl",
@@ -1236,8 +2466,48 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/REQ-BDC-1122/index-2.json",
       "private_definitions": ".sc/judge-jev/author/REQ-BDC-1122/definitions-2.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-      "metadata_only_definition_source_rebinding": true
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+      "metadata_only_definition_source_rebinding": true,
+      "selected_quality_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+          "term": "conflict",
+          "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1122/expected-revision",
+          "term": "expected revision",
+          "digest": "1741b749c5d6bf4e4ee009060cb52e8cf96b2ed5f14905e0a32649db055dac1c"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/8",
+          "term": "outbox entry",
+          "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/3",
+          "term": "pending",
+          "digest": "a78a390d8f044980c76c3a2f86e2b0c02fa252273f9db8ba6f1e8388eb32636a"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+          "term": "resolved",
+          "digest": "68f5d5a541fe85931f54ed5c0514db3d7eac422d9ab56d6c03af2bc4d460a552"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/19",
+          "term": "theirs",
+          "digest": "430fb716fba35abbb635b9ba90a1b016c2d440211f915c938be7e7ca5caac2f9"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1122/theirs-revision",
+          "term": "theirs' revision",
+          "digest": "b1c09e9222f544310c306ed5282a246d961691c0663cfec82c3627cbede7c7c8"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true
     },
     {
       "record_id": "REQ-BDC-1123",
@@ -1272,6 +2542,46 @@
       "blocking_question": null,
       "input": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/input.json",
       "result": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/quality-ready.json",
+      "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-conflict-boundary/index.json",
+      "final_index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "selected_request_definition_references": [
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/v0-write",
+          "term": "/v0 write",
+          "digest": "5d1d7ab6f3153250ad935f76b39ec7d93d9b892444bd7eb53d0b2d64098b128a"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim",
+          "term": "admitted /v0 claim",
+          "digest": "d8d5fcdd3ab913f4d229fc8559847bdcbd6068db2592cb0cc1e8f1663d745263"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/1",
+          "term": "bd",
+          "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+        },
+        {
+          "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+          "term": "conflict",
+          "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/6",
+          "term": "local store",
+          "digest": "bf3448ece6e96a87b2402b02fd3d8dcd093afe0e384efdff7ddd6a099075fe93"
+        },
+        {
+          "iri": "urn:judge-jev:definition:phase-e/shared/8",
+          "term": "outbox entry",
+          "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+        },
+        {
+          "iri": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+          "term": "resolved",
+          "digest": "68f5d5a541fe85931f54ed5c0514db3d7eac422d9ab56d6c03af2bc4d460a552"
+        }
+      ],
+      "selected_input_identity_verified_across_three_actual_runs": true,
       "review_complete": true,
       "compared_peer_count": 32,
       "acceptance": "accepted candidate",
@@ -1291,7 +2601,8 @@
       "REQ-BDC-1123",
       "REQ-BDC-1112",
       "REQ-BDC-1101",
-      "REQ-BDC-1105"
+      "REQ-BDC-1105",
+      "REQ-BDC-1106"
     ],
     "final_full_corpus": true,
     "reviewed_nonheld_candidates": 32,

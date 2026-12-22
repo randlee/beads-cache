@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "ADR-BDC-1101",
-  "index": ".sc/judge-jev/review/final-index-33-v4.json",
-  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+  "index": ".sc/judge-jev/review/final-index-33-v5.json",
+  "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+  "definitions_sha256": "bb6fc0bfe24dff751ba18c5a645f21302d23da15c65f78efe20d802190fd00fd",
   "compared_records": [
     "ADR-BDC-1102",
     "ADR-BDC-1103",
@@ -143,15 +143,16 @@
       "48aad7b",
       "df97a20"
     ],
-    "project_mismatch_peer_authority": "331038b"
+    "project_mismatch_peer_authority": "331038b",
+    "capability_peer_authority": "b3efa7e"
   },
   "definitions_review": {
     "complete": true,
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
-    "export_sha256": "33b94689b9acdf72ca71b7a159f0c3b2ce13ea71fcd6d7c00520092477391090",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v6.json",
+    "export_sha256": "49186a7dc247b260e3b3e9ec1582be6062d8c6c18cfae6a17b1a06c745b45adc",
     "attached_record_count": 33,
     "all33_attachment_scopes_and_term_bodies_read": true,
-    "read_method": "Prior full33-record and definition-scope proof retained. Whole final REQ1105, all its attached definitions and owner331038b current brief read; only its object/context changed, all other32 verified identical.",
+    "read_method": "Full prior record/definition scope retained; whole final REQ1106, its attached terms and ownerb3efa7e approved brief read. Only1106 object/context changed; other32 verified identical.",
     "candidate_definitions": [
       {
         "term": "bd",
@@ -243,87 +244,113 @@
     "v4_v5_changed_contexts": [
       "REQ-BDC-1105"
     ],
-    "other32_contexts_identical": true
+    "other32_contexts_identical": true,
+    "v5_v6_changed_contexts": [
+      "REQ-BDC-1106"
+    ]
   },
   "model_evidence": {
-    "prior_index_v3_proof": {
-      "prior_index_v2_proof": {
-        "full_v1": {
-          "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-dry.json",
-          "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck.json",
-          "run_name": "owner-design-final-ADR-BDC-1101",
+    "prior_index_v4_proof": {
+      "prior_index_v3_proof": {
+        "prior_index_v2_proof": {
+          "full_v1": {
+            "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-dry.json",
+            "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck.json",
+            "run_name": "owner-design-final-ADR-BDC-1101",
+            "pairs": 70,
+            "requests": 9,
+            "skipped": [],
+            "model": "jev-1.14.0",
+            "scope": "--against-all --split over every other32record; probabilities used only as reading leads."
+          },
+          "delta_v2": {
+            "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-delta-v2-dry.json",
+            "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-delta-v2.json",
+            "run_name": "owner-design-final-v2-delta-ADR-BDC-1101",
+            "pairs": 6,
+            "requests": 1,
+            "skipped": [],
+            "compared_records": [
+              "REQ-BDC-1112",
+              "REQ-BDC-1123"
+            ]
+          },
+          "unchanged_proof": {
+            "source_index": ".sc/judge-jev/review/final-index-33-v1.json",
+            "final_index": ".sc/judge-jev/review/final-index-33-v2.json",
+            "changed_objects": [
+              "REQ-BDC-1112",
+              "REQ-BDC-1123"
+            ],
+            "other_objects_identical": 31,
+            "candidate_identical": true,
+            "retained_peer_objects_identical": 30
+          },
+          "scope": "All32 peers: retained full v1 proof for30 unchanged peers plus final v2 targeted crosscheck for1112/1123. Probabilities are reading leads only."
+        },
+        "runtime_v3": {
+          "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-runtime-v3-dry.json",
+          "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-runtime-v3-actual.json",
+          "run_name": "owner-design-runtime-v3-ADR-BDC-1101",
           "pairs": 70,
           "requests": 9,
           "skipped": [],
-          "model": "jev-1.14.0",
-          "scope": "--against-all --split over every other32record; probabilities used only as reading leads."
-        },
-        "delta_v2": {
-          "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-delta-v2-dry.json",
-          "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-delta-v2.json",
-          "run_name": "owner-design-final-v2-delta-ADR-BDC-1101",
-          "pairs": 6,
-          "requests": 1,
-          "skipped": [],
-          "compared_records": [
-            "REQ-BDC-1112",
-            "REQ-BDC-1123"
-          ]
+          "scope": "--against-all --split (32 peers)"
         },
         "unchanged_proof": {
-          "source_index": ".sc/judge-jev/review/final-index-33-v1.json",
-          "final_index": ".sc/judge-jev/review/final-index-33-v2.json",
+          "previous_index": ".sc/judge-jev/review/final-index-33-v2.json",
           "changed_objects": [
-            "REQ-BDC-1112",
-            "REQ-BDC-1123"
+            "REQ-BDC-1101",
+            "ADR-BDC-1101"
           ],
-          "other_objects_identical": 31,
-          "candidate_identical": true,
-          "retained_peer_objects_identical": 30
+          "other_objects_and_contexts_identical": 31,
+          "retained_unchanged_peer_count": 0
         },
-        "scope": "All32 peers: retained full v1 proof for30 unchanged peers plus final v2 targeted crosscheck for1112/1123. Probabilities are reading leads only."
+        "interpretation": "Probabilities are reading leads, never acceptance thresholds."
       },
-      "runtime_v3": {
-        "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-runtime-v3-dry.json",
-        "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-runtime-v3-actual.json",
-        "run_name": "owner-design-runtime-v3-ADR-BDC-1101",
-        "pairs": 70,
-        "requests": 9,
+      "project_mismatch_v4": {
+        "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-project-mismatch-v4-dry.json",
+        "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-project-mismatch-v4-actual.json",
+        "run_name": "owner-design-project-mismatch-v4-ADR-BDC-1101",
+        "pairs": 3,
+        "requests": 1,
         "skipped": [],
-        "scope": "--against-all --split (32 peers)"
+        "compared_records": [
+          "REQ-BDC-1105"
+        ]
       },
       "unchanged_proof": {
-        "previous_index": ".sc/judge-jev/review/final-index-33-v2.json",
+        "previous_index": ".sc/judge-jev/review/final-index-33-v3.json",
         "changed_objects": [
-          "REQ-BDC-1101",
-          "ADR-BDC-1101"
+          "REQ-BDC-1105"
         ],
-        "other_objects_and_contexts_identical": 31,
-        "retained_unchanged_peer_count": 0
+        "other_objects_and_contexts_identical": 32,
+        "retained_unchanged_peer_count": 31,
+        "candidate_identical": true
       },
-      "interpretation": "Probabilities are reading leads, never acceptance thresholds."
+      "interpretation": "Probabilities are reading leads only; all three clauses, whole record, definitions and current source reviewed manually."
     },
-    "project_mismatch_v4": {
-      "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-project-mismatch-v4-dry.json",
-      "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-project-mismatch-v4-actual.json",
-      "run_name": "owner-design-project-mismatch-v4-ADR-BDC-1101",
+    "capabilities_v5": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-capabilities-v5-dry.json",
+      "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1101/crosscheck-capabilities-v5-actual.json",
+      "run_name": "owner-design-capabilities-v5-ADR-BDC-1101",
       "pairs": 3,
       "requests": 1,
       "skipped": [],
       "compared_records": [
-        "REQ-BDC-1105"
+        "REQ-BDC-1106"
       ]
     },
     "unchanged_proof": {
-      "previous_index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "previous_index": ".sc/judge-jev/review/final-index-33-v4.json",
       "changed_objects": [
-        "REQ-BDC-1105"
+        "REQ-BDC-1106"
       ],
       "other_objects_and_contexts_identical": 32,
       "retained_unchanged_peer_count": 31,
       "candidate_identical": true
     },
-    "interpretation": "Probabilities are reading leads only; all three clauses, whole record, definitions and current source reviewed manually."
+    "interpretation": "Probabilities are reading leads only; whole final record, all attached definitions and approved owner brief manually reviewed."
   },
   "table": [
     {
@@ -353,7 +380,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -382,7 +410,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -411,7 +440,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -444,7 +474,8 @@
       "global_dependency_status": {
         "GLOBAL-MONTY-TERM-001": "resolved"
       },
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -473,7 +504,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -506,7 +538,8 @@
       "global_dependency_status": {
         "GLOBAL-MONTY-TERM-001": "resolved"
       },
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -532,7 +565,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -558,7 +592,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -584,7 +619,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -610,7 +646,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -637,7 +674,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -664,7 +702,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -690,7 +729,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -763,7 +803,8 @@
       "assessment": "Compatible platform and domain duties: regeneration on sc-runtime v0.7.1 and runtime service ownership permit the selected database mounts, one-daemon layout and pinned bd mismatch body. Error code invalid_argument and reason project_mismatch do not change platform ownership.",
       "global_dependencies": [],
       "proof": "project-mismatch-v4-delta-and-manual-whole-object-review",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -776,19 +817,54 @@
           "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
         ],
         "peer_clauses": [
-          "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
-          "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
+          "`GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`.",
+          "A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`.",
           "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
         ],
-        "peer_rationale": "ANC-007 and plan §3.6 define the MVP capability advertisement and the response for operations the daemon does not implement. The capability list identifies the served operation boundary for clients.",
+        "peer_rationale": "ANC-007 and plan §3.6 define the advertised capabilities and the response to an unimplemented operation. project.enforce is advertised because the daemon refuses a mismatched Bd-Project-Id under REQ-BDC-1105; it does not add a separate HTTP operation.",
         "final_source": {
           "prd": "docs/plans/phase-e/plan.md",
-          "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
-        }
+          "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat, and project.enforce (the daemon refuses a mismatched Bd-Project-Id, REQ-BDC-1105, and bd's spec says such a server advertises project.enforce). (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "peer_definitions": [
+          {
+            "term": "/v0",
+            "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+          },
+          {
+            "term": "Bd-Project-Id",
+            "text": "The request header that names the project addressed by the request."
+          },
+          {
+            "term": "GET /v0/beads/context",
+            "text": "The HTTP request that returns the daemon capability list."
+          },
+          {
+            "term": "bd",
+            "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+          },
+          {
+            "term": "bd's 404 problem body",
+            "text": "The HTTP 404 problem response body bd returns for an unimplemented operation."
+          },
+          {
+            "term": "capabilities",
+            "text": "The capability names listed by GET /v0/beads/context."
+          },
+          {
+            "term": "daemon",
+            "text": "The beads-cache server that serves the bd /v0 HTTP API."
+          },
+          {
+            "term": "project.enforce",
+            "text": "The capability advertised when the daemon refuses a mismatched Bd-Project-Id, as required by REQ-BDC-1105."
+          }
+        ],
+        "source_authority": "b3efa7e"
       },
-      "assessment": "Compatible/disjoint: implemented operation boundary can be implemented within the selected new scaffold without inheriting the pre-phase-E architecture.",
+      "assessment": "Compatible platform and domain duties: generating on sc-runtime v0.7.1 does not change which bd capabilities the cache advertises or its unsupported-operation response. The advertised project.enforce is the existing domain validation of REQ1105, not an additional route or duplicate runtime service.",
       "global_dependencies": [],
-      "proof": "fresh-runtime-v3-full32-and-manual-review",
+      "proof": "capabilities-v5-delta-and-manual-whole-object-review",
       "global_dependency_status": {},
       "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
@@ -816,7 +892,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -843,7 +920,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -874,7 +952,8 @@
       "global_dependency_status": {
         "GLOBAL-OFFLINE-CLAIM-QUEUE-001": "resolved"
       },
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -901,7 +980,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -926,7 +1006,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -957,7 +1038,8 @@
       "global_dependency_status": {
         "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001": "resolved"
       },
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -984,7 +1066,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1010,7 +1093,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1037,7 +1121,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1063,7 +1148,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1090,7 +1176,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1116,7 +1203,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1141,7 +1229,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1169,7 +1258,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1195,7 +1285,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1221,7 +1312,8 @@
       "global_dependencies": [],
       "proof": "fresh-runtime-v3-full32-and-manual-review",
       "global_dependency_status": {},
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1101",
@@ -1254,7 +1346,8 @@
         "GLOBAL-OFFLINE-CLAIM-QUEUE-001": "resolved",
         "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001": "resolved"
       },
-      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained.",
+      "retained_proof_index_v5": "Object and attached term/text context identical to index33v4/definitions33v5; previous model and manual proof retained."
     }
   ],
   "findings": [],
@@ -1417,5 +1510,9 @@
       "df97a20"
     ],
     "assessment": "Current imported records, briefs and shared template definition agree on v0.7.1. Locked ANC-001 still says v0.7.0; this is a source-document alignment issue pending architect cleanup, not a normative pair conflict. No phase acceptance is claimed."
-  }
+  },
+  "global_followups": [
+    "D7 / REQ-BDC-1111 / bdc-49h.16 remains held",
+    "bdc-49h.17 remains explicit; source/anchor followup is not treated as completed"
+  ]
 }

@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "REQ-BDC-1123",
-  "index": ".sc/judge-jev/review/final-index-33-v4.json",
-  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+  "index": ".sc/judge-jev/review/final-index-33-v5.json",
+  "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+  "definitions_sha256": "bb6fc0bfe24dff751ba18c5a645f21302d23da15c65f78efe20d802190fd00fd",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1102",
@@ -153,7 +153,7 @@
   },
   "definitions_review": {
     "complete": true,
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v6.json",
     "all33_records": {
       "NFR-BDC-1101": [
         {
@@ -377,6 +377,10 @@
           "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
         },
         {
+          "term": "Bd-Project-Id",
+          "text": "The request header that names the project addressed by the request."
+        },
+        {
           "term": "GET /v0/beads/context",
           "text": "The HTTP request that returns the daemon capability list."
         },
@@ -390,11 +394,15 @@
         },
         {
           "term": "capabilities",
-          "text": "The names of /v0 operations advertised by GET /v0/beads/context."
+          "text": "The capability names listed by GET /v0/beads/context."
         },
         {
           "term": "daemon",
           "text": "The beads-cache server that serves the bd /v0 HTTP API."
+        },
+        {
+          "term": "project.enforce",
+          "text": "The capability advertised when the daemon refuses a mismatched Bd-Project-Id, as required by REQ-BDC-1105."
         }
       ],
       "REQ-BDC-1107": [
@@ -1137,6 +1145,7 @@
     "states_changed_from_v1": [
       "REQ-BDC-1101",
       "REQ-BDC-1105",
+      "REQ-BDC-1106",
       "REQ-BDC-1110",
       "REQ-BDC-1112",
       "REQ-BDC-1113",
@@ -1212,7 +1221,7 @@
       }
     ],
     "states_changed_from_previous": [
-      "REQ-BDC-1105"
+      "REQ-BDC-1106"
     ]
   },
   "model_evidence": [
@@ -1263,6 +1272,22 @@
       "failed_packs": [],
       "model": "jev-1.14.0",
       "selection": "--against REQ-BDC-1105 --split"
+    },
+    {
+      "result": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-project-enforce.json",
+      "result_sha256": "71695696507efbbbda6717ea89590533e593978d070236883426480bea10926e",
+      "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-project-enforce-dry.json",
+      "dry_run_sha256": "61593de7a52e9ff0af8e4978503e8f74f9b2744fc51e03ab9e0a9fd0f0abe6e4",
+      "index": ".sc/judge-jev/review/final-index-33-v5.json",
+      "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
+      "run_name": "owner-design-final-project-enforce-REQ-BDC-1123",
+      "pairs": 3,
+      "requests": 1,
+      "success": true,
+      "skipped": [],
+      "failed_packs": [],
+      "model": "jev-1.14.0",
+      "selection": "--against REQ-BDC-1106 --split"
     }
   ],
   "table": [
@@ -1745,8 +1770,8 @@
         "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
       ],
       "peer_clauses": [
-        "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
-        "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
+        "`GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`.",
+        "A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`.",
         "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
       ],
       "candidate_source": {
@@ -1755,12 +1780,13 @@
       },
       "peer_source": {
         "prd": "docs/plans/phase-e/plan.md",
-        "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+        "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat, and project.enforce (the daemon refuses a mismatched Bd-Project-Id, REQ-BDC-1105, and bd's spec says such a server advertises project.enforce). (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "classification": "none",
-      "assessment": "1123 governs offline-claim response/refusal/reconciliation; MVP operation set; unimplemented operations answer bd's 404 governs a distinct component or lifecycle responsibility. Complete imported clauses and governing sources do not impose opposite behavior under the same condition.",
+      "assessment": "The additional project.enforce capability advertises existing1105 project-id validation. It creates no new route, issue write or command group. The admitted-write/claim definition still lists the actual supported write operations and requires project validation; project.enforce is a validation capability, not another write to commit, enqueue, claim or attach after-edges to.",
       "findings": [],
-      "status": "compatible_or_distinct_responsibility"
+      "status": "compatible_validation_capability_advertisement",
+      "owner_source": "b3efa7e"
     },
     {
       "candidate": "REQ-BDC-1123",
@@ -2492,7 +2518,7 @@
   },
   "phase_accepted": false,
   "outcome": "review_complete_no_unresolved_candidate_owned_findings",
-  "manual_scope": "Full changed1112/1123 imported objects, all updated attached definitions and current exactsource read. All other31 objects verified byte-equivalent as imported objects to fully reviewed33v1, with retained per-peer modelproof and fullmanual context. All32 peers included; probabilities only leads. Runtime071 update: wholeREQ1101/ADR1101 imported records, updated template definitions and exactcurrentbriefs read;31other imported objects/contextarrays verified unchanged. Refreshed only these2peer modelcomparisons while retaining other30peerproof. Project-mismatch correction331038b: whole1105 imported record/currentbrief/definitions read,32other objects/contextarrays independently verified unchanged. Updated onepeer modelproof and exactclauses; allother31peerproof retained.",
+  "manual_scope": "Full changed1112/1123 imported objects, all updated attached definitions and current exactsource read. All other31 objects verified byte-equivalent as imported objects to fully reviewed33v1, with retained per-peer modelproof and fullmanual context. All32 peers included; probabilities only leads. Runtime071 update: wholeREQ1101/ADR1101 imported records, updated template definitions and exactcurrentbriefs read;31other imported objects/contextarrays verified unchanged. Refreshed only these2peer modelcomparisons while retaining other30peerproof. Project-mismatch correction331038b: whole1105 imported record/currentbrief/definitions read,32other objects/contextarrays independently verified unchanged. Updated onepeer modelproof and exactclauses; allother31peerproof retained. Capability correctionb3efa7e: whole1106 imported record/currentbrief/definitions read;32other objects/contextarrays independently verified unchanged. project.enforce advertises existing validation, creates no route/write; updatedB1106proof,other31proof retained.",
   "held_A_model_calls": 0,
   "existing_proof_untouched": true,
   "model_proof_by_peer": {
@@ -2511,7 +2537,7 @@
     "REQ-BDC-1103": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-v2.json",
     "REQ-BDC-1104": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-v2.json",
     "REQ-BDC-1105": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-project-mismatch.json",
-    "REQ-BDC-1106": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-v2.json",
+    "REQ-BDC-1106": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-project-enforce.json",
     "REQ-BDC-1107": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-v2.json",
     "REQ-BDC-1108": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-v2.json",
     "REQ-BDC-1109": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/crosscheck-v2.json",
@@ -2720,11 +2746,64 @@
     ],
     "other31_objects_and_contexts_unchanged": true
   },
-  "object_delta_verified": {
+  "explicit_phase_holds": [
+    {
+      "bead": "bdc-49h.16",
+      "decision": "D7",
+      "scope": "REQ-BDC-1111 positive blocker closure and local-write scope exception",
+      "state": "held;1111 unchanged/incomplete; noA modelcalls or acceptance"
+    },
+    {
+      "bead": "bdc-49h.17",
+      "scope": "Align/relock ANC-001 statement and provenance with owner sc-runtime v0.7.1 baseline, preserving original quote",
+      "assignee": "arch-bdc",
+      "state": "Pending source-file alignment; current ANC-001 literally remains v0.7.0. Explicit owner df97a20/48aad7b controls current records. Not a new record-comparison blocker; no claim that anchor is updated."
+    }
+  ],
+  "project_enforce_capability_update": {
+    "source_commit": "b3efa7e",
+    "previous_canonical": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1123/before-project-enforce",
+    "whole_changed_record_definitions_and_current_brief_read": true,
+    "only_changed_object_and_context": "REQ-BDC-1106",
+    "other32_objects_and_contexts_identical_verified": true,
+    "capability_not_route_or_write": true,
+    "source_brief": {
+      "mode": "req",
+      "record_id": "REQ-BDC-1106",
+      "file": "docs/records/REQ-BDC-1106.md",
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat, and project.enforce (the daemon refuses a mismatched Bd-Project-Id, REQ-BDC-1105, and bd's spec says such a server advertises project.enforce). (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "vars": {
+        "id": "REQ-BDC-1106",
+        "title": "MVP operation set; unimplemented operations answer bd's 404",
+        "status": "Approved",
+        "version": "1.0.0",
+        "created": "2026-12-22",
+        "last_updated": "2026-12-22",
+        "owner": "arch-bdc"
+      },
+      "concern": "Which /v0 operations are advertised and how an unimplemented one answers",
+      "statement_limit": 3,
+      "project": "beads-cache",
+      "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev"
+    },
+    "quality_calls": 0
+  },
+  "prior_wire_correction_object_delta_verified": {
     "from_index": ".sc/judge-jev/review/final-index-33-v3.json",
     "to_index": ".sc/judge-jev/review/final-index-33-v4.json",
     "changed": [
       "REQ-BDC-1105"
+    ],
+    "other32_objects_and_contexts_unchanged": true
+  },
+  "object_delta_verified": {
+    "from_index": ".sc/judge-jev/review/final-index-33-v4.json",
+    "to_index": ".sc/judge-jev/review/final-index-33-v5.json",
+    "changed": [
+      "REQ-BDC-1106"
     ],
     "other32_objects_and_contexts_unchanged": true
   }

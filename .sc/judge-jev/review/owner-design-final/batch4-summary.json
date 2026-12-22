@@ -1,10 +1,10 @@
 {
   "batch": 4,
   "complete": true,
-  "index": ".sc/judge-jev/review/final-index-33-v4.json",
-  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
-  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+  "index": ".sc/judge-jev/review/final-index-33-v5.json",
+  "index_sha256": "bef6a2ea6481a00cf8e97cd9d15eba806b9dc6dc03e7fef86fd919bd08dcdfa7",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v6.ttl",
+  "definitions_sha256": "bb6fc0bfe24dff751ba18c5a645f21302d23da15c65f78efe20d802190fd00fd",
   "candidate_count": 5,
   "peer_rows": 160,
   "records": [
@@ -22,7 +22,9 @@
       "runtime_refresh_pairs": 3,
       "runtime_refresh_requests": 1,
       "project_mismatch_refresh_pairs": 3,
-      "project_mismatch_refresh_requests": 1
+      "project_mismatch_refresh_requests": 1,
+      "capability_refresh_pairs": 3,
+      "capability_refresh_requests": 1
     },
     {
       "record_id": "NFR-BDC-1102",
@@ -38,7 +40,9 @@
       "runtime_refresh_pairs": 3,
       "runtime_refresh_requests": 1,
       "project_mismatch_refresh_pairs": 3,
-      "project_mismatch_refresh_requests": 1
+      "project_mismatch_refresh_requests": 1,
+      "capability_refresh_pairs": 3,
+      "capability_refresh_requests": 1
     },
     {
       "record_id": "NFR-BDC-1103",
@@ -54,7 +58,9 @@
       "runtime_refresh_pairs": 3,
       "runtime_refresh_requests": 1,
       "project_mismatch_refresh_pairs": 3,
-      "project_mismatch_refresh_requests": 1
+      "project_mismatch_refresh_requests": 1,
+      "capability_refresh_pairs": 3,
+      "capability_refresh_requests": 1
     },
     {
       "record_id": "ADR-BDC-1101",
@@ -70,7 +76,9 @@
       "runtime_refresh_pairs": 70,
       "runtime_refresh_requests": 9,
       "project_mismatch_refresh_pairs": 3,
-      "project_mismatch_refresh_requests": 1
+      "project_mismatch_refresh_requests": 1,
+      "capability_refresh_pairs": 3,
+      "capability_refresh_requests": 1
     },
     {
       "record_id": "ADR-BDC-1102",
@@ -86,7 +94,9 @@
       "runtime_refresh_pairs": 3,
       "runtime_refresh_requests": 1,
       "project_mismatch_refresh_pairs": 3,
-      "project_mismatch_refresh_requests": 1
+      "project_mismatch_refresh_requests": 1,
+      "capability_refresh_pairs": 3,
+      "capability_refresh_requests": 1
     }
   ],
   "findings": [],
@@ -231,8 +241,8 @@
     "status": "held by owner; no rewrite or final acceptance"
   },
   "phase_accepted": false,
-  "status": "Final index33v4/definitions33v5 review complete; no new material pair finding. D7 held and ANC001 followup explicit; phase not accepted.",
-  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
+  "status": "Final index33v5/definitions33v6 review complete; no new material pair findings. D7/.17 explicit; phase not accepted.",
+  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v6.json",
   "delta_pairs": 30,
   "delta_requests": 5,
   "no_extra_model_or_quality_calls_for_metadata_v3": true,
@@ -257,5 +267,12 @@
   "project_mismatch_refresh_pairs": 15,
   "project_mismatch_refresh_requests": 5,
   "project_mismatch_refresh_skipped": [],
-  "current_source_authority": "331038b"
+  "current_source_authority": "b3efa7e",
+  "capability_refresh_pairs": 15,
+  "capability_refresh_requests": 5,
+  "capability_refresh_skipped": [],
+  "global_followups": [
+    "D7 / REQ-BDC-1111 / bdc-49h.16 held",
+    "bdc-49h.17 and ANC001 followup remain explicit"
+  ]
 }
