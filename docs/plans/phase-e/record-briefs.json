@@ -511,7 +511,7 @@
     "file": "docs/records/ADR-BDC-1101.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache shrinks from about 67k to about 38k source lines; no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1101",
@@ -534,7 +534,7 @@
     "file": "docs/records/ADR-BDC-1102.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: serve bd's /v0 API on one daemon with a /db/<name> mount per Dolt database. Forces: bd connect takes a mount root; bd serves one project per server; 30-50 databases, 5-10 active. Rejected: one daemon per database (process count), own API (stock bd could not connect), BDP now (only on bd main, experimental; deferred). (Sources: ANC-005, ANC-006, ANC-016, ANC-018; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: serve bd's /v0 API on one daemon with a /db/<name> mount per Dolt database. Forces: bd connect takes a mount root; bd serves one project per server; 30-50 databases, 5-10 active. Rejected: one daemon per database (process count), own API (stock bd could not connect), BDP now (only on bd main, experimental; deferred). Consequences. Positive: stock bd connect works against the cache with no bd change; one process serves all databases; bd's OpenAPI document is the contract. Negative: the daemon must follow bd's /v0 wire changes on every bd upgrade; bd's routes stay out of sc-runtime's generated OpenAPI and need their own spec path and the split_verb workaround; BDP clients are not served until a later phase. (Sources: ANC-005, ANC-006, ANC-016, ANC-018; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1102",
@@ -557,7 +557,7 @@
     "file": "docs/records/ADR-BDC-1103.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: the cache is the local source of truth; writes commit locally and a transactional outbox delivers them. Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: the cache is the local source of truth; writes commit locally and a transactional outbox delivers them. Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). Consequences. Positive: reads and writes answer without waiting on bd and keep working when the VPN or Wi-Fi drops; an acknowledged write survives a crash because the outbox row commits with it. Negative: bd sees local writes late, so other bd users read stale data until the pusher delivers; the cache can diverge from bd, which creates conflicts that someone must resolve; the outbox, pusher and conflict tables are code and storage the cache must own and test. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1103",
@@ -580,7 +580,7 @@
     "file": "docs/records/ADR-BDC-1104.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: store conflicts as base, ours, theirs like Dolt and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: store conflicts as base, ours, theirs like Dolt and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1104",
@@ -603,7 +603,7 @@
     "file": "docs/records/ADR-BDC-1105.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope), HTTP only. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope), HTTP only. Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1105",
@@ -626,7 +626,7 @@
     "file": "docs/records/ADR-BDC-1106.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: sc-beads (trait), sc-bd-cli and sc-bd-http, published to crates.io, used by beads-cache and btit; async by default with a sync feature. Forces: btit has the same traits inside src-tauri; two backends share one trait. Rejected: one crate with both transports (forces dependencies), sync-only trait (both consumers use tokio). (Sources: ANC-009, ANC-010; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: sc-beads (trait), sc-bd-cli and sc-bd-http, published to crates.io, used by beads-cache and btit; async by default with a sync feature. Forces: btit has the same traits inside src-tauri; two backends share one trait. Rejected: one crate with both transports (forces dependencies), sync-only trait (both consumers use tokio). Consequences. Positive: btit and beads-cache share one tested backend API; a consumer links only the transport it uses; async by default matches both tokio consumers. Negative: three crates must be versioned and published together on crates.io; a trait change needs agreement with btit; the sync feature doubles the trait surface that must be tested. (Sources: ANC-009, ANC-010; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1106",
@@ -649,7 +649,7 @@
     "file": "docs/records/ADR-BDC-1107.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Rejected: built-in agent-messaging call (couples product to one consumer). (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Rejected: built-in agent-messaging call (couples product to one consumer). Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1107",
