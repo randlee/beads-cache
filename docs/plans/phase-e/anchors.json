@@ -7,7 +7,7 @@
       "id": "ANC-001",
       "source_type": "ANC",
       "source_ref": null,
-      "statement": "The beads-cache workspace is generated from the sc-runtime v0.7.0 template with just new; its daemon, config, logging, transport and storage come from sc-runtime crates, not from beads-cache code.",
+      "statement": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new; its daemon, config, logging, transport and storage come from sc-runtime crates, not from beads-cache code.",
       "quote": "I am taking moving to full sc-runtime tokio app. I would generate scaffolding",
       "kind": "directive",
       "stated_by": "Rand",
@@ -21,7 +21,7 @@
         "fail": []
       },
       "question_overrides": {},
-      "version": 1,
+      "version": 2,
       "status": "locked",
       "promoted_to": null,
       "beads": {
@@ -40,6 +40,11 @@
           "event": "locked",
           "status": "locked",
           "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "v0.7.0 -> v0.7.1",
+          "owner": "Rand: \"1. yes\" (approve ANC-001 v2)"
         }
       ]
     },
