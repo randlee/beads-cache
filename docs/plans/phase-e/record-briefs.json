@@ -269,11 +269,11 @@
     "file": "docs/records/REQ-BDC-1113.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Two separate obligations, one statement each, both about running the conflict hook. (1) Recording a conflict runs the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows. (2) A conflict hook that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here.) What the hook script does (for example, running a notify command) and product neutrality toward messaging systems belong to ADR-BDC-1107, not here. (Sources: ANC-015, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base, ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1113",
-      "title": "Recording a conflict runs the conflict hook",
+      "title": "Recording a conflict runs the configured conflict hook",
       "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
@@ -281,7 +281,7 @@
       "owner": "arch-bdc"
     },
     "concern": "Running the conflict hook when a conflict is recorded",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -423,11 +423,11 @@
     "file": "docs/records/REQ-BDC-1120.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Three separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (Sources: decision D-4 (bdc-49h.1, recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Four separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (4) A request for a database whose file was closed reopens the file and is answered from it. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1120",
-      "title": "Per-database SQLite file with idle close",
+      "title": "Per-database SQLite file: open on use, close when idle, reopen on request",
       "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",
@@ -435,7 +435,7 @@
       "owner": "arch-bdc"
     },
     "concern": "SQLite file lifecycle per database",
-    "statement_limit": 3,
+    "statement_limit": 4,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -649,11 +649,11 @@
     "file": "docs/records/ADR-BDC-1107.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: product code names no consumer; the conflict hook runs a generic configured notify command, and agent messaging lives in agent tooling. Carries ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (3) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and, since nothing is discarded, pile up. (4) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: the product stays usable by any consumer; consumer-specific messaging changes never touch product code; lint_no_atm.py enforces it mechanically. Negative: a consumer that wants agent messaging must configure a notify command or hook script itself; the product cannot offer a built-in agent notification. (Sources: ANC-015, ADR-BDC-0010, D-6 (recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: the conflict hook is an extension point for consumers, as sc-cron jobs are. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function (argv from configuration, never a shell). The product ships no hook script and its code names no consumer, carrying ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. The first consumer's hook, kept in its agent tooling outside the product, sends an agent message through monty-invoke and may render it with sc-compose. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not, and each consumer wants to react differently. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A shipped hook script with a single notify command: it fixes what a consumer can do (one message to one recipient) when consumers want different actions. (3) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (4) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and pile up, since nothing is discarded. (5) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: any consumer can act on conflicts its own way with no product change; the hook uses the same job model operators already configure for cron; lint_no_atm.py enforces neutrality mechanically. Negative: a consumer that wants notifications must write and configure a hook script; the product offers no notification out of the box. (Sources: ANC-015, ADR-BDC-0010, D-6 decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1107",
-      "title": "Consumer-neutral product with a generic notify hook",
+      "title": "Conflict hook as a consumer extension point",
       "status": "Approved",
       "version": "1.0.0",
       "created": "2026-12-22",

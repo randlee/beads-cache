@@ -192,21 +192,25 @@ pub fn mint(prefix: &str, title: &str, desc: &str, creator: &str, at: Timestamp,
 
 The cache doesn't hold the whole store, so the only uniqueness check it can make locally is against rows it holds. `known_issue_count` comes from bd's stats at the last sync. One length step of margin keeps the collision probability far below bd's own 0.25 threshold. If bd still answers `already_exists`, both transports return `Precondition` with bd's existing row, so it is recorded as a conflict (D-2, REQ-BDC-1110). Child ids (`parent.N`) use the cached `child_counters`, plus a pull of the parent's children when it was not cached.
 
-### 3.5 Conflict hook (ANC-015)
+### 3.5 Conflict hook (ANC-015, D-6)
+
+The conflict hook is an extension point for consumers, as sc-cron jobs are. The product ships no hook script and names no consumer. A consumer configures a hook job and the commands its Monty script may call; when a conflict is recorded the daemon runs that job through the same sc-invoke registry cron uses.
 
 ```rust
 // crates/daemon/src/hooks.rs
-/// Host function exposed to Monty scripts: runs the operator-configured notify
-/// command (argv from config, never a shell) with the message on stdin.
-pub fn notify_host(cmd: NotifyCommand) -> monty_invoke::HostFn {
-    Arc::new(move |ctx, v| {
-        let to: String = field(&v, "to")?; let body: String = field(&v, "body")?;
-        run_bounded(&cmd.argv_for(&to), body.as_bytes(), ctx.deadline, ctx.cancel).map(|o| json!({"ok": o.success}))
-    })
-}
+/// Config `[hooks.conflict]`: any sc-invoke Job (kind "monty" or another registered kind).
+pub struct HookConfig { pub conflict: Option<sc_invoke::Job>, pub commands: BTreeMap<String, Vec<String>> }
+
+/// Host function `run(name, args, stdin)` given to Monty hook scripts. `name` must be a key in
+/// `commands` (argv prefix from config); `args` are appended as argv; never a shell.
+pub fn run_host(commands: BTreeMap<String, Vec<String>>) -> monty_invoke::HostFn;
+
+/// Called after a conflict row commits. Runs the job with input
+/// {db, issue_id, title, assignee, base, ours, theirs}; an error or timeout is logged, never returned.
+pub async fn on_conflict(reg: &sc_invoke::Registry, cfg: &HookConfig, c: &Conflict);
 ```
 
-The shipped `hooks/conflict.py` reads `input = {db, issue_id, title, ours, theirs, base}` and calls `notify(to=input["assignee"] or config.default_recipient, body=...)`. Hooks run through sc-invoke as `Job{kind:"monty"}`. A failed hook is logged and never blocks the outbox. The owner's agent-messaging configuration for `NotifyCommand` lives in the agent tooling (`.sc/`), outside the product (D-6).
+With no `[hooks.conflict]`, recording a conflict runs nothing. A failed or timed-out hook never blocks the outbox. The first consumer's configuration lives in the agent tooling (`.sc/`), outside the product: its Monty script calls `run("atm-send", ...)` through monty-invoke and may also call `run("sc-compose", ...)` to render the message.
 
 ### 3.6 `/v0` surface (ANC-005, E06, E18)
 
@@ -345,7 +349,7 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | REQ-BDC-1119 | MCP tools generated from the typed admin operation list | task E3.4 |
 | REQ-BDC-1121 | Outbox after-edges to pending local creates, recorded in the write's transaction | ANC-012, §3.3 (gap found in the cross-record review) |
 | REQ-BDC-1122 | Outbox entries after a conflict is resolved: state resolved, later entries rebased | ANC-012, ANC-014, §3.3 (cross-record review) |
-| REQ-BDC-1120 | Per-database SQLite file, opened on first use and closed after 1 h idle | D-4 (bdc-49h.1, recommended value) |
+| REQ-BDC-1120 | Per-database SQLite file, opened on first use, closed after 1 h idle, reopened on the next request | D-4 (bdc-49h.1, decided) |
 | NFR-BDC-1101 | Reads and writes are answered from the local store without waiting on bd | ANC-012 |
 | NFR-BDC-1102 | An acknowledged write survives a daemon crash; after restart its outbox entry is handled under REQ-BDC-1109 for its preserved state | ANC-012, §3.3 |
 | NFR-BDC-1103 | Tests are deterministic: controlled inputs, no sleeps, real time or load | intent.md, user CLAUDE.md |
@@ -357,11 +361,11 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | ADR-BDC-1106 | Three published backend crates shared with btit; async with a `sync` feature | ANC-009, ANC-010 |
 | ADR-BDC-1107 | Consumer-neutral product: generic notify hook; agent messaging lives in agent tooling | ANC-015, carries ADR-BDC-0010 forward (D-6, bdc-49h.2, recommended) |
 
-REQ-1115 to 1117 and ADR-1106 are written now. btit's architect reviews them on 2026-12-23, and any change is a req-author rewrite. Where D-4 and D-6 are still open, the records use the recommended answer. If the owner decides otherwise, the record is rewritten.
+REQ-1115 to 1117 and ADR-1106 are written now. btit's architect reviews them on 2026-12-23, and any change is a req-author rewrite. D-4 and D-6 are decided; REQ-BDC-1113, REQ-BDC-1120 and ADR-BDC-1107 are rewritten from the new briefs.
 
 ## 6. Upstream (sc-runtime architect)
 
-- U-1: sc-runtime documents a Monty messaging host (`docs/sc-cron/monty-generated-example.md`) that is not implemented at `v0.7.0`. We do not depend on it: §3.5 uses a generic notify host.
+- U-1: sc-runtime documents a Monty messaging host (`docs/sc-cron/monty-generated-example.md`) that is not implemented at `v0.7.0`. We do not depend on it: §3.5 gives hook scripts a generic `run` host function over configured commands.
 - Settled 2026-12-22: `:verb` routing, bd bodies, reserved paths, spec separation, SSE drain. No supervision request (ANC-011).
 
 ## 7. Size estimate (preliminary, set firm at wave cut)
@@ -385,7 +389,7 @@ REQ-1115 to 1117 and ADR-1106 are written now. btit's architect reviews them on 
 - **D-1 Offline claim.** "if claim succeeds offline, we move on. bd ready is a calculated number, not saved to db." A local claim is final locally and is pushed like any write; a later bd refusal follows the normal refused/conflict path. Ready and blocked are computed at read time from issues and dependencies. The store has no materialized ready or blocked state (bd's `is_blocked` column is not used for answers).
 - **D-2 Colliding local id.** "(a) conflict". Both copies are kept and the agent resolves.
 - **D-3 One crate API for btit and bdc.** "btit will use same crates/api we create. if we support both sync/async in beads trait/calls, these should be feature flagged consistent w/ sc-runtime feature flags. I expect both bdc and btit to use async (tokio) calls." The default is the async `Backend`. A blocking variant exists only behind a `sync` feature, named and shaped as sc-storage's `sync` feature is (sc-runtime 0.5 renamed `blocking` to `sync`). The legacy sync `BeadsBackend` is folded into that variant, not kept as a second API. `dolt.rs`/`locks.rs` stay only if btit's async use needs them, decided with btit.
-- **D-4 SQLite files.** One file per Dolt database, opened on first use and closed after an idle period. Of 30–50 databases, only the 5–10 active ones hold a writer thread and reader lanes. The daemon's own state (sc-cron schedules, mount registry) lives in a separate `daemon.sqlite`. Pending owner confirmation of the idle-close part.
-- **D-6 Messaging in the product** (open; ADR-BDC-1107 uses the recommended answer) | keep ADR-BDC-0010: the product ships only a generic notify host, and the agent-messaging example lives in `.sc/` | (a) keep ADR-BDC-0010; (b) the phase records retire ADR-BDC-0010
+- **D-4 SQLite files.** One file per Dolt database, opened on first use and closed after an idle period. Of 30–50 databases, only the 5–10 active ones hold a writer thread and reader lanes. The daemon's own state (sc-cron schedules, mount registry) lives in a separate `daemon.sqlite`. Decided 2026-12-22: close after 1 h idle; the next request reopens it (an open is a file open plus migration check, milliseconds).
+- **D-6 Messaging in the product** (decided 2026-12-22): the conflict hook is a consumer extension point like cron (§3.5). The product ships no hook and keeps ADR-BDC-0010; the first consumer's hook calls atm-send through monty-invoke, and may call sc-compose.
 - **Q13 btit architect** (open) | owner names them 2026-12-23
 - **D-5 Phase length.** "4 waves is acceptable 1-4." Waves are numbered 1–4.
