@@ -227,7 +227,7 @@ pub struct ListQuery {
     pub updated_after: Option<BdInstant>,  // bd's own updated_at, never the cache's clock
     pub all: bool,                         // all=true plus every include_* flag
 }
-pub struct Page { pub issues: Vec<v0::Issue>, pub next: Option<PageCursor> }
+pub struct Page { pub issues: Vec<v0::IssueWithCounts>, pub next: Option<PageCursor> } // list rows carry no revision
 
 // crates/service/src/pull.rs
 pub struct Watermark(BdInstant);           // max updated_at bd returned, per (db, scope)
@@ -238,7 +238,7 @@ impl Watermark {
 pub async fn pull_scope(b: &dyn Backend, s: &Store, scope: &Scope, d: Deadline) -> Result<PullReport, PullError>;
 ```
 
-1. **Entries:** `filter = scope`, `updated_after = watermark.bound()`, paged to the end with the same filters on every page. Rows whose `current_revision` equals the stored one are skipped, so the one-second overlap costs nothing.
+1. **Entries:** `filter = scope`, `updated_after = watermark.bound()`, paged to the end with the same filters on every page. List rows carry no revision (`IssueWithCounts`), so the change check uses `updated_at`: a listed id that is unknown locally, or whose `updated_at` differs from the stored one, or that falls in the watermark's boundary second, is fetched with `get_many` (batch get, which carries `revision`); every other listed row is skipped. Only the fetched rows are upserted, with their revision.
 2. **Exits and closes:** current members by `ids` (chunks of 200), `all = true`, no scope filter, same `updated_after`. A member that no longer matches the scope leaves it (and its blocker closure is recomputed); a closed member is updated, because the default listing hides closed rows.
 3. **Deletes:** invisible to both queries. A full id sweep (`ids` of every stored row, `all = true`, no `updated_after`) runs on a cron schedule; a stored id bd no longer returns is removed, unless it has an outbox entry or an open conflict.
 4. The watermark advances only after the whole traversal commits, in the same transaction as the rows.
