@@ -203,48 +203,6 @@
       },
       {
         "item": "ADR-BDC-1105",
-        "partner": "REQ-BDC-1105",
-        "statement_index": 1,
-        "statement": "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-        "overlap_p": 0.0,
-        "relation": {
-          "A restricts B": 0.35,
-          "B restricts A": 0.02,
-          "both": 0.05,
-          "compatible": 0.1,
-          "unrelated": 0.48
-        }
-      },
-      {
-        "item": "ADR-BDC-1105",
-        "partner": "REQ-BDC-1105",
-        "statement_index": 2,
-        "statement": "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-        "overlap_p": 0.0,
-        "relation": {
-          "A restricts B": 0.0,
-          "B restricts A": 0.0,
-          "both": 0.0,
-          "compatible": 0.02,
-          "unrelated": 0.98
-        }
-      },
-      {
-        "item": "ADR-BDC-1105",
-        "partner": "REQ-BDC-1105",
-        "statement_index": 3,
-        "statement": "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port.",
-        "overlap_p": 0.0,
-        "relation": {
-          "A restricts B": 0.16,
-          "B restricts A": 0.05,
-          "both": 0.06,
-          "compatible": 0.18,
-          "unrelated": 0.55
-        }
-      },
-      {
-        "item": "ADR-BDC-1105",
         "partner": "REQ-BDC-1106",
         "statement_index": 1,
         "statement": "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
@@ -984,15 +942,57 @@
           "compatible": 0.03,
           "unrelated": 0.97
         }
+      },
+      {
+        "item": "ADR-BDC-1105",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 1,
+        "statement": "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.1,
+          "B restricts A": 0.02,
+          "both": 0.01,
+          "compatible": 0.15,
+          "unrelated": 0.72
+        }
+      },
+      {
+        "item": "ADR-BDC-1105",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 2,
+        "statement": "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.03,
+          "unrelated": 0.97
+        }
+      },
+      {
+        "item": "ADR-BDC-1105",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 3,
+        "statement": "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.21,
+          "B restricts A": 0.05,
+          "both": 0.04,
+          "compatible": 0.3,
+          "unrelated": 0.4
+        }
       }
     ]
   },
   "provenance": {
-    "previous_selected": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/v2/crosscheck-final-selected.json",
-    "runtime_delta": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/crosscheck-v3-delta-actual.json",
-    "unchanged_peers": 30,
-    "index": ".sc/judge-jev/review/final-index-33-v3.json",
-    "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
+    "previous_selected": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/v3/crosscheck-final-selected.json",
+    "delta": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/crosscheck-v4-delta-actual.json",
+    "unchanged_peers": 31,
+    "index": ".sc/judge-jev/review/final-index-33-v4.json",
+    "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
     "note": "Selected union only; no additional model call."
   }
 }

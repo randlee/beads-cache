@@ -89,7 +89,7 @@
       "batch": 5,
       "file": "docs/records/ADR-BDC-1103.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [],
       "raw_results": [
@@ -120,7 +120,7 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/ADR-BDC-1103/index.json",
       "private_definitions": ".sc/judge-jev/author/ADR-BDC-1103/definitions.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
       "metadata_only_definition_source_rebinding": true
     },
     {
@@ -128,7 +128,7 @@
       "batch": 5,
       "file": "docs/records/ADR-BDC-1104.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [],
       "raw_results": [
@@ -159,7 +159,7 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/ADR-BDC-1104/index.json",
       "private_definitions": ".sc/judge-jev/author/ADR-BDC-1104/definitions.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
       "metadata_only_definition_source_rebinding": true
     },
     {
@@ -172,7 +172,7 @@
         "prd": "docs/plans/phase-e/plan.md",
         "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope); HTTP only; calling bd through monty-invoke (declined by the owner: Monty is for scripted jobs and hooks such as the conflict hook and sync rules, not for calling bd). Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "raw_results": [
@@ -197,7 +197,7 @@
         ".sc/judge-jev/author/ADR-BDC-1105/rewrite-owner-design/definitions.ttl",
         ".sc/judge-jev/review/d4-d6/providers.ttl"
       ],
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
       "metadata_only_definition_source_rebinding": true,
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/cross-record-review.json",
       "review_complete": true,
@@ -251,7 +251,7 @@
         "prd": "docs/plans/phase-e/plan.md",
         "clause": "Decision: the conflict hook is an extension point for consumers, as sc-cron jobs are. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function (argv from configuration, never a shell). The product ships no hook script and its code names no consumer, carrying ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. The first consumer's hook, kept in its agent tooling outside the product, sends an agent message through monty-invoke and may render it with sc-compose. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not, and each consumer wants to react differently. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A shipped hook script with a single notify command: it fixes what a consumer can do (one message to one recipient) when consumers want different actions. (3) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (4) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and pile up, since nothing is discarded. (5) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: any consumer can act on conflicts its own way with no product change; the hook uses the same job model operators already configure for cron; lint_no_atm.py enforces neutrality mechanically. Negative: a consumer that wants notifications must write and configure a hook script; the product offers no notification out of the box. (Sources: ANC-015, ADR-BDC-0010, D-6 decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "raw_results": [
@@ -276,7 +276,7 @@
         ".sc/judge-jev/author/ADR-BDC-1107/rewrite-d4-d6/definitions.ttl",
         ".sc/judge-jev/review/d4-d6/providers.ttl"
       ],
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
       "metadata_only_definition_source_rebinding": true,
       "review_complete": true,
       "compared_peer_count": 32,
@@ -540,37 +540,42 @@
     {
       "record_id": "REQ-BDC-1105",
       "batch": 1,
+      "outcome": "quality-ready",
+      "accepted": false,
       "file": "docs/records/REQ-BDC-1105.md",
-      "gate": ".sc/judge-jev/author/REQ-BDC-1105/gate.json",
-      "index": ".sc/judge-jev/author/REQ-BDC-1105/index.json",
-      "definitions": ".sc/judge-jev/author/REQ-BDC-1105/definitions.ttl",
-      "definition_files": [],
+      "sha256": "f49356648e33a355ffdff285278d72d4c24af971f729084de613f118c680e02b",
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+      },
+      "index": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/index.json",
+      "gate": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/gate.json",
+      "definitions": [
+        ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/definitions.ttl",
+        ".sc/judge-jev/review/d4-d6/providers-runtime-071.ttl"
+      ],
       "raw_results": [
-        ".sc/judge-jev/author/REQ-BDC-1105/1-r1.json",
-        ".sc/judge-jev/author/REQ-BDC-1105/1-r2.json",
-        ".sc/judge-jev/author/REQ-BDC-1105/1-r3.json"
+        ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/r1.json",
+        ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/r2.json",
+        ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/r3.json"
       ],
-      "run_names": [
-        "REQ-BDC-1105-batch1-1-r1",
-        "REQ-BDC-1105-batch1-1-r2",
-        "REQ-BDC-1105-batch1-1-r3"
-      ],
-      "result": ".sc/judge-jev/author/REQ-BDC-1105/result.json",
-      "input": ".sc/judge-jev/author/REQ-BDC-1105/input.json",
-      "source_manifest": ".sc/judge-jev/batches/batch-1/quality-summary.json",
       "verdicts": [
         "yes",
         "yes",
         "yes"
       ],
-      "lowest_gating_median": 0.94,
+      "lowest_gating_median": 0.86,
       "borderline": false,
-      "sha256": "fe5cef8aae4e4dca9b1fbd40d248b80e17a2cb5055e1f215879f05289374d64c",
-      "final_context_basis": "Frozen final-context gate; object and term/text unchanged",
+      "render_count": 1,
+      "record_edits_after_render": 0,
       "cross_record_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/cross-record-review.json",
-      "compared_peer_count": 32,
+      "blocking_question": null,
+      "input": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/input.json",
+      "result": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/quality-ready.json",
       "review_complete": true,
-      "acceptance": "accepted candidate"
+      "compared_peer_count": 32,
+      "acceptance": "accepted candidate",
+      "final_context_basis": "Fresh private runs; final supplied term/text identical"
     },
     {
       "record_id": "REQ-BDC-1106",
@@ -726,7 +731,7 @@
       "batch": 2,
       "file": "docs/records/REQ-BDC-1110.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [
         ".sc/judge-jev/batches/shared.definitions.ttl",
@@ -760,7 +765,7 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/REQ-BDC-1110/index.json",
       "private_definitions": ".sc/judge-jev/author/REQ-BDC-1110/definitions.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
       "metadata_only_definition_source_rebinding": true
     },
     {
@@ -851,7 +856,7 @@
         "prd": "docs/plans/phase-e/plan.md",
         "clause": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base, ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "raw_results": [
@@ -876,7 +881,7 @@
         ".sc/judge-jev/author/REQ-BDC-1113/rewrite-d4-d6/definitions.ttl",
         ".sc/judge-jev/review/d4-d6/providers.ttl"
       ],
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
       "metadata_only_definition_source_rebinding": true,
       "review_complete": true,
       "compared_peer_count": 32,
@@ -1153,7 +1158,7 @@
       "batch": 2,
       "file": "docs/records/REQ-BDC-1121.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [
         ".sc/judge-jev/batches/shared.definitions.ttl",
@@ -1188,7 +1193,7 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/REQ-BDC-1121/index.json",
       "private_definitions": ".sc/judge-jev/author/REQ-BDC-1121/definitions.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
       "metadata_only_definition_source_rebinding": true
     },
     {
@@ -1196,7 +1201,7 @@
       "batch": 2,
       "file": "docs/records/REQ-BDC-1122.md",
       "gate": ".sc/judge-jev/review/d4-d6/boundary-context-gate.json",
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
       "definitions": ".sc/judge-jev/review/final-definitions-33-v2.ttl",
       "definition_files": [
         ".sc/judge-jev/author/REQ-BDC-1122/provider-common-2.definitions.ttl",
@@ -1231,7 +1236,7 @@
       "acceptance": "accepted candidate",
       "author_index": ".sc/judge-jev/author/REQ-BDC-1122/index-2.json",
       "private_definitions": ".sc/judge-jev/author/REQ-BDC-1122/definitions-2.ttl",
-      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
+      "final_definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
       "metadata_only_definition_source_rebinding": true
     },
     {
@@ -1285,7 +1290,8 @@
       "ADR-BDC-1105",
       "REQ-BDC-1123",
       "REQ-BDC-1112",
-      "REQ-BDC-1101"
+      "REQ-BDC-1101",
+      "REQ-BDC-1105"
     ],
     "final_full_corpus": true,
     "reviewed_nonheld_candidates": 32,

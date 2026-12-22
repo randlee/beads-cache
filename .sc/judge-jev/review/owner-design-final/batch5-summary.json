@@ -1,15 +1,19 @@
 {
   "complete": true,
-  "index": ".sc/judge-jev/review/final-index-33-v3.json",
-  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
-  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
   "phase_accepted": false,
   "global_holds": [
     {
       "record": "REQ-BDC-1111",
       "decision": "D-7",
       "status": "held by owner; no acceptance"
+    },
+    {
+      "anchor": "ANC-001",
+      "status": "owner follow-up remains open; no phase acceptance"
     }
   ],
   "reviews": [
@@ -73,5 +77,12 @@
     "new_pairs": 15,
     "new_unresolved_findings": [],
     "other31_objects_and_contexts_identical_verified": true
+  },
+  "project_mismatch_update": {
+    "source": "331038b",
+    "object": "REQ-BDC-1105",
+    "new_pairs": 15,
+    "new_unresolved_findings": [],
+    "other32_objects_and_contexts_identical_verified": true
   }
 }

@@ -1,0 +1,24 @@
+{
+  "record_id": "REQ-BDC-1105",
+  "concern": "How databases map to mount roots on one daemon",
+  "statement_limit": 3,
+  "statements": [
+    {
+      "statement": 1,
+      "duty": "serve each database at its project mount root",
+      "same_concern": true
+    },
+    {
+      "statement": 2,
+      "duty": "refuse mismatched project with one output containing the specified code and reason",
+      "same_concern": true,
+      "output_fields_are_one_obligation": true
+    },
+    {
+      "statement": 3,
+      "duty": "serve all databases through one daemon/port",
+      "same_concern": true
+    }
+  ],
+  "source_unchanged": true
+}

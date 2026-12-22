@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "REQ-BDC-1119",
-  "index": ".sc/judge-jev/review/final-index-33-v3.json",
-  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
-  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1102",
@@ -108,7 +108,7 @@
   },
   "definitions_review": {
     "complete": true,
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
     "candidate_attached_definitions": [
       {
         "term": "MCP tool",
@@ -153,6 +153,14 @@
       "other31_contexts_exactly_identical": true,
       "old_fixed_commit_removed": true,
       "source": "Owner48aad7b/df97a20; E0.1 records actual resolved generation commit."
+    },
+    "project_mismatch_delta": {
+      "record": "REQ-BDC-1105",
+      "code": "invalid_argument",
+      "reason": "project_mismatch",
+      "source_revision": "331038b",
+      "whole_object_and_attached_context_changed_only_here": true,
+      "other32_objects_and_contexts_exactly_identical": true
     }
   },
   "model_evidence": {
@@ -191,6 +199,16 @@
       "skipped": [],
       "unchanged30_peer_proof": "Existing full-v1 and prior1112/1123 delta proof retained; no whole-corpus rerun.",
       "previous_report": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1119/cross-record-review-before-runtime071.json"
+    },
+    "project_mismatch_delta": {
+      "peer": "REQ-BDC-1105",
+      "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1119/crosscheck-mismatch-final-dry.json",
+      "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1119/crosscheck-mismatch-final.json",
+      "pairs": 3,
+      "requests": 1,
+      "skipped": [],
+      "other31_peer_evidence": "All prior selected proofs retained without rerunning unchanged pairs.",
+      "previous_report": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1119/cross-record-review-before-invalid-argument.json"
     }
   },
   "table": [
@@ -523,18 +541,23 @@
           "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
         ],
         "compared_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "governing_candidate_source": {
           "prd": "docs/plans/phase-e/plan.md",
           "clause": "The daemon's MCP tools are generated from the typed admin operation list registered with sc-runtime; no MCP tool is written by hand. (Sources: plan.md task E3.4; locked anchors in docs/plans/phase-e/anchors.json.)"
-        }
+        },
+        "governing_peer_source": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "owner_source_revision": "331038b"
       },
-      "review": "MCP tool generation and mount and process topology impose compatible or distinct responsibilities. The supplied source assigns no conflicting action to the same actor under the same conditions.",
-      "status": "reviewed: compatible/refining or distinct responsibilities",
-      "model_evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1119/crosscheck.json"
+      "review": "The same per-database mount/project check now uses the pinned bd problem body code invalid_argument with reason project_mismatch. This wire correction does not change local computation, backend trait/selection, thin-client ownership, generated tools or SQLite file lifecycle. Admitted claims still exclude project-check failures.",
+      "status": "reviewed: compatible wire refusal and database responsibilities",
+      "model_evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1119/crosscheck-mismatch-final.json"
     },
     {
       "candidate": "REQ-BDC-1119",

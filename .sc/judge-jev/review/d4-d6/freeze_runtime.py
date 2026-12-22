@@ -4,6 +4,7 @@
 """Freeze the owner's v0.7.1 rewrite, without altering other consumers."""
 import hashlib
 import json
+import argparse
 from pathlib import Path
 from rdflib import Graph, Namespace, RDF, URIRef
 
@@ -11,7 +12,16 @@ ROOT = Path(__file__).resolve().parents[4]
 P = ROOT / '.sc/judge-jev'
 W = P / 'review/d4-d6'
 JJ = Namespace('urn:judge-jev:ontology#')
-IDS = ['REQ-BDC-1101', 'ADR-BDC-1101']
+parser = argparse.ArgumentParser()
+parser.add_argument('--project-mismatch', action='store_true')
+MODE = parser.parse_args().project_mismatch
+IDS = ['REQ-BDC-1105'] if MODE else ['REQ-BDC-1101', 'ADR-BDC-1101']
+OLD_INDEX = 'final-index-33-v3.json' if MODE else 'final-index-33-v2.json'
+NEW_INDEX = 'final-index-33-v4.json' if MODE else 'final-index-33-v3.json'
+OLD_GRAPH = 'final-definitions-33-v4.ttl' if MODE else 'final-definitions-33-v3.ttl'
+NEW_GRAPH = 'final-definitions-33-v5.ttl' if MODE else 'final-definitions-33-v4.ttl'
+NEW_EXPORT = 'final-definitions-by-record-33-v5.json' if MODE else 'final-definitions-by-record-33-v4.json'
+ATTEMPT = 'rewrite-project-mismatch' if MODE else 'rewrite-runtime-071'
 
 
 def read(path):
@@ -39,14 +49,14 @@ def contexts(g, ids):
     return result
 
 
-old = read(P / 'review/final-index-33-v2.json')
-new_path = P / 'review/final-index-33-v3.json'
+old = read(P / 'review' / OLD_INDEX)
+new_path = P / 'review' / NEW_INDEX
 new = read(new_path)
 a = {r['id']: r for r in old['requirements'] + old['decisions']}
 b = {r['id']: r for r in new['requirements'] + new['decisions']}
 assert len(b) == 33 and not new['diagnostics']['issues']
 assert sorted(r for r in a if a[r] != b[r]) == sorted(IDS)
-g = Graph().parse(P / 'review/final-definitions-33-v3.ttl')
+g = Graph().parse(P / 'review' / OLD_GRAPH)
 before = contexts(g, b)
 for node in list(g.subjects(RDF.type, JJ.Attachment)):
     if any(str(r).rsplit('#', 1)[-1] in IDS for r in g.objects(node, JJ.record)):
@@ -55,7 +65,7 @@ for node in list(g.subjects(RDF.type, JJ.Attachment)):
 selected = []
 briefs = {r['record_id']: r for r in read(ROOT / 'docs/plans/phase-e/record-briefs.json')}
 for rid in IDS:
-    author = P / 'author' / rid / 'rewrite-runtime-071'
+    author = P / 'author' / rid / ATTEMPT
     ready = read(author / 'quality-ready.json')
     inp = read(author / 'input.json')
     assert inp == {**briefs[rid], 'raptor': inp['raptor']}, rid
@@ -80,23 +90,23 @@ for rid in b:
         assert before[rid] == after[rid], rid
 for r in selected:
     assert r['private_context'] == after[r['record_id']], r['record_id']
-graph_path = P / 'review/final-definitions-33-v4.ttl'
+graph_path = P / 'review' / NEW_GRAPH
 g.serialize(graph_path, format='turtle')
 (P / 'definitions.ttl').write_bytes(graph_path.read_bytes())
-export_path = P / 'review/final-definitions-by-record-33-v4.json'
+export_path = P / 'review' / NEW_EXPORT
 write(export_path, {'graph': str(graph_path.relative_to(ROOT)), 'sha256': sha(graph_path),
                     'by_record': after, 'changed_consumers': IDS,
-                    'other_31_term_text_contexts_identical': True,
+                    'unchanged_term_text_contexts': 33 - len(IDS),
                     'new_private_contexts_identical': IDS})
 freeze = {'index': str(new_path.relative_to(ROOT)), 'index_sha256': sha(new_path),
           'definitions': str(graph_path.relative_to(ROOT)), 'definitions_sha256': sha(graph_path),
           'definition_export': str(export_path.relative_to(ROOT)), 'record_count': 33,
-          'normative_object_changes_from_index_v2': IDS,
-          'other_31_objects_and_contexts_identical': True,
+          'normative_object_changes_from_previous_index': IDS,
+          'unchanged_objects_and_contexts': 33 - len(IDS),
           'runtime_baseline': 'sc-runtime v0.7.1 clean install; generation records exact commit in E0.1',
           'held_record': {'id': 'REQ-BDC-1111', 'decision_bead': 'bdc-49h.16', 'status': 'held; unchanged; no acceptance'},
           'phase_accepted': False}
-write(W / 'runtime-freeze.json', freeze)
+write(W / ('project-mismatch-freeze.json' if MODE else 'runtime-freeze.json'), freeze)
 write(P / 'review/final-freeze.json', freeze)
-write(W / 'selected-runtime-rewrites.json', selected)
-print('Frozen v0.7.1 candidates; other31 objects and definition contexts unchanged.')
+write(W / ('selected-project-mismatch-rewrites.json' if MODE else 'selected-runtime-rewrites.json'), selected)
+print('Frozen candidates:', IDS, '; unchanged object/context count:', 33 - len(IDS))

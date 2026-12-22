@@ -1,0 +1,84 @@
+[
+  {
+    "record_id": "REQ-BDC-1105",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1105.md",
+    "sha256": "f49356648e33a355ffdff285278d72d4c24af971f729084de613f118c680e02b",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/definitions.ttl",
+      ".sc/judge-jev/review/d4-d6/providers-runtime-071.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-project-mismatch/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.86,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final peer refresh."
+    },
+    "blocking_question": null,
+    "private_context": [
+      {
+        "term": "Bd-Project-Id",
+        "text": "The request header that names the project addressed by the request."
+      },
+      {
+        "term": "Dolt database",
+        "text": "A named database of the bd/Dolt server that the daemon serves."
+      },
+      {
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      },
+      {
+        "term": "bd serve",
+        "text": "The bd HTTP server command."
+      },
+      {
+        "term": "bd's problem body",
+        "text": "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+      },
+      {
+        "term": "bd/Dolt server",
+        "text": "One bd server whose Dolt databases are all served by one beads-cache daemon."
+      },
+      {
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API."
+      },
+      {
+        "term": "invalid_argument",
+        "text": "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
+      },
+      {
+        "term": "mount root",
+        "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+      },
+      {
+        "term": "project",
+        "text": "The bd serve project corresponding to a Dolt database at its mount root."
+      },
+      {
+        "term": "project_mismatch",
+        "text": "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
+      }
+    ]
+  }
+]

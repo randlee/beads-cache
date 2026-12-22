@@ -52,10 +52,10 @@
       "evidence": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1120/cross-record-review.json"
     }
   ],
-  "index": ".sc/judge-jev/review/final-index-33-v3.json",
-  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
-  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
   "corpus_records": 33,
   "directed_record_pairs": 224,
   "fresh_v2_model_scope": "Only1112/1123, six statements per each of seven unchanged candidates; all calls successful, no skips.",
@@ -80,8 +80,10 @@
       "authority": "01MAFZVE3PHJJSM0F9Z995S65T /108ad0a",
       "final_evidence": {
         "claim_clause": "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
-        "admitted_claim_definition": "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon\u2019s request validation, including the Bd-Project-Id check of REQ-BDC-1105."
-      }
+        "admitted_claim_definition": "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon\u2019s request validation, including the Bd-Project-Id check of REQ-BDC-1105.",
+        "project_refusal_clause": "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`."
+      },
+      "latest_wire_correction": "The final refusal code is invalid_argument; project_mismatch is its reason. The historical finding quotes the earlier version only."
     }
   ],
   "other_parent_reported_findings": [
@@ -109,11 +111,17 @@
   "phase_accepted": false,
   "runtime_baseline": "sc-runtime v0.7.1 clean install; E0.1 records actual resolved commit",
   "latest_model_delta_only": [
-    "REQ-BDC-1101",
-    "ADR-BDC-1101"
+    "REQ-BDC-1105"
   ],
   "latest_actual_comparison_count": 21,
   "other31_objects_and_contexts_identical": true,
   "previous_runtime_report": ".sc/judge-jev/review/owner-design-final/batch3-summary-before-runtime071.json",
-  "anchor_alignment_followup": "bdc-49h.17 assigned arch-bdc; no anchor changes by this batch"
+  "anchor_alignment_followup": "bdc-49h.17 assigned arch-bdc; unchanged by this batch",
+  "wire_correction": {
+    "code": "invalid_argument",
+    "reason": "project_mismatch",
+    "source": "331038b"
+  },
+  "other32_objects_and_contexts_identical": true,
+  "previous_mismatch_report": ".sc/judge-jev/review/owner-design-final/batch3-summary-before-invalid-argument.json"
 }

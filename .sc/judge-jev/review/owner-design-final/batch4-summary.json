@@ -1,10 +1,10 @@
 {
   "batch": 4,
   "complete": true,
-  "index": ".sc/judge-jev/review/final-index-33-v3.json",
-  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
-  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
   "candidate_count": 5,
   "peer_rows": 160,
   "records": [
@@ -20,7 +20,9 @@
       "delta_requests": 1,
       "delta_skipped": [],
       "runtime_refresh_pairs": 3,
-      "runtime_refresh_requests": 1
+      "runtime_refresh_requests": 1,
+      "project_mismatch_refresh_pairs": 3,
+      "project_mismatch_refresh_requests": 1
     },
     {
       "record_id": "NFR-BDC-1102",
@@ -34,7 +36,9 @@
       "delta_requests": 1,
       "delta_skipped": [],
       "runtime_refresh_pairs": 3,
-      "runtime_refresh_requests": 1
+      "runtime_refresh_requests": 1,
+      "project_mismatch_refresh_pairs": 3,
+      "project_mismatch_refresh_requests": 1
     },
     {
       "record_id": "NFR-BDC-1103",
@@ -48,7 +52,9 @@
       "delta_requests": 1,
       "delta_skipped": [],
       "runtime_refresh_pairs": 3,
-      "runtime_refresh_requests": 1
+      "runtime_refresh_requests": 1,
+      "project_mismatch_refresh_pairs": 3,
+      "project_mismatch_refresh_requests": 1
     },
     {
       "record_id": "ADR-BDC-1101",
@@ -62,7 +68,9 @@
       "delta_requests": 1,
       "delta_skipped": [],
       "runtime_refresh_pairs": 70,
-      "runtime_refresh_requests": 9
+      "runtime_refresh_requests": 9,
+      "project_mismatch_refresh_pairs": 3,
+      "project_mismatch_refresh_requests": 1
     },
     {
       "record_id": "ADR-BDC-1102",
@@ -76,7 +84,9 @@
       "delta_requests": 1,
       "delta_skipped": [],
       "runtime_refresh_pairs": 3,
-      "runtime_refresh_requests": 1
+      "runtime_refresh_requests": 1,
+      "project_mismatch_refresh_pairs": 3,
+      "project_mismatch_refresh_requests": 1
     }
   ],
   "findings": [],
@@ -221,8 +231,8 @@
     "status": "held by owner; no rewrite or final acceptance"
   },
   "phase_accepted": false,
-  "status": "Final index33v3 / definitions33v4 review complete; no new normative pair findings. ANC001 cleanup pending and D7 held; no phase acceptance.",
-  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
+  "status": "Final index33v4/definitions33v5 review complete; no new material pair finding. D7 held and ANC001 followup explicit; phase not accepted.",
+  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
   "delta_pairs": 30,
   "delta_requests": 5,
   "no_extra_model_or_quality_calls_for_metadata_v3": true,
@@ -243,5 +253,9 @@
     "assessment": "Current imported records, briefs and shared template definition agree on v0.7.1. Locked ANC-001 still says v0.7.0; this is a source-document alignment issue pending architect cleanup, not a normative pair conflict. No phase acceptance is claimed."
   },
   "runtime_refresh_pairs": 82,
-  "runtime_refresh_requests": 13
+  "runtime_refresh_requests": 13,
+  "project_mismatch_refresh_pairs": 15,
+  "project_mismatch_refresh_requests": 5,
+  "project_mismatch_refresh_skipped": [],
+  "current_source_authority": "331038b"
 }

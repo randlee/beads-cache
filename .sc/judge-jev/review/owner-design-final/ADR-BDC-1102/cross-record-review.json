@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "ADR-BDC-1102",
-  "index": ".sc/judge-jev/review/final-index-33-v3.json",
-  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
-  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1103",
@@ -146,15 +146,16 @@
     "runtime_baseline_authority": [
       "48aad7b",
       "df97a20"
-    ]
+    ],
+    "project_mismatch_peer_authority": "331038b"
   },
   "definitions_review": {
     "complete": true,
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
-    "export_sha256": "a22ff6cfdba0fd3c6e61b41222e9afdcefd1a7e259ffed3c0b64ddcdc574fc87",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
+    "export_sha256": "33b94689b9acdf72ca71b7a159f0c3b2ce13ea71fcd6d7c00520092477391090",
     "attached_record_count": 33,
     "all33_attachment_scopes_and_term_bodies_read": true,
-    "read_method": "Whole final changed objects, current briefs and shared v0.7.1 template bodies read. Prior whole33-record/definition manual proof retained for unchanged objects; changed ADR1101 reviewed against all32 peer clauses and source contexts.",
+    "read_method": "Prior full33-record and definition-scope proof retained. Whole final REQ1105, all its attached definitions and owner331038b current brief read; only its object/context changed, all other32 verified identical.",
     "candidate_definitions": [
       {
         "term": "/v0",
@@ -262,64 +263,91 @@
       "REQ-BDC-1101",
       "ADR-BDC-1101"
     ],
-    "other31_contexts_identical": true
+    "other31_contexts_identical": true,
+    "v4_v5_changed_contexts": [
+      "REQ-BDC-1105"
+    ],
+    "other32_contexts_identical": true
   },
   "model_evidence": {
-    "prior_index_v2_proof": {
-      "full_v1": {
-        "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-dry.json",
-        "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck.json",
-        "run_name": "owner-design-final-ADR-BDC-1102",
-        "pairs": 70,
-        "requests": 9,
-        "skipped": [],
-        "model": "jev-1.14.0",
-        "scope": "--against-all --split over every other32record; probabilities used only as reading leads."
+    "prior_index_v3_proof": {
+      "prior_index_v2_proof": {
+        "full_v1": {
+          "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-dry.json",
+          "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck.json",
+          "run_name": "owner-design-final-ADR-BDC-1102",
+          "pairs": 70,
+          "requests": 9,
+          "skipped": [],
+          "model": "jev-1.14.0",
+          "scope": "--against-all --split over every other32record; probabilities used only as reading leads."
+        },
+        "delta_v2": {
+          "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-delta-v2-dry.json",
+          "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-delta-v2.json",
+          "run_name": "owner-design-final-v2-delta-ADR-BDC-1102",
+          "pairs": 6,
+          "requests": 1,
+          "skipped": [],
+          "compared_records": [
+            "REQ-BDC-1112",
+            "REQ-BDC-1123"
+          ]
+        },
+        "unchanged_proof": {
+          "source_index": ".sc/judge-jev/review/final-index-33-v1.json",
+          "final_index": ".sc/judge-jev/review/final-index-33-v2.json",
+          "changed_objects": [
+            "REQ-BDC-1112",
+            "REQ-BDC-1123"
+          ],
+          "other_objects_identical": 31,
+          "candidate_identical": true,
+          "retained_peer_objects_identical": 30
+        },
+        "scope": "All32 peers: retained full v1 proof for30 unchanged peers plus final v2 targeted crosscheck for1112/1123. Probabilities are reading leads only."
       },
-      "delta_v2": {
-        "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-delta-v2-dry.json",
-        "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-delta-v2.json",
-        "run_name": "owner-design-final-v2-delta-ADR-BDC-1102",
-        "pairs": 6,
+      "runtime_v3": {
+        "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-runtime-v3-dry.json",
+        "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-runtime-v3-actual.json",
+        "run_name": "owner-design-runtime-v3-ADR-BDC-1102",
+        "pairs": 3,
         "requests": 1,
         "skipped": [],
-        "compared_records": [
-          "REQ-BDC-1112",
-          "REQ-BDC-1123"
-        ]
+        "scope": "--against REQ-BDC-1101 --against ADR-BDC-1101 --split (3 comparisons)"
       },
       "unchanged_proof": {
-        "source_index": ".sc/judge-jev/review/final-index-33-v1.json",
-        "final_index": ".sc/judge-jev/review/final-index-33-v2.json",
+        "previous_index": ".sc/judge-jev/review/final-index-33-v2.json",
         "changed_objects": [
-          "REQ-BDC-1112",
-          "REQ-BDC-1123"
+          "REQ-BDC-1101",
+          "ADR-BDC-1101"
         ],
-        "other_objects_identical": 31,
-        "candidate_identical": true,
-        "retained_peer_objects_identical": 30
+        "other_objects_and_contexts_identical": 31,
+        "retained_unchanged_peer_count": 30
       },
-      "scope": "All32 peers: retained full v1 proof for30 unchanged peers plus final v2 targeted crosscheck for1112/1123. Probabilities are reading leads only."
+      "interpretation": "Probabilities are reading leads, never acceptance thresholds."
     },
-    "runtime_v3": {
-      "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-runtime-v3-dry.json",
-      "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-runtime-v3-actual.json",
-      "run_name": "owner-design-runtime-v3-ADR-BDC-1102",
+    "project_mismatch_v4": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-project-mismatch-v4-dry.json",
+      "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1102/crosscheck-project-mismatch-v4-actual.json",
+      "run_name": "owner-design-project-mismatch-v4-ADR-BDC-1102",
       "pairs": 3,
       "requests": 1,
       "skipped": [],
-      "scope": "--against REQ-BDC-1101 --against ADR-BDC-1101 --split (3 comparisons)"
+      "compared_records": [
+        "REQ-BDC-1105"
+      ]
     },
     "unchanged_proof": {
-      "previous_index": ".sc/judge-jev/review/final-index-33-v2.json",
+      "previous_index": ".sc/judge-jev/review/final-index-33-v3.json",
       "changed_objects": [
-        "REQ-BDC-1101",
-        "ADR-BDC-1101"
+        "REQ-BDC-1105"
       ],
-      "other_objects_and_contexts_identical": 31,
-      "retained_unchanged_peer_count": 30
+      "other_objects_and_contexts_identical": 32,
+      "retained_unchanged_peer_count": 31,
+      "candidate_identical": true
     },
-    "interpretation": "Probabilities are reading leads, never acceptance thresholds."
+    "interpretation": "Probabilities are reading leads only; all three clauses, whole record, definitions and current source reviewed manually."
   },
   "table": [
     {
@@ -348,7 +376,8 @@
       "assessment": "Compatible platform and behavioral duties: regeneration from v0.7.1, old crates as references and abandoning phase D do not remove or alter this candidate’s domain/runtime obligations.",
       "global_dependencies": [],
       "proof": "runtime-v3-delta-and-manual-review",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -376,7 +405,8 @@
       "assessment": "Compatible/disjoint: local source-of-truth decision does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -404,7 +434,8 @@
       "assessment": "Compatible/disjoint: conflict representation decision does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -436,7 +467,8 @@
       "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {
         "GLOBAL-MONTY-TERM-001": "resolved"
-      }
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -464,7 +496,8 @@
       "assessment": "Compatible/disjoint: shared backend packaging decision does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -496,7 +529,8 @@
       "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {
         "GLOBAL-MONTY-TERM-001": "resolved"
-      }
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -521,7 +555,8 @@
       "assessment": "Compatible/disjoint: local availability does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -546,7 +581,8 @@
       "assessment": "Compatible/disjoint: crash durability and resumed state does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -571,7 +607,8 @@
       "assessment": "Compatible/disjoint: controlled test drivers does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -596,7 +633,8 @@
       "assessment": "Compatible platform and behavioral duties: generating on v0.7.1 and sourcing runtime services from sc-runtime neither changes nor prevents this candidate’s obligations. The baseline update preserves domain behavior.",
       "global_dependencies": [],
       "proof": "runtime-v3-delta-and-manual-review",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -622,7 +660,8 @@
       "assessment": "Compatible/disjoint: pinned schema/wire/fixture provenance does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -648,7 +687,8 @@
       "assessment": "Compatible/disjoint: local schema and migration boundary does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -673,7 +713,8 @@
       "assessment": "Compatible architecture-to-contract refinement: the ADR selects bd’s API; the REQ supplies the exact pinned wire/handshake/client conformance contract.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -686,19 +727,66 @@
           "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
         ],
         "peer_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
-        "peer_rationale": "ANC-006 assigns each Dolt database its own mount root and project identity check. ANC-016 requires one daemon process and one loopback port for all databases of one bd/Dolt server. These three obligations describe how databases are addressed and served by that daemon.",
+        "peer_rationale": "ANC-006 and ANC-016 map each Dolt database to its own bd serve project while one daemon serves the databases of one bd/Dolt server. The pinned bd 1.4.2 project-mismatch response distinguishes its invalid_argument code from its project_mismatch reason.",
         "final_source": {
           "prd": "docs/plans/phase-e/plan.md",
-          "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
-        }
+          "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+        },
+        "peer_definitions": [
+          {
+            "term": "Bd-Project-Id",
+            "text": "The request header that names the project addressed by the request."
+          },
+          {
+            "term": "Dolt database",
+            "text": "A named database of the bd/Dolt server that the daemon serves."
+          },
+          {
+            "term": "bd",
+            "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+          },
+          {
+            "term": "bd serve",
+            "text": "The bd HTTP server command."
+          },
+          {
+            "term": "bd's problem body",
+            "text": "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+          },
+          {
+            "term": "bd/Dolt server",
+            "text": "One bd server whose Dolt databases are all served by one beads-cache daemon."
+          },
+          {
+            "term": "daemon",
+            "text": "The beads-cache server that serves the bd /v0 HTTP API."
+          },
+          {
+            "term": "invalid_argument",
+            "text": "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
+          },
+          {
+            "term": "mount root",
+            "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+          },
+          {
+            "term": "project",
+            "text": "The bd serve project corresponding to a Dolt database at its mount root."
+          },
+          {
+            "term": "project_mismatch",
+            "text": "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
+          }
+        ],
+        "source_authority": "331038b"
       },
-      "assessment": "Compatible architecture-to-contract refinement: the ADR chooses per-database mounts/one daemon; the REQ adds explicit project-id refusal and one-loopback-port topology details.",
+      "assessment": "Compatible architectural decision and protocol refinement: both select one daemon with one /db/<name> mount per database. REQ1105 additionally defines one loopback port and the exact project-mismatch error body, while ADR1102 selects the bd /v0 API. Removing either would lose a distinct contract or architectural decision.",
       "global_dependencies": [],
-      "proof": "retained-index-v2-proof-byte-identical-peer",
+      "proof": "project-mismatch-v4-delta-and-manual-whole-object-review",
       "global_dependency_status": {}
     },
     {
@@ -725,7 +813,8 @@
       "assessment": "Compatible protocol subset: the operation/capability boundary and bd-shaped unsupported-operation response refine the selected /v0 interface.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -750,7 +839,8 @@
       "assessment": "Compatible/disjoint: client command ownership does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -776,7 +866,8 @@
       "assessment": "Compatible incoming-API semantics: accepted /v0 writes commit locally and answer without upstream bd contact. The admission definition applies the existing project check/local validation and leaves 400/404/409 requests uncommitted; this supports the selected per-database bd protocol rather than requiring proxying to upstream bd.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -806,7 +897,8 @@
       "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {
         "GLOBAL-OFFLINE-CLAIM-QUEUE-001": "resolved"
-      }
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -832,7 +924,8 @@
       "assessment": "Compatible/disjoint: local identifiers and collision outcome does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -856,7 +949,8 @@
       "assessment": "Compatible/disjoint: stored issue set does not require a separate process per database, a competing bd client protocol, or serving BDP now. The present peer text only constrains the stored set; its positive closure and D7 policy are explicitly held globally and are not supplied or treated as resolved by this candidate.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -886,7 +980,8 @@
       "proof": "retained-index-v2-proof-byte-identical-peer",
       "global_dependency_status": {
         "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001": "resolved"
-      }
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -912,7 +1007,8 @@
       "assessment": "Compatible/disjoint: conflict notification and delivery progress does not require a separate process per database, a competing bd client protocol, or serving BDP now. The final source makes the job optional: configured jobs run once with the database and conflict rows; absence runs nothing; failures do not stop delivery.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -937,7 +1033,8 @@
       "assessment": "Compatible/disjoint: local derived read answers does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -963,7 +1060,8 @@
       "assessment": "Compatible/disjoint: backend interface contract does not require a separate process per database, a competing bd client protocol, or serving BDP now. The final backend method is list_page, not the superseded list_scope name; this candidate does not impose a conflicting backend signature.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -988,7 +1086,8 @@
       "assessment": "Compatible/disjoint: CLI background transport does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -1014,7 +1113,8 @@
       "assessment": "Compatible server/client roles: this ADR serves the cache’s incoming bd-compatible API; the peer controls the separate upstream bd transport and forbids starting/supervising an upstream bd serve process.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -1039,7 +1139,8 @@
       "assessment": "Compatible client boundary: Python requests target the daemon’s selected /v0 API rather than duplicating local store logic.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -1063,7 +1164,8 @@
       "assessment": "Compatible surface distinction: typed administrative MCP tools do not replace the incoming bd client’s /v0 protocol or introduce the deferred BDP surface.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -1090,7 +1192,8 @@
       "assessment": "Compatible/disjoint: local file lifecycle and controlled-clock testing does not require a separate process per database, a competing bd client protocol, or serving BDP now. The owner-decided idle-close lifecycle explicitly reopens the same file to answer a later request; test time is controlled.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -1115,7 +1218,8 @@
       "assessment": "Compatible/disjoint: atomic prerequisite edges and blocked dependants does not require a separate process per database, a competing bd client protocol, or serving BDP now.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -1140,7 +1244,8 @@
       "assessment": "Compatible concerns: outbox resolution state and later delivery revision do not change the incoming /v0 protocol, mount layout or daemon topology.",
       "global_dependencies": [],
       "proof": "retained-index-v2-proof-byte-identical-peer",
-      "global_dependency_status": {}
+      "global_dependency_status": {},
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     },
     {
       "candidate": "ADR-BDC-1102",
@@ -1172,7 +1277,8 @@
       "global_dependency_status": {
         "GLOBAL-OFFLINE-CLAIM-QUEUE-001": "resolved",
         "GLOBAL-OFFLINE-CLAIM-BOUNDARY-001": "resolved"
-      }
+      },
+      "retained_proof_index_v4": "Object and attached term/text context identical to index33v3/definitions33v4; previous model and manual proof retained."
     }
   ],
   "findings": [],

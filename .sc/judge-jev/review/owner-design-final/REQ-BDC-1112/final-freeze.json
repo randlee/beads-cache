@@ -1,15 +1,14 @@
 {
-  "index": ".sc/judge-jev/review/final-index-33-v3.json",
-  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
-  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
   "record_count": 33,
-  "normative_object_changes_from_index_v2": [
-    "REQ-BDC-1101",
-    "ADR-BDC-1101"
+  "normative_object_changes_from_previous_index": [
+    "REQ-BDC-1105"
   ],
-  "other_31_objects_and_contexts_identical": true,
+  "unchanged_objects_and_contexts": 32,
   "runtime_baseline": "sc-runtime v0.7.1 clean install; generation records exact commit in E0.1",
   "held_record": {
     "id": "REQ-BDC-1111",

@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "ADR-BDC-1104",
-  "index": ".sc/judge-jev/review/final-index-33-v3.json",
-  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
-  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1102",
@@ -123,10 +123,15 @@
       "earlier_title_update": "df97a20",
       "briefs": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/source-briefs-48aad7b.json",
       "decision": "Clean sc-runtime v0.7.1 install; old 23f4e0c hash removed; E0.1 records actual generation commit."
+    },
+    "project_mismatch_update": {
+      "revision": "331038b",
+      "briefs": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/source-briefs-331038b.json",
+      "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
     }
   },
   "definitions_review": {
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
     "all33_attached_contexts_read": true,
     "candidate_context": [
       {
@@ -226,7 +231,54 @@
         }
       ]
     },
-    "other31_contexts_unchanged_verified": true
+    "other31_contexts_unchanged_verified": true,
+    "project_mismatch_context_reviewed": [
+      {
+        "term": "Bd-Project-Id",
+        "text": "The request header that names the project addressed by the request."
+      },
+      {
+        "term": "Dolt database",
+        "text": "A named database of the bd/Dolt server that the daemon serves."
+      },
+      {
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      },
+      {
+        "term": "bd serve",
+        "text": "The bd HTTP server command."
+      },
+      {
+        "term": "bd's problem body",
+        "text": "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+      },
+      {
+        "term": "bd/Dolt server",
+        "text": "One bd server whose Dolt databases are all served by one beads-cache daemon."
+      },
+      {
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API."
+      },
+      {
+        "term": "invalid_argument",
+        "text": "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
+      },
+      {
+        "term": "mount root",
+        "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+      },
+      {
+        "term": "project",
+        "text": "The bd serve project corresponding to a Dolt database at its mount root."
+      },
+      {
+        "term": "project_mismatch",
+        "text": "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
+      }
+    ],
+    "other32_contexts_unchanged_verified": true
   },
   "model_evidence": {
     "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/crosscheck-dry.json",
@@ -266,6 +318,18 @@
         "ADR-BDC-1101"
       ],
       "other31_objects_and_contexts_identical_verified": true
+    },
+    "project_mismatch_delta": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/crosscheck-v4-delta-dry.json",
+      "result": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/crosscheck-v4-delta-actual.json",
+      "run_name": "owner-design-final-v4-ADR-BDC-1104",
+      "pairs": 3,
+      "requests": 1,
+      "skipped": [],
+      "changed_objects": [
+        "REQ-BDC-1105"
+      ],
+      "other32_objects_and_contexts_identical_verified": true
     }
   },
   "table": [
@@ -1415,12 +1479,12 @@
       "compared_record": "REQ-BDC-1105",
       "shared_concern": "Conflict model / How databases map to mount roots on one daemon",
       "finding": "none",
-      "status": "reviewed; no new finding",
+      "status": "reviewed; compatible project-mismatch correction",
       "candidate_clause": "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution.",
       "compared_clauses": [
-        "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-        "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-        "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+        "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+        "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+        "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
       ],
       "source_evidence": {
         "candidate": {
@@ -1429,12 +1493,13 @@
         },
         "peer": {
           "prd": "docs/plans/phase-e/plan.md",
-          "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+          "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
         },
-        "source_revision": "81002d0"
+        "source_revision": "81002d0",
+        "peer_source_revision": "331038b"
       },
-      "manual_review": "Distinct constraints: Conflict model and How databases map to mount roots on one daemon can be satisfied together under their stated conditions.",
-      "model_evidence": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/crosscheck.json",
+      "manual_review": "The wire response code invalid_argument and reason project_mismatch are request-validation metadata, not a bd failed-revision-precondition conflict; they require no base/ours/theirs preservation. Per-database mounts and one daemon do not alter the conflict model.",
+      "model_evidence": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/crosscheck-v4-delta-actual.json",
       "definition_context": {
         "candidate": [
           {
@@ -1468,10 +1533,6 @@
         ],
         "peer": [
           {
-            "term": "/db/<name>",
-            "text": "The mount-root path for the Dolt database named by <name>."
-          },
-          {
             "term": "Bd-Project-Id",
             "text": "The request header that names the project addressed by the request."
           },
@@ -1488,12 +1549,20 @@
             "text": "The bd HTTP server command."
           },
           {
+            "term": "bd's problem body",
+            "text": "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+          },
+          {
             "term": "bd/Dolt server",
             "text": "One bd server whose Dolt databases are all served by one beads-cache daemon."
           },
           {
             "term": "daemon",
             "text": "The beads-cache server that serves the bd /v0 HTTP API."
+          },
+          {
+            "term": "invalid_argument",
+            "text": "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
           },
           {
             "term": "mount root",
@@ -1505,7 +1574,7 @@
           },
           {
             "term": "project_mismatch",
-            "text": "The problem code for a request whose Bd-Project-Id names a different project."
+            "text": "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
           }
         ]
       }
@@ -3238,6 +3307,10 @@
       "record": "REQ-BDC-1111",
       "decision": "D-7",
       "status": "held by owner; no acceptance"
+    },
+    {
+      "anchor": "ANC-001",
+      "status": "owner follow-up remains open; no phase acceptance"
     }
   ],
   "external_resolution_review": {

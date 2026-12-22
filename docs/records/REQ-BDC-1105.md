@@ -16,18 +16,18 @@
 
 **MUST statements:**
 
-- The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.
-- For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.
-- For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port.
+- Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.
+- A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.
+- Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server.
 
 ### Rationale
 
-ANC-006 assigns each Dolt database its own mount root and project identity check. ANC-016 requires one daemon process and one loopback port for all databases of one bd/Dolt server. These three obligations describe how databases are addressed and served by that daemon.
+ANC-006 and ANC-016 map each Dolt database to its own bd serve project while one daemon serves the databases of one bd/Dolt server. The pinned bd 1.4.2 project-mismatch response distinguishes its invalid_argument code from its project_mismatch reason.
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] Each configured Dolt database is served at its own `/db/<name>` mount root as one `bd serve` project.
-- [ ] A request naming a different project in `Bd-Project-Id` is refused with problem code `project_mismatch`.
-- [ ] The daemon topology for each bd/Dolt server has one process and one loopback port serving all of that server's Dolt databases.
+- [ ] Each Dolt database is served at its own `/db/<name>` mount root as one bd serve project.
+- [ ] A request whose Bd-Project-Id names a different project receives bd's problem body with code invalid_argument and reason project_mismatch.
+- [ ] One daemon process on one loopback port serves every database of the configured bd/Dolt server.

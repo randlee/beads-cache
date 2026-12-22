@@ -14,7 +14,7 @@
 | REQ-BDC-1102 | yes / yes / yes | 0.92 | 32 peers; complete |
 | REQ-BDC-1103 | yes / yes / yes | 0.98 | 32 peers; complete |
 | REQ-BDC-1104 | yes / yes / yes | 0.96 | 32 peers; complete |
-| REQ-BDC-1105 | yes / yes / yes | 0.94 | 32 peers; complete |
+| REQ-BDC-1105 | yes / yes / yes | 0.86 | 32 peers; complete |
 | REQ-BDC-1106 | yes / yes / yes | 0.98 | 32 peers; complete |
 | REQ-BDC-1107 | yes / yes / yes | 0.98 | 32 peers; complete |
 | REQ-BDC-1108 | yes / yes / yes | 0.96 | 32 peers; complete |

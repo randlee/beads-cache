@@ -31,6 +31,8 @@ rewrites = {r['record_id']: r for r in read(W / 'selected-rewrites.json')}
 rewrites.update({r['record_id']: r for r in read(W / 'selected-boundary-rewrites.json')})
 if (W / 'selected-runtime-rewrites.json').exists():
     rewrites.update({r['record_id']: r for r in read(W / 'selected-runtime-rewrites.json')})
+if (W / 'selected-project-mismatch-rewrites.json').exists():
+    rewrites.update({r['record_id']: r for r in read(W / 'selected-project-mismatch-rewrites.json')})
 context_gate = {r['id']: r for r in read(W / 'boundary-context-gate.json')['data']['records']}
 prior_rows = {r['record_id']: r for r in prior['records']}
 rows, acceptances = [], []

@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "REQ-BDC-1103",
-  "index": ".sc/judge-jev/review/final-index-33-v3.json",
-  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
-  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1102",
@@ -159,12 +159,13 @@
       ],
       "resolution": "Explicit owner selection of clean v0.7.1 supersedes the old baseline; current briefs and imported REQ1101/ADR1101 agree. Exact generation commit is recorded in E0.1 when generating. Anchor text has not been edited by this reviewer and is not claimed aligned.",
       "blocks_record_comparison": false,
-      "phase_acceptance_asserted": false
+      "phase_acceptance_asserted": false,
+      "followup_bead": "bdc-49h.17"
     }
   },
   "definitions_review": {
     "complete": true,
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
     "all_record_contexts_read": [
       "ADR-BDC-1101",
       "ADR-BDC-1102",
@@ -200,7 +201,7 @@
       "REQ-BDC-1122",
       "REQ-BDC-1123"
     ],
-    "distinct_term_text_pairs_read": 117,
+    "distinct_term_text_pairs_read": 118,
     "candidate": [
       {
         "term": "BD-CACHE v3 schema",
@@ -239,6 +240,13 @@
         "lead message01MAG0N561XTV95F0N2Q413DQT",
         "architect message01MAG0RMVDRWRZ7N88YSQHD9RF"
       ]
+    },
+    "project_mismatch_delta": {
+      "changed_context": "REQ-BDC-1105",
+      "other32_contexts_identical": true,
+      "invalid_argument": "code",
+      "project_mismatch": "reason",
+      "source": "331038b"
     }
   },
   "model_evidence": {
@@ -252,7 +260,7 @@
     "pairs": 68,
     "requests": 9,
     "skipped": [],
-    "scope": "Fresh runtime refresh plus preserved prior proof; every32 peers current, probabilities only leads.",
+    "scope": "Current33v4 corpus covered by latest changed-pair evidence and preserved full/earlier delta proofs; every32 peer reviewed without threshold filtering.",
     "v1_full": {
       "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck-dry.json",
       "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
@@ -300,7 +308,22 @@
       "scope": "Only changed REQ1101 two statements and ADR1101 whole; other30 peer proofs retained"
     },
     "historical_v1_pairs": 68,
-    "current_effective_pairs": 68
+    "current_effective_pairs": 68,
+    "project_mismatch_refresh": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck-v4-dry.json",
+      "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck-v4.json",
+      "run_name": "owner-design-final-v4-REQ-BDC-1103",
+      "model": "jev-1.14.0",
+      "models": [
+        "jev-1.14.0"
+      ],
+      "pairs": 3,
+      "requests": 1,
+      "skipped": [],
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "scope": "Changed B1105 three statements only; remaining31 peer proofs retained"
+    }
   },
   "table": [
     {
@@ -339,9 +362,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck-v3.json",
       "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
     },
@@ -380,9 +403,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -422,9 +445,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -464,9 +487,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -506,9 +529,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -548,9 +571,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -590,9 +613,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -647,9 +670,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -704,9 +727,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -761,9 +784,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -819,9 +842,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck-v3.json",
       "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
     },
@@ -890,9 +913,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -947,9 +970,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -967,12 +990,13 @@
           "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
         ],
         "peer_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "candidate_source": "Three separate obligations, one statement each. (1) The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters), except the issues.is_blocked column. (2) The store has no is_blocked column, because ready and blocked are calculated and never stored (owner decision D-1; REQ-BDC-1114). (3) beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004, ANC-017, D-1; locked anchors in docs/plans/phase-e/anchors.json.)",
-        "peer_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+        "peer_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "peer_source_snapshot": ".sc/judge-jev/review/owner-design-final/project-mismatch-brief-v4.json"
       },
       "review": "The candidate governs schema layout with the D-1 blocked-state exclusion; the peer governs database/project mounts and daemon process topology. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
       "model_entries": [
@@ -980,7 +1004,7 @@
           "item": "REQ-BDC-1103",
           "partner": "REQ-BDC-1105",
           "statement_index": 1,
-          "statement": "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
+          "statement": "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
           "overlap_p": 0.0,
           "relation": {
             "A restricts B": 0.0,
@@ -994,7 +1018,7 @@
           "item": "REQ-BDC-1103",
           "partner": "REQ-BDC-1105",
           "statement_index": 2,
-          "statement": "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
+          "statement": "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
           "overlap_p": 0.0,
           "relation": {
             "A restricts B": 0.0,
@@ -1008,23 +1032,23 @@
           "item": "REQ-BDC-1103",
           "partner": "REQ-BDC-1105",
           "statement_index": 3,
-          "statement": "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port.",
+          "statement": "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.0,
+            "A restricts B": 0.01,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.01,
-            "unrelated": 0.99
+            "compatible": 0.05,
+            "unrelated": 0.94
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1103",
@@ -1091,9 +1115,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1148,9 +1172,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1220,9 +1244,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1292,9 +1316,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1364,9 +1388,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1406,9 +1430,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1479,9 +1503,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck-v2.json",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
     },
@@ -1550,9 +1574,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1607,9 +1631,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1679,9 +1703,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1736,9 +1760,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1808,9 +1832,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1865,9 +1889,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1907,9 +1931,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -1994,9 +2018,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -2051,9 +2075,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -2108,9 +2132,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck.json",
       "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
@@ -2181,9 +2205,9 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
       "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/crosscheck-v2.json",
       "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
     }
@@ -2290,5 +2314,11 @@
     ],
     "definition_authority": ".sc/judge-jev/review/d4-d6/definition-rulings.json",
     "v1_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/cross-record-review-v1.json"
+  },
+  "project_mismatch_freeze_verification": {
+    "changed_object_and_context": "REQ-BDC-1105",
+    "other32_objects_and_contexts_identical": true,
+    "owner_source": "331038b",
+    "previous_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1103/cross-record-review-v3-v4.json"
   }
 }

@@ -1,10 +1,10 @@
 {
   "complete": true,
   "record_id": "REQ-BDC-1105",
-  "index": ".sc/judge-jev/review/final-index-33-v3.json",
-  "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-  "definitions": ".sc/judge-jev/review/final-definitions-33-v4.ttl",
-  "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
+  "index": ".sc/judge-jev/review/final-index-33-v4.json",
+  "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v5.ttl",
+  "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
   "compared_records": [
     "ADR-BDC-1101",
     "ADR-BDC-1102",
@@ -54,32 +54,32 @@
       "statements": [
         {
           "modal": "Must",
-          "text": "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project."
+          "text": "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project."
         },
         {
           "modal": "Must",
-          "text": "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`."
+          "text": "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`."
         },
         {
           "modal": "Must",
-          "text": "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "text": "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         }
       ]
     },
-    "rationale": "ANC-006 assigns each Dolt database its own mount root and project identity check. ANC-016 requires one daemon process and one loopback port for all databases of one bd/Dolt server. These three obligations describe how databases are addressed and served by that daemon.",
+    "rationale": "ANC-006 and ANC-016 map each Dolt database to its own bd serve project while one daemon serves the databases of one bd/Dolt server. The pinned bd 1.4.2 project-mismatch response distinguishes its invalid_argument code from its project_mismatch reason.",
     "success_criteria": {
       "text": "",
       "acceptance_criteria": [
         {
-          "text": "Each configured Dolt database is served at its own `/db/<name>` mount root as one `bd serve` project.",
+          "text": "Each Dolt database is served at its own `/db/<name>` mount root as one bd serve project.",
           "checked": false
         },
         {
-          "text": "A request naming a different project in `Bd-Project-Id` is refused with problem code `project_mismatch`.",
+          "text": "A request whose Bd-Project-Id names a different project receives bd's problem body with code invalid_argument and reason project_mismatch.",
           "checked": false
         },
         {
-          "text": "The daemon topology for each bd/Dolt server has one process and one loopback port serving all of that server's Dolt databases.",
+          "text": "One daemon process on one loopback port serves every database of the configured bd/Dolt server.",
           "checked": false
         }
       ],
@@ -113,14 +113,14 @@
     }
   },
   "source": {
-    "briefs": ".sc/judge-jev/review/d4-d6/briefs-frozen-v1.json",
+    "briefs": ".sc/judge-jev/review/owner-design-final/project-mismatch-brief-v4.json",
     "brief": {
       "mode": "req",
       "record_id": "REQ-BDC-1105",
       "file": "docs/records/REQ-BDC-1105.md",
       "source": {
         "prd": "docs/plans/phase-e/plan.md",
-        "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+        "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "vars": {
         "id": "REQ-BDC-1105",
@@ -139,8 +139,8 @@
     "plan_snapshot": ".sc/judge-jev/review/d4-d6/plan-frozen-v1.md",
     "records_vs_design": "docs/plans/phase-e/records-vs-design.md",
     "discussion": "docs/plans/phase-e/discussion.md",
-    "source_commit": "81002d0",
-    "coverage": "All current brief obligations and constants are present in the candidate; these reviews make no implementation claim.",
+    "source_commit": "331038b",
+    "coverage": "All3 current obligations, acceptance criteria and rationale read against source331038b; code invalid_argument and reason project_mismatch are separately preserved.",
     "runtime_baseline_authority": [
       "48aad7b",
       "df97a20",
@@ -159,12 +159,13 @@
       ],
       "resolution": "Explicit owner selection of clean v0.7.1 supersedes the old baseline; current briefs and imported REQ1101/ADR1101 agree. Exact generation commit is recorded in E0.1 when generating. Anchor text has not been edited by this reviewer and is not claimed aligned.",
       "blocks_record_comparison": false,
-      "phase_acceptance_asserted": false
+      "phase_acceptance_asserted": false,
+      "followup_bead": "bdc-49h.17"
     }
   },
   "definitions_review": {
     "complete": true,
-    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v4.json",
+    "export": ".sc/judge-jev/review/final-definitions-by-record-33-v5.json",
     "all_record_contexts_read": [
       "ADR-BDC-1101",
       "ADR-BDC-1102",
@@ -200,12 +201,8 @@
       "REQ-BDC-1122",
       "REQ-BDC-1123"
     ],
-    "distinct_term_text_pairs_read": 117,
+    "distinct_term_text_pairs_read": 118,
     "candidate": [
-      {
-        "term": "/db/<name>",
-        "text": "The mount-root path for the Dolt database named by <name>."
-      },
       {
         "term": "Bd-Project-Id",
         "text": "The request header that names the project addressed by the request."
@@ -223,12 +220,20 @@
         "text": "The bd HTTP server command."
       },
       {
+        "term": "bd's problem body",
+        "text": "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+      },
+      {
         "term": "bd/Dolt server",
         "text": "One bd server whose Dolt databases are all served by one beads-cache daemon."
       },
       {
         "term": "daemon",
         "text": "The beads-cache server that serves the bd /v0 HTTP API."
+      },
+      {
+        "term": "invalid_argument",
+        "text": "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
       },
       {
         "term": "mount root",
@@ -240,7 +245,7 @@
       },
       {
         "term": "project_mismatch",
-        "text": "The problem code for a request whose Bd-Project-Id names a different project."
+        "text": "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
       }
     ],
     "assessment": "Current definitions narrow conflict to failed revision preconditions (including already_exists); no-expected-revision claims are excluded. Admitted claims pass project validation. Canonical monty-invoke is consistent with backend versus consumer-hook roles. No additional conflict, overlap or source gap identified.",
@@ -259,6 +264,13 @@
         "lead message01MAG0N561XTV95F0N2Q413DQT",
         "architect message01MAG0RMVDRWRZ7N88YSQHD9RF"
       ]
+    },
+    "project_mismatch_delta": {
+      "changed_context": "REQ-BDC-1105",
+      "other32_contexts_identical": true,
+      "invalid_argument": "code",
+      "project_mismatch": "reason",
+      "source": "331038b"
     }
   },
   "model_evidence": {
@@ -272,7 +284,7 @@
     "pairs": 68,
     "requests": 9,
     "skipped": [],
-    "scope": "Fresh runtime refresh plus preserved prior proof; every32 peers current, probabilities only leads.",
+    "scope": "Current33v4 corpus covered by latest changed-pair evidence and preserved full/earlier delta proofs; every32 peer reviewed without threshold filtering.",
     "v1_full": {
       "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-dry.json",
       "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
@@ -320,7 +332,22 @@
       "scope": "Only changed REQ1101 two statements and ADR1101 whole; other30 peer proofs retained"
     },
     "historical_v1_pairs": 68,
-    "current_effective_pairs": 68
+    "current_effective_pairs": 68,
+    "project_mismatch_refresh": {
+      "dry_run": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4-dry.json",
+      "actual": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "run_name": "owner-design-final-v4-REQ-BDC-1105",
+      "model": "jev-1.14.0",
+      "models": [
+        "jev-1.14.0"
+      ],
+      "pairs": 68,
+      "requests": 9,
+      "skipped": [],
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "scope": "Fresh A1105 against all32"
+    }
   },
   "table": [
     {
@@ -331,14 +358,14 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Decision: regenerate beads-cache from the sc-runtime v0.7.1 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source_snapshot": ".sc/judge-jev/review/owner-design-final/runtime-briefs-v3.json#ADR-BDC-1101"
       },
@@ -359,11 +386,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v3.json",
-      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -373,14 +401,14 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Decision: serve bd's /v0 API on one daemon with a /db/<name> mount per Dolt database. Forces: bd connect takes a mount root; bd serves one project per server; 30-50 databases, 5-10 active. Rejected: one daemon per database (process count), own API (stock bd could not connect), BDP now (only on bd main, experimental; deferred). Consequences. Positive: stock bd connect works against the cache with no bd change; one process serves all databases; bd's OpenAPI document is the contract. Negative: the daemon must follow bd's /v0 wire changes on every bd upgrade; bd's routes stay out of sc-runtime's generated OpenAPI and need their own spec path and the split_verb workaround; BDP clients are not served until a later phase. (Sources: ANC-005, ANC-006, ANC-016, ANC-018; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The ADR selects one daemon and database mounts; the REQ gives project-id rejection and exact process/port cardinality. Compatible refinement.",
@@ -390,22 +418,22 @@
           "partner": "ADR-BDC-1102",
           "statement_index": null,
           "statement": null,
-          "overlap_p": 0.33,
+          "overlap_p": 0.51,
           "relation": {
-            "A restricts B": 0.29,
-            "B restricts A": 0.05,
-            "both": 0.09,
-            "compatible": 0.55,
-            "unrelated": 0.02
+            "A restricts B": 0.07,
+            "B restricts A": 0.02,
+            "both": 0.01,
+            "compatible": 0.89,
+            "unrelated": 0.01
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -415,14 +443,14 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Decision: the cache is the local source of truth; writes commit locally and a transactional outbox delivers them. Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). Consequences. Positive: reads and writes answer without waiting on bd and keep working when the VPN or Wi-Fi drops; an acknowledged write survives a crash because the outbox row commits with it. Negative: bd sees local writes late, so other bd users read stale data until the pusher delivers; the cache can diverge from bd, which creates conflicts that someone must resolve; the outbox, pusher and conflict tables are code and storage the cache must own and test. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs local source-of-truth/outbox decision. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -442,12 +470,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -457,14 +485,14 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Decision: store conflicts as base, ours, theirs like Dolt and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs Dolt-shaped conflict decision. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -484,12 +512,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -499,14 +527,14 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope); HTTP only; calling bd through monty-invoke (declined by the owner: Monty is for scripted jobs and hooks such as the conflict hook and sync rules, not for calling bd). Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The high model restriction lead compares inbound project topology with outbound transport selection. Acting as a bd-compatible project does not require a local bd serve child.",
@@ -518,20 +546,20 @@
           "statement": null,
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.39,
-            "B restricts A": 0.09,
-            "both": 0.28,
-            "compatible": 0.05,
-            "unrelated": 0.19
+            "A restricts B": 0.07,
+            "B restricts A": 0.04,
+            "both": 0.06,
+            "compatible": 0.13,
+            "unrelated": 0.7
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -541,14 +569,14 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Problem: btit and beads-cache both need to read and write bd, but today each would carry its own copy of the backend code; btit's traits live inside its src-tauri app and sc-beads is an unpublished verbatim copy, so fixes drift between the two. A consumer that talks to bd over the CLI must not be forced to compile an HTTP client, and the reverse. Decision: sc-beads (trait), sc-bd-cli and sc-bd-http, published to crates.io, used by beads-cache and btit; async by default with a sync feature. Forces: btit has the same traits inside src-tauri; two backends share one trait. Rejected: one crate with both transports (forces dependencies), sync-only trait (both consumers use tokio). Consequences. Positive: btit and beads-cache share one tested backend API; a consumer links only the transport it uses; async by default matches both tokio consumers. Negative: three crates must be versioned and published together on crates.io; a trait change needs agreement with btit; the sync feature doubles the trait surface that must be tested. (Sources: ANC-009, ANC-010; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs shared published backend-crate ownership. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -560,20 +588,20 @@
           "statement": null,
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.02,
+            "A restricts B": 0.03,
             "B restricts A": 0.01,
             "both": 0.0,
             "compatible": 0.04,
-            "unrelated": 0.93
+            "unrelated": 0.92
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -583,14 +611,14 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Decision: the conflict hook is an extension point for consumers, as sc-cron jobs are. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function (argv from configuration, never a shell). The product ships no hook script and its code names no consumer, carrying ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. The first consumer's hook, kept in its agent tooling outside the product, sends an agent message through monty-invoke and may render it with sc-compose. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not, and each consumer wants to react differently. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A shipped hook script with a single notify command: it fixes what a consumer can do (one message to one recipient) when consumers want different actions. (3) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (4) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and pile up, since nothing is discarded. (5) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: any consumer can act on conflicts its own way with no product change; the hook uses the same job model operators already configure for cron; lint_no_atm.py enforces neutrality mechanically. Negative: a consumer that wants notifications must write and configure a hook script; the product offers no notification out of the box. (Sources: ANC-015, ADR-BDC-0010, D-6 decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs consumer-configured job/run-host extension point. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -610,12 +638,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -625,15 +653,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
           "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Reads and writes on /v0 are answered from the local store without waiting on bd; when bd is unreachable they still answer. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs local answers independent of bd connectivity. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -645,10 +673,10 @@
           "statement": "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.02,
+            "A restricts B": 0.03,
             "B restricts A": 0.01,
-            "both": 0.0,
-            "compatible": 0.14,
+            "both": 0.01,
+            "compatible": 0.12,
             "unrelated": 0.83
           }
         },
@@ -661,18 +689,18 @@
           "relation": {
             "A restricts B": 0.02,
             "B restricts A": 0.01,
-            "both": 0.0,
+            "both": 0.01,
             "compatible": 0.08,
-            "unrelated": 0.89
+            "unrelated": 0.88
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -682,15 +710,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state.",
           "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Two separate obligations, one statement each. (1) After a daemon crash and restart, every write that was acknowledged to a client is still in the local store, with its outbox entry in the state it had before the crash. (2) After restart, outbox entries in state pending are delivered to bd under REQ-BDC-1109's rules; entries in state refused or conflict are not sent again (REQ-BDC-1109). (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs preserved writes/outbox state after crash. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -705,8 +733,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.02,
-            "unrelated": 0.98
+            "compatible": 0.03,
+            "unrelated": 0.97
           }
         },
         {
@@ -719,17 +747,17 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.0,
-            "unrelated": 1.0
+            "compatible": 0.02,
+            "unrelated": 0.98
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -739,15 +767,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
           "Each test MUST pass the same way on every run."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Tests drive logic with controlled inputs and use no sleeps, real time, races, event-loop ordering or load; a test passes the same way on every run. (Sources: intent.md, owner rule; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs deterministic test inputs. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -762,8 +790,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.01,
             "both": 0.0,
-            "compatible": 0.03,
-            "unrelated": 0.96
+            "compatible": 0.02,
+            "unrelated": 0.97
           }
         },
         {
@@ -781,12 +809,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -796,15 +824,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
           "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new and vars db=sqlite, mcp=true, cron=true, ui=none. Daemon, config, logging, transport and storage come from sc-runtime crates, not beads-cache code. (Sources: ANC-001, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source_snapshot": ".sc/judge-jev/review/owner-design-final/runtime-briefs-v3.json#REQ-BDC-1101"
       },
@@ -839,11 +867,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v3.json",
-      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_baseline_review": "Full current imported baseline objects and attached v0.7.1 contexts read against whole peer/source responsibilities. Clean v0.7.1 scaffold with unchanged runtime ownership is compatible with this pair. No new missing source duty or incompatible behavior.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -853,16 +882,16 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The store schema MUST be taken from bd v1.4.2.",
           "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
           "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each. (1) The store schema is taken from bd v1.4.2. (2) The /v0 wire types are generated from bd v1.4.2's openapi.v0.yaml. (3) The conformance fixtures are bd v1.4.2's recorded --json output. (Sources: ANC-003; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs pinned schema, wire-type and fixture provenance. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -891,8 +920,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.02,
-            "unrelated": 0.98
+            "compatible": 0.03,
+            "unrelated": 0.97
           }
         },
         {
@@ -910,12 +939,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -925,16 +954,16 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.",
           "The store MUST NOT have an is_blocked column.",
           "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each. (1) The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters), except the issues.is_blocked column. (2) The store has no is_blocked column, because ready and blocked are calculated and never stored (owner decision D-1; REQ-BDC-1114). (3) beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004, ANC-017, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs schema layout with the D-1 blocked-state exclusion. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -977,17 +1006,17 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.0,
-            "unrelated": 1.0
+            "compatible": 0.01,
+            "unrelated": 0.99
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -997,31 +1026,31 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
           "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "The daemon serves bd's /v0 HTTP API as defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml (handshake api_version v0, wire_revision 2, problem+json errors), so that stock bd 1.4.2 bd connect accepts it. (Sources: ANC-005; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
-      "review": "The candidate governs database/project mounts and daemon process topology; the peer governs pinned bd HTTP contract and stock-client acceptance. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
+      "review": "1104 requires pinned bd1.4.2 HTTP compatibility;1105 now spells the compatible project-validation response code invalid_argument/reason project_mismatch. No contrary code remains in the current1105 object/context.",
       "model_entries": [
         {
           "item": "REQ-BDC-1105",
           "partner": "REQ-BDC-1104",
           "statement_index": 1,
           "statement": "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
-          "overlap_p": 0.0,
+          "overlap_p": 0.01,
           "relation": {
-            "A restricts B": 0.02,
+            "A restricts B": 0.07,
             "B restricts A": 0.01,
-            "both": 0.01,
-            "compatible": 0.18,
-            "unrelated": 0.78
+            "both": 0.02,
+            "compatible": 0.31,
+            "unrelated": 0.59
           }
         },
         {
@@ -1031,20 +1060,20 @@
           "statement": "Stock bd v1.4.2 `bd connect` MUST accept the daemon.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.04,
+            "A restricts B": 0.03,
             "B restricts A": 0.01,
             "both": 0.0,
-            "compatible": 0.22,
-            "unrelated": 0.73
+            "compatible": 0.21,
+            "unrelated": 0.75
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1054,16 +1083,16 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "`GET /v0/beads/context` MUST list exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat.",
           "`GET /v0/beads/context` MUST omit any `/v0` operation the daemon does not implement from its capabilities.",
           "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs MVP capabilities and unsupported-operation responses. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1078,8 +1107,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.0,
-            "unrelated": 1.0
+            "compatible": 0.01,
+            "unrelated": 0.99
           }
         },
         {
@@ -1092,8 +1121,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.02,
-            "unrelated": 0.98
+            "compatible": 0.01,
+            "unrelated": 0.99
           }
         },
         {
@@ -1103,20 +1132,20 @@
           "statement": "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.0,
+            "A restricts B": 0.01,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.05,
-            "unrelated": 0.95
+            "compatible": 0.09,
+            "unrelated": 0.9
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1126,15 +1155,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
           "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "bd verbs, including bd create, run through the stock bd CLI connected to the daemon. The bdc CLI holds only the bdc cache and bdc daemon command groups. (Sources: ANC-008; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs CLI command ownership. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1149,8 +1178,8 @@
             "A restricts B": 0.01,
             "B restricts A": 0.01,
             "both": 0.0,
-            "compatible": 0.06,
-            "unrelated": 0.92
+            "compatible": 0.03,
+            "unrelated": 0.95
           }
         },
         {
@@ -1160,20 +1189,20 @@
           "statement": "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.0,
+            "A restricts B": 0.01,
             "B restricts A": 0.01,
             "both": 0.0,
-            "compatible": 0.16,
-            "unrelated": 0.83
+            "compatible": 0.23,
+            "unrelated": 0.75
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1183,16 +1212,16 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Every /v0 write MUST be committed to the local store.",
           "The daemon MUST answer a /v0 write without contacting bd.",
           "A /v0 write\u2019s outbox entry MUST be inserted in the same transaction as the write."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each. (1) Every /v0 write is committed to the local store. (2) The daemon answers a /v0 write without contacting bd. (3) A /v0 write's outbox entry is inserted in the same transaction as the write. Definition: a /v0 write is a request to one of the write operations REQ-BDC-1106 lists that the daemon accepts after its project check and local validation; a request answered with 400, 404 or 409 is not a /v0 write. (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The final admitted-write definition applies only after project check/local validation;400/404/409 commits/enqueues nothing. A project_mismatch request refused by1105 is outside1108 local commitment.",
@@ -1207,8 +1236,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.08,
-            "unrelated": 0.92
+            "compatible": 0.07,
+            "unrelated": 0.93
           }
         },
         {
@@ -1218,11 +1247,11 @@
           "statement": "The daemon MUST answer a /v0 write without contacting bd.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.04,
-            "B restricts A": 0.02,
+            "A restricts B": 0.03,
+            "B restricts A": 0.01,
             "both": 0.01,
-            "compatible": 0.13,
-            "unrelated": 0.8
+            "compatible": 0.17,
+            "unrelated": 0.78
           }
         },
         {
@@ -1235,17 +1264,17 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.01,
-            "unrelated": 0.99
+            "compatible": 0.02,
+            "unrelated": 0.98
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1255,16 +1284,16 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
           "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
           "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each. (1) Order: the pusher delivers a pending outbox entry only after every earlier entry for the same issue, and every entry it has an after-edge to, is confirmed by bd or is in state resolved. (2) Retry: an entry whose delivery failed because bd was unavailable is sent again on the next push. (3) Kept state: an entry refused by bd, or failing its precondition, is never sent again. (Keeping that entry and its conflict rows is REQ-BDC-1112's obligation.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs delivery prerequisites, retry and no resend after refusal. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1307,17 +1336,17 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.06,
-            "unrelated": 0.94
+            "compatible": 0.04,
+            "unrelated": 0.96
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1327,16 +1356,16 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Each issue created locally MUST receive an id minted with bd's algorithm.",
           "If bd already holds the id when the create is delivered, the create MUST be recorded as a conflict.",
           "A locally minted id MUST NOT change after delivery to bd."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each. (1) An issue created locally receives an id minted with bd's algorithm (sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix). (2) A locally minted id is never changed after delivery to bd. (3) If bd already holds that id when the create is delivered, the create is recorded as a conflict. (Sources: plan.md 3.4, decision D-2; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs final local issue identifiers and collision handling. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1379,17 +1408,17 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.04,
-            "unrelated": 0.96
+            "compatible": 0.02,
+            "unrelated": 0.98
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1399,14 +1428,14 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "A bead stored in the cache MUST be a member of a configured scope or block such a member, directly or transitively."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Two separate obligations, one statement each. (1) A pull stores every bead that matches a configured scope, and every bead that blocks such a bead, directly or transitively. (2) The cache stores no bead that is neither a member of a configured scope nor a bead blocking such a member, directly or transitively. Worked case: a (in scope) is blocked by b, b is blocked by c (both out of scope); after a pull the cache holds a, b and c. (Owner decision D-7, bdc-49h.16, may add an exception for beads with pending local writes; the brief is held until it is decided.) (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs held cache-membership/positive-closure contract. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership. This peer remains held underD7; the missing positive-closure duty and pending-local-write membership exception are not claimed resolved.",
@@ -1419,19 +1448,19 @@
           "overlap_p": 0.0,
           "relation": {
             "A restricts B": 0.0,
-            "B restricts A": 0.0,
+            "B restricts A": 0.01,
             "both": 0.0,
-            "compatible": 0.02,
-            "unrelated": 0.98
+            "compatible": 0.03,
+            "unrelated": 0.96
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1441,16 +1470,16 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "For each conflict, the cache MUST store base, ours and theirs rows as Dolt does.",
           "The cache MUST keep both versions until the conflict is resolved.",
           "A conflict resolution MUST choose ours, theirs or a merged row as its result."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does. Writes that carry no expected revision, such as claims, never fail a precondition, so a refused claim is not a conflict (REQ-BDC-1123). (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source_snapshot": ".sc/judge-jev/review/owner-design-final/changed-peer-briefs-v2.json#REQ-BDC-1112"
       },
@@ -1480,8 +1509,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.0,
-            "unrelated": 1.0
+            "compatible": 0.01,
+            "unrelated": 0.99
           }
         },
         {
@@ -1499,11 +1528,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v2.json",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1513,16 +1543,16 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs rows.",
           "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
           "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base, ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs configured conflict-job invocation and failure isolation. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1570,12 +1600,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1585,15 +1615,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
           "The store MUST NOT keep materialized ready or blocked state."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state. (Sources: ANC-017; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs computed ready/blocked answers without stored state. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1622,17 +1652,17 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.0,
-            "unrelated": 1.0
+            "compatible": 0.01,
+            "unrelated": 0.99
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1642,16 +1672,16 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`.",
           "The backend trait\u2019s methods MUST be async (tokio) by default.",
           "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each. (1) The sc-beads crate defines the backend trait with methods context, list_page, get_many, dependencies and apply. (2) The trait's methods are async (tokio) by default. (3) A blocking variant of the trait exists only when the cargo feature named sync is enabled, as in sc-storage. sc-beads, sc-bd-cli and sc-bd-http are published to crates.io and used by beads-cache and btit (context; ADR-BDC-1106 records it). (Sources: ANC-009, ANC-010, plan.md 3.1; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs backend API with list_page and feature-gated blocking. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1666,8 +1696,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.0,
-            "unrelated": 1.0
+            "compatible": 0.01,
+            "unrelated": 0.99
           }
         },
         {
@@ -1680,8 +1710,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.01,
-            "unrelated": 0.99
+            "compatible": 0.02,
+            "unrelated": 0.98
           }
         },
         {
@@ -1694,17 +1724,17 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.01,
-            "unrelated": 0.99
+            "compatible": 0.02,
+            "unrelated": 0.98
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1714,15 +1744,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
           "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Two separate obligations, one statement each. (1) The sc-bd-cli crate implements the sc-beads backend trait by running the bd CLI with --json. (2) When no remote bd server URL is configured, the daemon uses sc-bd-cli as its transport to bd. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106, not here. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs CLI backend implementation/default selection. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1737,8 +1767,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.03,
-            "unrelated": 0.97
+            "compatible": 0.02,
+            "unrelated": 0.98
           }
         },
         {
@@ -1751,17 +1781,17 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.01,
-            "unrelated": 0.99
+            "compatible": 0.02,
+            "unrelated": 0.98
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1771,19 +1801,19 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
           "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
           "The daemon MUST NOT start or supervise a `bd serve` process."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each. (1) The sc-bd-http crate implements the sc-beads backend trait over a remote bd serve /v0 API. (2) The daemon uses sc-bd-http only when a remote bd server URL is configured. (3) The daemon never starts or supervises a bd serve process. Publication and sharing with btit belong to REQ-BDC-1115 and ADR-BDC-1106. (Sources: ANC-009, ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
-      "review": "Serving a project compatible with bd serve is not starting/supervising the bd serve executable. The protocol-mount duty and child-process prohibition coexist.",
+      "review": "Database mounts behaving as bd serve projects do not require starting bd serve.1105 one daemon process/cardinality coexists with1117 prohibition on daemon supervision of a remote bd serve process.",
       "model_entries": [
         {
           "item": "REQ-BDC-1105",
@@ -1792,11 +1822,11 @@
           "statement": "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.07,
+            "A restricts B": 0.1,
             "B restricts A": 0.02,
-            "both": 0.01,
-            "compatible": 0.2,
-            "unrelated": 0.7
+            "both": 0.02,
+            "compatible": 0.21,
+            "unrelated": 0.65
           }
         },
         {
@@ -1806,11 +1836,11 @@
           "statement": "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.0,
+            "A restricts B": 0.01,
             "B restricts A": 0.01,
-            "both": 0.0,
-            "compatible": 0.08,
-            "unrelated": 0.91
+            "both": 0.01,
+            "compatible": 0.09,
+            "unrelated": 0.88
           }
         },
         {
@@ -1818,22 +1848,22 @@
           "partner": "REQ-BDC-1117",
           "statement_index": 3,
           "statement": "The daemon MUST NOT start or supervise a `bd serve` process.",
-          "overlap_p": 0.02,
+          "overlap_p": 0.05,
           "relation": {
             "A restricts B": 0.27,
-            "B restricts A": 0.18,
+            "B restricts A": 0.1,
             "both": 0.17,
-            "compatible": 0.3,
-            "unrelated": 0.08
+            "compatible": 0.36,
+            "unrelated": 0.1
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1843,15 +1873,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
           "The Python package MUST NOT contain cache, store or sync logic."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "The Python package is a thin HTTP client of the daemon's /v0 API; it holds no cache, store or sync logic. (Sources: plan.md 2, task E3.2; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs thin Python client ownership. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1864,10 +1894,10 @@
           "overlap_p": 0.0,
           "relation": {
             "A restricts B": 0.01,
-            "B restricts A": 0.0,
+            "B restricts A": 0.01,
             "both": 0.0,
-            "compatible": 0.11,
-            "unrelated": 0.88
+            "compatible": 0.2,
+            "unrelated": 0.78
           }
         },
         {
@@ -1877,20 +1907,20 @@
           "statement": "The Python package MUST NOT contain cache, store or sync logic.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.01,
+            "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.04,
-            "unrelated": 0.95
+            "compatible": 0.03,
+            "unrelated": 0.97
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1900,14 +1930,14 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "The daemon's MCP tools are generated from the typed admin operation list registered with sc-runtime; no MCP tool is written by hand. (Sources: plan.md task E3.4; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs generated typed-admin MCP tools. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -1927,12 +1957,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -1942,9 +1972,9 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Each Dolt database MUST have its own SQLite file in the data directory.",
@@ -1952,7 +1982,7 @@
           "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database.",
           "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Four separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (4) A request for a database whose file was closed reopens the file and is answered from it. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "One process/port can mount multiple databases while each database file is opened on demand, closed after1h idle and reopened for a later request. D-4 explicitly supplies reopening.",
@@ -1964,11 +1994,11 @@
           "statement": "Each Dolt database MUST have its own SQLite file in the data directory.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.01,
+            "A restricts B": 0.02,
             "B restricts A": 0.01,
-            "both": 0.0,
+            "both": 0.01,
             "compatible": 0.3,
-            "unrelated": 0.68
+            "unrelated": 0.66
           }
         },
         {
@@ -1978,11 +2008,11 @@
           "statement": "A Dolt database\u2019s SQLite file MUST be opened on the first request for that database.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.03,
-            "B restricts A": 0.02,
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
             "both": 0.01,
-            "compatible": 0.53,
-            "unrelated": 0.41
+            "compatible": 0.4,
+            "unrelated": 0.56
           }
         },
         {
@@ -1992,11 +2022,11 @@
           "statement": "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.08,
-            "B restricts A": 0.02,
-            "both": 0.02,
-            "compatible": 0.2,
-            "unrelated": 0.68
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.01,
+            "compatible": 0.09,
+            "unrelated": 0.87
           }
         },
         {
@@ -2006,20 +2036,20 @@
           "statement": "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.01,
+            "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.16,
-            "unrelated": 0.83
+            "compatible": 0.07,
+            "unrelated": 0.93
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -2029,15 +2059,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
           "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Two separate obligations, one statement each. (1) In the same transaction as a /v0 write, the cache records an after-edge from the write's outbox entry to the pending outbox create of every locally created issue the write references: a dependency target, a create's parent_id or dependencies, or a child id of the form parent.N. (2) An outbox entry with an after-edge to an entry in state refused or conflict stays pending. (Delivery order over these edges is REQ-BDC-1109's obligation.) (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs atomic after-edge recording and dependent retention. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -2052,8 +2082,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.0,
-            "unrelated": 1.0
+            "compatible": 0.01,
+            "unrelated": 0.99
           }
         },
         {
@@ -2071,12 +2101,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -2086,15 +2116,15 @@
       "status": "reviewed",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "Resolving a conflict MUST set its outbox entry to state `resolved`.",
           "After a conflict is resolved, each later pending outbox entry for that issue MUST be sent with theirs' revision as its expected revision."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Two separate obligations, one statement each. (1) Resolving a conflict sets its outbox entry to state resolved. (The local version itself is kept by REQ-BDC-1112.) (2) After a conflict is resolved, later pending outbox entries for that issue are sent with theirs' revision as their expected revision. (Choosing ours, theirs or merged is REQ-BDC-1112; delivery order is REQ-BDC-1109.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
       },
       "review": "The candidate governs database/project mounts and daemon process topology; the peer governs post-conflict outbox progression. Full-object/source/definition review finds compatible or distinct responsibilities rather than incompatible behavior or duplicated unclear ownership.",
@@ -2123,17 +2153,17 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.01,
-            "unrelated": 0.99
+            "compatible": 0.0,
+            "unrelated": 1.0
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck.json",
-      "retention_basis": "Imported peer and candidate objects byte-equivalent as JSON values to v1; only1112/1123 changed. Full v1 model/manual proof retained; current definitions additionally reviewed.",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     },
     {
       "candidate": "REQ-BDC-1105",
@@ -2143,20 +2173,20 @@
       "status": "resolved",
       "evidence": {
         "candidate_clauses": [
-          "The daemon MUST serve each Dolt database under its own `/db/<name>` mount root as one `bd serve` project.",
-          "For a request whose `Bd-Project-Id` names a different project, the daemon MUST refuse the request with problem code `project_mismatch`.",
-          "For each bd/Dolt server, the daemon MUST serve all of its Dolt databases in exactly one process on one loopback port."
+          "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.",
+          "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+          "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
         ],
         "peer_clauses": [
           "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
           "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`.",
           "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
         ],
-        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with problem code project_mismatch. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
+        "candidate_source": "Three separate obligations, one statement each. (1) Each Dolt database is served under its own mount root /db/<name>, behaving as one bd serve project. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml). (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim, the cache replaces the local issue row with bd's current row. (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)",
         "peer_source_snapshot": ".sc/judge-jev/review/owner-design-final/changed-peer-briefs-v2.json#REQ-BDC-1123"
       },
-      "review": "1123 now applies only to admitted claims. Its exact definition requires passing daemon validation including1105 Bd-Project-Id. Wrong-project requests remain refused; admitted offline claims succeed. Owner108ad0a and ruling01MAFZVE3PHJJSM0F9Z995S65T resolve the v1 admission ambiguity.",
+      "review": "Admission still requires the1105 project check. Wrong-project requests receive invalid_argument/project_mismatch before admission; admitted offline claims succeed. Historical admission finding remains resolved.",
       "model_entries": [
         {
           "item": "REQ-BDC-1105",
@@ -2165,8 +2195,8 @@
           "statement": "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
           "overlap_p": 0.0,
           "relation": {
-            "A restricts B": 0.02,
-            "B restricts A": 0.0,
+            "A restricts B": 0.01,
+            "B restricts A": 0.01,
             "both": 0.0,
             "compatible": 0.04,
             "unrelated": 0.94
@@ -2182,8 +2212,8 @@
             "A restricts B": 0.0,
             "B restricts A": 0.0,
             "both": 0.0,
-            "compatible": 0.02,
-            "unrelated": 0.98
+            "compatible": 0.01,
+            "unrelated": 0.99
           }
         },
         {
@@ -2201,11 +2231,12 @@
           }
         }
       ],
-      "index": ".sc/judge-jev/review/final-index-33-v3.json",
-      "index_sha256": "32e07c94e8dd23501e89864cc35db899d02343021ed1be88f29f90e156b96041",
-      "definitions_sha256": "c8d272b0cd8d5d37597389f3592d1c66748c7f1a90701db825f21f3890389a22",
-      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v2.json",
-      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately."
+      "index": ".sc/judge-jev/review/final-index-33-v4.json",
+      "index_sha256": "4916d1ad7633ebe0f80deef443f03fa8686bcc16ed76aa87c6095f0054b390e4",
+      "definitions_sha256": "80684e95d042b6a1da2d871bf07ab79701492373d5612b089df57fc0b45972ee",
+      "model_evidence_file": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/crosscheck-v4.json",
+      "runtime_retention_basis": "Both candidate/peer objects and attached contexts unchanged from prior snapshot; prior full/delta proof retained. Two changed runtime contexts read separately.",
+      "project_mismatch_review": "Current1105 whole object/source/attached terms read. Wrong-project refusal has code invalid_argument and reason project_mismatch; mount/process cardinality obligations are unchanged in meaning. No new conflict, overlap or source gap with the whole peer."
     }
   ],
   "findings": [
@@ -2234,7 +2265,9 @@
       "qualification": "Potential v1 boundary ambiguity, not a claim that every interpretation is inconsistent. The approved /v0write boundary may be inherited conceptually, but1123 uses its own separately defined /v0claim term.",
       "resolution": "1123s1 now applies to admitted /v0 claims. Attached definition explicitly requires daemon request validation including1105 project-id check. A wrong-project request is refused before admission; it is outside the offline-success obligation.",
       "current_compared_clause": "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
-      "current_definition": "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon\u2019s request validation, including the Bd-Project-Id check of REQ-BDC-1105."
+      "current_definition": "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon\u2019s request validation, including the Bd-Project-Id check of REQ-BDC-1105.",
+      "current_candidate_clause": "A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.",
+      "latest_source_correction": "331038b corrects code/reason without altering the admission boundary."
     }
   ],
   "known_external_findings": [
@@ -2311,5 +2344,11 @@
     ],
     "definition_authority": ".sc/judge-jev/review/d4-d6/definition-rulings.json",
     "v1_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/cross-record-review-v1.json"
+  },
+  "project_mismatch_freeze_verification": {
+    "changed_object_and_context": "REQ-BDC-1105",
+    "other32_objects_and_contexts_identical": true,
+    "owner_source": "331038b",
+    "previous_review": ".sc/judge-jev/review/owner-design-final/REQ-BDC-1105/cross-record-review-v3-v4.json"
   }
 }
