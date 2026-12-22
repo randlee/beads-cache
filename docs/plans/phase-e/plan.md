@@ -3,7 +3,7 @@
 Status: draft for owner review, 2026-12-22. Epic `bdc-49h`. Architect arch-bdc.
 Intent: [intent.md](intent.md). Anchors: [anchors.json](anchors.json) (ANC-001 to ANC-020). Context: `.sc/hexide/context.md`.
 Pins:
-- sc-runtime `v0.7.0` (commit `23f4e0c`)
+- sc-runtime `v0.7.1`: a clean install (`just new`), not a port of today's crates (owner, 2026-12-22). At planning time 0.7.1 exists as `release-candidate-v0.7.1` (e268652); E0.1 generates from the `v0.7.1` tag once it is published.
 - bd `v1.4.2`, schema v74, `/v0` wire revision 2, `openapi.v0.yaml` info.version 0.1.0
 
 Records are written after this plan, by req-author from the sc-compose template. Every existing REQ, NFR and ADR is removed and rewritten (owner, 2026-12-22). This plan names the record each wave needs, and req-author writes the records.
@@ -22,24 +22,24 @@ adapters:  store-sqlite (bd schema v74 + cache tables)        sc-beads::Backend 
 runtime:   sc-runtime 0.7: DaemonBuilder, sc-config, sc-observability, sc-cron, monty-invoke
 ```
 
-Generated with `just new` at `v0.7.0`, using `{"project_name":"beads-cache","db":"sqlite","mcp":true,"cron":true,"ui":"none","licence":"MIT"}`.
+Generated with `just new` at `v0.7.1`, using `{"project_name":"beads-cache","db":"sqlite","mcp":true,"cron":true,"ui":"none","licence":"MIT"}`.
 
 ## 2. Module map
 
 | Module | Source | Fate of today's code |
 |---|---|---|
-| `crates/sc-beads` (published) | port of `crates/sc-beads` | Kept: btit traits, types, clock, testing fake. New: async `Backend` trait, `/v0` types generated from bd's OpenAPI document. Replaced: `row/generated.rs`. |
-| `crates/sc-bd-cli` (published) | port of `crates/sc-bd-cli` | argv builders, bounded runner, error classification ported to tokio. Keeping `dolt.rs`/`locks.rs` is btit's call (§9 D-3). |
+| `crates/sc-beads` (published) | rewritten in place, from the records | New: async `Backend` trait, `/v0` types generated from bd's OpenAPI document, contract suite. The btit-facing traits and legacy rows stay until btit's review (D-3, 2026-12-23) decides their move to v0. |
+| `crates/sc-bd-cli` (published) | rewritten on tokio, from the records | `Backend` over the bd CLI. Today's argv builders, runner and error classification are reference only. `dolt.rs`/`locks.rs` are decided at btit's review (D-3). |
 | `crates/sc-bd-http` (published, new) | new | `Backend` over a remote `bd serve` `/v0`, using the shared generated types. |
 | `crates/api-types` (generated) | template | `bdc cache …` operation names and request types. |
-| `crates/service` (generated) | template + port of `bd-cache` and `bd-cache-model` domain | scopes, pull, outbox, pusher, conflicts, local ids, ready rules (`bd-cache/src/ready.rs`). |
+| `crates/service` (generated) | template, then new code from the records | scopes, pull, outbox, pusher, conflicts, local ids, ready and blocked (bd 1.4.2's blocked predicate, `issueops/blockedstate.go`). Today's `bd-cache` and `bd-cache-model` are reference only. |
 | `crates/store-sqlite` (generated) | template + new migrations | bd v74 core tables translated from MySQL to SQLite, plus cache tables. |
 | `crates/daemon` (generated) | template | `ops.rs` (typed admin ops), `bd_v0/` (bd routes), `mounts.rs` (per-database mount), `cron.rs`. |
 | `crates/cli` (generated) | template | `bdc cache …`, `bdc daemon`. |
 | `python/` | new | thin `/v0` client, no Rust. |
 | everything else in `crates/` | — | deleted at the end of wave 4 (git history keeps them as reference; `integrate/phase-d` is abandoned, ADR-BDC-1101). |
 
-Baseline, from the crate survey: 67.4k src lines today. About 24k are worth porting (sc-beads and sc-bd-cli about 15.6k, domain about 7.5k, glue about 1k), and about 43k are dropped.
+Baseline: 67.4k src lines today. Phase E is a rewrite, not a port (ANC-020: current code is reference only). Nothing is carried over by default; the size is estimated when the design is final (owner Q23).
 
 ## 3. Seams (Rust)
 
@@ -281,7 +281,7 @@ The context handler returns `api_version:"v0"`, `wire_revision:2`, `min_client_w
 Mode lite, width up to 4. Review mode by wave: wave 1 aggressive, wave 2 normal, waves 3 and 4 conservative. Task ids E0.x–E3.x below belong to waves 1–4.
 
 ### Wave 1: scaffold and contracts (serial, 1 dev)
-- E0.1 Generate the workspace at `v0.7.0` into `app/` beside `crates/`, delete the widget example, and pin bd 1.4.2. Commit the generated tree unmodified first, so the template diff stays reviewable.
+- E0.1 Generate the workspace fresh at `v0.7.1` into `app/` beside `crates/` (a clean install; the 0.7.0 prototype is reference only), delete the widget example, and pin bd 1.4.2. Commit the generated tree unmodified first, so the template diff stays reviewable.
 - E0.2 `sc-beads`: add the async `Backend`, `Write`, `Applied` and `BackendError`. Generate `v0` types from the vendored `openapi.v0.yaml` and check them in, with a `just v0-regen` diff check. Keep the btit traits unchanged.
 
 **Worked test (E0.2)**, deterministic, no I/O:
@@ -296,9 +296,9 @@ async fn fake_backend_reports_precondition_with_theirs() {
 ```
 
 ### Wave 2: read path (parallel, 4 devs)
-- E1.1 `store-sqlite`: the v74 tables and cache tables, `StorageRow` impls, and the ready/blocked queries (ready rules ported from `bd-cache/src/ready.rs`).
-- E1.2 `sc-bd-cli` on tokio: port `bounded.rs` and `runner.rs` to `tokio::process`, implement `Backend` (argv from `argv.rs`, guards from `cache.rs`). Contract suite against `FakeBd`.
-- E1.3 Pull: scope sync ported from `bd-cache/src/sync.rs`, plus the new blocker closure (fetch every bead that blocks a member, transitively, and mark it `why='blocker'`). Membership, cursor and fingerprint as today.
+- E1.1 `store-sqlite`: the v74 tables and cache tables, `StorageRow` impls, and the ready/blocked queries, written from bd 1.4.2's blocked predicate.
+- E1.2 `sc-bd-cli` on tokio: a new bounded runner on `tokio::process` implementing `Backend`, with today's `bounded.rs`, `runner.rs`, `argv.rs` and `cache.rs` as reference only. Contract suite against `FakeBd`.
+- E1.3 Pull (§3.7): entries and exits queries, id sweep, and the blocker closure: every bead that blocks a member transitively, each held issue's parent chain, and the children behind a waits-for gate, marked `why='blocker'`. Today's `bd-cache/src/sync.rs` is reference only.
 - E1.4 `/v0` reads: mounts, context, healthz, ready, blocked, issues list/query/get, dependencies, the problem body, the project-id check.
 
 **Worked test (E1.3)**, blocker closure:
@@ -361,7 +361,7 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 
 | Id | Title | Source |
 |---|---|---|
-| REQ-BDC-1101 | Workspace generated from the sc-runtime v0.7.0 template | ANC-001, ANC-020 |
+| REQ-BDC-1101 | Workspace generated from the sc-runtime v0.7.1 template | ANC-001, ANC-020 |
 | REQ-BDC-1102 | bd 1.4.2 is the pinned bd version | ANC-003 |
 | REQ-BDC-1103 | Store schema matches bd v1.4.2 (v74); no BD-CACHE v3 migration | ANC-004 |
 | REQ-BDC-1104 | Daemon serves bd's /v0 API; stock bd connect accepts it | ANC-005 |
@@ -399,14 +399,14 @@ REQ-1115 to 1117 and ADR-1106 are written now. btit's architect reviews them on 
 
 ## 6. Upstream (sc-runtime architect)
 
-- U-1: sc-runtime documents a Monty messaging host (`docs/sc-cron/monty-generated-example.md`) that is not implemented at `v0.7.0`. We do not depend on it: §3.5 gives hook scripts a generic `run` host function over configured commands.
+- U-1: sc-runtime documents a Monty messaging host (`docs/sc-cron/monty-generated-example.md`) that is not implemented at `v0.7.0` or `v0.7.1`. We do not depend on it: §3.5 gives hook scripts a generic `run` host function over configured commands.
 - Settled 2026-12-22: `:verb` routing, bd bodies, reserved paths, spec separation, SSE drain. No supervision request (ANC-011).
 
 ## 7. Size estimate (preliminary, set firm at wave cut)
 
 | | lines |
 |---|---|
-| Ported (sc-beads, sc-bd-cli, domain, glue) | about 24k, then 10–20% trimmed in porting |
+| Rewritten (sc-beads, sc-bd-cli, service, store, daemon) | estimated when the design is final (owner Q23) |
 | New: `/v0` handlers 4k, store 2.5k, outbox and pusher 1.5k, conflicts and hook 1k, blocker closure 0.5k, ids 0.3k, sc-bd-http 2.5k, admin and CLI 1k | about 13k |
 | Generated template code kept | about 3k |
 | **Total** | **about 38k src (−44% from 67.4k)** |
