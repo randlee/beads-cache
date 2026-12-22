@@ -65,4 +65,4 @@ The code in `crates/` today, and on `integrate/phase-d`, is **reference only**. 
 ## Open as of 2026-12-22
 
 - **btit architect:** the shared crate API is agreed with them before any bead touching `sc-beads`, `sc-bd-cli` or `sc-bd-http` is cut.
-- **Decision beads:** `bdc-49h.1` (idle-close period), `bdc-49h.2` (keep the consumer-neutral rule, ADR-BDC-0010), `bdc-49h.3` (btit architect).
+- **Decision beads:** `bdc-49h.1` (idle-close period), `bdc-49h.2` (keep the consumer-neutral rule, ADR-BDC-0010), `bdc-49h.3` (btit architect), `bdc-49h.16` (D-7: local writes outside every scope).

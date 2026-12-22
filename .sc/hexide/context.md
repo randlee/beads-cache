@@ -1,6 +1,6 @@
 # beads-cache: Hexide context
 
-Status: phase-E target architecture (draft, 2026-12-22). Anchors: `docs/plans/phase-e/intent.md`. Epic: `bdc-49h`.
+Status: phase-E target architecture (2026-12-22). Intent: `docs/plans/phase-e/intent.md`; anchors: `docs/plans/phase-e/anchors.json` (ANC-001..020, locked); records: REQ/NFR/ADR-BDC-1101.. (PR #145). Epic: `bdc-49h`.
 
 ## What this repository is
 
@@ -17,7 +17,7 @@ A local, offline-capable source of truth for filtered subsets of bd (beads) issu
    - `store-sqlite`: sc-storage rows on `sc-runtime-db-sqlite`. The schema matches bd's schema. It has no BD-CACHE v3 compatibility.
    - The `/v0` HTTP surface: bd's routes on the sc-runtime router, following pyr@run's seams. Handlers split `{id}` on its last `:` into an id and a verb. 4xx bodies are always JSON. bd's own spec is served at its own path.
    - Typed sc-runtime operations for `bdc cache …` administration. MCP is generated from the same list, in the last wave.
-   - Monty hooks (`monty-invoke`): user scripts, including the conflict-notification hook that sends an ATM message.
+   - Monty hooks (`monty-invoke`): user scripts, including the conflict hook, which runs a generic configured notify command (ADR-BDC-1107); agent-messaging configuration lives in `.sc/`, outside the product.
 4. **Runtime** (sc-runtime 0.7, generated, not owned here): daemon, config, transport, logging and observability, shutdown, instance lock, sc-cron.
 5. **Clients**: stock `bd` via `bd connect`, the `bdc` admin CLI, and the Python bindings, which are a thin `/v0` HTTP client.
 
@@ -29,13 +29,13 @@ A local, offline-capable source of truth for filtered subsets of bd (beads) issu
 
 ## Upstream
 
-- **sc-runtime** (architect `pyr@run`): gaps become upstream requests, not local workarounds (ANC-E20).
+- **sc-runtime** (architect `pyr@run`): gaps become upstream requests, not local workarounds (intent.md).
 - **bd** (gastownhall/beads): pinned at 1.4.2. Its contract corpus and `bd schema` are the references.
 
 ## Deliberately not here
 
-- `bd serve` supervision (ANC-E11).
-- BDP (ANC-E23, deferred).
-- bd hooks (ANC-E19).
-- Whole-store mirroring (ANC-E15).
-- Migration from BD-CACHE v3 (ANC-E04).
+- `bd serve` supervision (ANC-011).
+- BDP (ANC-018, deferred).
+- bd hooks (not used by bd 1.4.2).
+- Whole-store mirroring (ANC-013).
+- Migration from BD-CACHE v3 (ANC-004).
