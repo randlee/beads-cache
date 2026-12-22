@@ -1,6 +1,6 @@
 {
 
-  "database": "widgets.db",
+  "database": "beads-cache.db",
 
 
   "logging": {

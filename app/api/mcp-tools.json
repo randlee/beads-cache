@@ -1,0 +1,170 @@
+[
+  {
+    "description": "Adds a cron schedule.",
+    "inputSchema": {
+      "$defs": {
+        "CronJob": {
+          "additionalProperties": false,
+          "description": "The invoker selected by a cron schedule.",
+          "properties": {
+            "kind": {
+              "description": "Invoker kind.",
+              "type": "string"
+            },
+            "spec": {
+              "description": "JSON describing the job for that kind."
+            },
+            "timeout": {
+              "$ref": "#/$defs/Duration",
+              "description": "Maximum runtime of one invocation."
+            }
+          },
+          "required": [
+            "kind",
+            "spec",
+            "timeout"
+          ],
+          "type": "object"
+        },
+        "Duration": {
+          "properties": {
+            "nanos": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "secs": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "secs",
+            "nanos"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a cron schedule.",
+      "properties": {
+        "cron": {
+          "description": "Cron expression interpreted in UTC.",
+          "type": "string"
+        },
+        "input": {
+          "description": "JSON passed to the invoker."
+        },
+        "job": {
+          "$ref": "#/$defs/CronJob",
+          "description": "Invoker configuration."
+        },
+        "name": {
+          "description": "The schedule name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "cron",
+        "job",
+        "input"
+      ],
+      "title": "CronAdd",
+      "type": "object"
+    },
+    "name": "cron_add"
+  },
+  {
+    "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+      "properties": {
+        "id": {
+          "description": "Identifier returned when the schedule was added.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "CronId",
+      "type": "object"
+    },
+    "name": "cron_disable"
+  },
+  {
+    "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+      "properties": {
+        "id": {
+          "description": "Identifier returned when the schedule was added.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "CronId",
+      "type": "object"
+    },
+    "name": "cron_enable"
+  },
+  {
+    "description": "Lists the daemon's cron schedules.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Lists the daemon's cron schedules.",
+      "title": "CronList",
+      "type": "object"
+    },
+    "name": "cron_list"
+  },
+  {
+    "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+      "properties": {
+        "id": {
+          "description": "Identifier returned when the schedule was added.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "CronId",
+      "type": "object"
+    },
+    "name": "cron_remove"
+  },
+  {
+    "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Identifies the schedule to remove, enable, disable, or trigger.",
+      "properties": {
+        "id": {
+          "description": "Identifier returned when the schedule was added.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "CronId",
+      "type": "object"
+    },
+    "name": "cron_trigger"
+  }
+]

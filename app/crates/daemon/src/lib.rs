@@ -1,7 +1,7 @@
-//! HTTP adapters for the widget service.
+//! HTTP adapters for the application.
 //!
 //! `/health` is mounted by sc-runtime and reports process liveness. It does
-//! not check the widget database. `GET /ready` probes the configured stores.
+//! not check the application database. `GET /ready` probes the configured stores.
 
 #[cfg(all(test, feature = "cron"))]
 #[path = "../tests/support/hang_guard.rs"]
@@ -10,7 +10,7 @@ mod hang_guard;
 #[cfg(feature = "mcp")]
 pub mod mcp;
 #[cfg(feature = "mcp")]
-use mcp::WidgetServer as Server;
+use mcp::AppServer as Server;
 #[cfg(not(feature = "mcp"))]
 type Server = ();
 

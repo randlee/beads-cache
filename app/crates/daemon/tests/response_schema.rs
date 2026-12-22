@@ -1,7 +1,6 @@
 #[path = "support/project.rs"]
 mod project;
 
-use api_types::{CreateWidget, WidgetName};
 use axum::{
     body::{Body, to_bytes},
     http::Request,
@@ -23,11 +22,6 @@ async fn every_route_response_matches_declared_schema() {
         Some(project.cron.clone()),
     )
     .expect("operations");
-    let get_id = seed(&project.stores, "get").await;
-    #[cfg(feature = "general-db")]
-    let delete_id = seed(&project.stores, "delete").await;
-    #[cfg(feature = "general-db")]
-    let row_id = seed(&project.stores, "delete row").await;
     #[cfg(feature = "cron")]
     let schedule = seed_cron(&project).await;
     let router = daemon::routes::router(project.stores.clone(), built.http);
@@ -45,14 +39,6 @@ async fn every_route_response_matches_declared_schema() {
         };
         let name = operation["operationId"].as_str().expect("operation name");
         let body = match name {
-            name if name == api_types::WIDGET_CREATE.as_str() => json!({"name": "new"}),
-            name if name == api_types::WIDGET_GET.as_str() => json!({"id": get_id}),
-            #[cfg(feature = "general-db")]
-            name if name == api_types::WIDGET_DELETE.as_str() => json!({"id": delete_id}),
-            #[cfg(feature = "general-db")]
-            name if name == api_types::DELETE_ROW.as_str() => {
-                json!({"table": "widgets", "id": row_id})
-            }
             #[cfg(feature = "cron")]
             name if name == api_types::CRON_ADD.as_str() => schedule_body("new-schedule"),
             #[cfg(feature = "cron")]
@@ -96,11 +82,7 @@ async fn every_route_response_matches_declared_schema() {
             .validate(&value)
             .unwrap_or_else(|error| panic!("{name} success: {error}"));
 
-        let invalid = if name == api_types::WIDGET_CREATE.as_str() {
-            json!({"name": "x".repeat(api_types::MAX_WIDGET_NAME_LEN + 1)})
-        } else {
-            Value::Bool(false)
-        };
+        let invalid = Value::Bool(false);
         let rejected: Value = fixture
             .client()
             .post(path, &invalid)
@@ -117,19 +99,6 @@ async fn every_route_response_matches_declared_schema() {
             .unwrap_or_else(|error| panic!("{name} failure: {error}"));
     }
     fixture.shutdown().await.expect("fixture shutdown");
-}
-
-async fn seed(stores: &service::Stores, name: &str) -> String {
-    service::create_widget(
-        stores,
-        CreateWidget {
-            name: WidgetName::parse(name).expect("name"),
-        },
-    )
-    .await
-    .expect("seed widget")
-    .id
-    .into()
 }
 
 #[cfg(feature = "cron")]
