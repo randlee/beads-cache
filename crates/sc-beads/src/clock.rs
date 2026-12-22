@@ -182,12 +182,15 @@ impl Clock for SystemClock {
 ///
 /// ```
 /// use std::time::Duration;
-/// use sc_beads::{Clock, Deadline, SystemClock};
-///
-/// let clock = SystemClock;
+/// # #[cfg(feature = "testing")]
+/// # {
+/// use sc_beads::Deadline;
+/// use sc_beads::testing::ManualClock;
+/// let clock = ManualClock::default();
 /// let d = Deadline::after(&clock, Duration::ZERO);
 /// assert!(d.expired(&clock));
 /// assert_eq!(d.remaining(&clock), Duration::ZERO);
+/// # }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Deadline(Instant);
@@ -417,7 +420,7 @@ mod tests {
 
     #[test]
     fn deadline_earliest_and_remaining() {
-        let clock = SystemClock;
+        let clock = crate::testing::ManualClock::default();
         let near = Deadline::after(&clock, Duration::from_millis(10));
         let far = Deadline::after(&clock, Duration::from_secs(60));
         assert_eq!(near.earliest(far), near);
@@ -448,6 +451,6 @@ mod tests {
             first,
             "minus stops at the first instant"
         );
-        assert!(SystemClock.now_utc() < last);
+        assert!(Timestamp::from_unix(0).unwrap() < last);
     }
 }
