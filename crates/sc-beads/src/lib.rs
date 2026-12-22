@@ -36,14 +36,18 @@
 //!
 //! ```
 //! use std::time::Duration;
-//! use sc_beads::{Clock, Deadline, SystemClock};
+//! # #[cfg(feature = "testing")]
+//! # {
+//! use sc_beads::Deadline;
+//! use sc_beads::testing::ManualClock;
 //!
-//! let clock = SystemClock;
+//! let clock = ManualClock::default();
 //! let call_cap = Deadline::after(&clock, Duration::from_secs(30));
 //! let caller = Deadline::after(&clock, Duration::from_millis(500));
 //! // A call is handed the earlier of the two.
 //! let d = caller.earliest(call_cap);
-//! assert!(d.remaining(&clock) <= Duration::from_millis(500));
+//! assert_eq!(d.remaining(&clock), Duration::from_millis(500));
+//! # }
 //! ```
 
 #![deny(missing_docs)]
@@ -54,6 +58,7 @@
 pub mod logging;
 
 pub mod backend;
+pub mod backend_async;
 pub mod cache;
 pub mod clock;
 pub mod compat;
@@ -63,6 +68,8 @@ pub mod gates;
 pub mod issues;
 pub mod parse;
 pub mod row;
+/// Types generated from bd 1.4.2 OpenAPI.
+pub mod v0;
 
 #[cfg(feature = "testing")]
 pub mod testing;

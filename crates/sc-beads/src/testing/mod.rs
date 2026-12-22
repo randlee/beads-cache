@@ -15,6 +15,8 @@
 mod clock;
 pub mod contract;
 mod fake;
+/// A deterministic fake for the async v0 backend prototype.
+pub mod v0;
 
 #[doc(inline)]
 pub use clock::ManualClock;
