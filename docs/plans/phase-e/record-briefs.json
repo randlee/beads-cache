@@ -225,7 +225,7 @@
     "file": "docs/records/REQ-BDC-1111.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "The cache stores only beads that are members of a configured scope or that block such a member, directly or transitively. (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Two separate obligations, one statement each. (1) A pull stores every bead that matches a configured scope, and every bead that blocks such a bead, directly or transitively. (2) The cache stores no bead that is neither a member of a configured scope nor a bead blocking such a member, directly or transitively. Worked case: a (in scope) is blocked by b, b is blocked by c (both out of scope); after a pull the cache holds a, b and c. (Owner decision D-7, bdc-49h.16, may add an exception for beads with pending local writes; the brief is held until it is decided.) (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1111",
