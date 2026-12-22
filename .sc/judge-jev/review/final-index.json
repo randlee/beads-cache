@@ -1,0 +1,369 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T18:46:59.422182+00:00",
+    "files": 1,
+    "records": 5
+  },
+  "requirements": [
+    {
+      "id": "REQ-BDC-1101",
+      "title": "sc-runtime workspace",
+      "status": "Proposed",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "beads-cache maintainers",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The workspace MUST be generated from the sc-runtime 0.7 template."
+          },
+          {
+            "modal": "Must",
+            "text": "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+          }
+        ]
+      },
+      "rationale": "ANC-E01, Phase E intent (Q1, Q2), records the owner's words: \u201cI am taking moving to full sc-runtime tokio app\u201d and \u201cI would generate scaffolding\u201d. Workspace generation and replacement of local framework layers are the two source obligations for this concern. This record remains Proposed pending approval of the Phase E plan.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "The workspace's generation provenance identifies the sc-runtime 0.7 template.",
+            "checked": false
+          },
+          {
+            "text": "A review of runtime, storage, transport and process-supervision implementations finds sc-runtime replacing every local layer in those categories.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1102",
+      "title": "bd HTTP client compatibility",
+      "status": "Proposed",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "beads-cache maintainers",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`."
+          },
+          {
+            "modal": "Must",
+            "text": "An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon."
+          },
+          {
+            "modal": "MustNot",
+            "text": "`GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement."
+          }
+        ]
+      },
+      "rationale": "ANC-E05 requires the daemon to serve bd's own HTTP interface so stock clients can use it as a local bd server. Its source asks, \"Do we could implement the same http Openapi interface?\" The pinned contract and capability advertisement let those clients distinguish the implemented subset. Routing follows the sc-runtime architecture seams identified by ANC-E05.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Exercise each implemented `/v0` operation against the bd 1.4.2 `openapi.v0.yaml` contract and verify its requests and responses conform.",
+            "checked": false
+          },
+          {
+            "text": "Connect an unmodified bd 1.4.2 client to the daemon using `bd connect` and verify connection succeeds.",
+            "checked": false
+          },
+          {
+            "text": "Read `GET /v0/beads/context` and verify every advertised operation is implemented by the daemon.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1103",
+      "title": "MVP HTTP operation boundary",
+      "status": "Proposed",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "beads-cache maintainers",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST serve the MVP operation set."
+          },
+          {
+            "modal": "Must",
+            "text": "For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response."
+          }
+        ]
+      },
+      "rationale": "ANC-E06 defines the minimum operation boundary: healthz, context, ready, blocked, issues list/query/get, dependencies list, create, patch, close, reopen, comments, dependencies add, claim, release and heartbeat. Its owner instruction is \u201cError for mvp\u201d for other bd operations.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "A request for each operation in the MVP operation set reaches that operation.",
+            "checked": false
+          },
+          {
+            "text": "Requests for bd operations outside the MVP operation set receive bd's 404 response.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1104",
+      "title": "bdc administrative command surface",
+      "status": "Proposed",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "beads-cache maintainers",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`bdc` MUST expose only `bdc cache \u2026` administrative commands and `bdc daemon`."
+          },
+          {
+            "modal": "Must",
+            "text": "bd verbs MUST run through stock `bd` connected to the daemon."
+          }
+        ]
+      },
+      "rationale": "ANC-E07 assigns bead operations to stock `bd` connected to the daemon and keeps cache administration and daemon control in `bdc`. The owner's stated goal is to normalize the CLI with bd; this division preserves bd's command interface without duplicating it in `bdc`.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Enumerating `bdc` command paths finds only `bdc cache \u2026` administrative commands and `bdc daemon`.",
+            "checked": false
+          },
+          {
+            "text": "A supported bd verb invoked with stock `bd` connected to the daemon runs against that daemon.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1105",
+      "title": "Local writes and durable delivery",
+      "status": "Proposed",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "beads-cache maintainers",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST commit each local change and its durable outbox entry in the same transaction."
+          },
+          {
+            "modal": "Must",
+            "text": "The daemon MUST return the write result after the local commit without waiting for bd to accept the change."
+          },
+          {
+            "modal": "Must",
+            "text": "The daemon MUST push eligible outbox changes to bd in per-issue commit order."
+          },
+          {
+            "modal": "Must",
+            "text": "For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure."
+          }
+        ]
+      },
+      "rationale": "Source: ANC-E13. The owner's words are \"No, bd is too slow. We become source of truth locally\" and \"Cache allows us to work if server vpn drops or WiFi flakey.\" Local completion keeps writes available without a working connection to bd; the durable outbox carries those changes to bd afterward. Phase E plan \u00a73.3 and task E2.2 clarify the delivery order as strict per-issue commit order. Plan \u00a73.3 resolves cross-issue delivery dependencies: each entry depends on pending creates of locally created issues it references through a dependency-add target, a create's parent or dependencies, or a child ID. Those dependencies keep an entry pending until every prerequisite create is confirmed, including when a prerequisite enters conflict or refusal. The eligibility condition preserves this order without asserting independence between different issues. ANC-E16 and plan \u00a73.3 qualify ANC-E13: only unavailable deferrals are automatically retried. A refused or precondition-failed write is retained with base, ours and theirs for resolution, rather than retried automatically; the full conflict lifecycle is outside this initial record.",
+      "success_criteria": {
+        "text": "A controlled backend and local transaction observations establish the local completion, durability and delivery behaviour.",
+        "acceptance_criteria": [
+          {
+            "text": "A locally committed change has its corresponding durable outbox entry in the same transaction.",
+            "checked": false
+          },
+          {
+            "text": "With bd acceptance withheld by a controlled backend, a locally committed write returns its result.",
+            "checked": false
+          },
+          {
+            "text": "A controlled backend observes eligible changes to the same issue delivered in their local commit order; a change referencing a locally created issue remains pending until that issue's create is confirmed.",
+            "checked": false
+          },
+          {
+            "text": "A controlled backend that reports unavailable and later accepts a change observes retries until acceptance; a refusal or precondition failure ends automatic retries.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "decisions": [],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 5,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}

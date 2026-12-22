@@ -1,0 +1,45 @@
+{
+  "base": "develop@c4513c3",
+  "source_intent": "/Users/randlee/github/beads-cache-phase-e/docs/plans/phase-e/intent.md",
+  "source_snapshot": ".sc/judge-jev/author/phase-e-intent.md",
+  "record_ids": [
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105"
+  ],
+  "source_anchors": [
+    "ANC-E01",
+    "ANC-E05",
+    "ANC-E06",
+    "ANC-E07",
+    "ANC-E13"
+  ],
+  "status": "Proposed: Phase E plan approval and phase architect review pending",
+  "corpus_boundary": {
+    "authority_message": "01MAFGWGP555BB6TBQ4GEHJXBE",
+    "decision": "Phase E replaces all legacy REQ/NFR/ADR records. This initial replacement corpus contains five new records only. Legacy files remain untouched until cutover; no silent corpus selection to improve a score."
+  },
+  "id_authority": "01MAFGY2MR3E5MGANZK2RDRS2K: new IDs start1101; stop after five draft records.",
+  "ordering_authority": {
+    "message": "01MAFH15KSZ29NTC9JY4V8H6ZT",
+    "decision": "Per-issue commit order from plan3.3/E2.2."
+  },
+  "cross_issue_authority": {
+    "message": "01MAFH1R71579MB2EBG4YEC8WA",
+    "decision": "Pending locally created referenced issues impose durable after edges; dependants remain pending through prerequisite conflicts/refusals; not_found never unavailable."
+  },
+  "retry_authority": {
+    "message": "01MAFH6A71FZ78EJZSMYQTBDBR",
+    "decision": "ANC-E13 and ANC-E16 read together: retry unavailable deferrals; refused/precondition-failed writes remain stored for resolution, not retried. Revise1105S4 and cite both anchors plus plan3.3."
+  },
+  "initial_corpus_probe": {
+    "files": 22,
+    "diagnostics": 2508,
+    "records": 0,
+    "action": "No legacy repairs; owner explicitly directed replacement-only inventory."
+  },
+  "scope_limit": "These five initial records do not claim complete Phase E anchor coverage.",
+  "workflow": "No beads, no phase workflow pour, one draft PR, no merge."
+}

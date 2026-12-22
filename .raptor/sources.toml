@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+
+# Phase E starts a replacement corpus. Legacy docs/**/requirements.md and
+# docs/**/architecture.md are retired by the phase plan and remain untouched
+# until the approved cutover. They are not input to the replacement corpus.
+# This initial draft contains five Proposed requirements; no new ADR yet.
+[[sources]]
+root = "docs/records"
+include = ["requirements.md", "architecture.md"]
+exclude = []

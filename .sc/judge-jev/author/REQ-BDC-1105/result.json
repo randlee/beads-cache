@@ -1,0 +1,131 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "REQ-BDC-1105",
+    "outcome": "pass",
+    "file": "docs/records/requirements.md",
+    "document": "# Requirement: Local writes and durable delivery\n\n**Status:** Proposed  \n**Version:** 1.0.0  \n**Created:** 2026-12-22  \n**Last Updated:** 2026-12-22  \n**Owner:** beads-cache maintainers  \n\n---\n\n## REQ-BDC-1105: Local writes and durable delivery\n\n**Status:** Proposed  \n\n### Requirement Statement\n\n**MUST statements:**\n\n- The daemon MUST commit each local change and its durable outbox entry in the same transaction.\n- The daemon MUST return the write result after the local commit without waiting for bd to accept the change.\n- The daemon MUST push eligible outbox changes to bd in per-issue commit order.\n- For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure.\n\n### Rationale\n\nSource: ANC-E13. The owner's words are \"No, bd is too slow. We become source of truth locally\" and \"Cache allows us to work if server vpn drops or WiFi flakey.\" Local completion keeps writes available without a working connection to bd; the durable outbox carries those changes to bd afterward. Phase E plan \u00a73.3 and task E2.2 clarify the delivery order as strict per-issue commit order. Plan \u00a73.3 resolves cross-issue delivery dependencies: each entry depends on pending creates of locally created issues it references through a dependency-add target, a create's parent or dependencies, or a child ID. Those dependencies keep an entry pending until every prerequisite create is confirmed, including when a prerequisite enters conflict or refusal. The eligibility condition preserves this order without asserting independence between different issues. ANC-E16 and plan \u00a73.3 qualify ANC-E13: only unavailable deferrals are automatically retried. A refused or precondition-failed write is retained with base, ours and theirs for resolution, rather than retried automatically; the full conflict lifecycle is outside this initial record.\n\n### Success Criteria\n\nA controlled backend and local transaction observations establish the local completion, durability and delivery behaviour.\n\n**Acceptance Criteria:**\n\n- [ ] A locally committed change has its corresponding durable outbox entry in the same transaction.\n- [ ] With bd acceptance withheld by a controlled backend, a locally committed write returns its result.\n- [ ] A controlled backend observes eligible changes to the same issue delivered in their local commit order; a change referencing a locally created issue remains pending until that issue's create is confirmed.\n- [ ] A controlled backend that reports unavailable and later accepts a change observes retries until acceptance; a refusal or precondition failure ends automatic retries.\n",
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1105-2-r1",
+        "answers": [
+          {
+            "statement": 1,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 2,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.96
+          },
+          {
+            "statement": 3,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 4,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.94
+          }
+        ]
+      },
+      {
+        "run": "REQ-BDC-1105-2-r2",
+        "answers": [
+          {
+            "statement": 1,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 2,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.97
+          },
+          {
+            "statement": 3,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 4,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.94
+          }
+        ]
+      },
+      {
+        "run": "REQ-BDC-1105-2-r3",
+        "answers": [
+          {
+            "statement": 1,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 2,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.96
+          },
+          {
+            "statement": 3,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 4,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.94
+          }
+        ]
+      }
+    ],
+    "edits": [
+      {
+        "statement": 4,
+        "cause": "Owner-authorized source clarification following cross-review: ANC-E13 retry scope is qualified by ANC-E16 and plan \u00a73.3; only unavailable deferrals retry automatically.",
+        "old": "The daemon MUST retry each outbox change until bd accepts it.",
+        "new": "For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure."
+      }
+    ],
+    "cross_record_review": {
+      "complete": true,
+      "compared_records": [
+        "REQ-BDC-1101",
+        "REQ-BDC-1102",
+        "REQ-BDC-1103",
+        "REQ-BDC-1104"
+      ],
+      "findings": [],
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1105/cross-record-review.json"
+    },
+    "proposed_division": [],
+    "blocking_question": null,
+    "quality_gate": ".sc/judge-jev/author/REQ-BDC-1105/gate-2.json",
+    "minimum_gating_median": 0.94,
+    "scope_note": "Only the five assigned initial Proposed records form the owner-authorized new corpus. This does not establish Phase E requirement completeness. Legacy records remain untouched and are retired from this corpus by owner plan decision."
+  },
+  "error": null,
+  "metadata": {
+    "rounds": 2,
+    "quality_calls": 6,
+    "crosscheck_calls": 2,
+    "source_clarifications": 2
+  }
+}

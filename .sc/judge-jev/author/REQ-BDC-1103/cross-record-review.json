@@ -1,0 +1,172 @@
+{
+  "complete": true,
+  "candidate": "REQ-BDC-1103",
+  "index": ".sc/judge-jev/author/REQ-BDC-1103/final-index.json",
+  "index_sha256": "3ce4252b8432022b8c3a300e0ed4950f3bf391fb41cf2505aa48c55f267cdae9",
+  "generated": "2026-12-22T18:47:24.077406+00:00",
+  "compared_records": [
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105"
+  ],
+  "crosscheck_pairs": 11,
+  "skipped": [],
+  "findings": [],
+  "reviews": [
+    {
+      "candidate": "REQ-BDC-1103",
+      "compared_record": "REQ-BDC-1101",
+      "shared_concern": "daemon transport; application framework",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST serve the MVP operation set."
+          },
+          {
+            "modal": "Must",
+            "text": "For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response."
+          }
+        ],
+        "compared_clauses": [
+          {
+            "modal": "Must",
+            "text": "The workspace MUST be generated from the sc-runtime 0.7 template."
+          },
+          {
+            "modal": "Must",
+            "text": "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+          }
+        ],
+        "source_clause": ".sc/judge-jev/author/phase-e-intent.md:18 ANC-E06"
+      },
+      "review": "1101 governs framework provenance and replacement of local framework layers;1103 governs operations exposed by the resulting daemon. No obligation is duplicated or incompatible.",
+      "status": "resolved/no finding"
+    },
+    {
+      "candidate": "REQ-BDC-1103",
+      "compared_record": "REQ-BDC-1102",
+      "shared_concern": "bd /v0 operations; daemon; context",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST serve the MVP operation set."
+          },
+          {
+            "modal": "Must",
+            "text": "For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response."
+          }
+        ],
+        "compared_clauses": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`."
+          },
+          {
+            "modal": "Must",
+            "text": "An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon."
+          },
+          {
+            "modal": "MustNot",
+            "text": "`GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement."
+          }
+        ],
+        "source_clause": ".sc/judge-jev/author/phase-e-intent.md:18 ANC-E06"
+      },
+      "review": "1102 governs the wire contract, stock bd connection and truthful capability advertisement;1103 governs which operations are served and the response outside that set. Compatible refinement, with separate ownership.",
+      "status": "resolved/no finding"
+    },
+    {
+      "candidate": "REQ-BDC-1103",
+      "compared_record": "REQ-BDC-1104",
+      "shared_concern": "bd operations; daemon client",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST serve the MVP operation set."
+          },
+          {
+            "modal": "Must",
+            "text": "For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response."
+          }
+        ],
+        "compared_clauses": [
+          {
+            "modal": "Must",
+            "text": "`bdc` MUST expose only `bdc cache \u2026` administrative commands and `bdc daemon`."
+          },
+          {
+            "modal": "Must",
+            "text": "bd verbs MUST run through stock `bd` connected to the daemon."
+          }
+        ],
+        "source_clause": ".sc/judge-jev/author/phase-e-intent.md:18 ANC-E06"
+      },
+      "review": "1104 assigns command invocation to stock bd and reserves bdc for administration;1103 defines the supported server subset. Command routing does not require unsupported operations to succeed.",
+      "status": "resolved/no finding"
+    },
+    {
+      "candidate": "REQ-BDC-1103",
+      "compared_record": "REQ-BDC-1105",
+      "shared_concern": "daemon write operations",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST serve the MVP operation set."
+          },
+          {
+            "modal": "Must",
+            "text": "For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response."
+          }
+        ],
+        "compared_clauses": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST commit each local change and its durable outbox entry in the same transaction."
+          },
+          {
+            "modal": "Must",
+            "text": "The daemon MUST return the write result after the local commit without waiting for bd to accept the change."
+          },
+          {
+            "modal": "Must",
+            "text": "The daemon MUST push eligible outbox changes to bd in per-issue commit order."
+          },
+          {
+            "modal": "Must",
+            "text": "For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure."
+          }
+        ],
+        "source_clause": ".sc/judge-jev/author/phase-e-intent.md:18 ANC-E06"
+      },
+      "review": "1105 specifies local write completion and durable delivery for served writes, including unavailable retries ending on acceptance/refusal/precondition failure;1103 specifies the operation boundary. The retry rule does not require success of an operation outside the served set.",
+      "status": "resolved/no finding"
+    }
+  ],
+  "source_coverage": {
+    "anchor": "ANC-E06",
+    "source": ".sc/judge-jev/author/phase-e-intent.md:18",
+    "result": "All named MVP operations occur in the attached MVP operation set definition, statement1 requires that set served, and statement2 covers every other bd operation with bd's404. No uncovered source obligation."
+  },
+  "definitions_review": "Read all six TTL files, including daemon/bd common terms and candidate MVP operation set/bd404 response. Crosscheck does not carry shared definitions, so reviewed manually.",
+  "refresh": {
+    "changed_record": "REQ-BDC-1105",
+    "crosscheck_result": ".sc/judge-jev/author/REQ-BDC-1103/crosscheck-final-1105.json",
+    "pairs": 4,
+    "skipped": [],
+    "unchanged_records_reused": [
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1104"
+    ],
+    "definitions_review": "Read revised1105 definitions; other definitions unchanged and already reviewed."
+  }
+}

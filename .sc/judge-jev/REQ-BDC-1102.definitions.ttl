@@ -1,0 +1,41 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:beads-cache/1102/bd-142> a jj:Definition ;
+    jj:term "bd 1.4.2" ;
+    jj:text "The pinned release 1.4.2 of the bd issue-tracking tool." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/1102/bd-142> .
+<urn:judge-jev:attachment:beads-cache/1102/bd-142> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1102> .
+
+<urn:judge-jev:definition:beads-cache/1102/v0> a jj:Definition ;
+    jj:term "/v0" ;
+    jj:text "The bd HTTP API described by bd 1.4.2 openapi.v0.yaml." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/1102/v0> .
+<urn:judge-jev:attachment:beads-cache/1102/v0> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1102> .
+
+<urn:judge-jev:definition:beads-cache/1102/openapi> a jj:Definition ;
+    jj:term "openapi.v0.yaml" ;
+    jj:text "The OpenAPI document shipped with bd 1.4.2 that specifies the bd /v0 HTTP API." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/1102/openapi> .
+<urn:judge-jev:attachment:beads-cache/1102/openapi> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1102> .
+
+<urn:judge-jev:definition:beads-cache/1102/context> a jj:Definition ;
+    jj:term "GET /v0/beads/context" ;
+    jj:text "The bd /v0 HTTP request through which the daemon advertises its implemented operations." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/1102/context> .
+<urn:judge-jev:attachment:beads-cache/1102/context> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1102> .
+
+<urn:judge-jev:definition:beads-cache/1102/connect> a jj:Definition ;
+    jj:term "bd connect" ;
+    jj:text "The stock bd command that connects a bd client to a bd HTTP server." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/1102/connect> .
+<urn:judge-jev:attachment:beads-cache/1102/connect> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1102> .

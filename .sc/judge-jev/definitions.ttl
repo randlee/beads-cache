@@ -1,0 +1,21 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+@prefix d: <urn:judge-jev:definition:beads-cache/> .
+@prefix a: <urn:judge-jev:attachment:beads-cache/> .
+
+d:daemon a jj:Definition ; jj:term "daemon" ;
+  jj:text "The beads-cache local server that serves bd’s /v0 HTTP API." ;
+  jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+  jj:attachedTo a:daemon-1102, a:daemon-1103, a:daemon-1104, a:daemon-1105 .
+a:daemon-1102 a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1102> .
+a:daemon-1103 a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1103> .
+a:daemon-1104 a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+a:daemon-1105 a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1105> .
+
+d:bd a jj:Definition ; jj:term "bd" ;
+  jj:text "The Beads issue tracker, pinned to release 1.4.2 for Phase E." ;
+  jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+  jj:attachedTo a:bd-1102, a:bd-1103, a:bd-1104, a:bd-1105 .
+a:bd-1102 a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1102> .
+a:bd-1103 a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1103> .
+a:bd-1104 a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+a:bd-1105 a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1105> .

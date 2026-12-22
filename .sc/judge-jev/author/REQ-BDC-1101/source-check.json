@@ -1,0 +1,20 @@
+{
+  "anchor": "ANC-E01",
+  "source": {
+    "prd": ".sc/judge-jev/author/phase-e-intent.md",
+    "clause": "- **ANC-E01 Full sc-runtime app.** \"I am taking moving to full sc-runtime tokio app\"; \"I would generate scaffolding\". The workspace is generated from the sc-runtime 0.7 template. Every local runtime, storage, transport and process-supervision layer is replaced by sc-runtime. (Q1, Q2)"
+  },
+  "source_line": 15,
+  "concern_checks": [
+    {
+      "statement": 1,
+      "concern": "Workspace generation and framework ownership",
+      "source_obligation": "workspace is generated from the sc-runtime 0.7 template"
+    },
+    {
+      "statement": 2,
+      "concern": "Workspace generation and framework ownership",
+      "source_obligation": "Every local runtime, storage, transport and process-supervision layer is replaced by sc-runtime"
+    }
+  ]
+}

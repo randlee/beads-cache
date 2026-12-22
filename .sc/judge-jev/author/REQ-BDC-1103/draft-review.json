@@ -1,0 +1,28 @@
+{
+  "record_id": "REQ-BDC-1103",
+  "source": {
+    "prd": ".sc/judge-jev/author/phase-e-intent.md",
+    "clause": "- **ANC-E06 MVP operations.** healthz, context, ready, blocked, issues list/query/get, dependencies list, create, patch, close, reopen, comments, dependencies add, claim, release and heartbeat. Any other bd operation returns bd's 404. \"Error for mvp\". (Q6)"
+  },
+  "source_evidence": ".sc/judge-jev/author/phase-e-intent.md:18",
+  "concern_check": [
+    {
+      "statement": 1,
+      "concern": "The complete supported MVP operation set and unsupported-operation response",
+      "reason": "Defines the served side of the MVP operation boundary."
+    },
+    {
+      "statement": 2,
+      "concern": "The complete supported MVP operation set and unsupported-operation response",
+      "reason": "Defines the unsupported side of the same operation boundary."
+    }
+  ],
+  "terms": {
+    "MVP operation set": ".sc/judge-jev/author/phase-e-intent.md:18",
+    "bd's 404 response": ".sc/judge-jev/author/phase-e-intent.md:18"
+  },
+  "shared_terms_pending": [
+    "daemon",
+    "bd"
+  ]
+}

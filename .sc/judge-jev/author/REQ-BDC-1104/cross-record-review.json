@@ -1,0 +1,200 @@
+{
+  "complete": true,
+  "candidate": "REQ-BDC-1104",
+  "candidate_record": {
+    "id": "REQ-BDC-1104",
+    "title": "bdc administrative command surface",
+    "status": "Proposed",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "beads-cache maintainers",
+    "supersedes": null,
+    "superseded_by": null,
+    "requirement_statement": {
+      "text": "",
+      "statements": [
+        {
+          "modal": "Must",
+          "text": "`bdc` MUST expose only `bdc cache …` administrative commands and `bdc daemon`."
+        },
+        {
+          "modal": "Must",
+          "text": "bd verbs MUST run through stock `bd` connected to the daemon."
+        }
+      ]
+    },
+    "rationale": "ANC-E07 assigns bead operations to stock `bd` connected to the daemon and keeps cache administration and daemon control in `bdc`. The owner's stated goal is to normalize the CLI with bd; this division preserves bd's command interface without duplicating it in `bdc`.",
+    "success_criteria": {
+      "text": "",
+      "acceptance_criteria": [
+        {
+          "text": "Enumerating `bdc` command paths finds only `bdc cache …` administrative commands and `bdc daemon`.",
+          "checked": false
+        },
+        {
+          "text": "A supported bd verb invoked with stock `bd` connected to the daemon runs against that daemon.",
+          "checked": false
+        }
+      ],
+      "test_evidence": []
+    },
+    "dependencies": {
+      "text": "",
+      "requires": [],
+      "related": []
+    },
+    "product_applicability": {
+      "text": "",
+      "applies_to": [],
+      "does_not_apply_to": []
+    },
+    "implementation_notes": {
+      "text": "",
+      "key_considerations": []
+    },
+    "test_strategy": {
+      "text": "",
+      "test_types": []
+    },
+    "related_documents": {
+      "text": "",
+      "requirements": [],
+      "architecture_decisions": [],
+      "design_documents": [],
+      "work_items": [],
+      "external_references": []
+    }
+  },
+  "index": {
+    "path": ".sc/judge-jev/author/REQ-BDC-1104/final-index.json",
+    "sha256": "20a31270ea9517be4a6cceda59ba8139c7e46175a4cdb958ef7b5a38b28a73ed",
+    "metadata": {
+      "repository": "urn:raptor:repo:beads-cache",
+      "generated": "2026-12-22T18:47:27.706897+00:00",
+      "files": 1,
+      "records": 5
+    },
+    "issues": 0
+  },
+  "comparison_scope": {
+    "reason": "Owner directed a new Phase E corpus of these five Proposed records. Legacy records are retired by plan and left untouched, outside this inventory.",
+    "compared_records": [
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1105"
+    ],
+    "pairs": 11,
+    "skipped": []
+  },
+  "definitions_reviewed": [
+    ".sc/judge-jev/REQ-BDC-1101.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1102.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1103.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1104.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1105.definitions.ttl",
+    ".sc/judge-jev/definitions.ttl"
+  ],
+  "source_coverage": {
+    "source": ".sc/judge-jev/author/phase-e-intent.md:19",
+    "anchor": "ANC-E07",
+    "obligations": [
+      {
+        "source": "bd verbs are run with bd connected to the daemon",
+        "covered_by": "REQ-BDC-1104.s2"
+      },
+      {
+        "source": "bdc keeps only bdc cache … admin commands and bdc daemon",
+        "covered_by": "REQ-BDC-1104.s1"
+      }
+    ],
+    "result": "Both source obligations covered; no gap in this record concern."
+  },
+  "findings": [],
+  "review_table": [
+    {
+      "candidate": "REQ-BDC-1104",
+      "compared_record": "REQ-BDC-1101",
+      "shared_concern": "Application command implementation and framework ownership",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "`bdc` MUST expose only `bdc cache …` administrative commands and `bdc daemon`.",
+          "bd verbs MUST run through stock `bd` connected to the daemon."
+        ],
+        "compared_clauses": [
+          "The workspace MUST be generated from the sc-runtime 0.7 template.",
+          "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+        ],
+        "source_clause": "ANC-E07 / ANC-E01"
+      },
+      "resolution": "Compatible: framework-layer replacement does not define extra bdc commands or change stock-bd command ownership."
+    },
+    {
+      "candidate": "REQ-BDC-1104",
+      "compared_record": "REQ-BDC-1102",
+      "shared_concern": "Stock bd client connected to the daemon",
+      "finding": "none",
+      "evidence": {
+        "candidate_clause": "bd verbs MUST run through stock `bd` connected to the daemon.",
+        "compared_clauses": [
+          "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.",
+          "An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon.",
+          "`GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement."
+        ],
+        "source_clause": "ANC-E07 / ANC-E05"
+      },
+      "resolution": "Compatible refinement:1102 owns API conformance, connection support and capability advertisement;1104 owns CLI command division. Connection support and command routing are distinct obligations."
+    },
+    {
+      "candidate": "REQ-BDC-1104",
+      "compared_record": "REQ-BDC-1103",
+      "shared_concern": "bd operations served by daemon",
+      "finding": "none",
+      "evidence": {
+        "candidate_clause": "bd verbs MUST run through stock `bd` connected to the daemon.",
+        "compared_clauses": [
+          "The daemon MUST serve the MVP operation set.",
+          "For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response."
+        ],
+        "source_clause": "ANC-E07 / ANC-E06"
+      },
+      "resolution": "Compatible: routing bd verbs through stock bd does not promise successful service of every bd operation;1103 defines the MVP boundary and404 for other operations."
+    },
+    {
+      "candidate": "REQ-BDC-1104",
+      "compared_record": "REQ-BDC-1105",
+      "shared_concern": "Daemon handles writes invoked through stock bd",
+      "finding": "none",
+      "evidence": {
+        "candidate_clause": "bd verbs MUST run through stock `bd` connected to the daemon.",
+        "compared_clauses": [
+          "The daemon MUST commit each local change and its durable outbox entry in the same transaction.",
+          "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+          "The daemon MUST push eligible outbox changes to bd in per-issue commit order.",
+          "For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure."
+        ],
+        "source_clause": "ANC-E07 / ANC-E13, qualified by owner resolution of ANC-E16 and plan3.3"
+      },
+      "resolution": "Compatible:1104 assigns the client command surface;1105 governs local completion and ordered upstream delivery, with automatic retries for unavailable deferrals ending on acceptance, refusal or precondition failure. This does not change command ownership."
+    }
+  ],
+  "result": "No conflict, overlap or gap findings after manual review of the final imported five-record corpus and attached definitions.",
+  "refresh": {
+    "reason": "REQ-BDC-1105 revised after owner clarified unavailable-only automatic retry semantics.",
+    "changed_records": [
+      "REQ-BDC-1105"
+    ],
+    "unchanged_records_verified": [
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104"
+    ],
+    "fresh_comparison": ".sc/judge-jev/author/REQ-BDC-1104/crosscheck-final-1105.json",
+    "pairs": 4,
+    "skipped": [],
+    "result": "No findings after reading revised full imported1105 and its current definitions. Earlier comparisons remain valid because those records and candidate are unchanged."
+  }
+}

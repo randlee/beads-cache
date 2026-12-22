@@ -1,0 +1,72 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": false,
+    "pairs": 4,
+    "requests": 1,
+    "skipped": [],
+    "entries": [
+      {
+        "item": "REQ-BDC-1104",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 1,
+        "statement": "The daemon MUST commit each local change and its durable outbox entry in the same transaction.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.18,
+          "unrelated": 0.82
+        }
+      },
+      {
+        "item": "REQ-BDC-1104",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 2,
+        "statement": "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.02,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.39,
+          "unrelated": 0.58
+        }
+      },
+      {
+        "item": "REQ-BDC-1104",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 3,
+        "statement": "The daemon MUST push eligible outbox changes to bd in per-issue commit order.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.02,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.5,
+          "unrelated": 0.47
+        }
+      },
+      {
+        "item": "REQ-BDC-1104",
+        "partner": "REQ-BDC-1105",
+        "statement_index": 4,
+        "statement": "For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.02,
+          "B restricts A": 0.01,
+          "both": 0.0,
+          "compatible": 0.3,
+          "unrelated": 0.67
+        }
+      }
+    ],
+    "model": "jev-1.14.0",
+    "models": [
+      "jev-1.14.0"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "concern": "Local write completion with durable ordered delivery to bd",
+  "statement_limit": 4,
+  "statements": [
+    {
+      "statement": 1,
+      "duty": "Commit local change and its outbox entry atomically",
+      "serves_concern": "Durability of locally completed writes"
+    },
+    {
+      "statement": 2,
+      "duty": "Return after local commit without waiting for bd acceptance",
+      "serves_concern": "Local write completion while bd is unreachable"
+    },
+    {
+      "statement": 3,
+      "duty": "Push pending changes in order",
+      "serves_concern": "Ordered delivery, clarified by plan \u00a73.3 and lead authorization as strict per-issue commit order"
+    },
+    {
+      "statement": 4,
+      "duty": "Retry until acceptance",
+      "serves_concern": "Durable eventual delivery"
+    }
+  ],
+  "source": ".sc/judge-jev/author/phase-e-intent.md:25"
+}

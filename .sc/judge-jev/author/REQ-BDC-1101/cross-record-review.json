@@ -1,0 +1,184 @@
+{
+  "complete": true,
+  "candidate": "REQ-BDC-1101",
+  "scope": "Five new Proposed Phase E records only; legacy corpus retired by owner plan decision and excluded by explicit lead instruction.",
+  "index": ".sc/judge-jev/review/final-index.json",
+  "index_sha256": "3d18390a61ec6304f9600f0bcf3086de0529d1ca1edc2766bea90caf69ab5a0d",
+  "index_metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T18:46:59.422182+00:00",
+    "files": 1,
+    "records": 5
+  },
+  "candidate_text": {
+    "id": "REQ-BDC-1101",
+    "title": "sc-runtime workspace",
+    "status": "Proposed",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "beads-cache maintainers",
+    "supersedes": null,
+    "superseded_by": null,
+    "requirement_statement": {
+      "text": "",
+      "statements": [
+        {
+          "modal": "Must",
+          "text": "The workspace MUST be generated from the sc-runtime 0.7 template."
+        },
+        {
+          "modal": "Must",
+          "text": "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+        }
+      ]
+    },
+    "rationale": "ANC-E01, Phase E intent (Q1, Q2), records the owner's words: \u201cI am taking moving to full sc-runtime tokio app\u201d and \u201cI would generate scaffolding\u201d. Workspace generation and replacement of local framework layers are the two source obligations for this concern. This record remains Proposed pending approval of the Phase E plan.",
+    "success_criteria": {
+      "text": "",
+      "acceptance_criteria": [
+        {
+          "text": "The workspace's generation provenance identifies the sc-runtime 0.7 template.",
+          "checked": false
+        },
+        {
+          "text": "A review of runtime, storage, transport and process-supervision implementations finds sc-runtime replacing every local layer in those categories.",
+          "checked": false
+        }
+      ],
+      "test_evidence": []
+    },
+    "dependencies": {
+      "text": "",
+      "requires": [],
+      "related": []
+    },
+    "product_applicability": {
+      "text": "",
+      "applies_to": [],
+      "does_not_apply_to": []
+    },
+    "implementation_notes": {
+      "text": "",
+      "key_considerations": []
+    },
+    "test_strategy": {
+      "text": "",
+      "test_types": []
+    },
+    "related_documents": {
+      "text": "",
+      "requirements": [],
+      "architecture_decisions": [],
+      "design_documents": [],
+      "work_items": [],
+      "external_references": []
+    }
+  },
+  "compared_records": [
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105"
+  ],
+  "crosscheck_pairs": 11,
+  "skipped": [],
+  "findings": [],
+  "review_rows": [
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1102",
+      "shared_concern": "Daemon transport and bd HTTP client compatibility",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The workspace MUST be generated from the sc-runtime 0.7 template.",
+          "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+        ],
+        "compared_clauses": [
+          "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.",
+          "An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon.",
+          "`GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement."
+        ],
+        "source": "ANC-E01; peer anchors ANC-E05/E06/E07/E13"
+      },
+      "resolution_status": "Reviewed: compatible; no conflict, unclear duplicate or source-coverage gap.",
+      "reason": "REQ-BDC-1101 requires framework replacement; REQ-BDC-1102 requires /v0 conformance, stock-client connectivity, and truthful context capabilities. They constrain implementation and wire behaviour respectively; neither duplicates nor contradicts the other."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1103",
+      "shared_concern": "Daemon transport and operation dispatch",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The workspace MUST be generated from the sc-runtime 0.7 template.",
+          "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+        ],
+        "compared_clauses": [
+          "The daemon MUST serve the MVP operation set.",
+          "For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response."
+        ],
+        "source": "ANC-E01; peer anchors ANC-E05/E06/E07/E13"
+      },
+      "resolution_status": "Reviewed: compatible; no conflict, unclear duplicate or source-coverage gap.",
+      "reason": "REQ-BDC-1101 selects sc-runtime for framework layers; REQ-BDC-1103 selects the served MVP operations and unsupported-operation response. A sc-runtime transport can implement that operation boundary."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1104",
+      "shared_concern": "Application runtime and command ownership",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The workspace MUST be generated from the sc-runtime 0.7 template.",
+          "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+        ],
+        "compared_clauses": [
+          "`bdc` MUST expose only `bdc cache \u2026` administrative commands and `bdc daemon`.",
+          "bd verbs MUST run through stock `bd` connected to the daemon."
+        ],
+        "source": "ANC-E01; peer anchors ANC-E05/E06/E07/E13"
+      },
+      "resolution_status": "Reviewed: compatible; no conflict, unclear duplicate or source-coverage gap.",
+      "reason": "REQ-BDC-1101 governs framework ownership; REQ-BDC-1104 limits bdc commands and directs bd verbs through stock bd. Running stock bd as a client requires no local replacement for sc-runtime framework layers."
+    },
+    {
+      "candidate": "REQ-BDC-1101",
+      "compared_record": "REQ-BDC-1105",
+      "shared_concern": "Storage and background delivery runtime",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The workspace MUST be generated from the sc-runtime 0.7 template.",
+          "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+        ],
+        "compared_clauses": [
+          "The daemon MUST commit each local change and its durable outbox entry in the same transaction.",
+          "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+          "The daemon MUST push eligible outbox changes to bd in per-issue commit order.",
+          "For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure."
+        ],
+        "source": "ANC-E01; peer anchors ANC-E05/E06/E07/E13"
+      },
+      "resolution_status": "Reviewed: compatible; no conflict, unclear duplicate or source-coverage gap.",
+      "reason": "The final owner-resolved retry scope (unavailable deferrals, stopping on refusal/precondition failure) changes delivery policy, not framework ownership. sc-runtime storage/runtime layers can implement the atomic local commit, asynchronous result and eligible ordered delivery. No duplicated obligation or incompatibility."
+    }
+  ],
+  "source_coverage": {
+    "anchor": "ANC-E01",
+    "covered": [
+      "workspace generation from sc-runtime 0.7 template",
+      "replacement of every local runtime/storage/transport/process-supervision layer by sc-runtime"
+    ],
+    "gap": "none within assigned source clause"
+  },
+  "definitions_review": "Read all six corpus definitions files; no contradictory meaning for shared framework/daemon/storage/transport terms.",
+  "acceptance_pending_final_corpus_signal": false,
+  "final_corpus_confirmation": "Parent ASSEMBLED_FINAL signal; final1105 text and updated definitions manually reviewed, affected pair rerun against final import.",
+  "comparison_evidence": [
+    ".sc/judge-jev/author/REQ-BDC-1101/crosscheck.json",
+    ".sc/judge-jev/author/REQ-BDC-1101/crosscheck-final-1105.json"
+  ],
+  "refreshed_pairs": 4
+}

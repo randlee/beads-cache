@@ -1,0 +1,163 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "REQ-BDC-1104",
+    "outcome": "pass",
+    "file": "docs/records/requirements.md",
+    "author_target": ".sc/judge-jev/author/REQ-BDC-1104/record.md",
+    "document": "# Requirement: bdc administrative command surface\n\n**Status:** Proposed  \n**Version:** 1.0.0  \n**Created:** 2026-12-22  \n**Last Updated:** 2026-12-22  \n**Owner:** beads-cache maintainers  \n\n---\n\n## REQ-BDC-1104: bdc administrative command surface\n\n**Status:** Proposed  \n\n### Requirement Statement\n\n**MUST statements:**\n\n- `bdc` MUST expose only `bdc cache …` administrative commands and `bdc daemon`.\n- bd verbs MUST run through stock `bd` connected to the daemon.\n\n### Rationale\n\nANC-E07 assigns bead operations to stock `bd` connected to the daemon and keeps cache administration and daemon control in `bdc`. The owner's stated goal is to normalize the CLI with bd; this division preserves bd's command interface without duplicating it in `bdc`.\n\n### Success Criteria\n\n**Acceptance Criteria:**\n\n- [ ] Enumerating `bdc` command paths finds only `bdc cache …` administrative commands and `bdc daemon`.\n- [ ] A supported bd verb invoked with stock `bd` connected to the daemon runs against that daemon.\n",
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1104-1-r1",
+        "answers": [
+          {
+            "statement": 1,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 2,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.97
+          }
+        ]
+      },
+      {
+        "run": "REQ-BDC-1104-1-r2",
+        "answers": [
+          {
+            "statement": 1,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 2,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.97
+          }
+        ]
+      },
+      {
+        "run": "REQ-BDC-1104-1-r3",
+        "answers": [
+          {
+            "statement": 1,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 2,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.97
+          }
+        ]
+      }
+    ],
+    "edits": [],
+    "cross_record_review": {
+      "complete": true,
+      "compared_records": [
+        "REQ-BDC-1101",
+        "REQ-BDC-1102",
+        "REQ-BDC-1103",
+        "REQ-BDC-1105"
+      ],
+      "findings": [],
+      "evidence": ".sc/judge-jev/author/REQ-BDC-1104/cross-record-review.json",
+      "review_table": [
+        {
+          "candidate": "REQ-BDC-1104",
+          "compared_record": "REQ-BDC-1101",
+          "shared_concern": "Application command implementation and framework ownership",
+          "finding": "none",
+          "evidence": {
+            "candidate_clauses": [
+              "`bdc` MUST expose only `bdc cache …` administrative commands and `bdc daemon`.",
+              "bd verbs MUST run through stock `bd` connected to the daemon."
+            ],
+            "compared_clauses": [
+              "The workspace MUST be generated from the sc-runtime 0.7 template.",
+              "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+            ],
+            "source_clause": "ANC-E07 / ANC-E01"
+          },
+          "resolution": "Compatible: framework-layer replacement does not define extra bdc commands or change stock-bd command ownership."
+        },
+        {
+          "candidate": "REQ-BDC-1104",
+          "compared_record": "REQ-BDC-1102",
+          "shared_concern": "Stock bd client connected to the daemon",
+          "finding": "none",
+          "evidence": {
+            "candidate_clause": "bd verbs MUST run through stock `bd` connected to the daemon.",
+            "compared_clauses": [
+              "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.",
+              "An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon.",
+              "`GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement."
+            ],
+            "source_clause": "ANC-E07 / ANC-E05"
+          },
+          "resolution": "Compatible refinement:1102 owns API conformance, connection support and capability advertisement;1104 owns CLI command division. Connection support and command routing are distinct obligations."
+        },
+        {
+          "candidate": "REQ-BDC-1104",
+          "compared_record": "REQ-BDC-1103",
+          "shared_concern": "bd operations served by daemon",
+          "finding": "none",
+          "evidence": {
+            "candidate_clause": "bd verbs MUST run through stock `bd` connected to the daemon.",
+            "compared_clauses": [
+              "The daemon MUST serve the MVP operation set.",
+              "For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response."
+            ],
+            "source_clause": "ANC-E07 / ANC-E06"
+          },
+          "resolution": "Compatible: routing bd verbs through stock bd does not promise successful service of every bd operation;1103 defines the MVP boundary and404 for other operations."
+        },
+        {
+          "candidate": "REQ-BDC-1104",
+          "compared_record": "REQ-BDC-1105",
+          "shared_concern": "Daemon handles writes invoked through stock bd",
+          "finding": "none",
+          "evidence": {
+            "candidate_clause": "bd verbs MUST run through stock `bd` connected to the daemon.",
+            "compared_clauses": [
+              "The daemon MUST commit each local change and its durable outbox entry in the same transaction.",
+              "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+              "The daemon MUST push eligible outbox changes to bd in per-issue commit order.",
+              "For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure."
+            ],
+            "source_clause": "ANC-E07 / ANC-E13, qualified by owner resolution of ANC-E16 and plan3.3"
+          },
+          "resolution": "Compatible:1104 assigns the client command surface;1105 governs local completion and ordered upstream delivery, with automatic retries for unavailable deferrals ending on acceptance, refusal or precondition failure. This does not change command ownership."
+        }
+      ]
+    },
+    "proposed_division": [],
+    "blocking_question": null,
+    "gate": {
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "lowest_median": 0.97,
+      "borderline": false
+    },
+    "source_evidence": ".sc/judge-jev/author/REQ-BDC-1104/source-evidence.json"
+  },
+  "error": null,
+  "metadata": {
+    "rounds": 1,
+    "jev_calls": 6,
+    "retry_count": 0
+  }
+}

@@ -1,0 +1,33 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1101/1> a jj:Definition ;
+    jj:term "workspace" ;
+    jj:text "The beads-cache application workspace regenerated for Phase E." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/1> .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/1> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1101> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1101/2> a jj:Definition ;
+    jj:term "sc-runtime 0.7 template" ;
+    jj:text "The sc-runtime application scaffold for release series 0.7." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/2> .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/2> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1101> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1101/3> a jj:Definition ;
+    jj:term "sc-runtime" ;
+    jj:text "The upstream framework supplying the application runtime, storage, transport and process supervision in Phase E." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/3> .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/3> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1101> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1101/4> a jj:Definition ;
+    jj:term "local runtime, storage, transport and process-supervision layer" ;
+    jj:text "A beads-cache implementation of runtime, storage, transport or process supervision that Phase E replaces with sc-runtime." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/4> .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/4> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1101> .

@@ -1,0 +1,33 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+@prefix d: <urn:judge-jev:definition:beads-cache/1105/> .
+@prefix a: <urn:judge-jev:attachment:beads-cache/1105/> .
+
+d:local-change a jj:Definition ; jj:term "local change" ;
+  jj:text "A write committed to the local beads-cache source of truth." ;
+  jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+  jj:attachedTo a:local-change .
+a:local-change a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1105> .
+
+d:durable-outbox-entry a jj:Definition ; jj:term "durable outbox entry" ;
+  jj:text "A stored record of a local change, written in the same transaction as that change for delivery to bd." ;
+  jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+  jj:attachedTo a:durable-outbox-entry .
+a:durable-outbox-entry a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1105> .
+
+d:outbox-change a jj:Definition ; jj:term "outbox change" ;
+  jj:text "A local change recorded in the durable outbox for delivery to bd." ;
+  jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+  jj:attachedTo a:outbox-change .
+a:outbox-change a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1105> .
+
+d:per-issue-commit-order a jj:Definition ; jj:term "per-issue commit order" ;
+  jj:text "The order in which local changes to the same issue are committed. A later change to that issue is not delivered before an earlier change is accepted by bd." ;
+  jj:source ".sc/judge-jev/author/REQ-BDC-1105/source-plan-3.3.md" ;
+  jj:attachedTo a:per-issue-commit-order .
+a:per-issue-commit-order a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1105> .
+
+d:eligible-outbox-changes a jj:Definition ; jj:term "eligible outbox changes" ;
+  jj:text "Outbox changes at the head of their issue's queue whose prerequisite pending creates are all confirmed. Prerequisites are the pending creates of locally created issues referenced by a dependency-add target, a create's parent or dependencies, or a child ID; a prerequisite in conflict or refusal leaves the dependent change pending." ;
+  jj:source ".sc/judge-jev/author/REQ-BDC-1105/source-plan-3.3.md" ;
+  jj:attachedTo a:eligible-outbox-changes .
+a:eligible-outbox-changes a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1105> .

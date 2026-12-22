@@ -1,0 +1,23 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+@prefix d: <urn:judge-jev:definition:beads-cache/> .
+@prefix a: <urn:judge-jev:attachment:beads-cache/> .
+
+d:bdc a jj:Definition ; jj:term "bdc" ;
+    jj:text "The beads-cache command-line executable, which provides cache administration and daemon control." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ; jj:attachedTo a:1104-bdc .
+a:1104-bdc a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+d:bdc-cache a jj:Definition ; jj:term "bdc cache …" ;
+    jj:text "The administrative commands under the bdc cache command group." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ; jj:attachedTo a:1104-cache .
+a:1104-cache a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+d:bdc-daemon a jj:Definition ; jj:term "bdc daemon" ;
+    jj:text "The bdc command for the beads-cache daemon." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ; jj:attachedTo a:1104-daemon-command .
+a:1104-daemon-command a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .
+
+d:bd-verbs a jj:Definition ; jj:term "bd verbs" ;
+    jj:text "The bead operations invoked as commands of stock bd connected to the beads-cache daemon." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ; jj:attachedTo a:1104-bd-verbs .
+a:1104-bd-verbs a jj:Attachment ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1104> .

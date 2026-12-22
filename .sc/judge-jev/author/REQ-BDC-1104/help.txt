@@ -1,0 +1,99 @@
+usage: jev_judge.py [-h]
+                    {batch,quality,validate,compare-definition,drift,crosscheck,implements,doctor} ...
+
+jev_judge.py
+
+Run it with ``uv run --script jev_judge.py ...``: the inline metadata above
+supplies its dependencies. pydantic (v2) defines the model of every JSON
+input (ADR-JEV-0005) and is imported at the top (DEPENDENCY.PYDANTIC when it
+does not import); the others are imported lazily where they are needed (pyoxigraph and pyshacl only when a definitions file is read). The
+run log uses the native sc-decidr Logger; historical reads use sc-observability's query API. A live
+Jev call reads the committed ``allow_remote_judge`` answer through
+``judge_jev_settings.py`` (PyYAML when the settings file exists). Everything
+else is the standard library.
+
+Consumer JSON inputs (quality trees, question sets, fixture envelopes, Raptor
+indexes and batch request lines) are parsed by ``strict_loads`` and strict
+pydantic models. The wheel validates provider replies; the shared client
+validates offline fixture answers. ``validate`` checks consumer input models.
+
+Expected failures travel as values: a function that can fail returns
+``Ok(value)`` or ``Err(ClientError)`` (see ``result.py``) and its caller
+propagates the ``Err`` explicitly. ``main`` is the only place an error becomes
+JSON on stdout and an exit code; anything unexpected that still raises is
+reported there as SCRIPT.INTERNAL.
+
+Subcommands
+  batch           low layer: JSONL request lines (stdin or --input) -> one JSONL result line per (item, candidate,
+                  repeat) on stdout as each answer arrives; each request, answer and result is also a log event in the
+                  native log ~/.sc-agent/logs/judge-jev.log.jsonl; never writes beads
+  quality         one or more REQs, ADRs or NFRs (repeated --req|--adr|--nfr <id>) from a Raptor import index
+                  (--index), each judged with its kind's decision tree (assets/questions/quality-<kind>.json or
+                  --questions): one batch request per wave, or per statement of a per-statement wave; every wave
+                  reports each question's answer (per statement) as its reason;
+                  answers pick the next wave, and the last wave's verdict_rules (or a leaf) give the verdict; every
+                  wave is logged, all records under one run name; a record's definitions (--definitions, default the
+                  .sc/judge-jev/ definitions files) ride in the request state (ADR-JEV-0008)
+  compare-definition
+                  runs the requests one or more candidate definitions reach, without them and with them, and
+                  reports each answer's choice and confidence on both sides and whether the definitions are material:
+                  an answer flips or its confidence crosses the decision threshold (REQ-JEV-0213)
+  implements      the implements check (REQ-JEV-0228..0231): sitr extracts the code each record's pointer selects; Jev
+                  answers yes/no per MUST/MUST NOT statement (ADR: per Decision paragraph or list item) and per Mermaid
+                  flowchart edge, three runs; the quality gate decides each item (median confidence >= --threshold - 0.05; up to --threshold + 0.05 flagged borderline);
+                  every check (pointer, sources, extraction, IMPLEMENTS.NO_MATCH, diagram parse) runs before any request
+  doctor          checks every tree, question set and definitions file of the repository scope, calls nothing
+                  (REQ-JEV-0214, REQ-JEV-0215)
+
+Every subcommand prints JSON to stdout (or markdown with --format md where
+supported).
+
+Exit codes
+  A tool failure is an exit code; a negative answer from a command that ran
+  properly is not. There is no exit 1.
+  2  the command could not do its job: {"success": false, "data": null|{...},
+     "error": {code, message, recoverable, suggested_action}} (bad input or
+     arguments as VALIDATION.INPUT, a missing or unreadable file, a malformed
+     record or override, bad credentials, remote judging not allowed by
+     allow_remote_judge in .sc/judge-jev/settings.yaml as
+     POLICY.REMOTE_JUDGE_DISABLED, a missing dependency, an internal error as
+     SCRIPT.INTERNAL, and any Jev call that produced no answer: a Jev HTTP
+     error, a network or transport failure, an invalid response, or a missing
+     or malformed answers-file entry)
+  130 interrupted: the error envelope with code CANCELED (recoverable true)
+  `batch` stdout carries only result lines: exit 0 when every
+  line has an answer (or --dry-run); exit 2 with the error envelope on
+  stderr when any line has none (each such line has ok false and its error);
+  an error before the first line prints the envelope on stdout as usual.
+
+positional arguments:
+  {batch,quality,validate,compare-definition,drift,crosscheck,implements,doctor}
+    batch               low layer: JSONL request lines in (stdin or --input),
+                        one JSONL result line per (item, candidate, repeat)
+                        out, logged
+    quality             judge whether each named REQ, ADR or NFR is well
+                        written with its kind's decision tree, one Jev request
+                        per wave
+    validate            check one input file with the model the other commands
+                        apply before their first Jev request; calls nothing,
+                        needs no key, writes no log
+    compare-definition  run the requests one or more candidate definitions
+                        reach without them and with them; report each answer's
+                        choice and confidence on both sides and whether they
+                        are material
+    drift               compare records between two Raptor indexes: does each
+                        rewritten record still require exactly what the
+                        original required? one Jev request per record, plus
+                        controls
+    crosscheck          compare one record against whole records or
+                        statements; report overlap and relation probabilities
+                        without a class
+    implements          does the code a record points to meet each statement
+                        and implement each diagram edge? one yes/no request
+                        per item per run, three-run median gate
+    doctor              check every tree, question set and definitions file of
+                        the repository scope; calls nothing, needs no key,
+                        writes no log
+
+options:
+  -h, --help            show this help message and exit

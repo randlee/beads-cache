@@ -1,0 +1,23 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1101",
+  "file": ".sc/judge-jev/author/REQ-BDC-1101/record.md",
+  "source": {
+    "prd": ".sc/judge-jev/author/phase-e-intent.md",
+    "clause": "- **ANC-E01 Full sc-runtime app.** \"I am taking moving to full sc-runtime tokio app\"; \"I would generate scaffolding\". The workspace is generated from the sc-runtime 0.7 template. Every local runtime, storage, transport and process-supervision layer is replaced by sc-runtime. (Q1, Q2)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1101",
+    "title": "sc-runtime workspace",
+    "status": "Proposed",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "beads-cache maintainers"
+  },
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1101/template-draft.md",
+  "concern": "Workspace generation and framework ownership",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/calibration/crosscheck-8ce2be8"
+}

@@ -1,0 +1,346 @@
+{
+  "data": {
+    "band": {
+      "lower": 0.55,
+      "upper": 0.65
+    },
+    "failed": 0,
+    "passed": 1,
+    "records": [
+      {
+        "answers": [
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "yes",
+            "confidences": [
+              0.96,
+              0.97,
+              0.97
+            ],
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "gating": true,
+            "median": 0.97,
+            "question": "checkable",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.02
+            },
+            "runs": [
+              {
+                "choice": "yes",
+                "confidence": 0.96,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.03
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.97,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.02
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.97,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.02
+                }
+              }
+            ],
+            "statement": 1
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "1",
+            "confidences": [
+              0.99,
+              0.99,
+              0.99
+            ],
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "gating": false,
+            "median": 0.99,
+            "question": "obligations",
+            "routing": true,
+            "runner_up": {
+              "choice": "2",
+              "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+              "probability": 0.01
+            },
+            "runs": [
+              {
+                "choice": "1",
+                "confidence": 0.99,
+                "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                "runner_up": {
+                  "choice": "2",
+                  "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                  "probability": 0.01
+                }
+              },
+              {
+                "choice": "1",
+                "confidence": 0.99,
+                "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                "runner_up": {
+                  "choice": "2",
+                  "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                  "probability": 0.01
+                }
+              },
+              {
+                "choice": "1",
+                "confidence": 0.99,
+                "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                "runner_up": {
+                  "choice": "2",
+                  "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+                  "probability": 0.01
+                }
+              }
+            ],
+            "statement": 1
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "yes",
+            "confidences": [
+              0.94,
+              0.94,
+              0.94
+            ],
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "gating": true,
+            "median": 0.94,
+            "question": "checkable",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.03
+            },
+            "runs": [
+              {
+                "choice": "yes",
+                "confidence": 0.94,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.03
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.94,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.03
+                }
+              },
+              {
+                "choice": "yes",
+                "confidence": 0.94,
+                "criterion": "Yes, by a test, a command run, or reading files.",
+                "runner_up": {
+                  "choice": "needs a measure",
+                  "criterion": "A check exists only once a measure is stated.",
+                  "probability": 0.03
+                }
+              }
+            ],
+            "statement": 2
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "none",
+            "confidences": [
+              0.95,
+              0.94,
+              0.98
+            ],
+            "criterion": "One obligation; nothing is joined.",
+            "gating": true,
+            "median": 0.95,
+            "question": "joined_by",
+            "runner_up": {
+              "choice": "and-list",
+              "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+              "probability": 0.03
+            },
+            "runs": [
+              {
+                "choice": "none",
+                "confidence": 0.95,
+                "criterion": "One obligation; nothing is joined.",
+                "runner_up": {
+                  "choice": "and-list",
+                  "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                  "probability": 0.03
+                }
+              },
+              {
+                "choice": "none",
+                "confidence": 0.94,
+                "criterion": "One obligation; nothing is joined.",
+                "runner_up": {
+                  "choice": "and-list",
+                  "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                  "probability": 0.04
+                }
+              },
+              {
+                "choice": "none",
+                "confidence": 0.98,
+                "criterion": "One obligation; nothing is joined.",
+                "runner_up": {
+                  "choice": "and-list",
+                  "criterion": "A list of items joined by and or commas. Fix: split into one statement per item.",
+                  "probability": 0.02
+                }
+              }
+            ],
+            "statement": 2
+          },
+          {
+            "asked": 3,
+            "borderline": false,
+            "choice": "4+",
+            "confidences": [
+              0.45,
+              0.4,
+              0.48
+            ],
+            "criterion": "Four or more distinct duties, rather than parts or properties of one output or action.",
+            "gating": false,
+            "median": 0.45,
+            "question": "obligations",
+            "routing": true,
+            "runner_up": {
+              "choice": "1",
+              "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+              "probability": 0.38
+            },
+            "runs": [
+              {
+                "choice": "4+",
+                "confidence": 0.45,
+                "criterion": "Four or more distinct duties, rather than parts or properties of one output or action.",
+                "runner_up": {
+                  "choice": "1",
+                  "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                  "probability": 0.38
+                }
+              },
+              {
+                "choice": "4+",
+                "confidence": 0.4,
+                "criterion": "Four or more distinct duties, rather than parts or properties of one output or action.",
+                "runner_up": {
+                  "choice": "1",
+                  "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                  "probability": 0.43
+                }
+              },
+              {
+                "choice": "4+",
+                "confidence": 0.48,
+                "criterion": "Four or more distinct duties, rather than parts or properties of one output or action.",
+                "runner_up": {
+                  "choice": "1",
+                  "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                  "probability": 0.37
+                }
+              }
+            ],
+            "statement": 2
+          }
+        ],
+        "borderline": false,
+        "borderline_answers": [],
+        "comparable": true,
+        "id": "REQ-BDC-1101",
+        "kind": "req",
+        "low": [],
+        "lowest": {
+          "asked": 3,
+          "borderline": false,
+          "choice": "yes",
+          "confidences": [
+            0.94,
+            0.94,
+            0.94
+          ],
+          "criterion": "Yes, by a test, a command run, or reading files.",
+          "gating": true,
+          "median": 0.94,
+          "question": "checkable",
+          "runner_up": {
+            "choice": "needs a measure",
+            "criterion": "A check exists only once a measure is stated.",
+            "probability": 0.03
+          },
+          "runs": [
+            {
+              "choice": "yes",
+              "confidence": 0.94,
+              "criterion": "Yes, by a test, a command run, or reading files.",
+              "runner_up": {
+                "choice": "needs a measure",
+                "criterion": "A check exists only once a measure is stated.",
+                "probability": 0.03
+              }
+            },
+            {
+              "choice": "yes",
+              "confidence": 0.94,
+              "criterion": "Yes, by a test, a command run, or reading files.",
+              "runner_up": {
+                "choice": "needs a measure",
+                "criterion": "A check exists only once a measure is stated.",
+                "probability": 0.03
+              }
+            },
+            {
+              "choice": "yes",
+              "confidence": 0.94,
+              "criterion": "Yes, by a test, a command run, or reading files.",
+              "runner_up": {
+                "choice": "needs a measure",
+                "criterion": "A check exists only once a measure is stated.",
+                "probability": 0.03
+              }
+            }
+          ],
+          "statement": 2
+        },
+        "pass": true,
+        "verdicts": [
+          "yes",
+          "yes",
+          "yes"
+        ]
+      }
+    ],
+    "runs": 3,
+    "threshold": 0.6
+  },
+  "error": null,
+  "success": true
+}

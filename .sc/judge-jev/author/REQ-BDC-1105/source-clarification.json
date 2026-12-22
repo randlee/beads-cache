@@ -1,0 +1,10 @@
+{
+  "authority": "bc-lead message 01MAFH6A71FZ78EJZSMYQTBDBR, relayed by parent",
+  "source_clauses": [
+    "ANC-E13",
+    "ANC-E16",
+    "Phase E plan \u00a73.3"
+  ],
+  "ruling": "Automatic retry applies only to unavailable deferrals. Refused/precondition-failed writes are retained with base/ours/theirs for resolution and are not automatically retried.",
+  "cause": "Manual source review found unconditional S4 inconsistent with refusal/precondition transitions; owner authorized clarification. This is not a quality-failure fix."
+}

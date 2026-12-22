@@ -1,0 +1,23 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1103",
+  "file": ".sc/judge-jev/author/REQ-BDC-1103/record.md",
+  "source": {
+    "prd": ".sc/judge-jev/author/phase-e-intent.md",
+    "clause": "- **ANC-E06 MVP operations.** healthz, context, ready, blocked, issues list/query/get, dependencies list, create, patch, close, reopen, comments, dependencies add, claim, release and heartbeat. Any other bd operation returns bd's 404. \"Error for mvp\". (Q6)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1103",
+    "title": "MVP HTTP operation boundary",
+    "status": "Proposed",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "beads-cache maintainers"
+  },
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1103/template-draft.md",
+  "concern": "The complete supported MVP operation set and unsupported-operation response",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/calibration/crosscheck-8ce2be8"
+}

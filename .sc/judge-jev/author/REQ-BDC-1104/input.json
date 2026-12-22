@@ -1,0 +1,23 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1104",
+  "file": ".sc/judge-jev/author/REQ-BDC-1104/record.md",
+  "source": {
+    "prd": ".sc/judge-jev/author/phase-e-intent.md",
+    "clause": "- **ANC-E07 bdc CLI.** \"revisit the cli and normalize it with bd as much as possible. We will need to support bd create and a few other commands.\" bd verbs are run with `bd` connected to the daemon. `bdc` keeps only `bdc cache \u2026` admin commands and `bdc daemon`. (Q7)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1104",
+    "title": "bdc administrative command surface",
+    "status": "Proposed",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "beads-cache maintainers"
+  },
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1104/template-draft.md",
+  "concern": "The division of command ownership between bdc and stock bd",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/calibration/crosscheck-8ce2be8"
+}

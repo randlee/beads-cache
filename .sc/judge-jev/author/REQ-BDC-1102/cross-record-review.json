@@ -1,0 +1,97 @@
+{
+  "complete": true,
+  "candidate": "REQ-BDC-1102",
+  "fresh_index": {
+    "path": ".sc/judge-jev/review/final-index.json",
+    "sha256": "3d18390a61ec6304f9600f0bcf3086de0529d1ca1edc2766bea90caf69ab5a0d",
+    "metadata": {
+      "repository": "urn:raptor:repo:beads-cache",
+      "generated": "2026-12-22T18:46:59.422182+00:00",
+      "files": 1,
+      "records": 5
+    }
+  },
+  "compared_records": [
+    "REQ-BDC-1101",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105"
+  ],
+  "crosscheck": {
+    "path": ".sc/judge-jev/author/REQ-BDC-1102/crosscheck.json",
+    "pairs": 10,
+    "requests": 2,
+    "skipped": [],
+    "text_comparison": "1101-1104 unchanged from initial crosscheck;1105 revised retry statement, rationale and definitions manually reviewed and its four statements re-compared live against1102.",
+    "final_1105_refresh": {
+      "path": ".sc/judge-jev/author/REQ-BDC-1102/crosscheck-final-1105.json",
+      "pairs": 4,
+      "requests": 1,
+      "skipped": []
+    }
+  },
+  "reviewed_definitions": [
+    ".sc/judge-jev/REQ-BDC-1101.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1102.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1103.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1104.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1105.definitions.ttl",
+    ".sc/judge-jev/definitions.ttl"
+  ],
+  "source_coverage": {
+    "anchor": "ANC-E05",
+    "path": ".sc/judge-jev/author/phase-e-intent.md",
+    "line": 17,
+    "coverage": "Pinned protocol, stock client connectivity, and implemented-only advertisement all retained in three statements. Routing seam retained in rationale as architectural context; supported operation execution separately covered by1103/1104."
+  },
+  "findings": [],
+  "comparison_table": [
+    {
+      "candidate": "REQ-BDC-1102",
+      "compared_record": "REQ-BDC-1101",
+      "shared_concern": "daemon transport and HTTP implementation framework",
+      "finding": "none",
+      "evidence": {
+        "candidate_clause": "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.",
+        "compared_clause": "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+      },
+      "resolution": "Compatible: HTTP contract governs observable protocol; framework record governs implementation provenance."
+    },
+    {
+      "candidate": "REQ-BDC-1102",
+      "compared_record": "REQ-BDC-1103",
+      "shared_concern": "daemon HTTP operations and capability advertisement",
+      "finding": "none",
+      "evidence": {
+        "candidate_clause": "`GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement.",
+        "compared_clause": "The daemon MUST serve the MVP operation set."
+      },
+      "resolution": "Compatible: 1103 selects served operations; 1102 specifies their wire contract and forbids false capability advertisement."
+    },
+    {
+      "candidate": "REQ-BDC-1102",
+      "compared_record": "REQ-BDC-1104",
+      "shared_concern": "stock bd connected client",
+      "finding": "none",
+      "evidence": {
+        "candidate_clause": "An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon.",
+        "compared_clause": "bd verbs MUST run through stock `bd` connected to the daemon."
+      },
+      "resolution": "Compatible refinement: connection support belongs to 1102; command ownership and execution path belong to 1104. Neither duplicates the other obligation."
+    },
+    {
+      "candidate": "REQ-BDC-1102",
+      "compared_record": "REQ-BDC-1105",
+      "shared_concern": "daemon bd-facing operations and local-write semantics",
+      "finding": "none",
+      "evidence": {
+        "candidate_clause": "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.",
+        "compared_clause": "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+        "additional_compared_clause": "For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure."
+      },
+      "resolution": "Compatible: API contract and local completion/delivery are separate duties. Updated retry termination for upstream refusal/precondition failures does not change daemon client-facing API obligations."
+    }
+  ],
+  "result": "No conflict, unclear ownership overlap, or source-coverage gap found in the five-record corpus.",
+  "final_corpus_confirmed_by_parent": true
+}

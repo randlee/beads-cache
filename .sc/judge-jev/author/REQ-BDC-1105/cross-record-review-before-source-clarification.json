@@ -1,0 +1,125 @@
+{
+  "record_id": "REQ-BDC-1105",
+  "complete": true,
+  "index": ".sc/judge-jev/author/REQ-BDC-1105/review-index.json",
+  "index_digest": "06d978d61a5576f25a57baf4f1215f664140e8c4ebf80d5e65d809348d56a331",
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-22T18:45:24.340854+00:00",
+    "files": 1,
+    "records": 5
+  },
+  "compared_records": [
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104"
+  ],
+  "crosscheck": ".sc/judge-jev/author/REQ-BDC-1105/crosscheck.json",
+  "pairs": 9,
+  "requests": 2,
+  "skipped": [],
+  "definitions_reviewed": [
+    ".sc/judge-jev/REQ-BDC-1101.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1103.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1104.definitions.ttl",
+    ".sc/judge-jev/definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1105.definitions.ttl",
+    ".sc/judge-jev/REQ-BDC-1102.definitions.ttl"
+  ],
+  "findings": [],
+  "rows": [
+    {
+      "candidate": "REQ-BDC-1105",
+      "compared_record": "REQ-BDC-1101",
+      "shared_concern": "Storage and runtime used by local writes",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The daemon MUST commit each local change and its durable outbox entry in the same transaction.",
+          "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+          "The daemon MUST push eligible outbox changes to bd in per-issue commit order.",
+          "The daemon MUST retry each outbox change until bd accepts it."
+        ],
+        "compared_clauses": [
+          "The workspace MUST be generated from the sc-runtime 0.7 template.",
+          "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+        ]
+      },
+      "resolution_status": "Compatible concerns; no duplicated or incompatible obligation in this five-record corpus."
+    },
+    {
+      "candidate": "REQ-BDC-1105",
+      "compared_record": "REQ-BDC-1102",
+      "shared_concern": "Daemon write API and local completion",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The daemon MUST commit each local change and its durable outbox entry in the same transaction.",
+          "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+          "The daemon MUST push eligible outbox changes to bd in per-issue commit order.",
+          "The daemon MUST retry each outbox change until bd accepts it."
+        ],
+        "compared_clauses": [
+          "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.",
+          "An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon.",
+          "`GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement."
+        ]
+      },
+      "resolution_status": "Compatible concerns; no duplicated or incompatible obligation in this five-record corpus."
+    },
+    {
+      "candidate": "REQ-BDC-1105",
+      "compared_record": "REQ-BDC-1103",
+      "shared_concern": "MVP write operations",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The daemon MUST commit each local change and its durable outbox entry in the same transaction.",
+          "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+          "The daemon MUST push eligible outbox changes to bd in per-issue commit order.",
+          "The daemon MUST retry each outbox change until bd accepts it."
+        ],
+        "compared_clauses": [
+          "The daemon MUST serve the MVP operation set.",
+          "For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response."
+        ]
+      },
+      "resolution_status": "Compatible concerns; no duplicated or incompatible obligation in this five-record corpus."
+    },
+    {
+      "candidate": "REQ-BDC-1105",
+      "compared_record": "REQ-BDC-1104",
+      "shared_concern": "Stock bd commands invoking daemon writes",
+      "finding": "none",
+      "evidence": {
+        "candidate_clauses": [
+          "The daemon MUST commit each local change and its durable outbox entry in the same transaction.",
+          "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+          "The daemon MUST push eligible outbox changes to bd in per-issue commit order.",
+          "The daemon MUST retry each outbox change until bd accepts it."
+        ],
+        "compared_clauses": [
+          "`bdc` MUST expose only `bdc cache \u2026` administrative commands and `bdc daemon`.",
+          "bd verbs MUST run through stock `bd` connected to the daemon."
+        ]
+      },
+      "resolution_status": "Compatible concerns; no duplicated or incompatible obligation in this five-record corpus."
+    }
+  ],
+  "scope_note": "Only the five assigned initial Proposed records form the owner-authorized new corpus. This does not establish Phase E requirement completeness. Legacy records remain untouched and are retired from this corpus by owner plan decision.",
+  "source_review": {
+    "covered": "ANC-E13 local commit/return, same-transaction durable outbox, ordered delivery, retry through acceptance; authorized plan \u00a73.3 clarification adds per-issue order and prerequisite-create eligibility.",
+    "remaining_phase_scope": [
+      "Permanent not_found must not be classified as retryable; full refusal/conflict handling belongs to later records.",
+      "Blocked outbox listing/inspection belongs to later records.",
+      "Other Phase E anchors are outside this five-record authoring assignment."
+    ],
+    "blocker": {
+      "question": "Does automatic retry apply only to eligible changes deferred as Unavailable, with refused/conflicted writes retained for resolution?",
+      "candidate_clause": "The daemon MUST retry each outbox change until bd accepts it.",
+      "source_conflict": "ANC-E13 unqualified retry until acceptance versus plan \u00a73.3 Refused/Precondition transitions and not_found never retryable.",
+      "status": "owner clarification requested"
+    }
+  }
+}

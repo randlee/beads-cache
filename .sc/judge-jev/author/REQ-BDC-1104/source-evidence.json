@@ -1,0 +1,24 @@
+{
+  "source": {
+    "prd": ".sc/judge-jev/author/phase-e-intent.md",
+    "clause": "- **ANC-E07 bdc CLI.** \"revisit the cli and normalize it with bd as much as possible. We will need to support bd create and a few other commands.\" bd verbs are run with `bd` connected to the daemon. `bdc` keeps only `bdc cache \u2026` admin commands and `bdc daemon`. (Q7)"
+  },
+  "source_path": ".sc/judge-jev/author/phase-e-intent.md",
+  "source_line": 19,
+  "concern_check": [
+    {
+      "statement": 1,
+      "concern": "bdc ownership of administrative and daemon command paths"
+    },
+    {
+      "statement": 2,
+      "concern": "stock bd ownership of bead command paths"
+    }
+  ],
+  "definitions_source_lines": {
+    "bdc": 19,
+    "bdc cache \u2026": 19,
+    "bdc daemon": 19,
+    "bd verbs": 19
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1105",
+  "file": ".sc/judge-jev/author/REQ-BDC-1105/record.md",
+  "source": {
+    "prd": ".sc/judge-jev/author/phase-e-intent.md",
+    "clause": "- **ANC-E13 Local source of truth.** \"No, bd is too slow. We become source of truth locally\"; \"Cache allows us to work if server vpn drops or WiFi flakey.\" Writes commit locally and return. A durable outbox, written in the same transaction, pushes each change to bd in order and retries until bd accepts it. (Q14) Supplement: ANC-E16 and Phase E plan \u00a73.3; owner ruling 01MAFH6A71FZ78EJZSMYQTBDBR: retry only unavailable deferrals; retain refused/precondition-failed writes for resolution, no automatic retry."
+  },
+  "vars": {
+    "id": "REQ-BDC-1105",
+    "title": "Local writes and durable delivery",
+    "status": "Proposed",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "beads-cache maintainers"
+  },
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1105/template-draft.md",
+  "concern": "Local write completion with durable ordered delivery to bd",
+  "statement_limit": 4,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/calibration/crosscheck-8ce2be8"
+}

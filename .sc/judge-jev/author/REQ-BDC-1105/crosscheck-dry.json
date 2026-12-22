@@ -1,0 +1,205 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": true,
+    "pairs": 9,
+    "requests": 2,
+    "skipped": [],
+    "request_bodies": [
+      {
+        "model": "jev-latest",
+        "state": {
+          "a": {
+            "id": "REQ-BDC-1105",
+            "text": "- The daemon MUST commit each local change and its durable outbox entry in the same transaction.\n- The daemon MUST return the write result after the local commit without waiting for bd to accept the change.\n- The daemon MUST push eligible outbox changes to bd in per-issue commit order.\n- The daemon MUST retry each outbox change until bd accepts it."
+          }
+        },
+        "questions": {
+          "b1_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1101.s1) is: The workspace MUST be generated from the sc-runtime 0.7 template.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b1_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1101.s1) is: The workspace MUST be generated from the sc-runtime 0.7 template.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b2_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1101.s2) is: Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b2_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1101.s2) is: Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b3_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1102.s1) is: The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b3_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1102.s1) is: The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b4_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1102.s2) is: An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b4_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1102.s2) is: An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b5_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1102.s3) is: `GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b5_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1102.s3) is: `GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b6_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1103.s1) is: The daemon MUST serve the MVP operation set.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b6_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1103.s1) is: The daemon MUST serve the MVP operation set.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b7_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1103.s2) is: For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b7_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1103.s2) is: For every bd operation outside the MVP operation set, the daemon MUST return bd's 404 response.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b8_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1104.s1) is: `bdc` MUST expose only `bdc cache …` administrative commands and `bdc daemon`.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b8_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1104.s1) is: `bdc` MUST expose only `bdc cache …` administrative commands and `bdc daemon`.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          }
+        }
+      },
+      {
+        "model": "jev-latest",
+        "state": {
+          "a": {
+            "id": "REQ-BDC-1105",
+            "text": "- The daemon MUST commit each local change and its durable outbox entry in the same transaction.\n- The daemon MUST return the write result after the local commit without waiting for bd to accept the change.\n- The daemon MUST push eligible outbox changes to bd in per-issue commit order.\n- The daemon MUST retry each outbox change until bd accepts it."
+          }
+        },
+        "questions": {
+          "b1_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1104.s2) is: bd verbs MUST run through stock `bd` connected to the daemon.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b1_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1104.s2) is: bd verbs MUST run through stock `bd` connected to the daemon.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          }
+        }
+      }
+    ]
+  }
+}

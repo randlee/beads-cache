@@ -1,0 +1,24 @@
+{
+  "concern": "Pinned bd HTTP API compatibility and capability advertisement",
+  "statement_limit": 3,
+  "authorization": "Parent approved three explicit same-concern duties",
+  "statements": [
+    {
+      "statement": 1,
+      "serves_concern": "Pinned HTTP API conformance"
+    },
+    {
+      "statement": 2,
+      "serves_concern": "Stock pinned HTTP client compatibility"
+    },
+    {
+      "statement": 3,
+      "serves_concern": "Truthful HTTP capability advertisement"
+    }
+  ],
+  "source": {
+    "path": ".sc/judge-jev/author/phase-e-intent.md",
+    "line": 17,
+    "anchor": "ANC-E05"
+  }
+}

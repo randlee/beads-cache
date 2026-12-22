@@ -1,0 +1,17 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:beads-cache/mvp-operation-set> a jj:Definition ;
+    jj:term "MVP operation set" ;
+    jj:text "The operations healthz, context, ready, blocked, issues list/query/get, dependencies list, create, patch, close, reopen, comments, dependencies add, claim, release and heartbeat." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/1103-mvp-operation-set> .
+<urn:judge-jev:attachment:beads-cache/1103-mvp-operation-set> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1103> .
+
+<urn:judge-jev:definition:beads-cache/bd-404-response> a jj:Definition ;
+    jj:term "bd's 404 response" ;
+    jj:text "The HTTP 404 response bd returns for an operation it does not serve." ;
+    jj:source ".sc/judge-jev/author/phase-e-intent.md" ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/1103-bd-404-response> .
+<urn:judge-jev:attachment:beads-cache/1103-bd-404-response> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1103> .

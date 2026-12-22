@@ -1,0 +1,190 @@
+{
+  "success": true,
+  "canceled": false,
+  "aborted_by": null,
+  "data": {
+    "record_id": "REQ-BDC-1102",
+    "outcome": "pass",
+    "file": "docs/records/requirements.md",
+    "scratch_file": ".sc/judge-jev/author/REQ-BDC-1102/record.md",
+    "document": "# Requirement: bd HTTP client compatibility\n\n**Status:** Proposed  \n**Version:** 1.0.0  \n**Created:** 2026-12-22  \n**Last Updated:** 2026-12-22  \n**Owner:** beads-cache maintainers  \n\n---\n\n## REQ-BDC-1102: bd HTTP client compatibility\n\n**Status:** Proposed  \n\n### Requirement Statement\n\n**MUST statements:**\n\n- The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.\n- An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon.\n\n**MUST NOT statements:**\n\n- `GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement.\n\n### Rationale\n\nANC-E05 requires the daemon to serve bd's own HTTP interface so stock clients can use it as a local bd server. Its source asks, \"Do we could implement the same http Openapi interface?\" The pinned contract and capability advertisement let those clients distinguish the implemented subset. Routing follows the sc-runtime architecture seams identified by ANC-E05.\n\n### Success Criteria\n\n**Acceptance Criteria:**\n\n- [ ] Exercise each implemented `/v0` operation against the bd 1.4.2 `openapi.v0.yaml` contract and verify its requests and responses conform.\n- [ ] Connect an unmodified bd 1.4.2 client to the daemon using `bd connect` and verify connection succeeds.\n- [ ] Read `GET /v0/beads/context` and verify every advertised operation is implemented by the daemon.\n",
+    "deciding_runs": [
+      {
+        "run": "REQ-BDC-1102-1-r1",
+        "answers": [
+          {
+            "statement": 1,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 2,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 3,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "run": "REQ-BDC-1102-1-r2",
+        "answers": [
+          {
+            "statement": 1,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 2,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 3,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 1.0
+          }
+        ]
+      },
+      {
+        "run": "REQ-BDC-1102-1-r3",
+        "answers": [
+          {
+            "statement": 1,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 2,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 0.98
+          },
+          {
+            "statement": 3,
+            "question": "checkable",
+            "choice": "yes",
+            "score": 1.0
+          }
+        ]
+      }
+    ],
+    "edits": [],
+    "cross_record_review": {
+      "complete": true,
+      "candidate": "REQ-BDC-1102",
+      "fresh_index": {
+        "path": ".sc/judge-jev/review/final-index.json",
+        "sha256": "3d18390a61ec6304f9600f0bcf3086de0529d1ca1edc2766bea90caf69ab5a0d",
+        "metadata": {
+          "repository": "urn:raptor:repo:beads-cache",
+          "generated": "2026-12-22T18:46:59.422182+00:00",
+          "files": 1,
+          "records": 5
+        }
+      },
+      "compared_records": [
+        "REQ-BDC-1101",
+        "REQ-BDC-1103",
+        "REQ-BDC-1104",
+        "REQ-BDC-1105"
+      ],
+      "crosscheck": {
+        "path": ".sc/judge-jev/author/REQ-BDC-1102/crosscheck.json",
+        "pairs": 10,
+        "requests": 2,
+        "skipped": [],
+        "text_comparison": "1101-1104 unchanged from initial crosscheck;1105 revised retry statement, rationale and definitions manually reviewed and its four statements re-compared live against1102.",
+        "final_1105_refresh": {
+          "path": ".sc/judge-jev/author/REQ-BDC-1102/crosscheck-final-1105.json",
+          "pairs": 4,
+          "requests": 1,
+          "skipped": []
+        }
+      },
+      "reviewed_definitions": [
+        ".sc/judge-jev/REQ-BDC-1101.definitions.ttl",
+        ".sc/judge-jev/REQ-BDC-1102.definitions.ttl",
+        ".sc/judge-jev/REQ-BDC-1103.definitions.ttl",
+        ".sc/judge-jev/REQ-BDC-1104.definitions.ttl",
+        ".sc/judge-jev/REQ-BDC-1105.definitions.ttl",
+        ".sc/judge-jev/definitions.ttl"
+      ],
+      "source_coverage": {
+        "anchor": "ANC-E05",
+        "path": ".sc/judge-jev/author/phase-e-intent.md",
+        "line": 17,
+        "coverage": "Pinned protocol, stock client connectivity, and implemented-only advertisement all retained in three statements. Routing seam retained in rationale as architectural context; supported operation execution separately covered by1103/1104."
+      },
+      "findings": [],
+      "comparison_table": [
+        {
+          "candidate": "REQ-BDC-1102",
+          "compared_record": "REQ-BDC-1101",
+          "shared_concern": "daemon transport and HTTP implementation framework",
+          "finding": "none",
+          "evidence": {
+            "candidate_clause": "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.",
+            "compared_clause": "Every local runtime, storage, transport and process-supervision layer MUST be replaced by sc-runtime."
+          },
+          "resolution": "Compatible: HTTP contract governs observable protocol; framework record governs implementation provenance."
+        },
+        {
+          "candidate": "REQ-BDC-1102",
+          "compared_record": "REQ-BDC-1103",
+          "shared_concern": "daemon HTTP operations and capability advertisement",
+          "finding": "none",
+          "evidence": {
+            "candidate_clause": "`GET /v0/beads/context` MUST NOT advertise an operation that the daemon does not implement.",
+            "compared_clause": "The daemon MUST serve the MVP operation set."
+          },
+          "resolution": "Compatible: 1103 selects served operations; 1102 specifies their wire contract and forbids false capability advertisement."
+        },
+        {
+          "candidate": "REQ-BDC-1102",
+          "compared_record": "REQ-BDC-1104",
+          "shared_concern": "stock bd connected client",
+          "finding": "none",
+          "evidence": {
+            "candidate_clause": "An unmodified bd 1.4.2 client using `bd connect` MUST be able to connect to the daemon.",
+            "compared_clause": "bd verbs MUST run through stock `bd` connected to the daemon."
+          },
+          "resolution": "Compatible refinement: connection support belongs to 1102; command ownership and execution path belong to 1104. Neither duplicates the other obligation."
+        },
+        {
+          "candidate": "REQ-BDC-1102",
+          "compared_record": "REQ-BDC-1105",
+          "shared_concern": "daemon bd-facing operations and local-write semantics",
+          "finding": "none",
+          "evidence": {
+            "candidate_clause": "The daemon MUST serve each implemented `/v0` operation according to bd 1.4.2's `openapi.v0.yaml`.",
+            "compared_clause": "The daemon MUST return the write result after the local commit without waiting for bd to accept the change.",
+            "additional_compared_clause": "For eligible outbox changes deferred because bd is unavailable, the daemon MUST retry delivery until bd accepts them or returns a refusal or precondition failure."
+          },
+          "resolution": "Compatible: API contract and local completion/delivery are separate duties. Updated retry termination for upstream refusal/precondition failures does not change daemon client-facing API obligations."
+        }
+      ],
+      "result": "No conflict, unclear ownership overlap, or source-coverage gap found in the five-record corpus.",
+      "final_corpus_confirmed_by_parent": true
+    },
+    "proposed_division": [],
+    "blocking_question": null,
+    "source_evidence": ".sc/judge-jev/author/phase-e-intent.md:17; ANC-E05"
+  },
+  "error": null,
+  "metadata": {
+    "rounds": 1,
+    "jev_calls": 5,
+    "retry_count": 0
+  }
+}
