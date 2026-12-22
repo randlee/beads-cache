@@ -1,0 +1,24 @@
+{
+  "id": "REQ-BDC-1120",
+  "title": "Per-database SQLite file: open on use, close when idle, reopen on request",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc",
+  "definitions": "",
+  "must": [
+    "Each Dolt database MUST have its own SQLite file in the data directory.",
+    "A Dolt database\u2019s SQLite file MUST be opened on the first request for that database.",
+    "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database.",
+    "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
+  ],
+  "must_not": [],
+  "rationale": "Decision D-4 sets the SQLite file lifecycle per Dolt database: a separate file, opened on demand, closed after one hour without requests, and reopened to answer the next request. The owner decided this lifecycle on 2026-12-22.",
+  "acceptance_criteria": [
+    "Inspect the data directory and confirm each Dolt database has a separate SQLite file.",
+    "Drive the first request for a database and observe that its SQLite file opens.",
+    "Advance a controlled clock to 1 hour after the database\u2019s last request and observe the file close.",
+    "Issue a request after the database\u2019s file has closed and observe that the file reopens and supplies the answer."
+  ]
+}

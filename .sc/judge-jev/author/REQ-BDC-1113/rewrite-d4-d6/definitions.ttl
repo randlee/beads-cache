@@ -1,0 +1,31 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/16> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1113> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/17> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1113> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/18> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1113> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/19> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1113> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/REQ-BDC-1113/outbox-delivery> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1113> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/hook-job> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "conflict hook job" ;
+    jj:text "The configured job run when a conflict is recorded." .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/hook-job> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1113> .
+

@@ -1,19 +1,30 @@
 {
-  "index": ".sc/judge-jev/review/final-index-32-v2.json",
-  "index_sha256": "7e556746535247c11ec968a33d35ebb8d0e26ddcde52555b43e3bc8a2983acb6",
-  "definitions": ".sc/judge-jev/review/final-definitions-32-v3.ttl",
-  "definitions_sha256": "94393fd167f4eaa638ac78dbb8941b92c60c389131b7fa6d22216d2eb240c794",
-  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-v3.json",
-  "definitions_client_states_changed_from_reviewed_v2": [],
-  "record_count": 32,
+  "index": ".sc/judge-jev/review/final-index-33-v2.json",
+  "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v3.ttl",
+  "definitions_sha256": "58e5896e68ff2f73303349e3bfd3f50e0b4fa19abc9658bbd5d2b4c563b6439f",
+  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-33-v3.json",
+  "record_count": 33,
   "normative_object_changes_from_index_v1": [
-    "REQ-BDC-1108"
+    "REQ-BDC-1112",
+    "REQ-BDC-1123"
   ],
-  "active_quality": "Selected private3runs for current1108; globalcontext12/v1 except1108+1121; admissionv2/1121; unchangedprivate for rest.",
+  "quality_context_reverification_required": [
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1107",
+    "REQ-BDC-1110",
+    "REQ-BDC-1113",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122"
+  ],
   "held_record": {
     "id": "REQ-BDC-1111",
     "decision_bead": "bdc-49h.16",
-    "status": "held by owner; no rewrite or finalacceptance"
+    "status": "held; unchanged; no acceptance"
   },
-  "phase_accepted": false
+  "phase_accepted": false,
+  "term_text_states_identical_to_definitions_v2": true,
+  "definition_metadata_only_change": "monty-invoke source URI now points to committed owner ruling; no quality/model comparison reruns"
 }

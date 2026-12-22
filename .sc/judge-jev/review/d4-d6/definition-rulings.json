@@ -1,0 +1,7 @@
+{
+  "term": "monty-invoke",
+  "authority_message": "01MAFZTYSCJ471ENGW8ME22X6B",
+  "external_source": "sc-runtime v0.7.0 crates/monty-invoke/README.md",
+  "body": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers.",
+  "metadata_correction": "jj:source points to this committed authority record; term/text unchanged from graphv2."
+}

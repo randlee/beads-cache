@@ -16,19 +16,21 @@
 
 **MUST statements:**
 
-- The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for `issues`, `dependencies`, `labels`, `comments`, `events`, `config`, `metadata` and `child_counters`.
+- The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.
 
 **MUST NOT statements:**
 
-- The application MUST NOT ship a migration from the BD-CACHE v3 schema.
+- The store MUST NOT have an is_blocked column.
+- beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema.
 
 ### Rationale
 
-ANC-004 requires the new store layout to follow the pinned bd schema. The prior cache schema is reference material, not an upgrade path; this record therefore covers schema reproduction and the exclusion of a legacy-schema migration.
+ANC-004 and ANC-017 pin the schema names and exclude migration from the previous cache schema. Owner decision D-1 requires ready and blocked to be calculated, never stored; REQ-BDC-1114 owns those calculations.
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] Comparing the store-sqlite migrations with bd v1.4.2 schema v74 finds the same table and column names for `issues`, `dependencies`, `labels`, `comments`, `events`, `config`, `metadata` and `child_counters`.
-- [ ] The shipped migration set contains no migration from the BD-CACHE v3 schema.
+- [ ] Compare the migrated table and column names with the named bd v1.4.2 schema v74 tables, excluding issues.is_blocked.
+- [ ] Inspect the store schema and confirm there is no is_blocked column.
+- [ ] Inspect the shipped migrations and confirm there is no migration from the BD-CACHE v3 schema.

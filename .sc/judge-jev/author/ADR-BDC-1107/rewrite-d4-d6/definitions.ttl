@@ -1,0 +1,92 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/16> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:ADR-BDC-1107/expanded/6> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:ADR-BDC-1107/expanded/3> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-5> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:ADR-BDC-1107/expanded/4> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:ADR-BDC-1107/expanded/8> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:ADR-BDC-1107/expanded/7> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/20> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-0> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "conflict hook" ;
+    jj:text "A consumer-configured sc-invoke job run when a conflict is recorded." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-1> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-invoke job" ;
+    jj:text "The configured job model used for the conflict hook and cron." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/2> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-2> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-cron" ;
+    jj:text "The jobs whose configuration model is also used for the conflict hook." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/3> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-3> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "run host function" ;
+    jj:text "A host function through which a consumer's Monty script calls commands named in configuration, using configured argv without a shell." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/4> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-4> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "monty-invoke" ;
+    jj:text "The tool used by the first consumer's external hook to send an agent message." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/5> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-5> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-compose" ;
+    jj:text "The tool the first consumer may use to render an agent message." .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-0> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-1> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-2> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-3> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-4> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-5> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1107> .
+

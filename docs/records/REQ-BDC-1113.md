@@ -1,4 +1,4 @@
-# Requirement: Recording a conflict runs the conflict hook
+# Requirement: Recording a conflict runs the configured conflict hook
 
 **Status:** Approved  
 **Version:** 1.0.0  
@@ -8,7 +8,7 @@
 
 ---
 
-## REQ-BDC-1113: Recording a conflict runs the conflict hook
+## REQ-BDC-1113: Recording a conflict runs the configured conflict hook
 
 **Status:** Approved  
 
@@ -16,21 +16,21 @@
 
 **MUST statements:**
 
-- Recording a conflict MUST invoke the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows.
+- When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict’s database, issue id, base, ours and theirs rows.
+- When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.
 
 **MUST NOT statements:**
 
-- A conflict hook that fails or times out MUST NOT stop outbox delivery.
-
+- A conflict hook job that fails or times out MUST NOT stop outbox delivery.
 
 ### Rationale
 
-ANC-015 and phase E plan §3.5 require the configured conflict hook to receive the recorded conflict's data. A failed or timed-out hook does not stop delivery of queued writes. Conflict retention belongs to REQ-BDC-1112; the script's notify behavior and product messaging-system neutrality belong to ADR-BDC-1107.
-
+ANC-015 and decision D-6 establish the conflict hook as a configured reaction to a recorded conflict. The hook’s absence or failure does not stop delivery. Keeping conflicts belongs to REQ-BDC-1112; consumer actions belong to ADR-BDC-1107.
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] Recording a conflict with fixed issue id and base, ours and theirs rows invokes the configured hook with those exact values.
-- [ ] With controlled hook outcomes representing failure and timeout, neither outcome stops outbox delivery.
+- [ ] Record a conflict with a configured job and verify exactly one invocation containing its database, issue id, base, ours and theirs rows.
+- [ ] Record a conflict without a configured job and verify that no conflict hook job runs.
+- [ ] Drive a configured hook job to failure and to timeout using controlled inputs and verify that outbox delivery continues.

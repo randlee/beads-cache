@@ -1,4 +1,4 @@
-# Decision: Consumer-neutral product with a generic notify hook
+# Decision: Conflict hook as a consumer extension point
 
 **Status:** Approved  
 **Version:** 1.0.0  
@@ -9,34 +9,36 @@
 
 ---
 
-## ADR-BDC-1107: Consumer-neutral product with a generic notify hook
+## ADR-BDC-1107: Conflict hook as a consumer extension point
 
 **Status:** Approved  
 
 ### Context
 
-A recorded conflict needs a person or agent to resolve it, so someone must be notified. The current deployment uses an agent-messaging system, while other consumers and plain bd users do not; the product must remain usable by all of them.
+A recorded conflict needs a person or agent to resolve it, so someone must be told. The team running beads-cache today uses agent messaging, while other consumers use different systems or plain bd. Each consumer wants to react differently, so product notification behavior must remain consumer-neutral.
 
 ### Decision
 
-Product code names no consumer. The conflict hook runs a generic configured notify command, and consumer-specific agent messaging lives in agent tooling.
+The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.
+
+The product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose.
 
 ### Rationale
 
-This carries ADR-BDC-0010 forward: consumer-specific messaging belongs outside product code, and the boundary lint enforces that separation mechanically. Sources: ANC-015 and D-6 (recommended) in the Phase E plan and locked anchors.
+Consumers need different reactions to recorded conflicts without product changes. Keeping hook scripts and messaging in consumer tooling carries ADR-BDC-0010 forward; scripts/lint_no_atm.py enforces the product boundary mechanically. Sources: ANC-015 and the owner's D-6 decision dated 2026-12-22.
 
 ### Consequences
 
 **Positive:**
 
-- The product stays usable by any consumer.
-- Consumer-specific messaging changes do not touch product code.
-- The boundary lint enforces consumer neutrality mechanically.
+- Any consumer can react to conflicts its own way without a product change.
+- The hook uses the same job model operators already configure for cron.
+- scripts/lint_no_atm.py mechanically enforces consumer neutrality.
 
 **Negative:**
 
-- A consumer that wants agent messaging must configure a notify command or hook script itself.
-- The product cannot offer a built-in agent notification.
+- A consumer that wants notifications must write and configure a hook script.
+- The product offers no notification out of the box.
 
 ### Alternatives Considered
 
@@ -44,53 +46,47 @@ This carries ADR-BDC-0010 forward: consumer-specific messaging belongs outside p
 
 **Description:**
 
-Call the current deployment's agent-messaging system from the product.
-
-**Cons:**
-
-- Couples the product to one consumer and breaks ADR-BDC-0010.
+Call the current team's agent-messaging system from the product.
 
 **Why Rejected:**
 
 It couples the product to one consumer and breaks ADR-BDC-0010.
 
-#### Alternative 2: Compiled plugin interface per messaging system
+#### Alternative 2: Shipped hook with one notify command
 
 **Description:**
 
-Compile a plugin interface into the daemon for each messaging system.
-
-**Cons:**
-
-- Every new consumer would need a product change and release.
+Ship a hook script with a single notify command.
 
 **Why Rejected:**
 
-Every new consumer would need a product change and release.
+It fixes the hook to one message to one recipient, while consumers want different actions.
 
-#### Alternative 3: No notification; users poll the conflicts list
+#### Alternative 3: Compiled messaging plugins
 
 **Description:**
 
-Provide no notification and leave users to poll `bdc cache conflicts list`.
-
-**Cons:**
-
-- Conflicts would go unnoticed and accumulate because nothing is discarded.
+Compile a plugin interface for each messaging system into the daemon.
 
 **Why Rejected:**
 
-Conflicts would go unnoticed and, because nothing is discarded, pile up.
+Each new consumer would need a product change and release.
 
-#### Alternative 4: Reuse bd hooks
+#### Alternative 4: No notification
 
 **Description:**
 
-Use bd's own hooks for cache conflict notifications.
+Leave users to poll bdc cache conflicts list.
 
-**Cons:**
+**Why Rejected:**
 
-- bd no longer runs hooks for this and never sees the cache's local conflicts.
+Conflicts would go unnoticed and pile up because nothing is discarded.
+
+#### Alternative 5: Reuse bd hooks
+
+**Description:**
+
+Use bd's own hooks for local cache conflicts.
 
 **Why Rejected:**
 

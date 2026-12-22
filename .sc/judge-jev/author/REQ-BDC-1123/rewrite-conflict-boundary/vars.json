@@ -1,0 +1,22 @@
+{
+  "id": "REQ-BDC-1123",
+  "title": "Offline claims stand locally; a later refusal is not a conflict",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc",
+  "definitions": "",
+  "must": [
+    "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+    "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`.",
+    "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
+  ],
+  "must_not": [],
+  "rationale": "ANC-012 and owner decision D-1 establish that an admitted offline claim stands locally. The owner\u2019s words are \u201cif claim succeeds offline, we move on.\u201d A later refusal resolves the claim\u2019s entry and replaces the local row with bd\u2019s current row. REQ-BDC-1112 defines why a refused claim is not a conflict. The resolved state releases later entries under REQ-BDC-1109; an entry based on the refused claim can then meet bd\u2019s newer revision and become a conflict under REQ-BDC-1112.",
+  "acceptance_criteria": [
+    "With bd unreachable, an admitted /v0 claim returns success from the local store.",
+    "After bd refuses that claim, its outbox entry has state resolved.",
+    "When bd refuses that claim, the local issue row equals bd\u2019s current row."
+  ]
+}

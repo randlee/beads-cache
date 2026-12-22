@@ -1,0 +1,46 @@
+{
+  "id": "ADR-BDC-1105",
+  "title": "CLI transport first, HTTP only for remote",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc",
+  "decision_date": "2026-12-22",
+  "context": "The cache needs a transport to bd that works today without managing a local bd server process. The bd CLI works today; bd connect HTTP mode is experimental in 1.4.0.",
+  "decision": "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve.",
+  "rationale": "The default transport uses the working bd CLI, while HTTP is reserved for an already configured remote bd server. Monty is reserved for scripted jobs and hooks rather than calling bd. Source: ANC-011 and the owner-approved Phase E transport brief.",
+  "positive": [
+    "The bd CLI transport works today, with no server to start.",
+    "HTTP is used only where a remote server already exists.",
+    "The daemon manages no child server process."
+  ],
+  "negative": [
+    "Each bd CLI call spawns a process and is slow. The cache hides this cost from callers, but the pusher still pays it.",
+    "The two transports must pass one contract suite.",
+    "A local bd serve, if present, is not used."
+  ],
+  "alternatives": [
+    {
+      "name": "Supervising a local bd serve",
+      "description": "Start and supervise a local bd HTTP server.",
+      "pros": [],
+      "cons": [],
+      "why_rejected": "This requires process management outside the scope of sc-invoke."
+    },
+    {
+      "name": "HTTP only",
+      "description": "Use HTTP as the only transport to bd.",
+      "pros": [],
+      "cons": [],
+      "why_rejected": "The bd CLI works today, while bd connect HTTP mode is experimental in 1.4.0."
+    },
+    {
+      "name": "Calling bd through monty-invoke",
+      "description": "Use monty-invoke to call bd.",
+      "pros": [],
+      "cons": [],
+      "why_rejected": "The owner declined this: Monty is for scripted jobs and hooks, not for calling bd."
+    }
+  ]
+}

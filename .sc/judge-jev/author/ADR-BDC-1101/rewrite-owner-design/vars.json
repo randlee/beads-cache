@@ -1,0 +1,42 @@
+{
+  "id": "ADR-BDC-1101",
+  "title": "Regenerate on the sc-runtime 0.7 scaffold",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc",
+  "decision_date": "2026-12-22",
+  "context": "bd is too slow for the offline work beads-cache must support. sc-runtime now supplies daemon, storage, cron and MCP, while phase D uses the abandoned sc-runtime 0.5 scaffold. The platform basis must support the offline need without inheriting the old application design.",
+  "decision": "Regenerate beads-cache from the sc-runtime v0.7.0 template. Treat the current crates only as references for working module implementations and tests. Abandon phase D on integrate/phase-d.",
+  "rationale": "A fresh scaffold puts runtime services in sc-runtime and leaves beads-cache with its own domain code. The current crates supply reference implementations and tests rather than an inherited application design. Sources: ANC-001, ANC-002 and ANC-020; owner Q23 defers the domain-code size estimate until the design is final.",
+  "positive": [
+    "sc-runtime owns daemon, config, logging, storage, cron and MCP code, so beads-cache keeps only its own domain code. Its size is estimated when the design is final, as owner Q23 requires.",
+    "The application inherits no design from the old crates."
+  ],
+  "negative": [
+    "Rebuilding the application from scratch means working features must be re-earned and re-tested.",
+    "The phase D work on integrate/phase-d is discarded.",
+    "beads-cache must track sc-runtime releases."
+  ],
+  "alternatives": [
+    {
+      "name": "Upgrade the current application in place",
+      "description": "Keep the current application and upgrade its runtime foundation.",
+      "pros": [],
+      "cons": [
+        "Architectural inertia in the existing 67k-line application."
+      ],
+      "why_rejected": "Upgrading in place carries the architectural inertia of the current application rather than starting from the sc-runtime 0.7 scaffold."
+    },
+    {
+      "name": "Merge phase D first",
+      "description": "Merge the integrate/phase-d work before regenerating the application.",
+      "pros": [],
+      "cons": [
+        "Phase D uses the abandoned sc-runtime 0.5 scaffold."
+      ],
+      "why_rejected": "Phase D is abandoned; its 0.5 scaffold is not the chosen platform basis."
+    }
+  ]
+}

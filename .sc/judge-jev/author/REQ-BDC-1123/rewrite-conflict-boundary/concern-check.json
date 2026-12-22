@@ -1,0 +1,25 @@
+{
+  "concern": "Claims made while bd is unreachable",
+  "statement_limit": 3,
+  "obligations": [
+    {
+      "n": 1,
+      "duty": "Answer an admitted offline claim as successful from the local store",
+      "serves_concern": true
+    },
+    {
+      "n": 2,
+      "duty": "Set refused offline claim entry to resolved",
+      "serves_concern": true
+    },
+    {
+      "n": 3,
+      "duty": "Replace local issue row with bd current row when bd refuses offline claim",
+      "serves_concern": true
+    }
+  ],
+  "independent_obligations": 3,
+  "passed": true,
+  "source_revision": "108ad0a",
+  "no_conflict_boundary_owned_by": "REQ-BDC-1112"
+}

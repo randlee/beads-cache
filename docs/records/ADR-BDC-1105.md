@@ -23,12 +23,7 @@ Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configur
 
 ### Rationale
 
-Source: ANC-011 and the corrected Phase E record brief.
-
-Rejected alternatives:
-
-- Supervising a local bd serve: it requires process management outside the invocation scope.
-- HTTP only: the CLI transport works today, while bd connect HTTP mode is experimental in 1.4.0.
+The default transport uses the working bd CLI, while HTTP is reserved for an already configured remote bd server. Monty is reserved for scripted jobs and hooks rather than calling bd. Source: ANC-011 and the owner-approved Phase E transport brief.
 
 ### Consequences
 
@@ -40,6 +35,38 @@ Rejected alternatives:
 
 **Negative:**
 
-- Each bd CLI call spawns a process and is slow; the cache hides this cost from callers, but the pusher still pays it.
+- Each bd CLI call spawns a process and is slow. The cache hides this cost from callers, but the pusher still pays it.
 - The two transports must pass one contract suite.
 - A local bd serve, if present, is not used.
+
+### Alternatives Considered
+
+#### Alternative 1: Supervising a local bd serve
+
+**Description:**
+
+Start and supervise a local bd HTTP server.
+
+**Why Rejected:**
+
+This requires process management outside the scope of sc-invoke.
+
+#### Alternative 2: HTTP only
+
+**Description:**
+
+Use HTTP as the only transport to bd.
+
+**Why Rejected:**
+
+The bd CLI works today, while bd connect HTTP mode is experimental in 1.4.0.
+
+#### Alternative 3: Calling bd through monty-invoke
+
+**Description:**
+
+Use monty-invoke to call bd.
+
+**Why Rejected:**
+
+The owner declined this: Monty is for scripted jobs and hooks, not for calling bd.

@@ -1,0 +1,92 @@
+{
+  "batch": 5,
+  "index": ".sc/judge-jev/review/final-index-33-v1.json",
+  "index_sha256": "c0568c054ecd02dd4617c44defda2d12322a51e841a8db3573f369c920af6ca2",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v1.ttl",
+  "definitions_sha256": "c5e78537e53c5e3bdc2dad15b99d448101cbf18d12484650db954a25b5d42d02",
+  "records": [
+    {
+      "record_id": "ADR-BDC-1103",
+      "complete": true,
+      "compared_peers": 32,
+      "statement_pairs": 70,
+      "findings": 0,
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/cross-record-review.json",
+      "archived_v1": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1103/v1/cross-record-review.json"
+    },
+    {
+      "record_id": "ADR-BDC-1104",
+      "complete": true,
+      "compared_peers": 32,
+      "statement_pairs": 70,
+      "findings": 1,
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/cross-record-review.json",
+      "archived_v1": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1104/v1/cross-record-review.json"
+    },
+    {
+      "record_id": "ADR-BDC-1105",
+      "complete": true,
+      "compared_peers": 32,
+      "statement_pairs": 70,
+      "findings": 0,
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/cross-record-review.json",
+      "archived_v1": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1105/v1/cross-record-review.json"
+    },
+    {
+      "record_id": "ADR-BDC-1106",
+      "complete": true,
+      "compared_peers": 32,
+      "statement_pairs": 70,
+      "findings": 0,
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1106/cross-record-review.json",
+      "archived_v1": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1106/v1/cross-record-review.json"
+    },
+    {
+      "record_id": "ADR-BDC-1107",
+      "complete": true,
+      "compared_peers": 32,
+      "statement_pairs": 70,
+      "findings": 0,
+      "report": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1107/cross-record-review.json",
+      "archived_v1": ".sc/judge-jev/review/owner-design-final/ADR-BDC-1107/v1/cross-record-review.json"
+    }
+  ],
+  "record_pairs": 160,
+  "statement_pairs": 350,
+  "material_findings": [
+    {
+      "id": "CONFLICT002",
+      "kind": "conflict",
+      "records": [
+        "ADR-BDC-1104",
+        "REQ-BDC-1123"
+      ],
+      "status": "owner_resolution_provided_pending_frozen_refresh",
+      "shared_concern": "Offline claim refusal following a concurrent bd claim",
+      "evidence": {
+        "candidate_clause": "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution.",
+        "conflict_definition": "A collision between a local write and a bd change to the same issue, represented by base, ours and theirs rows.",
+        "peer_clauses": [
+          "A /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+          "After bd refuses that claim, the next pull MUST replace the local issue row with bd's row.",
+          "When bd later refuses that claim, the cache MUST NOT record a conflict for it."
+        ],
+        "source_refs": [
+          "ANC-014",
+          "owner D-1",
+          "81002d0 record briefs"
+        ]
+      },
+      "counterexample": "A locally successful offline claim and a concurrent bd claim change the same issue; bd refuses the local claim. Under the broad frozen v1 collision definition, preservation and no-conflict replacement both apply.",
+      "blocking_question": "Does D-1 exclude refused offline claims from conflict/ADR1104/REQ1112 even when refusal follows a concurrent bd claim?",
+      "owner_resolution": {
+        "authority": "01MAFZQRZ8N9315PDNJQK0NBMW",
+        "source_revision": "8b672c0",
+        "direction": "Conflict is failed revision-precondition rejection, including already_exists create under1110; a claim without expected revision refused as not_claimable is Refused, not conflict.",
+        "needs_fresh_import": true
+      }
+    }
+  ],
+  "phase_accepted": false,
+  "status": "v1 reviewed; CONFLICT002 resolution awaits fresh v2 import; global D-7 held"
+}

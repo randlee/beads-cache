@@ -1,0 +1,19 @@
+{
+  "index": ".sc/judge-jev/review/final-index-32-v2.json",
+  "index_sha256": "7e556746535247c11ec968a33d35ebb8d0e26ddcde52555b43e3bc8a2983acb6",
+  "definitions": ".sc/judge-jev/review/final-definitions-32-v3.ttl",
+  "definitions_sha256": "94393fd167f4eaa638ac78dbb8941b92c60c389131b7fa6d22216d2eb240c794",
+  "definition_export": ".sc/judge-jev/review/final-definitions-by-record-v3.json",
+  "definitions_client_states_changed_from_reviewed_v2": [],
+  "record_count": 32,
+  "normative_object_changes_from_index_v1": [
+    "REQ-BDC-1108"
+  ],
+  "active_quality": "Selected private3runs for current1108; globalcontext12/v1 except1108+1121; admissionv2/1121; unchangedprivate for rest.",
+  "held_record": {
+    "id": "REQ-BDC-1111",
+    "decision_bead": "bdc-49h.16",
+    "status": "held by owner; no rewrite or finalacceptance"
+  },
+  "phase_accepted": false
+}

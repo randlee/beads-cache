@@ -16,20 +16,18 @@
 
 **MUST statements:**
 
-- When a local write and a bd change to the same issue collide, the cache MUST store base, ours and theirs rows as Dolt does.
+- For each conflict, the cache MUST store base, ours and theirs rows as Dolt does.
 - The cache MUST keep both versions until the conflict is resolved.
 - A conflict resolution MUST choose ours, theirs or a merged row as its result.
 
-
 ### Rationale
 
-ANC-014 and plan §3.3 require a recorded collision to preserve both versions until resolution chooses a result. This record covers recording, retention and resolution selection. REQ-BDC-1122 governs the effects of resolution on the outbox.
-
+ANC-014 and plan §3.3 require Dolt-shaped recording, retention and resolution of failed-precondition conflicts. A claim carries no expected revision, so a refused claim is not a conflict; REQ-BDC-1123 governs that case. REQ-BDC-1122 governs the outbox effects of resolving a conflict.
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] A controlled collision between a local write and a bd change produces base, ours and theirs rows.
-- [ ] Reading the unresolved conflict returns both colliding versions.
-- [ ] Each resolution selects ours, theirs or a merged row as its result.
+- [ ] A failed revision precondition, including a create whose id bd already holds under REQ-BDC-1110, produces base, ours and theirs rows.
+- [ ] Reading an unresolved conflict returns both versions.
+- [ ] A resolution selects ours, theirs or a merged row.

@@ -1,0 +1,48 @@
+{
+  "complete": true,
+  "batch": 1,
+  "record_ids": [
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106"
+  ],
+  "index": ".sc/judge-jev/review/final-index-33-v2.json",
+  "index_sha256": "05deaff19441dfcfb9e4009d30a76178672831217494e8e7721d991392f2929e",
+  "definitions": ".sc/judge-jev/review/final-definitions-33-v3.ttl",
+  "definitions_sha256": "58e5896e68ff2f73303349e3bfd3f50e0b4fa19abc9658bbd5d2b4c563b6439f",
+  "records": 33,
+  "peers_per_candidate": 32,
+  "table_rows": 192,
+  "full_v1_model_pairs": 410,
+  "v2_delta_model_pairs": 36,
+  "v2_changed_peers": [
+    "REQ-BDC-1112",
+    "REQ-BDC-1123"
+  ],
+  "v1_reviews_preserved": true,
+  "all_six_candidates_unchanged": true,
+  "other_31_objects_unchanged": true,
+  "definition_v2_v3_term_text_arrays_identical": true,
+  "new_unresolved_batch_findings": [],
+  "resolved_findings": [
+    "1103/1114 schema is_blocked exclusion",
+    "1106/1104 healthz owner81002d0 ruling",
+    "1106/1108 unsupported operation admission",
+    "1105/1123 admitted claim boundary108ad0a",
+    "1123/1109 refusal resolves entryc023565"
+  ],
+  "held_external_findings": [
+    {
+      "record": "REQ-BDC-1111",
+      "bead": "bdc-49h.16",
+      "status": "held; positive closure/D7 membership not resolved"
+    }
+  ],
+  "phase_accepted": false,
+  "record_acceptance_asserted": false,
+  "quality_calls": 0,
+  "record_edits": 0
+}
