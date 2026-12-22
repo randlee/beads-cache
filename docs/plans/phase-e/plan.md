@@ -106,7 +106,7 @@ CREATE TABLE cache_members  (db TEXT NOT NULL, scope TEXT NOT NULL, issue_id TEX
                              PRIMARY KEY (db, scope, issue_id));
 CREATE TABLE cache_outbox   (seq INTEGER PRIMARY KEY AUTOINCREMENT, db TEXT NOT NULL,
                              issue_id TEXT NOT NULL, write_json TEXT NOT NULL,
-                             state TEXT NOT NULL CHECK (state IN ('pending','conflict','refused')),
+                             state TEXT NOT NULL CHECK (state IN ('pending','conflict','refused','resolved')),
                              attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, created_at TEXT NOT NULL);
 -- Cross-issue order: an entry that references a locally created issue still pending waits for that Create.
 CREATE TABLE cache_outbox_after(seq INTEGER NOT NULL, after_seq INTEGER NOT NULL,

@@ -181,7 +181,7 @@
     "file": "docs/records/REQ-BDC-1109.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Three separate obligations, one statement each. (1) Order: the pusher delivers a pending outbox entry only after every earlier entry for the same issue, and every entry it has an after-edge to, is confirmed by bd. (2) Retry: an entry whose delivery failed because bd was unavailable is sent again on the next push. (3) Kept state: an entry refused by bd, or failing its precondition, is never sent again and stays in the outbox with state refused or conflict. (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) Order: the pusher delivers a pending outbox entry only after every earlier entry for the same issue, and every entry it has an after-edge to, is confirmed by bd or is in state resolved. (2) Retry: an entry whose delivery failed because bd was unavailable is sent again on the next push. (3) Kept state: an entry refused by bd, or failing its precondition, is never sent again and stays in the outbox with state refused or conflict. (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1109",
@@ -247,7 +247,7 @@
     "file": "docs/records/REQ-BDC-1112.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Three separate obligations, one statement each. (1) When a local write and a bd change to the same issue collide, the cache stores base, ours and theirs rows, as Dolt does. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Four separate obligations, one statement each, all about one conflict's life. (1) When a local write and a bd change to the same issue collide, the cache stores base, ours and theirs rows, as Dolt does. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (4) Resolving a conflict sets its outbox entry to state resolved, keeping the entry's payload, and later pending entries for that issue are sent with theirs' revision as their expected revision. (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1112",
@@ -259,7 +259,7 @@
       "owner": "arch-bdc"
     },
     "concern": "Recording and resolving a write collision",
-    "statement_limit": 3,
+    "statement_limit": 4,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
