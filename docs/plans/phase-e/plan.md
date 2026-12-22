@@ -37,7 +37,7 @@ Generated with `just new` at `v0.7.0`, using `{"project_name":"beads-cache","db"
 | `crates/daemon` (generated) | template | `ops.rs` (typed admin ops), `bd_v0/` (bd routes), `mounts.rs` (per-database mount), `cron.rs`. |
 | `crates/cli` (generated) | template | `bdc cache …`, `bdc daemon`. |
 | `python/` | new | thin `/v0` client, no Rust. |
-| everything else in `crates/` | — | deleted at the end of wave 4 (`integrate/phase-d` keeps the reference). |
+| everything else in `crates/` | — | deleted at the end of wave 4 (git history keeps them as reference; `integrate/phase-d` is abandoned, ADR-BDC-1101). |
 
 Baseline, from the crate survey: 67.4k src lines today. About 24k are worth porting (sc-beads and sc-bd-cli about 15.6k, domain about 7.5k, glue about 1k), and about 43k are dropped.
 
@@ -92,7 +92,7 @@ pub enum BackendError {
 }
 ```
 
-`sc-bd-cli` maps `expected` to its current read-check-write guard (`close_guarded` / `update_guarded`), because bd CLI writes take no revision flag. `sc-bd-http` sends `expected_version` natively, and maps 409 `precondition_failed` to `Precondition`. Today's sync `BeadsBackend` stays for btit, unchanged (D-3).
+`sc-bd-cli` maps `expected` to its current read-check-write guard (`close_guarded` / `update_guarded`), because bd CLI writes take no revision flag. `sc-bd-http` sends `expected_version` natively, and maps 409 `precondition_failed` to `Precondition`. The legacy sync `BeadsBackend` is folded into the `sync` feature's blocking variant (D-3, REQ-BDC-1115).
 
 ### 3.2 Store: bd schema plus cache tables
 
@@ -190,7 +190,7 @@ pub fn mint(prefix: &str, title: &str, desc: &str, creator: &str, at: Timestamp,
 }
 ```
 
-The cache doesn't hold the whole store, so the only uniqueness check it can make locally is against rows it holds. `known_issue_count` comes from bd's stats at the last sync. One length step of margin keeps the collision probability far below bd's own 0.25 threshold. If bd still answers `already_exists`, that is a `Refused` conflict (D-2). Child ids (`parent.N`) use the cached `child_counters`, plus a pull of the parent's children when it was not cached.
+The cache doesn't hold the whole store, so the only uniqueness check it can make locally is against rows it holds. `known_issue_count` comes from bd's stats at the last sync. One length step of margin keeps the collision probability far below bd's own 0.25 threshold. If bd still answers `already_exists`, both transports return `Precondition` with bd's existing row, so it is recorded as a conflict (D-2, REQ-BDC-1110). Child ids (`parent.N`) use the cached `child_counters`, plus a pull of the parent's children when it was not cached.
 
 ### 3.5 Conflict hook (ANC-015)
 
@@ -229,7 +229,7 @@ pub fn mount(dbs: &Mounts) -> OpenApiRouter {
              .route(&format!("{base}/v0/beads/dependencies:add"), post(deps_add))
                           .layer(Extension(db.clone()));
     }
-    r // OpenApiRouter::route keeps these out of the utoipa document; bd's spec is served at /v0/openapi.yaml
+    r // OpenApiRouter::route keeps these out of the utoipa document; bd's spec is served at /db/<name>/v0/openapi.yaml
 }
 
 pub fn split_verb(raw: &str) -> (&str, Option<&str>) {
@@ -314,7 +314,7 @@ async fn bd_connect_handshake_accepts_mount() {
     assert_eq!((ctx.api_version.as_str(), ctx.wire_revision, ctx.min_client_wire_revision), ("v0", 2, 0));
     assert!(ctx.capabilities.contains(&"issues.create".into()));
     let r = d.get_with("/db/p/v0/beads/ready", [("Bd-Project-Id", "other")]).await;
-    assert_eq!((r.status(), r.problem().reason.as_deref()), (400, Some("project_mismatch")));
+    assert_eq!((r.status(), r.problem().code.as_deref()), (400, Some("project_mismatch")));
 }
 ```
 
@@ -347,7 +347,7 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | REQ-BDC-1122 | Outbox entries after a conflict is resolved: state resolved, later entries rebased | ANC-012, ANC-014, §3.3 (cross-record review) |
 | REQ-BDC-1120 | Per-database SQLite file, opened on first use and closed after 1 h idle | D-4 (bdc-49h.1, recommended value) |
 | NFR-BDC-1101 | Reads and writes are answered from the local store without waiting on bd | ANC-012 |
-| NFR-BDC-1102 | An acknowledged write survives a daemon crash and is delivered after restart | ANC-012, §3.3 |
+| NFR-BDC-1102 | An acknowledged write survives a daemon crash; after restart its outbox entry is handled under REQ-BDC-1109 for its preserved state | ANC-012, §3.3 |
 | NFR-BDC-1103 | Tests are deterministic: controlled inputs, no sleeps, real time or load | intent.md, user CLAUDE.md |
 | ADR-BDC-1101 | Regenerate on the sc-runtime 0.7 scaffold; current code reference only; phase D abandoned | ANC-001, ANC-002, ANC-020 |
 | ADR-BDC-1102 | Serve bd /v0 on per-database mounts; BDP deferred | ANC-005, ANC-006, ANC-016, ANC-018 |
@@ -386,6 +386,6 @@ REQ-1115 to 1117 and ADR-1106 are written now. btit's architect reviews them on 
 - **D-2 Colliding local id.** "(a) conflict". Both copies are kept and the agent resolves.
 - **D-3 One crate API for btit and bdc.** "btit will use same crates/api we create. if we support both sync/async in beads trait/calls, these should be feature flagged consistent w/ sc-runtime feature flags. I expect both bdc and btit to use async (tokio) calls." The default is the async `Backend`. A blocking variant exists only behind a `sync` feature, named and shaped as sc-storage's `sync` feature is (sc-runtime 0.5 renamed `blocking` to `sync`). The legacy sync `BeadsBackend` is folded into that variant, not kept as a second API. `dolt.rs`/`locks.rs` stay only if btit's async use needs them, decided with btit.
 - **D-4 SQLite files.** One file per Dolt database, opened on first use and closed after an idle period. Of 30–50 databases, only the 5–10 active ones hold a writer thread and reader lanes. The daemon's own state (sc-cron schedules, mount registry) lives in a separate `daemon.sqlite`. Pending owner confirmation of the idle-close part.
-- **D-6 Messaging in the product** (open) | keep ADR-BDC-0010: the product ships only a generic notify host, and the agent-messaging example lives in `.sc/` | (a) keep ADR-BDC-0010; (b) the phase records retire ADR-BDC-0010
+- **D-6 Messaging in the product** (open; ADR-BDC-1107 uses the recommended answer) | keep ADR-BDC-0010: the product ships only a generic notify host, and the agent-messaging example lives in `.sc/` | (a) keep ADR-BDC-0010; (b) the phase records retire ADR-BDC-0010
 - **Q13 btit architect** (open) | owner names them 2026-12-23
 - **D-5 Phase length.** "4 waves is acceptable 1-4." Waves are numbered 1–4.

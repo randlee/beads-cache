@@ -31,7 +31,7 @@ tracks = [
   { id = "E1.1", module = "store-sqlite", dev = "bct", paths = ["app/crates/store-sqlite/"], records = ["REQ-BDC-1103", "REQ-BDC-1114", "REQ-BDC-1120"], needs = ["E0.1: generated store-sqlite crate"] },
   { id = "E1.2", module = "sc-bd-cli", dev = "bcl", paths = ["crates/sc-bd-cli/"], records = ["REQ-BDC-1116", "ADR-BDC-1105"], needs = ["E0.2: sc_beads::Backend, Write, BackendError"] },
   { id = "E1.3", module = "service-pull", dev = "bcl", paths = ["app/crates/service/src/pull/"], records = ["REQ-BDC-1111"], needs = ["E0.2: sc_beads::Backend", "E1.1: cache_members table, StorageRow impls"] },
-  { id = "E1.4", module = "daemon-v0-read", dev = "bcs", paths = ["app/crates/daemon/src/bd_v0/read/", "app/crates/daemon/src/mounts.rs"], records = ["REQ-BDC-1104", "REQ-BDC-1105", "REQ-BDC-1106", "NFR-BDC-1101", "ADR-BDC-1102"], needs = ["E0.2: sc_beads::v0 types", "E1.1: ready/blocked queries"] },
+  { id = "E1.4", module = "daemon-v0-read", dev = "bcs", paths = ["app/crates/daemon/src/bd_v0/mod.rs", "app/crates/daemon/src/bd_v0/read/", "app/crates/daemon/src/mounts.rs", "app/crates/daemon/src/transport.rs"], records = ["REQ-BDC-1104", "REQ-BDC-1105", "REQ-BDC-1106", "NFR-BDC-1101", "ADR-BDC-1102"], needs = ["E0.2: sc_beads::v0 types", "E1.1: ready/blocked queries"] },
 ]
 
 [[wave]]
