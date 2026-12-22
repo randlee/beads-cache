@@ -269,7 +269,7 @@
     "file": "docs/records/REQ-BDC-1113.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Recording a conflict runs the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows. The hook can run a configured notify command; the product names no specific messaging system. (Sources: ANC-015, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Two separate obligations, one statement each, both about running the conflict hook. (1) Recording a conflict runs the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows. (2) A hook that fails or times out is logged and does not undo the recorded conflict or stop outbox delivery. What the hook script does (for example, running a notify command) and product neutrality toward messaging systems belong to ADR-BDC-1107, not here. (Sources: ANC-015, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1113",
@@ -280,7 +280,7 @@
       "last_updated": "2026-12-22",
       "owner": "arch-bdc"
     },
-    "concern": "What runs when a conflict is recorded",
+    "concern": "Running the conflict hook when a conflict is recorded",
     "statement_limit": 2,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
@@ -423,7 +423,7 @@
     "file": "docs/records/REQ-BDC-1120.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Each Dolt database has its own SQLite file, opened on first use and closed after 1 hour with no request. (Sources: decision D-4 (bdc-49h.1, recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (Sources: decision D-4 (bdc-49h.1, recommended); locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1120",
@@ -435,7 +435,7 @@
       "owner": "arch-bdc"
     },
     "concern": "SQLite file lifecycle per database",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
