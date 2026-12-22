@@ -29,3 +29,23 @@ harness. Sprint b-3a shipped the skeleton; sprint b-3 adds the commands over
 ## Phase E record register
 
 The preceding implementation context is reference material for the pre-Phase E code. Its ADR records have been removed. The replacement [Phase E record set](../records/) governs the new application.
+
+## CLI harness scenario example
+
+This example documents the scenario format used by the existing CLI test harness. The harness test parses it directly.
+
+```json
+{
+  "now": "2026-10-23T10:00:00Z",
+  "rows": [
+    {"id": "b-1", "title": "b-1", "status": "open", "priority": 2,
+     "issue_type": "task", "labels": ["phase-x"],
+     "created_at": "2026-10-23T09:00:00Z", "updated_at": "2026-10-23T09:00:00Z"},
+    {"id": "b-2", "title": "b-2", "status": "open", "priority": 2,
+     "issue_type": "task", "labels": ["phase-x"],
+     "created_at": "2026-10-23T09:00:00Z", "updated_at": "2026-10-23T09:00:00Z"}
+  ],
+  "blocked": {"b-2": ["b-1"]},
+  "faults": {"slow_ms": 500}
+}
+```
