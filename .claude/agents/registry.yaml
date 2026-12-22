@@ -53,7 +53,80 @@ agents:
   rust-service-hardening-agent:
     version: 0.12.1
     path: .claude/agents/rust-service-hardening-agent.md
-
+  hexide-bd-reviewer:
+    version: 0.5.0
+    path: agents/hexide-bd-reviewer.md
+  hexide-bd-reviewer-aggressive:
+    version: 0.2.0
+    path: agents/hexide-bd-reviewer-aggressive.md
+  hexide-bd-records-reader:
+    version: 0.1.0
+    path: agents/hexide-bd-records-reader.md
+  hexide-bd-planner:
+    version: 0.1.0
+    path: agents/hexide-bd-planner.md
+  hexide-bd-simplify:
+    version: 0.1.0
+    path: agents/hexide-bd-simplify.md
+  anchor-cleanup-proposer:
+    path: agents/anchor-cleanup-proposer.md
+    generated_by: atm-bd
+    version: 0.16.1
+  anchor-plan-review:
+    path: agents/anchor-plan-review.md
+    generated_by: atm-bd
+    version: 0.16.1
+  anchor-sprint-review:
+    path: agents/anchor-sprint-review.md
+    generated_by: atm-bd
+    version: 0.16.1
+  anchor-tuning:
+    path: agents/anchor-tuning.md
+    generated_by: atm-bd
+    version: 0.16.1
+  crates-io-publisher:
+    path: agents/crates-io-publisher.md
+    generated_by: atm-bd
+    version: 0.1.0
+  github-release-publisher:
+    path: agents/github-release-publisher.md
+    generated_by: atm-bd
+    version: 0.1.0
+  homebrew-publisher:
+    path: agents/homebrew-publisher.md
+    generated_by: atm-bd
+    version: 0.1.0
+  jev-fix-proposer:
+    path: agents/jev-fix-proposer.md
+    generated_by: atm-bd
+    version: 0.12.9
+  npm-publisher:
+    path: agents/npm-publisher.md
+    generated_by: atm-bd
+    version: 0.1.0
+  publisher-channel-protocol:
+    path: agents/publisher-channel-protocol.md
+    generated_by: atm-bd
+  publisher:
+    path: agents/publisher.md
+    generated_by: atm-bd
+    version: 1.6.6
+  pypi-publisher:
+    path: agents/pypi-publisher.md
+    generated_by: atm-bd
+    version: 0.1.0
+  req-author:
+    path: agents/req-author.md
+    generated_by: atm-bd
+    version: 0.12.9
+  scoop-publisher:
+    path: agents/scoop-publisher.md
+    generated_by: atm-bd
+    version: 0.1.0
+  winget-publisher:
+    path: agents/winget-publisher.md
+    generated_by: atm-bd
+    version: 0.1.0
 skills:
   codex-orchestration:
     version: 0.2.0
@@ -86,3 +159,11 @@ skills:
       rust-qa-agent: 0.x
   checking-beads-compatibility:
     version: 0.1.0
+  hexide-bd:
+    depends_on:
+      hexide-bd-reviewer: 0.x
+      hexide-bd-simplify: 0.x
+  hexide-bd-planning:
+    depends_on:
+      hexide-bd-planner: 0.x
+      hexide-bd-reviewer: 0.x
