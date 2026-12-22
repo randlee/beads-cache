@@ -1,0 +1,10 @@
+# Copied from atm-bd docs/atm-bd/phase-template.toml at da9ee97.
+phase = "e"
+team = "beads-cache"
+phase-lead = "bc-lead"
+root = "bdc-49h"
+plan = "plans/phase-e/phase-e.jsonl"
+integration_branch = "integrate/phase-e"
+
+[plugin]
+profile = "hexide-bd-lite"

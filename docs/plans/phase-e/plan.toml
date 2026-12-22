@@ -1,0 +1,13 @@
+# Phase E plan settings (hexide-bd-planning step 2).
+phase = "e"
+phase-lead = "bc-lead"
+architect = "arch-bdc"
+integration_branch = "integrate/phase-e"
+base = "develop"
+mode = "lite"
+ceiling = "aggressive"
+epic = "bdc-49h"
+
+# Crates whose size this phase must reduce, and the targets. Set firm at the wave cut (ANC-E22).
+[reduce]
+workspace_src_lines = { baseline = 67421, target = 38000, status = "preliminary" }
