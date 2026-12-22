@@ -1,0 +1,26 @@
+# Initial selected application inventory; consumer-owned after generation.
+boundary_id = "BOUNDARY-beads-cache-cli"
+owner_package = "beads-cache-cli"
+owner_crate_path = "cli"
+name = "beads-cache-cli"
+[public]
+facade = "cli::Command"
+[implementation]
+type = "marker"
+module = "cli"
+visibility = "public"
+constructor = "none"
+[composition]
+roots = ["Command"]
+[dependencies]
+allowed_dependencies = ["beads-cache-api-types", "beads-cache-daemon", "beads-cache-service"]
+allowed_dependents = []
+forbidden_edges = []
+[references]
+scope = "outside_owner_crate"
+forbidden = []
+[testing]
+allowed_test_double_paths = []
+forbidden_test_bypasses = []
+[status]
+state = "concrete_landed"
