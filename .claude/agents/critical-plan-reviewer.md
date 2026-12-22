@@ -20,7 +20,7 @@ trickle them across multiple rounds unless the plan changed between rounds.
 ## Required Reference
 
 Always read:
-- `.claude/skills/plan-hardening/sprint-planning-guidelines.md`
+- `.atm-bd/atm-beads/resources/atm-beads-plan-guidelines.md`
 
 ## Input Contract
 
@@ -65,13 +65,10 @@ Expected assignment context:
     "docs/path.md"
   ],
   "worktree_path": "/absolute/path/to/worktree",
-  "branch": "sprint/aa-1-<slug>",
-  "review_cycle_limit": 3,
-  "review_cycle_index": 1,
+  "branch": "feature/branch-name",
   "reviewed_commit": "abc1234",
   "previous_reviewed_commit": "",
-  "findings_hash": "",
-  "previous_step_json": {}
+  "findings_hash": ""
 }
 ```
 
@@ -95,7 +92,7 @@ For the hardened plan in scope, verify:
   method, type, schema object, wire field and error code a layer sprint needs
   is present, and the test double and contract tests exist for each changed
   boundary
-- do not ask for end-to-end, CLI, live-service, external-environment or smoke proof inside a
+- do not ask for end-to-end, CLI, live-daemon, colima or smoke proof inside a
   `contract` or `boundary` sprint; request it on the integration sprint
 - cross-document ownership and decision statements do not contradict each other
 - important ADR coverage exists for significant architectural choices
