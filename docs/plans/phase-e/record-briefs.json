@@ -49,7 +49,7 @@
     "file": "docs/records/REQ-BDC-1103.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters). beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Three separate obligations, one statement each. (1) The store-sqlite migrations reproduce the table and column names of bd v1.4.2 schema v74 (issues, dependencies, labels, comments, events, config, metadata, child_counters), except the issues.is_blocked column. (2) The store has no is_blocked column, because ready and blocked are calculated and never stored (owner decision D-1; REQ-BDC-1114). (3) beads-cache ships no migration from the BD-CACHE v3 schema. (Sources: ANC-004, ANC-017, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1103",
@@ -61,7 +61,7 @@
       "owner": "arch-bdc"
     },
     "concern": "The store's table and column layout",
-    "statement_limit": 2,
+    "statement_limit": 3,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -115,7 +115,7 @@
     "file": "docs/records/REQ-BDC-1106.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Four separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat. (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (4) GET /db/<name>/healthz answers 200 while the daemon serves that database. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "REQ-BDC-1106",
@@ -127,7 +127,7 @@
       "owner": "arch-bdc"
     },
     "concern": "Which /v0 operations are advertised and how an unimplemented one answers",
-    "statement_limit": 3,
+    "statement_limit": 4,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
   },
@@ -511,7 +511,7 @@
     "file": "docs/records/ADR-BDC-1101.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache shrinks from about 67k to about 38k source lines; no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: regenerate beads-cache from the sc-runtime v0.7.0 template; the current crates are reference only for working module implementations and tests; phase D (integrate/phase-d, sc-runtime 0.5 scaffold) is abandoned. Forces: bd too slow, offline need, sc-runtime now provides daemon, storage, cron, MCP. Rejected: upgrading in place (architectural inertia, 67k lines), merging phase D first. Consequences. Positive: runtime code (daemon, config, logging, storage, cron, MCP) is owned by sc-runtime, so beads-cache keeps only its own domain code (its size is estimated when the design is final, owner Q23); no design is inherited from the old crates. Negative: the app is rebuilt from scratch, so working features must be re-earned and re-tested; phase D work on integrate/phase-d is discarded; beads-cache now tracks sc-runtime releases. (Sources: ANC-001, ANC-002, ANC-020; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1101",
@@ -603,7 +603,7 @@
     "file": "docs/records/ADR-BDC-1105.md",
     "source": {
       "prd": "docs/plans/phase-e/plan.md",
-      "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope), HTTP only. Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
+      "clause": "Decision: sc-bd-cli is the default transport; sc-bd-http only for a configured remote bd server; never supervise bd serve. Forces: the CLI works today; bd connect HTTP mode is experimental in 1.4.0. Rejected: supervising a local bd serve (process management, not in sc-invoke scope); HTTP only; calling bd through monty-invoke (declined by the owner: Monty is for scripted jobs and hooks such as the conflict hook and sync rules, not for calling bd). Consequences. Positive: the bd CLI transport works today, with no server to start; HTTP is used only where a remote server already exists; the daemon manages no child server process. Negative: each bd CLI call spawns a process and is slow, which the cache hides but the pusher still pays; two transports must pass one contract suite; a local bd serve, if present, is not used. (Sources: ANC-011; locked anchors in docs/plans/phase-e/anchors.json.)"
     },
     "vars": {
       "id": "ADR-BDC-1105",
@@ -706,6 +706,28 @@
       "owner": "arch-bdc"
     },
     "concern": "What resolving a conflict does to the outbox",
+    "statement_limit": 2,
+    "project": "beads-cache",
+    "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+  },
+  {
+    "mode": "req",
+    "record_id": "REQ-BDC-1123",
+    "file": "docs/records/REQ-BDC-1123.md",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Two separate obligations, one statement each, about a claim made through the cache. (1) A /v0 claim is answered from the local store and succeeds while bd is unreachable. (2) When bd later refuses that claim, the cache records the outbox entry as refused and records no conflict; the next pull replaces the local row with bd's. Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "vars": {
+      "id": "REQ-BDC-1123",
+      "title": "Offline claims stand locally; a later refusal is not a conflict",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc"
+    },
+    "concern": "Claims made while bd is unreachable",
     "statement_limit": 2,
     "project": "beads-cache",
     "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"

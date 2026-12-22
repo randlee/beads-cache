@@ -99,7 +99,7 @@ pub enum BackendError {
 
 ### 3.2 Store: bd schema plus cache tables
 
-`store-sqlite/migrations/0001_bd_v74.sql` translates the bd v74 core tables `issues`, `dependencies`, `labels`, `comments`, `events`, `config`, `metadata` and `child_counters` from MySQL to SQLite. Column names, nullability and defaults stay as bd has them (ANC-004). The wire `revision` is `issues.current_revision`. `0002_cache.sql`:
+`store-sqlite/migrations/0001_bd_v74.sql` translates the bd v74 core tables `issues`, `dependencies`, `labels`, `comments`, `events`, `config`, `metadata` and `child_counters` from MySQL to SQLite. Column names, nullability and defaults stay as bd has them (ANC-004). One exception: `issues.is_blocked` is omitted, because ready and blocked are calculated, never stored (D-1, REQ-BDC-1103, REQ-BDC-1114). The wire `revision` is `issues.current_revision`. `0002_cache.sql`:
 
 ```sql
 CREATE TABLE cache_scopes   (db TEXT NOT NULL, name TEXT NOT NULL, filter_json TEXT NOT NULL,
@@ -383,6 +383,7 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | REQ-BDC-1121 | Outbox after-edges to pending local creates, recorded in the write's transaction | ANC-012, §3.3 (gap found in the cross-record review) |
 | REQ-BDC-1122 | Outbox entries after a conflict is resolved: state resolved, later entries rebased | ANC-012, ANC-014, §3.3 (cross-record review) |
 | REQ-BDC-1120 | Per-database SQLite file, opened on first use, closed after 1 h idle, reopened on the next request | D-4 (bdc-49h.1, decided) |
+| REQ-BDC-1123 | An offline claim stands locally; bd's later refusal is recorded as refused, not a conflict | D-1 |
 | NFR-BDC-1101 | Reads and writes are answered from the local store without waiting on bd | ANC-012 |
 | NFR-BDC-1102 | An acknowledged write survives a daemon crash; after restart its outbox entry is handled under REQ-BDC-1109 for its preserved state | ANC-012, §3.3 |
 | NFR-BDC-1103 | Tests are deterministic: controlled inputs, no sleeps, real time or load | intent.md, user CLAUDE.md |

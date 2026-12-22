@@ -10,7 +10,7 @@ epic = "bdc-49h"
 
 # Crates whose size this phase must reduce, and the targets. Set firm at the wave cut (plan.md section 7).
 [reduce]
-workspace_src_lines = { baseline = 67421, target = 38000, status = "preliminary" }
+workspace_src_lines = { baseline = 67421, target = 0, status = "unset: owner Q23, estimate when the design is final" }
 
 # Waves and tracks (plan-skeleton, bdc-49h.5). Lowest layer first. One track per module;
 # owned paths never intersect. Team has 3 devs (bct, bcl, bcs); a 4-track wave runs one dev on two
@@ -39,7 +39,7 @@ n = 3
 review = "conservative"
 tracks = [
   { id = "E2.1", module = "service-writes", dev = "bct", paths = ["app/crates/service/src/writes/", "app/crates/service/src/ids.rs"], records = ["REQ-BDC-1108", "REQ-BDC-1121", "REQ-BDC-1110", "ADR-BDC-1103", "NFR-BDC-1102"], needs = ["E1.1: cache_outbox, cache_outbox_after tables"] },
-  { id = "E2.2", module = "service-outbox", dev = "bcl", paths = ["app/crates/service/src/outbox/", "app/crates/daemon/src/cron.rs"], records = ["REQ-BDC-1109", "NFR-BDC-1102"], needs = ["E2.1: Writes::apply outbox rows", "E0.2: Backend::apply"] },
+  { id = "E2.2", module = "service-outbox", dev = "bcl", paths = ["app/crates/service/src/outbox/", "app/crates/daemon/src/cron.rs"], records = ["REQ-BDC-1123", "REQ-BDC-1109", "NFR-BDC-1102"], needs = ["E2.1: Writes::apply outbox rows", "E0.2: Backend::apply"] },
   { id = "E2.3", module = "service-conflicts", dev = "bcs", paths = ["app/crates/service/src/conflicts/", "app/crates/daemon/src/hooks.rs"], records = ["REQ-BDC-1112", "REQ-BDC-1122", "REQ-BDC-1113", "ADR-BDC-1104", "ADR-BDC-1107"], needs = ["E1.1: cache_conflicts, cache_issue_base tables"] },
   { id = "E2.4", module = "daemon-v0-write", dev = "bcs", paths = ["app/crates/daemon/src/bd_v0/write/"], records = ["REQ-BDC-1104", "REQ-BDC-1108"], needs = ["E2.1: Writes", "E1.4: mount router, problem body"] },
 ]
