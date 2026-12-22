@@ -224,16 +224,16 @@ bd 1.4.2 offers no change cursor. `listIssues` has `updated_after` (strictly aft
 pub struct PageQuery {
     pub filter: ScopeFilter,               // label/status/... as bd's listIssues parameters
     pub ids: Vec<BeadId>,                  // <= 200; empty = no id restriction
-    pub updated_after: Option<BdInstant>,  // bd's own updated_at, never the cache's clock
+    pub updated_after: Option<String>,     // RFC 3339, bd's own updated_at, never the cache's clock
     pub all: bool,                         // all=true plus every include_* flag
 }
 pub struct Page { pub issues: Vec<v0::IssueWithCounts>, pub next: Option<PageCursor> } // list rows carry no revision
 
 // crates/service/src/pull.rs
-pub struct Watermark(BdInstant);           // max updated_at bd returned, per (db, scope)
+pub struct Watermark(String);           // max updated_at bd returned, per (db, scope)
 impl Watermark {
     /// Bound sent to bd: one second earlier, because the bound is strict and truncated.
-    pub fn bound(&self) -> BdInstant;
+    pub fn bound(&self) -> String;
 }
 pub async fn pull_scope(b: &dyn Backend, s: &Store, scope: &Scope, d: Deadline) -> Result<PullReport, PullError>;
 ```

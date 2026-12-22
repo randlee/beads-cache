@@ -239,7 +239,10 @@
     "concern": "Which beads the cache stores",
     "statement_limit": 2,
     "project": "beads-cache",
-    "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+    "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
+    "architect_notes": [
+      "2026-12-22, for the rewrite after D-7: the blocker closure must name (a) each held issue's parent chain and (b) the children behind a waits-for gate, because bd's blocked predicate inherits through parents and reads gates (REQ-BDC-1114); and (c) a stored issue that bd no longer returns is removed unless it has an outbox entry or open conflict."
+    ]
   },
   {
     "mode": "req",
