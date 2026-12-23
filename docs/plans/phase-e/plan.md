@@ -390,7 +390,8 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | NFR-BDC-1101 | Cached reads and writes are answered from the local store without waiting on bd | ANC-012 |
 | REQ-BDC-1124 | Registering and removing a named scope | ANC-022, ANC-023, ANC-024 |
 | REQ-BDC-1125 | bdc client: bd-compatible commands over bd's HTTP messages | ANC-008, ANC-025 |
-| REQ-BDC-1126 | Forwarding uncached /v0 operations to bd | ANC-007 |
+| REQ-BDC-1126 | Forwarding uncached /v0 operations to bd; 503 db_unavailable offline; 404 outside the spec | ANC-007 |
+| REQ-BDC-1127 | A forwarded write leaves no local row and no outbox entry | ANC-007 |
 | NFR-BDC-1102 | An acknowledged write survives a daemon crash; after restart its outbox entry is handled under REQ-BDC-1109 for its preserved state | ANC-012, §3.3 |
 | NFR-BDC-1103 | Tests are deterministic: controlled inputs, no sleeps, real time or load | intent.md, user CLAUDE.md |
 | ADR-BDC-1101 | Regenerate on the sc-runtime 0.7 scaffold; current code reference only; phase D abandoned | ANC-001, ANC-002, ANC-020 |
