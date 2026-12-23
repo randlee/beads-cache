@@ -115,19 +115,19 @@
   "file": "docs/records/REQ-BDC-1106.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Four separate obligations, one statement each. (1) GET /v0/beads/context lists the capability of each of the cached operations: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related, dependencies list, issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove, issues add comment (using the capability names bd 1.4.2's spec gives these operations), plus project.enforce. (2) While bd is reachable, GET /v0/beads/context also lists each capability bd's own context reports, and the daemon forwards a request for any such operation it does not cache to bd unchanged and returns bd's response. (3) While bd is unreachable, a request for a forwarded operation receives bd's 503 problem body with code unavailable. (4) A request for an operation that is neither cached nor offered by bd receives bd's 404 problem body. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Two separate obligations, one statement each. (1) GET /v0/beads/context advertises the capability token bd 1.4.2's spec assigns to each of these cached operations that has one: issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related, dependencies list, issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove, issues add comment; plus project.enforce. (The context route itself is served but has no token.) (2) While bd is reachable, GET /v0/beads/context also advertises each capability token bd's own context reports. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
   },
   "vars": {
    "id": "REQ-BDC-1106",
-   "title": "Capabilities: cached operations plus bd's, forwarded while online",
+   "title": "Capabilities: cached operations plus bd's while online",
    "status": "Approved",
    "version": "1.0.0",
    "created": "2026-12-22",
    "last_updated": "2026-12-23",
    "owner": "arch-bdc"
   },
-  "concern": "Which /v0 operations are advertised and how an unimplemented one answers",
-  "statement_limit": 4,
+  "concern": "Which capabilities GET /v0/beads/context advertises",
+  "statement_limit": 2,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
  },
@@ -159,7 +159,7 @@
   "file": "docs/records/REQ-BDC-1108.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Three separate obligations, one statement each. (1) Every request to a cached /v0 write operation (REQ-BDC-1106 (1)) is committed to the local store and answered without contacting bd. (2) Its outbox entry is inserted in the same transaction as the write. (3) A request to a forwarded /v0 write operation is sent to bd and is neither committed locally nor queued in the outbox; the next pull brings its effect into the cache. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Three separate obligations, one statement each. (1) Every request to a cached /v0 write operation (REQ-BDC-1106) is committed to the local store. (2) It is answered without contacting bd. (3) Its outbox entry is inserted in the same transaction as the write. Forwarded writes are REQ-BDC-1126's. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
   },
   "vars": {
    "id": "REQ-BDC-1108",
@@ -225,7 +225,7 @@
   "file": "docs/records/REQ-BDC-1111.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Four separate obligations, one statement each. (1) A pull stores every bead a registered scope's queries return on that scope's Dolt branch, and every bead it needs to answer ready and blocked for such a bead offline: its blockers, ancestors and waits-for gate children, transitively. (2) A bead stored under (1) stays stored and synced in both directions while its scope is registered, even after the scope's queries stop returning it; worked case: a bead in scope is closed in bd, drops out of the query, and stays stored with its closed state. (3) A bead that bd reports deleted is removed from the cache unless (4) keeps it. (4) A bead with a pending outbox entry or an open conflict stays stored until bd confirms the write or the conflict is resolved (owner decision D-7, 2026-12-22). (Sources: ANC-013, ANC-021, ANC-022; anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Four separate obligations, one statement each. (1) A pull stores every bead a registered scope's queries return on that scope's Dolt branch, and every bead it needs to answer ready and blocked for such a bead offline: its blockers, ancestors and waits-for gate children, transitively. (2) A bead stored under (1) stays stored while its scope is registered, even after the scope's queries stop returning it; worked case: a bead in scope is closed in bd, drops out of the query, and stays stored with its closed state. (3) A bead that bd reports deleted is removed from the cache unless (4) keeps it. (4) A bead with a pending outbox entry or an open conflict stays stored until bd confirms the write or the conflict is resolved (owner decision D-7, 2026-12-22). (Sources: ANC-013, ANC-021, ANC-022; anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1111",
@@ -780,9 +780,28 @@
   "concern": "The bdc client's bd-compatible command set",
   "statement_limit": 3,
   "project": "beads-cache",
-  "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
-  "architect_notes": [
-   "2026-12-22, for the rewrite after D-7: the blocker closure must name (a) each held issue's parent chain and (b) the children behind a waits-for gate, because bd's blocked predicate inherits through parents and reads gates (REQ-BDC-1114); and (c) a stored issue that bd no longer returns is removed unless it has an outbox entry or open conflict."
-  ]
+  "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+ },
+ {
+  "mode": "req",
+  "record_id": "REQ-BDC-1126",
+  "file": "docs/records/REQ-BDC-1126.md",
+  "source": {
+   "prd": "docs/plans/phase-e/plan.md",
+   "clause": "Four separate obligations, one statement each. (1) While bd is reachable, a request for a /v0 operation the daemon does not cache is forwarded to bd unchanged and bd's response is returned. (2) While bd is unreachable, such a request receives bd's 503 problem body with code unavailable. (3) A request for an operation that is neither cached nor offered by bd receives bd's 404 problem body. (4) A forwarded write is neither committed to the local store nor queued in the outbox. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+  },
+  "vars": {
+   "id": "REQ-BDC-1126",
+   "title": "Forwarding uncached /v0 operations to bd",
+   "status": "Approved",
+   "version": "1.0.0",
+   "created": "2026-12-23",
+   "last_updated": "2026-12-23",
+   "owner": "arch-bdc"
+  },
+  "concern": "Forwarding /v0 operations the daemon does not cache",
+  "statement_limit": 4,
+  "project": "beads-cache",
+  "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
  }
 ]
