@@ -924,8 +924,49 @@
       "id": "ANC-022",
       "source_type": "ANC",
       "source_ref": null,
-      "statement": "Every bead a scope's queries return, with its blockers, stays in the cache until that scope's phase is closed, even after a query stops returning it.",
-      "quote": "On anc-022 - brads stay in cache until phase is closed.  Cache runs off a set of queries and all results + blockers remain in cache until 'phase' is closed",
+      "statement": "A bead a registered scope's queries returned, and its blockers, must stay cached and synced both ways until that scope is removed.",
+      "quote": "On anc-022 - brads stay in cache until phase is closed.  Cache runs off a set of queries and all results + blockers remain in cache until 'phase' is closed | It could be a named set of queries. I don't know if we need to use the word 'phase', but we need a word to register bead queries[] (on a specified branch) While 'registered' the beads will maintain sync with remote. bd added/removed edited on either side will sync. When phase completes the 'named queries' will be removed by cli command and cache cleared as soon as all pending edits pushed to remote. The 'name' would need to combine dolt db name + custom-name (phase)",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "proposed",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T01:00:00+00:00",
+          "event": "created",
+          "status": "locked",
+          "note": "owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T01:30:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "v2: 'phase' is a registered scope (named query set); owner Rand 2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "ANC-023",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "A CLI command must remove a scope, and the cache must drop that scope's beads once all their pending edits are pushed to bd.",
+      "quote": "It could be a named set of queries. I don't know if we need to use the word 'phase', but we need a word to register bead queries[] (on a specified branch) While 'registered' the beads will maintain sync with remote. bd added/removed edited on either side will sync. When phase completes the 'named queries' will be removed by cli command and cache cleared as soon as all pending edits pushed to remote. The 'name' would need to combine dolt db name + custom-name (phase)",
       "kind": "requirement",
       "stated_by": "Rand",
       "stated_at": "2026-12-23",
@@ -939,7 +980,7 @@
       },
       "question_overrides": {},
       "version": 1,
-      "status": "locked",
+      "status": "proposed",
       "promoted_to": null,
       "beads": {
         "anchor": null,
@@ -948,9 +989,44 @@
       },
       "history": [
         {
-          "at": "2026-12-23T01:00:00+00:00",
+          "at": "2026-12-23T01:30:00+00:00",
           "event": "created",
-          "status": "locked",
+          "status": "proposed",
+          "note": "owner Rand 2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "ANC-024",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "A scope's name must combine the Dolt database name with a custom name.",
+      "quote": "It could be a named set of queries. I don't know if we need to use the word 'phase', but we need a word to register bead queries[] (on a specified branch) While 'registered' the beads will maintain sync with remote. bd added/removed edited on either side will sync. When phase completes the 'named queries' will be removed by cli command and cache cleared as soon as all pending edits pushed to remote. The 'name' would need to combine dolt db name + custom-name (phase)",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "proposed",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T01:30:00+00:00",
+          "event": "created",
+          "status": "proposed",
           "note": "owner Rand 2026-12-23"
         }
       ]
