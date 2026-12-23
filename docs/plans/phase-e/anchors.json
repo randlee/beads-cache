@@ -516,7 +516,7 @@
       "id": "ANC-013",
       "source_type": "ANC",
       "source_ref": null,
-      "statement": "The cache never stores a bead that is neither a member of a configured scope nor a bead blocking such a member.",
+      "statement": "The cache holds every bead matching a configured scope, plus every bead it needs to answer ready and blocked for those beads offline: blockers, ancestors and waits-for gate children, transitively. Any bead with pending local work stays until bd confirms the write or the conflict is resolved. The cache does not hold the rest of the bd store.",
       "quote": "bdc only works on filtered list + bd blocking, not entire store.",
       "kind": "prohibition",
       "stated_by": "Rand",
@@ -530,7 +530,7 @@
         "fail": []
       },
       "question_overrides": {},
-      "version": 1,
+      "version": 2,
       "status": "locked",
       "promoted_to": null,
       "beads": {
@@ -549,6 +549,11 @@
           "event": "locked",
           "status": "locked",
           "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        },
+        {
+          "date": "2026-12-22",
+          "change": "v2: offline closure (ancestors, gate children) and pending-work retention (D-7)",
+          "owner": "Rand: \"cache is a local copy/source of truth of bd data. it works when bd not reachable due to network connectivity\"; \"lock\""
         }
       ]
     },
