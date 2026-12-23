@@ -115,19 +115,19 @@
   "file": "docs/records/REQ-BDC-1106.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context lists exactly these capabilities: ready.list, blocked.list, issues.list, issues.query, issues.get, issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.list, dependencies.add, issues.claim, issues.release, issues.heartbeat, and project.enforce (the daemon refuses a mismatched Bd-Project-Id, REQ-BDC-1105, and bd's spec says such a server advertises project.enforce). (2) A /v0 operation the daemon does not implement is absent from that list. (3) A request to an unimplemented /v0 operation answers with bd's 404 problem body. (Sources: ANC-007, plan.md 3.6; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Four separate obligations, one statement each. (1) GET /v0/beads/context lists the capability of each of the cached operations: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related, dependencies list, issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove, issues add comment (using the capability names bd 1.4.2's spec gives these operations), plus project.enforce. (2) While bd is reachable, GET /v0/beads/context also lists each capability bd's own context reports, and the daemon forwards a request for any such operation it does not cache to bd unchanged and returns bd's response. (3) While bd is unreachable, a request for a forwarded operation receives bd's 503 problem body with code unavailable. (4) A request for an operation that is neither cached nor offered by bd receives bd's 404 problem body. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1106",
-   "title": "MVP operation set; unimplemented operations answer bd's 404",
+   "title": "Capabilities: cached operations plus bd's, forwarded while online",
    "status": "Approved",
    "version": "1.0.0",
    "created": "2026-12-22",
-   "last_updated": "2026-12-22",
+   "last_updated": "2026-12-23",
    "owner": "arch-bdc"
   },
   "concern": "Which /v0 operations are advertised and how an unimplemented one answers",
-  "statement_limit": 3,
+  "statement_limit": 4,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
  },
@@ -137,15 +137,15 @@
   "file": "docs/records/REQ-BDC-1107.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "bd verbs, including bd create, run through the stock bd CLI connected to the daemon. The bdc CLI holds only the bdc cache and bdc daemon command groups. (Sources: ANC-008; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Two separate obligations, one statement each. (1) bdc exposes the bdc cache and bdc daemon command groups and the bd-compatible client commands of REQ-BDC-1125. (2) A stock bd CLI connected to the daemon with bd connect works for the same commands as bdc. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1107",
-   "title": "bdc holds only cache and daemon commands",
+   "title": "bdc command surface: cache, daemon and bd-compatible client commands",
    "status": "Approved",
    "version": "1.0.0",
    "created": "2026-12-22",
-   "last_updated": "2026-12-22",
+   "last_updated": "2026-12-23",
    "owner": "arch-bdc"
   },
   "concern": "The command surface of the bdc CLI",
@@ -159,7 +159,7 @@
   "file": "docs/records/REQ-BDC-1108.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Three separate obligations, one statement each. (1) Every /v0 write is committed to the local store. (2) The daemon answers a /v0 write without contacting bd. (3) A /v0 write's outbox entry is inserted in the same transaction as the write. Definition: a /v0 write is a request to one of the write operations REQ-BDC-1106 lists that the daemon accepts after its project check and local validation; a request answered with 400, 404 or 409 is not a /v0 write. (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Three separate obligations, one statement each. (1) Every request to a cached /v0 write operation (REQ-BDC-1106 (1)) is committed to the local store and answered without contacting bd. (2) Its outbox entry is inserted in the same transaction as the write. (3) A request to a forwarded /v0 write operation is sent to bd and is neither committed locally nor queued in the outbox; the next pull brings its effect into the cache. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1108",
@@ -167,7 +167,7 @@
    "status": "Approved",
    "version": "1.0.0",
    "created": "2026-12-22",
-   "last_updated": "2026-12-22",
+   "last_updated": "2026-12-23",
    "owner": "arch-bdc"
   },
   "concern": "When a /v0 write is acknowledged",
@@ -448,7 +448,7 @@
   "file": "docs/records/NFR-BDC-1101.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Reads and writes on /v0 are answered from the local store without waiting on bd; when bd is unreachable they still answer. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Two separate obligations, one statement each. (1) Requests to cached /v0 read operations (REQ-BDC-1106 (1)) are answered from the local store without waiting on bd, including when bd is unreachable. (2) Requests to cached /v0 write operations are answered from the local store without waiting on bd, including when bd is unreachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "NFR-BDC-1101",
@@ -456,7 +456,7 @@
    "status": "Approved",
    "version": "1.0.0",
    "created": "2026-12-22",
-   "last_updated": "2026-12-22",
+   "last_updated": "2026-12-23",
    "owner": "arch-bdc"
   },
   "concern": "Responsiveness independent of bd",
