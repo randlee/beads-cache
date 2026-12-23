@@ -256,7 +256,7 @@
   "file": "docs/records/REQ-BDC-1112.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does; a conflicted create has no base row, so its base is absent. A claim carries no expected revision; bd refusing a claim is a claim conflict under REQ-BDC-1128, stored with the same base, ours and theirs rows. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Four separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does; a conflicted create has no base row, so its base is absent. A claim carries no expected revision; bd refusing a claim is a claim conflict under REQ-BDC-1128, stored with the same base, ours and theirs rows. (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (4) The refused outbox entry is kept, in state conflict, until its conflict is resolved under REQ-BDC-1122. (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1112",
@@ -268,7 +268,7 @@
    "owner": "arch-bdc"
   },
   "concern": "Recording and resolving a write collision",
-  "statement_limit": 3,
+  "statement_limit": 4,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
   "architect_notes": [
