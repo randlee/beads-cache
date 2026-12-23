@@ -1,0 +1,20 @@
+{
+  "concern": "How databases map to mount roots on one daemon",
+  "statement_limit": 3,
+  "source_obligations": [
+    {
+      "statement": 1,
+      "concern": "One project mount per database"
+    },
+    {
+      "statement": 2,
+      "concern": "Project check at each mount with specified exemptions"
+    },
+    {
+      "statement": 3,
+      "concern": "One daemon and port for all database mounts"
+    }
+  ],
+  "render_count": 1,
+  "from_scratch": true
+}

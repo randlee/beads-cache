@@ -16,16 +16,17 @@
 
 **MUST statements:**
 
-- Resolving a conflict MUST set its outbox entry to state `resolved`.
-- After a conflict is resolved, each later pending outbox entry for that issue MUST be sent with theirs' revision as its expected revision.
+- Resolving a conflict MUST set its outbox entry to state resolved.
+- For each pending guarded outbox entry sent for the issue after resolving a conflict, its expected revision MUST equal theirs' revision if it is the first such entry, or the revision bd confirmed for the preceding guarded entry otherwise.
+
 
 ### Rationale
 
-ANC-012, ANC-014 and plan §3.3 define what conflict resolution does to the outbox. This record requires the resolved state transition and the expected revision used for later pending entries. REQ-BDC-1112 keeps the local version and governs the choice of ours, theirs or a merged row; REQ-BDC-1109 governs delivery order.
+Resolution releases the conflicted outbox entry without resending it. Later guarded writes start from the recorded bd revision, then follow the revisions bd confirms for preceding guarded writes. Claim, release, heartbeat, comment and dependency-add entries carry no expected revision and are sent unchanged.
+
 
 ### Success Criteria
 
-**Acceptance Criteria:**
-
-- [ ] A controlled conflict resolution leaves its outbox entry in state resolved.
-- [ ] After that resolution, a controlled delivery of a later pending entry for the same issue supplies the stored theirs revision as the expected revision.
+- Resolving a conflict leaves its outbox entry in state resolved.
+- The first later pending guarded entry is sent with theirs' revision as expected; each following guarded entry is sent with the revision bd confirmed for its guarded predecessor.
+- Unguarded entries retain their original payloads.

@@ -1,0 +1,44 @@
+{
+  "record_id": "REQ-BDC-1122",
+  "outcome": "quality-ready",
+  "accepted": false,
+  "file": "docs/records/REQ-BDC-1122.md",
+  "sha256": "4ce93db0dd63266e35d791f3043019b3c21cda2d9bf513e749bff46b31566be7",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Two separate obligations, one statement each. (1) Resolving a conflict sets its outbox entry to state resolved. (The local version itself is kept by REQ-BDC-1112.) (2) After a conflict is resolved, the first later pending guarded outbox entry for that issue (an update, close or reopen, the writes that carry an expected revision) is sent with theirs' revision as its expected revision, and each later guarded entry with the revision bd confirmed for the guarded entry before it. Entries that carry no expected revision (claim, release, heartbeat, comment, dependency add) are sent unchanged. (Choosing ours, theirs or merged is REQ-BDC-1112; delivery order is REQ-BDC-1109.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/index.json",
+  "index_sha256": "a7c15a4bec9ae3cf682633694d946cad32c1c277288de4d412fc93a097005eab",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/providers.definitions.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.98,
+  "borderline": false,
+  "comparable": true,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent coordinates final peer review after all four candidates exist."
+  },
+  "blocking_question": null,
+  "source_version": "9f10e2b guarded-entry ruling",
+  "superseded_candidate": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/superseded-source-candidate.md",
+  "live_jev_calls": 3,
+  "local_failed_attempts": 3,
+  "identical_judge_inputs_verified": true,
+  "input_sha256": "6f2d015b56fa09cf962c786ae1a456bc2b670088c072987c1b4c4e58d7ebf8e3"
+}

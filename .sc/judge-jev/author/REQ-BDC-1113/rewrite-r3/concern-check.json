@@ -1,0 +1,26 @@
+{
+  "concern": "Running the conflict hook when a conflict is recorded",
+  "statement_limit": 3,
+  "statements": [
+    {
+      "statement": 1,
+      "text": "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs, with base = null for a conflicted create.",
+      "same_concern": true
+    },
+    {
+      "statement": 2,
+      "text": "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+      "same_concern": true
+    },
+    {
+      "statement": 3,
+      "text": "A conflict hook job that fails or times out MUST NOT stop outbox delivery.",
+      "same_concern": true
+    }
+  ],
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base (absent for a conflicted create), ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "ruling": "01MAG42MA06K1A0EGD1PQA394R: conflicted create hook base = null, never fabricated"
+}

@@ -1,0 +1,891 @@
+[
+  {
+    "record_id": "ADR-BDC-1104",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/ADR-BDC-1104.md",
+    "sha256": "0b341224b8b025c6a8c5e9685d9c9fbcf48976e608762dde05d89981b32764f6",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Decision: store conflicts as base, ours, theirs like Dolt (a conflicted create has no base, so base is absent, never fabricated) and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/index.json",
+    "gate": ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/definitions.ttl",
+      ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/r1.json",
+      ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/r2.json",
+      ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.82,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_initial_write": 0,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final peer refresh after all seven candidates exist."
+    },
+    "blocking_question": null,
+    "private_import": false,
+    "import_record_count": 32,
+    "selected_input_identity_verified_across_three_actual_runs": true,
+    "source_check": ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/source-check.json",
+    "private_context": [
+      [
+        "Dolt",
+        "The database backing bd and the model for storing conflict rows as base, ours and theirs."
+      ],
+      [
+        "base",
+        "The common prior issue row used to represent a local/bd conflict."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "both versions",
+        "The local version and the colliding bd version, represented by ours and theirs."
+      ],
+      [
+        "cache",
+        "The local beads-cache store used to answer operations and synchronize with bd."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "conflicted create",
+        "A local create refused by bd because bd already holds its id."
+      ],
+      [
+        "ours",
+        "The locally changed issue row in a stored conflict."
+      ],
+      [
+        "theirs",
+        "The bd-side issue row in a stored conflict."
+      ]
+    ],
+    "selected_request_definition_references": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+        "term": "Dolt",
+        "digest": "b9522acf5d761e6fcfa464a9fff2c787e2fd84d5ff3c812f7027726b9dca627b"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/17",
+        "term": "base",
+        "digest": "2e13d661e670306a002719e8db3001320456eeb2e8923dcbe596e011dd318ed6"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/1",
+        "term": "both versions",
+        "digest": "74407a9181318953934528f1a66d9c35d0d75817600167e31231e333026a6e1f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create",
+        "term": "conflicted create",
+        "digest": "f7eeb4c1c6b1f1a13a6445016e988ec416f9358015da0cc1e15f8fdf4c488c57"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/18",
+        "term": "ours",
+        "digest": "520053e48c80d690454a36ee0d59d96b1080708f6c5106aead5fab4015ed75a6"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/19",
+        "term": "theirs",
+        "digest": "430fb716fba35abbb635b9ba90a1b016c2d440211f915c938be7e7ca5caac2f9"
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1105",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1105.md",
+    "sha256": "fa2fdc7a4ee33bfcc97fa3f659aa919d2db896e7ad141a66544b49fa5e96efbd",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served as one bd serve project whose mount root is /db/<name>. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml); as in bd's server, an absent header passes and healthz and context are exempt from this check. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-r3-v2/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-r3-v2/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-r3-v2/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-r3-v2/providers.definitions.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-r3-v2/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-r3-v2/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-r3-v2/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.88,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "record_edits_after_quality": 0,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final cross-record review after all candidates exist."
+    },
+    "blocking_question": null,
+    "notes": [
+      "Full immutable index has 33 records and zero issues.",
+      "Explicit quality contexts load successfully. Standalone doctor added to root discovery reports duplicate provider IRIs because root definitions already contain their bodies; final root doctor must be run after parent assembles definitions without private provider file."
+    ],
+    "private_context": [
+      [
+        "Bd-Project-Id",
+        "The request header that names the project addressed by the request."
+      ],
+      [
+        "Dolt database",
+        "A named database of the bd/Dolt server that the daemon serves."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bd serve",
+        "The bd HTTP server command."
+      ],
+      [
+        "bd's problem body",
+        "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+      ],
+      [
+        "bd/Dolt server",
+        "One bd server whose Dolt databases are all served by one beads-cache daemon."
+      ],
+      [
+        "context",
+        "The context endpoint of bd's HTTP server, exempt from the Bd-Project-Id check."
+      ],
+      [
+        "daemon",
+        "The beads-cache server that serves the bd /v0 HTTP API."
+      ],
+      [
+        "healthz",
+        "The health endpoint of bd's HTTP server, exempt from the Bd-Project-Id check."
+      ],
+      [
+        "invalid_argument",
+        "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
+      ],
+      [
+        "mount root",
+        "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+      ],
+      [
+        "project",
+        "The bd serve project corresponding to a Dolt database at its mount root."
+      ],
+      [
+        "project_mismatch",
+        "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
+      ]
+    ],
+    "selected_request_definition_references": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/5",
+        "term": "Bd-Project-Id",
+        "digest": "6e70972e9b722aeac65b2825e3e7bb3343fcc97a0353c4957a3eb869aa0d1bb7"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "term": "Dolt database",
+        "digest": "f5834065d181d5884ee6de5b41f537d6fb38ac9e6250da449ef70c5dd749f8ff"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/10",
+        "term": "bd serve",
+        "digest": "b04b50e5072ebddb7e9f9b2fdd3f02e1db6dfae70a5ffce1e5fa819ce591f2b8"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2",
+        "term": "bd's problem body",
+        "digest": "79c5e8c861656606d03a871dec3478389b55072d71cb6462ab65a887adbdc776"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/7",
+        "term": "bd/Dolt server",
+        "digest": "d934b39375a008b0740a9caddf6b038e0c006e142bcd8bcb036cb4e0e64ec534"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/1",
+        "term": "context",
+        "digest": "03a5c671955bfac80d632c0ba345a7d1f07f650210ad895c53477476ca6adeca"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/0",
+        "term": "healthz",
+        "digest": "a2bb0046fc570d3c4d00bbda61361111536adfc179976fef6ae8181e7f2e3c7a"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1",
+        "term": "invalid_argument",
+        "digest": "7f374676cd93c06ebba43ccbc87a72a1300867f956db399e06e000b6c50a9bf7"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+        "term": "mount root",
+        "digest": "9a5e4bb3b6a02d2eb891647c4b07f71a3ae7843269b89f0d0b0832af114a8381"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/4",
+        "term": "project",
+        "digest": "7452011af4618c9472620aa472f96c5e0055e25094c9d3904d70baf375f6b33a"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0",
+        "term": "project_mismatch",
+        "digest": "6cc9556232512b5094efa03aa65e765dce5ac24476080d4fe6fc81bf5baa26a7"
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1110",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1110.md",
+    "sha256": "43176004a0544694b0617426fac35251445602f51ac054c940a6dbc510b4c85a",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) An issue created locally receives an id minted with bd's algorithm (sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix). (2) A locally minted id is never changed once bd has accepted its create. (3) If bd refuses the create because it already holds that id, the create is recorded as a conflict. (Sources: plan.md 3.4, decision D-2; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1110/rewrite-r3/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1110/rewrite-r3/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1110/rewrite-r3/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1110/rewrite-r3/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1110/rewrite-r3/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1110/rewrite-r3/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1110/rewrite-r3/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.97,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_initial_write": 0,
+    "schema_label_fix_before_first_live_judgment": true,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final peer refresh against final combined corpus."
+    },
+    "blocking_question": null,
+    "preflight_failures": {
+      "path": "Root checkout script refused; reran exact worktree install copy; no Jev calls on failed preflight.",
+      "doctor": "Wrong doctor CLI use retained as evidence; private definitions validated by three actual successful quality calls."
+    },
+    "private_context": [
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bd's algorithm",
+        "The specified local identifier algorithm: sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "create",
+        "The issue-creation operation delivered from beads-cache to bd."
+      ],
+      [
+        "id",
+        "The identifier assigned to a bd issue."
+      ],
+      [
+        "locally minted id",
+        "An issue identifier minted by beads-cache when the issue is created locally."
+      ]
+    ],
+    "selected_request_definition_references": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/2",
+        "term": "bd's algorithm",
+        "digest": "9f02661a23694dbb3a40846dff77389b7c376c30a1d49dcd0cda91fca62d9992"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/4",
+        "term": "create",
+        "digest": "ee7a44b800fb505a9cda2a0774135340fbb12d368ac9fc2443df798d980fcb7b"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/1",
+        "term": "id",
+        "digest": "99be59572041a583f29128b6997a5bf730da8c79675c6898c54f37e81d267862"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/3",
+        "term": "locally minted id",
+        "digest": "3676c5e8ba7f50e7edafef2741841f0fb3f6907f53adff03bfce0b3a7a672e65"
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1111",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1111.md",
+    "sha256": "cc9cc4453d2657f757d31134bec43702d632f3baa3d72593b7f544f2a1020ec3",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) A pull stores every bead that matches a configured scope, and every bead it needs to answer ready and blocked for such a bead offline: its blockers, ancestors and waits-for gate children, transitively. (2) The cache stores no bead that is neither a member of a configured scope nor needed to answer ready and blocked for such a member offline, unless obligation (3) keeps it. Worked case: a (in scope) is blocked by b, b is blocked by c (both out of scope); after a pull the cache holds a, b and c. (3) A bead with a pending outbox entry or an open conflict stays stored until bd confirms the write or the conflict is resolved, even when it is neither a member nor a blocker (owner decision D-7, 2026-12-22: \"keeping everything in the cache until the work is complete\"). (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.94,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "import_label_correction": "MUST statements label required by Raptor; fixed before live judging",
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final full-corpus review after all five candidates are ready."
+    },
+    "blocking_question": null,
+    "input_identity_verified_across_three_actual_runs": true,
+    "doctor": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/doctor.json",
+    "source_coverage": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/source-coverage.json",
+    "private_context": [
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bead",
+        "A bd issue."
+      ],
+      [
+        "cache",
+        "The local beads-cache store used to answer operations and synchronize with bd."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "offline read closure",
+        "The beads needed transitively to answer ready and blocked for a scope member without contacting bd: blockers, ancestors and waits-for gate children."
+      ],
+      [
+        "open conflict",
+        "A recorded conflict that has not been resolved."
+      ],
+      [
+        "outbox entry",
+        "A stored record of one local write and its current delivery or resolution state."
+      ],
+      [
+        "pending outbox entry",
+        "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+      ],
+      [
+        "pull",
+        "A traversal that fetches matching issues and their dependency context from bd into the cache."
+      ],
+      [
+        "ready and blocked answers",
+        "The results returned by the ready and blocked read operations."
+      ],
+      [
+        "scope",
+        "A configured filter selecting a subset of bd issues."
+      ]
+    ],
+    "selected_request_definition_references": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/22",
+        "term": "bead",
+        "digest": "00c5566331f8702234e6bdfc3db48f503f60562c0e16afe3cc4658ebc35a0fb4"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/1",
+        "term": "offline read closure",
+        "digest": "f1b8292471e3533087944f1821ffacdb69010a09b345a3e1a09111c1c8ec4ba6"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+        "term": "open conflict",
+        "digest": "0ac9fe496e39ebaaad185a033c5da6bbcc91ce248474a0eb2c417fea0badd53c"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+        "term": "pending outbox entry",
+        "digest": "99f528308c8cd4366e2e83178d9243eec6b4f4032f3168ac5b3b1fabaf00ed6e"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/0",
+        "term": "pull",
+        "digest": "27a83fa03c2b591c8d8215fb668139b0903521112abbb5571305cc59d9d57bde"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1114/1",
+        "term": "ready and blocked answers",
+        "digest": "332061ab00caefc63e8a1283b65e26bf2f17abb246834f92ab094546212a845e"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/21",
+        "term": "scope",
+        "digest": "8efe417e0d2898106ca7e9e11657bd3d62c31e3a8862a4e70d296ce73680fb53"
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1112",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1112.md",
+    "sha256": "850a3faac35a6a871f694fa326dead67e6821bc5edd7199e0e8a0a47aaa02140",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) When bd rejects a local write because the issue's revision has moved since the write's expected revision (a failed precondition, including a create whose id bd already holds under REQ-BDC-1110), the cache stores base, ours and theirs rows, as Dolt does; a conflicted create has no base row, so its base is absent. Writes that carry no expected revision, such as claims, never fail a precondition, so a refused claim is not a conflict (REQ-BDC-1123). (2) Both versions are kept until the conflict is resolved. (3) A resolution chooses ours, theirs or a merged row. (What resolving does to the outbox is REQ-BDC-1122.) (Sources: ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1112/rewrite-r3/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1112/rewrite-r3/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1112/rewrite-r3/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1112/rewrite-r3/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1112/rewrite-r3/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1112/rewrite-r3/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1112/rewrite-r3/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.96,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_initial_write": 0,
+    "structure_corrections": [
+      "Normalized template label MUST to Raptor-required MUST statements before judging; no normative text changed."
+    ],
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final peer refresh after all candidates exist."
+    },
+    "blocking_question": null,
+    "doctor": ".sc/judge-jev/author/REQ-BDC-1112/rewrite-r3/doctor.json",
+    "private_import": true,
+    "private_context": [
+      [
+        "Dolt",
+        "The database backing bd and the model for storing conflict rows as base, ours and theirs."
+      ],
+      [
+        "base",
+        "The common prior issue row used to represent a local/bd conflict."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "both versions",
+        "The local version and the colliding bd version, represented by ours and theirs."
+      ],
+      [
+        "cache",
+        "The local beads-cache store used to answer operations and synchronize with bd."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "conflicted create",
+        "A local create refused by bd because bd already holds its id."
+      ],
+      [
+        "merged row",
+        "A resolution row combining the local and bd versions."
+      ],
+      [
+        "ours",
+        "The locally changed issue row in a stored conflict."
+      ],
+      [
+        "theirs",
+        "The bd-side issue row in a stored conflict."
+      ]
+    ],
+    "selected_request_definition_references": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+        "term": "Dolt",
+        "digest": "b9522acf5d761e6fcfa464a9fff2c787e2fd84d5ff3c812f7027726b9dca627b"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/17",
+        "term": "base",
+        "digest": "2e13d661e670306a002719e8db3001320456eeb2e8923dcbe596e011dd318ed6"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/1",
+        "term": "both versions",
+        "digest": "74407a9181318953934528f1a66d9c35d0d75817600167e31231e333026a6e1f"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create",
+        "term": "conflicted create",
+        "digest": "f7eeb4c1c6b1f1a13a6445016e988ec416f9358015da0cc1e15f8fdf4c488c57"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/2",
+        "term": "merged row",
+        "digest": "9892c4e678b0ff05d225b61fabfa6fc6018db4301cb961146236c1f08fc936bd"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/18",
+        "term": "ours",
+        "digest": "520053e48c80d690454a36ee0d59d96b1080708f6c5106aead5fab4015ed75a6"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/19",
+        "term": "theirs",
+        "digest": "430fb716fba35abbb635b9ba90a1b016c2d440211f915c938be7e7ca5caac2f9"
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1113",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1113.md",
+    "sha256": "e3a29b4cf9d9863507f03badaf40b220edb5f0ad70b93f90b29c7913cfa6d197",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base (absent for a conflicted create), ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1113/rewrite-r3/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1113/rewrite-r3/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1113/rewrite-r3/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1113/rewrite-r3/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1113/rewrite-r3/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1113/rewrite-r3/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1113/rewrite-r3/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.96,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_initial_write": 0,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final full-corpus review after all seven candidates exist."
+    },
+    "blocking_question": null,
+    "input_identity_verified": true,
+    "source_ruling": "01MAG42MA06K1A0EGD1PQA394R: absent base applies everywhere; hook gets base = null, never fabricated.",
+    "private_context": [
+      [
+        "base",
+        "The common prior issue row used to represent a local/bd conflict."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "conflict hook job",
+        "The configured job run when a conflict is recorded."
+      ],
+      [
+        "conflicted create",
+        "A local create refused by bd because bd already holds its id."
+      ],
+      [
+        "ours",
+        "The locally changed issue row in a stored conflict."
+      ],
+      [
+        "outbox delivery",
+        "Delivery of stored outbox entries to bd."
+      ],
+      [
+        "theirs",
+        "The bd-side issue row in a stored conflict."
+      ]
+    ],
+    "selected_request_definition_references": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/17",
+        "term": "base",
+        "digest": "2e13d661e670306a002719e8db3001320456eeb2e8923dcbe596e011dd318ed6"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job",
+        "term": "conflict hook job",
+        "digest": "08c224f3055583efd4852dce5592143d24eaea29d3dc68a5330c0c371c84a088"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create",
+        "term": "conflicted create",
+        "digest": "f7eeb4c1c6b1f1a13a6445016e988ec416f9358015da0cc1e15f8fdf4c488c57"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/18",
+        "term": "ours",
+        "digest": "520053e48c80d690454a36ee0d59d96b1080708f6c5106aead5fab4015ed75a6"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1113/outbox-delivery",
+        "term": "outbox delivery",
+        "digest": "bf40d8e3cb35ce36f4ceaa259b236afe87cfc6b5e0da7ae79a52bf5577cc9746"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/19",
+        "term": "theirs",
+        "digest": "430fb716fba35abbb635b9ba90a1b016c2d440211f915c938be7e7ca5caac2f9"
+      }
+    ]
+  },
+  {
+    "record_id": "REQ-BDC-1122",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1122.md",
+    "sha256": "4ce93db0dd63266e35d791f3043019b3c21cda2d9bf513e749bff46b31566be7",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Two separate obligations, one statement each. (1) Resolving a conflict sets its outbox entry to state resolved. (The local version itself is kept by REQ-BDC-1112.) (2) After a conflict is resolved, the first later pending guarded outbox entry for that issue (an update, close or reopen, the writes that carry an expected revision) is sent with theirs' revision as its expected revision, and each later guarded entry with the revision bd confirmed for the guarded entry before it. Entries that carry no expected revision (claim, release, heartbeat, comment, dependency add) are sent unchanged. (Choosing ours, theirs or merged is REQ-BDC-1112; delivery order is REQ-BDC-1109.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/index.json",
+    "index_sha256": "a7c15a4bec9ae3cf682633694d946cad32c1c277288de4d412fc93a097005eab",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/providers.definitions.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.98,
+    "borderline": false,
+    "comparable": true,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final peer review after all four candidates exist."
+    },
+    "blocking_question": null,
+    "source_version": "9f10e2b guarded-entry ruling",
+    "superseded_candidate": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/superseded-source-candidate.md",
+    "live_jev_calls": 3,
+    "local_failed_attempts": 3,
+    "identical_judge_inputs_verified": true,
+    "input_sha256": "6f2d015b56fa09cf962c786ae1a456bc2b670088c072987c1b4c4e58d7ebf8e3",
+    "private_context": [
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "expected revision",
+        "The revision supplied with delivery as the revision expected at bd."
+      ],
+      [
+        "guarded outbox entry",
+        "An outbox entry for an update, close or reopen write carrying an expected revision. Claim, release, heartbeat, comment and dependency-add entries carry no expected revision and are outside this category."
+      ],
+      [
+        "outbox entry",
+        "A stored record of one local write and its current delivery or resolution state."
+      ],
+      [
+        "pending",
+        "The outbox state in which an entry remains eligible for a later delivery attempt."
+      ],
+      [
+        "resolved",
+        "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+      ],
+      [
+        "theirs' revision",
+        "The revision of the bd-side issue row stored as theirs for the resolved conflict."
+      ]
+    ],
+    "selected_request_definition_references": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1122/expected-revision",
+        "term": "expected revision",
+        "digest": "1741b749c5d6bf4e4ee009060cb52e8cf96b2ed5f14905e0a32649db055dac1c"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry",
+        "term": "guarded outbox entry",
+        "digest": "529a5e571d80dd4baa0df52441d0fb8aff700c0dee86b2ae433455d6b2a75e3e"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/3",
+        "term": "pending",
+        "digest": "a78a390d8f044980c76c3a2f86e2b0c02fa252273f9db8ba6f1e8388eb32636a"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+        "term": "resolved",
+        "digest": "68f5d5a541fe85931f54ed5c0514db3d7eac422d9ab56d6c03af2bc4d460a552"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1122/theirs-revision",
+        "term": "theirs' revision",
+        "digest": "b1c09e9222f544310c306ed5282a246d961691c0663cfec82c3627cbede7c7c8"
+      }
+    ]
+  }
+]

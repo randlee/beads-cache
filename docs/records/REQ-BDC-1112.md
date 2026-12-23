@@ -16,18 +16,20 @@
 
 **MUST statements:**
 
-- For each conflict, the cache MUST store base, ours and theirs rows as Dolt does.
+- For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create.
 - The cache MUST keep both versions until the conflict is resolved.
-- A conflict resolution MUST choose ours, theirs or a merged row as its result.
+- A resolution MUST choose ours, theirs or a merged row.
+
 
 ### Rationale
 
-ANC-014 and plan §3.3 require Dolt-shaped recording, retention and resolution of failed-precondition conflicts. A claim carries no expected revision, so a refused claim is not a conflict; REQ-BDC-1123 governs that case. REQ-BDC-1122 governs the outbox effects of resolving a conflict.
+A failed revision precondition exposes a local version and a bd version for resolution. A local create has no common prior row, so its base is absent. Outbox changes upon resolution are specified by REQ-BDC-1122.
+
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] A failed revision precondition, including a create whose id bd already holds under REQ-BDC-1110, produces base, ours and theirs rows.
-- [ ] Reading an unresolved conflict returns both versions.
+- [ ] A revision-precondition conflict stores base, ours and theirs; a create collision stores ours and theirs with base absent.
+- [ ] Both versions remain available before resolution.
 - [ ] A resolution selects ours, theirs or a merged row.

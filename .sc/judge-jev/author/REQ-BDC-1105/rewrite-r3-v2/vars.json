@@ -1,0 +1,9 @@
+{
+  "id": "REQ-BDC-1105",
+  "title": "One mount root per Dolt database; one daemon per bd/Dolt server",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc"
+}

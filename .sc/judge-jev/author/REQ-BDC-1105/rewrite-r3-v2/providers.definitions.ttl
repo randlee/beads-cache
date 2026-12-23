@@ -1,0 +1,57 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "project_mismatch" ;
+    jj:text "The reason in bd's problem body for a request whose Bd-Project-Id names a different project." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "invalid_argument" ;
+    jj:text "The code in bd's problem body for a request whose Bd-Project-Id names a different project." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd's problem body" ;
+    jj:text "The bd response body used to refuse a request whose Bd-Project-Id names a different project." .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1105/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "Dolt database" ;
+    jj:text "A named database of the bd/Dolt server that the daemon serves." .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1105/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "mount root" ;
+    jj:text "The database-specific URL root under which one Dolt database behaves as one bd serve project." .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1105/4> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "project" ;
+    jj:text "The bd serve project corresponding to a Dolt database at its mount root." .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1105/5> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "Bd-Project-Id" ;
+    jj:text "The request header that names the project addressed by the request." .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1105/7> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd/Dolt server" ;
+    jj:text "One bd server whose Dolt databases are all served by one beads-cache daemon." .
+
+<urn:judge-jev:definition:phase-e/shared/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd" ;
+    jj:text "The Beads issue tracker, pinned to release 1.4.2 for this phase." .
+
+<urn:judge-jev:definition:phase-e/shared/10> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd serve" ;
+    jj:text "The bd HTTP server command." .
+
+<urn:judge-jev:definition:phase-e/shared/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "daemon" ;
+    jj:text "The beads-cache server that serves the bd /v0 HTTP API." .
+

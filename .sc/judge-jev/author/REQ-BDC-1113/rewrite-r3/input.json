@@ -1,0 +1,23 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1113",
+  "file": "docs/records/REQ-BDC-1113.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each, all about the conflict hook. (1) When a conflict hook job is configured, recording a conflict runs that job once with the conflict's database, issue id, base (absent for a conflicted create), ours and theirs rows. (2) When no conflict hook job is configured, recording a conflict runs nothing. (3) A conflict hook job that fails or times out does not stop outbox delivery. (Keeping the conflict is REQ-BDC-1112's obligation; logging is not a requirement here. What the job does and which commands it may call belong to ADR-BDC-1107.) (Sources: ANC-015, D-6 decided 2026-12-22, plan.md 3.5; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1113",
+    "title": "Recording a conflict runs the configured conflict hook",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "Running the conflict hook when a conflict is recorded",
+  "statement_limit": 3,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev",
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1113/rewrite-r3/template-draft.md"
+}

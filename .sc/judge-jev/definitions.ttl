@@ -2,8 +2,6 @@
 @prefix e10: <urn:judge-jev:attachment:REQ-BDC-1114/> .
 @prefix e11: <urn:judge-jev:attachment:REQ-BDC-1121/own/> .
 @prefix e12: <urn:judge-jev:attachment:REQ-BDC-1121/provider/> .
-@prefix e13: <urn:judge-jev:attachment:REQ-BDC-1122/> .
-@prefix e14: <urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/> .
 @prefix e15: <urn:judge-jev:attachment:beads-cache/NFR-BDC-1101/> .
 @prefix e16: <urn:judge-jev:attachment:beads-cache/REQ-BDC-1108/admitted/> .
 @prefix e2: <urn:judge-jev:attachment:ADR-BDC-1106/shared/> .
@@ -15,7 +13,6 @@
 @prefix e27: <urn:judge-jev:attachment:phase-e/REQ-BDC-1102/attempt2/> .
 @prefix e28: <urn:judge-jev:attachment:phase-e/REQ-BDC-1104/> .
 @prefix e31: <urn:judge-jev:attachment:phase-e/REQ-BDC-1110/> .
-@prefix e32: <urn:judge-jev:attachment:phase-e/REQ-BDC-1111/> .
 @prefix e35: <urn:judge-jev:attachment:phase-e/REQ-BDC-1116/local/> .
 @prefix e36: <urn:judge-jev:attachment:phase-e/REQ-BDC-1116/shared/> .
 @prefix e37: <urn:judge-jev:attachment:phase-e/REQ-BDC-1117/> .
@@ -132,26 +129,6 @@ e12:7 a jj:Attachment ;
     jj:definition e47:5 ;
     jj:record e71:REQ-BDC-1121 .
 
-e13:conflict a jj:Attachment ;
-    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
-    jj:record e71:REQ-BDC-1122 .
-
-e13:outbox-entry a jj:Attachment ;
-    jj:definition e69:8 ;
-    jj:record e71:REQ-BDC-1122 .
-
-e13:pending a jj:Attachment ;
-    jj:definition e47:3 ;
-    jj:record e71:REQ-BDC-1122 .
-
-e13:resolved a jj:Attachment ;
-    jj:definition e47:resolved ;
-    jj:record e71:REQ-BDC-1122 .
-
-e13:theirs a jj:Attachment ;
-    jj:definition e69:19 ;
-    jj:record e71:REQ-BDC-1122 .
-
 <urn:judge-jev:attachment:beads-cache/ADR-BDC-1101/runtime071/0> a jj:Attachment ;
     jj:definition e69:1 ;
     jj:record e71:ADR-BDC-1101 .
@@ -172,28 +149,40 @@ e13:theirs a jj:Attachment ;
     jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template> ;
     jj:record e71:ADR-BDC-1101 .
 
-e14:base a jj:Attachment ;
-    jj:definition e69:17 ;
-    jj:record e71:ADR-BDC-1104 .
-
-e14:bd a jj:Attachment ;
-    jj:definition e69:1 ;
-    jj:record e71:ADR-BDC-1104 .
-
-e14:cache a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/0> a jj:Attachment ;
     jj:definition e69:5 ;
     jj:record e71:ADR-BDC-1104 .
 
-e14:conflict a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/1> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/2> a jj:Attachment ;
+    jj:definition e51:dolt ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/3> a jj:Attachment ;
     jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
     jj:record e71:ADR-BDC-1104 .
 
-e14:ours a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/4> a jj:Attachment ;
+    jj:definition e69:17 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/5> a jj:Attachment ;
     jj:definition e69:18 ;
     jj:record e71:ADR-BDC-1104 .
 
-e14:theirs a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/6> a jj:Attachment ;
     jj:definition e69:19 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/7> a jj:Attachment ;
+    jj:definition e52:1 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create> ;
     jj:record e71:ADR-BDC-1104 .
 
 <urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/owner-design/0> a jj:Attachment ;
@@ -312,36 +301,48 @@ e15:3 a jj:Attachment ;
     jj:definition e48:5 ;
     jj:record e71:REQ-BDC-1103 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/provider/0> a jj:Attachment ;
-    jj:definition e60:1 ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0> ;
     jj:record e71:REQ-BDC-1105 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/provider/1> a jj:Attachment ;
-    jj:definition e60:3 ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1> ;
     jj:record e71:REQ-BDC-1105 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/provider/2> a jj:Attachment ;
-    jj:definition e69:10 ;
-    jj:record e71:REQ-BDC-1105 .
-
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/provider/3> a jj:Attachment ;
-    jj:definition e60:4 ;
-    jj:record e71:REQ-BDC-1105 .
-
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/provider/4> a jj:Attachment ;
-    jj:definition e60:5 ;
-    jj:record e71:REQ-BDC-1105 .
-
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/provider/5> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/10> a jj:Attachment ;
     jj:definition e69:3 ;
     jj:record e71:REQ-BDC-1105 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/provider/6> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2> ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/3> a jj:Attachment ;
+    jj:definition e60:1 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/4> a jj:Attachment ;
+    jj:definition e60:3 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/5> a jj:Attachment ;
+    jj:definition e60:4 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/6> a jj:Attachment ;
+    jj:definition e60:5 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/7> a jj:Attachment ;
     jj:definition e60:7 ;
     jj:record e71:REQ-BDC-1105 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/provider/7> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/8> a jj:Attachment ;
     jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/provider/9> a jj:Attachment ;
+    jj:definition e69:10 ;
     jj:record e71:REQ-BDC-1105 .
 
 <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/project-enforce/provider/0> a jj:Attachment ;
@@ -392,56 +393,96 @@ e16:6 a jj:Attachment ;
     jj:definition e69:8 ;
     jj:record e71:REQ-BDC-1108 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/0> a jj:Attachment ;
-    jj:definition e69:1 ;
-    jj:record e71:REQ-BDC-1112 .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/0> a jj:Attachment ;
+    jj:definition e69:22 ;
+    jj:record e71:REQ-BDC-1111 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/1> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/1> a jj:Attachment ;
+    jj:definition e69:21 ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/2> a jj:Attachment ;
     jj:definition e69:5 ;
-    jj:record e71:REQ-BDC-1112 .
+    jj:record e71:REQ-BDC-1111 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/2> a jj:Attachment ;
-    jj:definition e69:17 ;
-    jj:record e71:REQ-BDC-1112 .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/3> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1111 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/3> a jj:Attachment ;
-    jj:definition e69:18 ;
-    jj:record e71:REQ-BDC-1112 .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/4> a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:REQ-BDC-1111 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/4> a jj:Attachment ;
-    jj:definition e69:19 ;
-    jj:record e71:REQ-BDC-1112 .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/5> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1111 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/5> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/6> a jj:Attachment ;
+    jj:definition e48:1 ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/0> a jj:Attachment ;
     jj:definition e51:dolt ;
     jj:record e71:REQ-BDC-1112 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/6> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/1> a jj:Attachment ;
     jj:definition e52:1 ;
     jj:record e71:REQ-BDC-1112 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/7> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/2> a jj:Attachment ;
     jj:definition e52:2 ;
     jj:record e71:REQ-BDC-1112 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/0> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/4> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/5> a jj:Attachment ;
+    jj:definition e69:17 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/6> a jj:Attachment ;
+    jj:definition e69:18 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/7> a jj:Attachment ;
+    jj:definition e69:19 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/8> a jj:Attachment ;
+    jj:definition e69:5 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/0> a jj:Attachment ;
     jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
     jj:record e71:REQ-BDC-1113 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/1> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create> ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job> ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/3> a jj:Attachment ;
+    jj:definition e63:outbox-delivery ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/4> a jj:Attachment ;
     jj:definition e69:17 ;
     jj:record e71:REQ-BDC-1113 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/2> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/5> a jj:Attachment ;
     jj:definition e69:18 ;
     jj:record e71:REQ-BDC-1113 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/3> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/6> a jj:Attachment ;
     jj:definition e69:19 ;
-    jj:record e71:REQ-BDC-1113 .
-
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/4> a jj:Attachment ;
-    jj:definition e63:outbox-delivery ;
     jj:record e71:REQ-BDC-1113 .
 
 <urn:judge-jev:attachment:beads-cache/REQ-BDC-1115/list-page/0> a jj:Attachment ;
@@ -471,6 +512,34 @@ e16:6 a jj:Attachment ;
 <urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/d4/2> a jj:Attachment ;
     jj:definition e68:2 ;
     jj:record e71:REQ-BDC-1120 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/1> a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/2> a jj:Attachment ;
+    jj:definition e47:resolved ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/3> a jj:Attachment ;
+    jj:definition e47:3 ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/4> a jj:Attachment ;
+    jj:definition e50:expected-revision ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/5> a jj:Attachment ;
+    jj:definition e50:theirs-revision ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/6> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1122 .
 
 <urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/boundary/provider/0> a jj:Attachment ;
     jj:definition e69:1 ;
@@ -592,18 +661,6 @@ e31:conflict a jj:Attachment ;
     jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
     jj:record e71:REQ-BDC-1110 .
 
-e32:0 a jj:Attachment ;
-    jj:definition e69:5 ;
-    jj:record e71:REQ-BDC-1111 .
-
-e32:1 a jj:Attachment ;
-    jj:definition e69:21 ;
-    jj:record e71:REQ-BDC-1111 .
-
-e32:2 a jj:Attachment ;
-    jj:definition e69:22 ;
-    jj:record e71:REQ-BDC-1111 .
-
 e36:1 a jj:Attachment ;
     jj:definition e69:13 ;
     jj:record e71:REQ-BDC-1116 .
@@ -718,12 +775,6 @@ e47:6 a jj:Definition ;
     jj:term "confirmed by bd" ;
     jj:text "Accepted by bd after delivery." .
 
-e48:1 a jj:Definition ;
-    jj:attachedTo e10:1 ;
-    jj:source "docs/plans/phase-e/anchors.json" ;
-    jj:term "ready and blocked answers" ;
-    jj:text "The results returned by the ready and blocked read operations." .
-
 e48:2 a jj:Definition ;
     jj:attachedTo e10:2 ;
     jj:source "docs/plans/phase-e/anchors.json" ;
@@ -765,18 +816,6 @@ e49:2 a jj:Definition ;
     jj:source ".sc/judge-jev/author/REQ-BDC-1121/input.json" ;
     jj:term "references" ;
     jj:text "The write names the local issue as a dependency target, in a create parent_id or dependencies field, or as the parent in a child id of the form parent.N." .
-
-e50:expected-revision a jj:Definition ;
-    jj:attachedTo e13:expected-revision ;
-    jj:source ".sc/judge-jev/author/REQ-BDC-1122/input-2.json" ;
-    jj:term "expected revision" ;
-    jj:text "The revision supplied with delivery as the revision expected at bd." .
-
-e50:theirs-revision a jj:Definition ;
-    jj:attachedTo e13:theirs-revision ;
-    jj:source ".sc/judge-jev/author/REQ-BDC-1122/input-2.json" ;
-    jj:term "theirs' revision" ;
-    jj:text "The revision of the bd-side issue row stored as theirs for the resolved conflict." .
 
 <urn:judge-jev:definition:beads-cache/ADR-BDC-1105/owner-design/1> a jj:Definition ;
     jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/owner-design/new1> ;
@@ -826,23 +865,17 @@ e50:theirs-revision a jj:Definition ;
     jj:term "is_blocked" ;
     jj:text "The stored blocked-state column excluded from the cache by decision D-1." .
 
-<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0> a jj:Definition ;
-    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/own/0> ;
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/own/0> ;
     jj:source "docs/plans/phase-e/record-briefs.json" ;
-    jj:term "project_mismatch" ;
-    jj:text "The reason in bd's problem body for a request whose Bd-Project-Id names a different project." .
+    jj:term "healthz" ;
+    jj:text "The health endpoint of bd's HTTP server, exempt from the Bd-Project-Id check." .
 
-<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1> a jj:Definition ;
-    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/own/1> ;
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/own/1> ;
     jj:source "docs/plans/phase-e/record-briefs.json" ;
-    jj:term "invalid_argument" ;
-    jj:text "The code in bd's problem body for a request whose Bd-Project-Id names a different project." .
-
-<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2> a jj:Definition ;
-    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/own/2> ;
-    jj:source "docs/plans/phase-e/record-briefs.json" ;
-    jj:term "bd's problem body" ;
-    jj:text "The bd response body used to refuse a request whose Bd-Project-Id names a different project." .
+    jj:term "context" ;
+    jj:text "The context endpoint of bd's HTTP server, exempt from the Bd-Project-Id check." .
 
 <urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/capabilities> a jj:Definition ;
     jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/project-enforce/capabilities> ;
@@ -856,17 +889,41 @@ e50:theirs-revision a jj:Definition ;
     jj:term "project.enforce" ;
     jj:text "The capability advertised when the daemon refuses a mismatched Bd-Project-Id, as required by REQ-BDC-1105." .
 
-<urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job> a jj:Definition ;
-    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/hook-job> ;
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/new/0> ;
     jj:source "docs/plans/phase-e/record-briefs.json" ;
-    jj:term "conflict hook job" ;
-    jj:text "The configured job run when a conflict is recorded." .
+    jj:term "pull" ;
+    jj:text "A traversal that fetches matching issues and their dependency context from bd into the cache." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/new/1> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "offline read closure" ;
+    jj:text "The beads needed transitively to answer ready and blocked for a scope member without contacting bd: blockers, ancestors and waits-for gate children." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/new/2> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "pending outbox entry" ;
+    jj:text "An outbox entry in pending state, awaiting delivery and confirmation by bd." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/new/3> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "open conflict" ;
+    jj:text "A recorded conflict that has not been resolved." .
 
 <urn:judge-jev:definition:beads-cache/REQ-BDC-1115/list-page/sc-storage> a jj:Definition ;
     jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1115/list-page/sc-storage> ;
     jj:source "docs/plans/phase-e/record-briefs.json" ;
     jj:term "sc-storage" ;
     jj:text "The storage crate used as the reference for the sync Cargo feature." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "guarded outbox entry" ;
+    jj:text "An outbox entry for an update, close or reopen write carrying an expected revision. Claim, release, heartbeat, comment and dependency-add entries carry no expected revision and are outside this category." .
 
 <urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim> a jj:Definition ;
     jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/boundary/admitted-claim> ;
@@ -1095,15 +1152,6 @@ e11:1 a jj:Attachment ;
 e11:2 a jj:Attachment ;
     jj:record e71:REQ-BDC-1121 .
 
-e13:expected-revision a jj:Attachment ;
-    jj:record e71:REQ-BDC-1122 .
-
-e13:theirs-revision a jj:Attachment ;
-    jj:record e71:REQ-BDC-1122 .
-
-e14:dolt a jj:Attachment ;
-    jj:record e71:ADR-BDC-1104 .
-
 <urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/owner-design/new0> a jj:Attachment ;
     jj:record e71:ADR-BDC-1105 .
 
@@ -1137,13 +1185,10 @@ e14:dolt a jj:Attachment ;
 <urn:judge-jev:attachment:beads-cache/REQ-BDC-1103/owner-design/is_blocked> a jj:Attachment ;
     jj:record e71:REQ-BDC-1103 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/own/0> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/own/0> a jj:Attachment ;
     jj:record e71:REQ-BDC-1105 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/own/1> a jj:Attachment ;
-    jj:record e71:REQ-BDC-1105 .
-
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/project-mismatch/own/2> a jj:Attachment ;
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/r3-v2/own/1> a jj:Attachment ;
     jj:record e71:REQ-BDC-1105 .
 
 <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/project-enforce/capabilities> a jj:Attachment ;
@@ -1152,14 +1197,26 @@ e14:dolt a jj:Attachment ;
 <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/project-enforce/project-enforce> a jj:Attachment ;
     jj:record e71:REQ-BDC-1106 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/conflict> a jj:Attachment ;
-    jj:record e71:REQ-BDC-1112 .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/new/0> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1111 .
 
-<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/d6/hook-job> a jj:Attachment ;
-    jj:record e71:REQ-BDC-1113 .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/new/1> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/new/2> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/r3/new/3> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/conflicted-create> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1112 .
 
 <urn:judge-jev:attachment:beads-cache/REQ-BDC-1115/list-page/sc-storage> a jj:Attachment ;
     jj:record e71:REQ-BDC-1115 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1122 .
 
 <urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/boundary/admitted-claim> a jj:Attachment ;
     jj:record e71:REQ-BDC-1123 .
@@ -1314,17 +1371,27 @@ e47:5 a jj:Definition ;
     jj:term "refused" ;
     jj:text "The retained outbox state for an entry bd refused." .
 
+e48:1 a jj:Definition ;
+    jj:attachedTo e10:1 ;
+    jj:source "docs/plans/phase-e/anchors.json" ;
+    jj:term "ready and blocked answers" ;
+    jj:text "The results returned by the ready and blocked read operations." .
+
 e48:5 a jj:Definition ;
     jj:attachedTo e10:5 ;
     jj:source "docs/plans/phase-e/anchors.json" ;
     jj:term "store" ;
     jj:text "The beads-cache persistence layer holding issues and dependencies." .
 
-e51:dolt a jj:Definition ;
-    jj:attachedTo e14:dolt ;
-    jj:source "docs/plans/phase-e/plan.md" ;
-    jj:term "Dolt" ;
-    jj:text "The database backing bd and the model for storing conflict rows as base, ours and theirs." .
+e50:expected-revision a jj:Definition ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1122/input-2.json" ;
+    jj:term "expected revision" ;
+    jj:text "The revision supplied with delivery as the revision expected at bd." .
+
+e50:theirs-revision a jj:Definition ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1122/input-2.json" ;
+    jj:term "theirs' revision" ;
+    jj:text "The revision of the bd-side issue row stored as theirs for the resolved conflict." .
 
 <urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template> a jj:Definition ;
     jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/runtime071/template> ;
@@ -1332,15 +1399,30 @@ e51:dolt a jj:Definition ;
     jj:term "sc-runtime v0.7.1 template" ;
     jj:text "The sc-runtime application template at v0.7.1." .
 
-e52:1 a jj:Definition ;
-    jj:source "docs/plans/phase-e/plan.md" ;
-    jj:term "both versions" ;
-    jj:text "The local version and the colliding bd version, represented by ours and theirs." .
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "project_mismatch" ;
+    jj:text "The reason in bd's problem body for a request whose Bd-Project-Id names a different project." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "invalid_argument" ;
+    jj:text "The code in bd's problem body for a request whose Bd-Project-Id names a different project." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd's problem body" ;
+    jj:text "The bd response body used to refuse a request whose Bd-Project-Id names a different project." .
 
 e52:2 a jj:Definition ;
     jj:source "docs/plans/phase-e/plan.md" ;
     jj:term "merged row" ;
     jj:text "A resolution row combining the local and bd versions." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "conflict hook job" ;
+    jj:text "The configured job run when a conflict is recorded." .
 
 e53:1 a jj:Definition ;
     jj:source "docs/plans/phase-e/plan.md" ;
@@ -1456,6 +1538,22 @@ e47:resolved a jj:Definition ;
     jj:term "resolved" ;
     jj:text "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation." .
 
+e51:dolt a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "Dolt" ;
+    jj:text "The database backing bd and the model for storing conflict rows as base, ours and theirs." .
+
+e52:1 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "both versions" ;
+    jj:text "The local version and the colliding bd version, represented by ours and theirs." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/conflicted-create> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "conflicted create" ;
+    jj:text "A local create refused by bd because bd already holds its id." .
+
 e60:1 a jj:Definition ;
     jj:attachedTo e21:2 ;
     jj:source "docs/plans/phase-e/record-briefs.json" ;
@@ -1497,6 +1595,11 @@ e69:18 a jj:Definition ;
     jj:term "ours" ;
     jj:text "The locally changed issue row in a stored conflict." .
 
+e69:19 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "theirs" ;
+    jj:text "The bd-side issue row in a stored conflict." .
+
 e69:9 a jj:Definition ;
     jj:source "docs/plans/phase-e/plan.md" ;
     jj:term "bd connect" ;
@@ -1516,11 +1619,6 @@ e69:12 a jj:Definition ;
     jj:source "docs/plans/phase-e/plan.md" ;
     jj:term "sc-beads" ;
     jj:text "The shared crate that defines the backend trait used by beads-cache and btit." .
-
-e69:19 a jj:Definition ;
-    jj:source "docs/plans/phase-e/plan.md" ;
-    jj:term "theirs" ;
-    jj:text "The bd-side issue row in a stored conflict." .
 
 e69:backend-trait a jj:Definition ;
     jj:source "docs/plans/phase-e/plan.md" ;
@@ -1542,16 +1640,15 @@ e69:8 a jj:Definition ;
     jj:term "outbox entry" ;
     jj:text "A stored record of one local write and its current delivery or resolution state." .
 
-<urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> a jj:Definition ;
-    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/boundary/conflict> ;
-    jj:source "docs/plans/phase-e/record-briefs.json" ;
-    jj:term "conflict" ;
-    jj:text "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict." .
-
 e69:2 a jj:Definition ;
     jj:source "docs/plans/phase-e/plan.md" ;
     jj:term "/v0" ;
     jj:text "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "conflict" ;
+    jj:text "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict." .
 
 e69:3 a jj:Definition ;
     jj:source "docs/plans/phase-e/plan.md" ;

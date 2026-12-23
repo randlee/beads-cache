@@ -1,0 +1,20 @@
+{
+  "record_id": "REQ-BDC-1122",
+  "outcome": "source-ruling-pending",
+  "accepted": false,
+  "file": "docs/records/REQ-BDC-1122.md",
+  "sha256": "8e5266b12daa9cc269f111099768da7b99f08ddfafc75155dd5f36937aea2941",
+  "live_jev_calls": 0,
+  "blocking_question": "Does expected-revision rebasing apply only to guarded Update/Close/Reopen entries, rather than every later pending entry including writes carrying no expected revision?",
+  "local_attempt_error": {
+    "code": "VALIDATION.PATH",
+    "message": "this judge-jev script is not trusted: the nearest install is /Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3; /Users/randlee/github/beads-cache/.codex/skills/judge-jev/scripts/jev_judge.py is not one of its copies",
+    "recoverable": false,
+    "suggested_action": "Run the jev_judge.py copy named in the nearest install-lock.json, or rerun the installer."
+  },
+  "next_judge_script": ".codex/skills/judge-jev/scripts/jev_judge.py",
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Root coordinates after final source ruling and all candidates exist."
+  }
+}

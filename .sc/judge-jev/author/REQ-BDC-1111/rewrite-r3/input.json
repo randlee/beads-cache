@@ -1,0 +1,26 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1111",
+  "file": "docs/records/REQ-BDC-1111.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) A pull stores every bead that matches a configured scope, and every bead it needs to answer ready and blocked for such a bead offline: its blockers, ancestors and waits-for gate children, transitively. (2) The cache stores no bead that is neither a member of a configured scope nor needed to answer ready and blocked for such a member offline, unless obligation (3) keeps it. Worked case: a (in scope) is blocked by b, b is blocked by c (both out of scope); after a pull the cache holds a, b and c. (3) A bead with a pending outbox entry or an open conflict stays stored until bd confirms the write or the conflict is resolved, even when it is neither a member nor a blocker (owner decision D-7, 2026-12-22: \"keeping everything in the cache until the work is complete\"). (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1111",
+    "title": "Cache holds scope members plus their blockers",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc"
+  },
+  "concern": "Which beads the cache stores",
+  "statement_limit": 3,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev",
+  "architect_notes": [
+    "2026-12-22, for the rewrite after D-7: the blocker closure must name (a) each held issue's parent chain and (b) the children behind a waits-for gate, because bd's blocked predicate inherits through parents and reads gates (REQ-BDC-1114); and (c) a stored issue that bd no longer returns is removed unless it has an outbox entry or open conflict."
+  ],
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-r3/template-draft.md"
+}

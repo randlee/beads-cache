@@ -1,0 +1,2315 @@
+{
+  "metadata": {
+    "repository": "urn:raptor:repo:beads-cache",
+    "generated": "2026-12-23T00:10:14.067497+00:00",
+    "files": 32,
+    "records": 32
+  },
+  "requirements": [
+    {
+      "id": "NFR-BDC-1101",
+      "title": "Answers do not wait on bd",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+          },
+          {
+            "modal": "Must",
+            "text": "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+          }
+        ]
+      },
+      "rationale": "ANC-012 makes the local store the source of answers independently of bd connectivity. Reads and writes remain available when bd cannot be reached.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "With bd responses withheld by a controlled adapter, a `/v0` read returns the local-store answer.",
+            "checked": false
+          },
+          {
+            "text": "With bd responses withheld by a controlled adapter, a `/v0` write returns the local-store answer.",
+            "checked": false
+          },
+          {
+            "text": "With bd configured as unreachable, both read and write requests still return local-store answers.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "NFR-BDC-1102",
+      "title": "Acknowledged writes survive a crash",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state."
+          },
+          {
+            "modal": "Must",
+            "text": "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+          }
+        ]
+      },
+      "rationale": "ANC-012 and plan \u00a73.3 require acknowledged local writes to survive a daemon crash together with their outbox state. Recovery preserves delivery state rather than converting every acknowledged write into a new pending delivery. REQ-BDC-1109 governs resumed delivery: pending entries follow its rules, while refused or conflict entries are not sent again.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "With a controlled crash and restart, every acknowledged write remains in the local store and its outbox entry retains its pre-crash state.",
+            "checked": false
+          },
+          {
+            "text": "After restart, controlled pending outbox entries are delivered according to REQ-BDC-1109's prerequisite and retry rules.",
+            "checked": false
+          },
+          {
+            "text": "After restart, controlled refused and conflict outbox entries are never sent again.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "NFR-BDC-1103",
+      "title": "Deterministic tests",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load."
+          },
+          {
+            "modal": "Must",
+            "text": "Each test MUST pass the same way on every run."
+          }
+        ]
+      },
+      "rationale": "The phase intent and owner rule require deterministic tests. Controlled inputs keep test behavior independent of scheduling and host load. This record follows the new-record authoring process in ANC-019.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspect each test's drivers and verify that they are controlled inputs with no sleep, real-time, race, event-loop-ordering or load dependency.",
+            "checked": false
+          },
+          {
+            "text": "Review each test's controlled-input execution and verify that its passing behavior is the same on every run.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1101",
+      "title": "Workspace generated from the sc-runtime v0.7.1 template",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`."
+          },
+          {
+            "modal": "Must",
+            "text": "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+          }
+        ]
+      },
+      "rationale": "ANC-001 and ANC-020 establish the workspace origin and the ownership of runtime services. The owner selected a clean sc-runtime v0.7.1 install; generation uses the specified template variables, while sc-runtime supplies the daemon, config, logging, transport and storage.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Generation evidence identifies the sc-runtime v0.7.1 template, `just new`, and variables `db=sqlite`, `mcp=true`, `cron=true`, `ui=none`.",
+            "checked": false
+          },
+          {
+            "text": "Inspection of the generated workspace finds daemon, config, logging, transport and storage provided by sc-runtime crates rather than beads-cache implementations.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1102",
+      "title": "bd 1.4.2 is the pinned bd version",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The store schema MUST be taken from bd v1.4.2."
+          },
+          {
+            "modal": "Must",
+            "text": "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`."
+          },
+          {
+            "modal": "Must",
+            "text": "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+          }
+        ]
+      },
+      "rationale": "ANC-003 pins the store schema, /v0 wire types and conformance fixtures to the same bd release. The corrected source brief assigns each artifact its own provenance obligation.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Compare the store schema provenance with bd v1.4.2.",
+            "checked": false
+          },
+          {
+            "text": "Compare the /v0 wire-type generation source with bd v1.4.2's openapi.v0.yaml.",
+            "checked": false
+          },
+          {
+            "text": "Compare the conformance fixtures with bd v1.4.2's recorded --json output.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1103",
+      "title": "Store schema matches bd v1.4.2 (v74)",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The store MUST NOT have an is_blocked column."
+          },
+          {
+            "modal": "MustNot",
+            "text": "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
+          }
+        ]
+      },
+      "rationale": "ANC-004 and ANC-017 pin the schema names and exclude migration from the previous cache schema. Owner decision D-1 requires ready and blocked to be calculated, never stored; REQ-BDC-1114 owns those calculations.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Compare the migrated table and column names with the named bd v1.4.2 schema v74 tables, excluding issues.is_blocked.",
+            "checked": false
+          },
+          {
+            "text": "Inspect the store schema and confirm there is no is_blocked column.",
+            "checked": false
+          },
+          {
+            "text": "Inspect the shipped migrations and confirm there is no migration from the BD-CACHE v3 schema.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1104",
+      "title": "Daemon serves bd's /v0 API",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies."
+          },
+          {
+            "modal": "Must",
+            "text": "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+          }
+        ]
+      },
+      "rationale": "ANC-005 requires the daemon to expose bd's own HTTP API so the stock bd client accepts it. The pinned OpenAPI document supplies the protocol contract, including its handshake values and error bodies.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Conformance checks against bd v1.4.2's OpenAPI document verify the daemon's `/v0` responses, handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+            "checked": false
+          },
+          {
+            "text": "Stock bd v1.4.2 `bd connect` accepts the daemon as its server.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1105",
+      "title": "One mount root per Dolt database; one daemon per bd/Dolt server",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project."
+          },
+          {
+            "modal": "Must",
+            "text": "For the `Bd-Project-Id` check, the daemon MUST refuse a request with bd's problem body containing code `invalid_argument` and reason `project_mismatch` exactly when a request other than `healthz` or `context` supplies a header naming a different project."
+          },
+          {
+            "modal": "Must",
+            "text": "Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server."
+          }
+        ]
+      },
+      "rationale": "Each database is a separate bd project while one daemon serves the databases of a bd/Dolt server. The project check follows bd's exemptions: healthz, context and requests without the header pass that check.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Requests for two databases use distinct `/db/<name>` mount roots.",
+            "checked": false
+          },
+          {
+            "text": "A mismatching `Bd-Project-Id` on a checked request yields `invalid_argument` with reason `project_mismatch`; the same header on `healthz` or `context` passes the check, as does an absent header.",
+            "checked": false
+          },
+          {
+            "text": "One daemon process and one loopback port serve every database of one bd/Dolt server.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1106",
+      "title": "MVP operation set; unimplemented operations answer bd's 404",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`."
+          },
+          {
+            "modal": "Must",
+            "text": "A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`."
+          },
+          {
+            "modal": "Must",
+            "text": "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
+          }
+        ]
+      },
+      "rationale": "ANC-007 and plan \u00a73.6 define the advertised capabilities and the response to an unimplemented operation. project.enforce is advertised because the daemon refuses a mismatched Bd-Project-Id under REQ-BDC-1105; it does not add a separate HTTP operation.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "GET /v0/beads/context lists exactly the sixteen named capabilities, including project.enforce.",
+            "checked": false
+          },
+          {
+            "text": "An unimplemented /v0 operation is absent from the returned capability list.",
+            "checked": false
+          },
+          {
+            "text": "A request to an unimplemented /v0 operation receives bd's 404 problem body.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1107",
+      "title": "bdc holds only cache and daemon commands",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups."
+          },
+          {
+            "modal": "Must",
+            "text": "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
+          }
+        ]
+      },
+      "rationale": "ANC-008 assigns bd verbs, including `bd create`, to stock bd connected to the daemon. It reserves `bdc` for the cache and daemon command groups.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Enumerating `bdc` command groups finds only `bdc cache` and `bdc daemon`.",
+            "checked": false
+          },
+          {
+            "text": "Invoking `bd create` through stock bd connected to the daemon exercises the connected bd operation.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1108",
+      "title": "/v0 writes commit locally without contacting bd",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Every /v0 write MUST be committed to the local store."
+          },
+          {
+            "modal": "Must",
+            "text": "The daemon MUST answer a /v0 write without contacting bd."
+          },
+          {
+            "modal": "Must",
+            "text": "A /v0 write\u2019s outbox entry MUST be inserted in the same transaction as the write."
+          }
+        ]
+      },
+      "rationale": "ANC-012 and plan.md \u00a73.3 require local commitment and an outbox entry without contacting bd when acknowledging a /v0 write. REQ-BDC-1106 identifies the supported write operations.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "For each accepted /v0 write, inspect the local store for its committed change.",
+            "checked": false
+          },
+          {
+            "text": "Observe that answering an accepted /v0 write makes no contact with bd.",
+            "checked": false
+          },
+          {
+            "text": "Inspect transaction evidence to verify that the write and its outbox entry were committed in the same transaction.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1109",
+      "title": "Outbox delivery order and retry",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`."
+          },
+          {
+            "modal": "Must",
+            "text": "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+          }
+        ]
+      },
+      "rationale": "ANC-012 and ANC-014, together with plan \u00a73.3, define delivery of locally committed writes. Earlier same-issue entries and after-edge targets stop blocking delivery when bd confirms them or their state is `resolved`. Unavailable delivery is retried on the next push, while refusal or a failed precondition prevents sending that entry again. Keeping the entry and its conflict rows belongs to REQ-BDC-1112, as assigned by the fresh source brief.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "A push does not deliver an entry while an earlier same-issue entry or an after-edge target is neither bd-confirmed nor in state `resolved`.",
+            "checked": false
+          },
+          {
+            "text": "A pending entry can be delivered after every earlier same-issue entry and every after-edge target is bd-confirmed or in state `resolved`, including a mixture of those outcomes.",
+            "checked": false
+          },
+          {
+            "text": "After an unavailable delivery result, the next push sends the entry again.",
+            "checked": false
+          },
+          {
+            "text": "After bd refuses an entry, subsequent pushes do not send that entry again.",
+            "checked": false
+          },
+          {
+            "text": "After an entry fails its precondition, subsequent pushes do not send that entry again.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1110",
+      "title": "Locally minted bd-compatible ids",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Each issue created locally MUST receive an id minted with bd's algorithm."
+          },
+          {
+            "modal": "Must",
+            "text": "If bd refuses a create because it already holds that id, the cache MUST record the create as a conflict."
+          },
+          {
+            "modal": "MustNot",
+            "text": "A locally minted id MUST NOT change after bd has accepted its create."
+          }
+        ]
+      },
+      "rationale": "Locally created issues use bd's identifier algorithm. Acceptance of the create fixes the identifier; an identifier already held by bd is handled as a conflict.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "A locally created issue receives an identifier produced by bd's algorithm.",
+            "checked": false
+          },
+          {
+            "text": "An identifier remains unchanged after bd accepts its create.",
+            "checked": false
+          },
+          {
+            "text": "A create refused because bd already holds its identifier is recorded as a conflict.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1112",
+      "title": "Conflicts stored as base, ours and theirs",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create."
+          },
+          {
+            "modal": "Must",
+            "text": "The cache MUST keep both versions until the conflict is resolved."
+          },
+          {
+            "modal": "Must",
+            "text": "A resolution MUST choose ours, theirs or a merged row."
+          }
+        ]
+      },
+      "rationale": "A failed revision precondition exposes a local version and a bd version for resolution. A local create has no common prior row, so its base is absent. Outbox changes upon resolution are specified by REQ-BDC-1122.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "A revision-precondition conflict stores base, ours and theirs; a create collision stores ours and theirs with base absent.",
+            "checked": false
+          },
+          {
+            "text": "Both versions remain available before resolution.",
+            "checked": false
+          },
+          {
+            "text": "A resolution selects ours, theirs or a merged row.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1113",
+      "title": "Recording a conflict runs the configured conflict hook",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs rows."
+          },
+          {
+            "modal": "Must",
+            "text": "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job."
+          },
+          {
+            "modal": "MustNot",
+            "text": "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
+          }
+        ]
+      },
+      "rationale": "ANC-015 and decision D-6 establish the conflict hook as a configured reaction to a recorded conflict. The hook\u2019s absence or failure does not stop delivery. Keeping conflicts belongs to REQ-BDC-1112; consumer actions belong to ADR-BDC-1107.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Record a conflict with a configured job and verify exactly one invocation containing its database, issue id, base, ours and theirs rows.",
+            "checked": false
+          },
+          {
+            "text": "Record a conflict without a configured job and verify that no conflict hook job runs.",
+            "checked": false
+          },
+          {
+            "text": "Drive a configured hook job to failure and to timeout using controlled inputs and verify that outbox delivery continues.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1114",
+      "title": "Ready and blocked computed at read time",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The ready and blocked answers MUST be computed at read time from issues and dependencies."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The store MUST NOT keep materialized ready or blocked state."
+          }
+        ]
+      },
+      "rationale": "ANC-017 specifies how ready and blocked answers are produced and excludes materialized ready or blocked state from the store.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "A ready or blocked read computes its answer from the controlled issue and dependency rows supplied for that read.",
+            "checked": false
+          },
+          {
+            "text": "Inspection of the store schema and persistence paths finds no materialized ready or blocked state.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1115",
+      "title": "sc-beads backend trait: async, sync behind a feature",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`."
+          },
+          {
+            "modal": "Must",
+            "text": "The backend trait\u2019s methods MUST be async (tokio) by default."
+          },
+          {
+            "modal": "Must",
+            "text": "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
+          }
+        ]
+      },
+      "rationale": "ANC-009 and ANC-010 establish the shared backend trait. The Phase E brief defines its methods, async default and sync feature. Publication and use by beads-cache and btit are recorded by ADR-BDC-1106.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspect sc-beads and confirm the backend trait defines context, list_page, get_many, dependencies and apply.",
+            "checked": false
+          },
+          {
+            "text": "Inspect the default trait and confirm its methods are async using tokio.",
+            "checked": false
+          },
+          {
+            "text": "Compare builds with the sync feature disabled and enabled: the blocking trait variant exists only in the enabled build, following sc-storage\u2019s feature pattern.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1116",
+      "title": "sc-bd-cli implements the trait over the bd CLI",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`."
+          },
+          {
+            "modal": "Must",
+            "text": "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+          }
+        ]
+      },
+      "rationale": "ANC-009 assigns the CLI implementation to the shared backend trait. ANC-011 assigns the default transport role to the CLI implementation. The corrected brief states these as two separate obligations; publication and sharing with other consumers are outside this record\u2019s concern.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspection of the `sc-bd-cli` implementation finds the `sc-beads` backend trait implemented with `bd` CLI invocations containing `--json`.",
+            "checked": false
+          },
+          {
+            "text": "With no remote bd server URL configured, inspecting transport selection finds the daemon selects `sc-bd-cli`.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1117",
+      "title": "sc-bd-http implements the trait over a remote bd serve",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API."
+          },
+          {
+            "modal": "Must",
+            "text": "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The daemon MUST NOT start or supervise a `bd serve` process."
+          }
+        ]
+      },
+      "rationale": "Sources: ANC-009 and ANC-011. The HTTP implementation is one transport for the shared backend trait. Its selection requires a configured remote bd server URL, while process supervision stays outside the daemon. Publication and consumer sharing are context recorded by ADR-BDC-1106.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "A controlled remote HTTP endpoint exercises the `sc-bd-http` implementation of the `sc-beads` backend trait through the `/v0` API.",
+            "checked": false
+          },
+          {
+            "text": "With no remote bd server URL configured, transport selection does not use `sc-bd-http`.",
+            "checked": false
+          },
+          {
+            "text": "A controlled process-operation recorder observes no daemon attempt to start or supervise `bd serve`.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1118",
+      "title": "Python bindings are a thin /v0 client",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The Python package MUST act as an HTTP client of the daemon's `/v0` API."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The Python package MUST NOT contain cache, store or sync logic."
+          }
+        ]
+      },
+      "rationale": "Phase E plan \u00a72 and task E3.2 place the Python package on the daemon's HTTP surface. The brief assigns cache, store and sync implementation outside that package, keeping it a thin client.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspect the Python package's operation calls and confirm they use HTTP requests to the daemon's `/v0` API.",
+            "checked": false
+          },
+          {
+            "text": "Inspect the Python package and confirm it contains no implementation of caching, storage or synchronization logic.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1119",
+      "title": "MCP tools generated from typed admin ops",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+          }
+        ]
+      },
+      "rationale": "Source: Phase E plan task E3.4. The supplied clause makes the typed admin operation list registered with sc-runtime the source of every MCP tool; no MCP tool is written by hand.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspect each MCP tool exposed by the daemon and verify its generation source is the typed admin operation list registered with sc-runtime.",
+            "checked": false
+          },
+          {
+            "text": "Inspect the MCP tool implementation set and find no tool written by hand.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1120",
+      "title": "Per-database SQLite file: open on use, close when idle, reopen on request",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Each Dolt database MUST have its own SQLite file in the data directory."
+          },
+          {
+            "modal": "Must",
+            "text": "A Dolt database\u2019s SQLite file MUST be opened on the first request for that database."
+          },
+          {
+            "modal": "Must",
+            "text": "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database."
+          },
+          {
+            "modal": "Must",
+            "text": "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
+          }
+        ]
+      },
+      "rationale": "Decision D-4 sets the SQLite file lifecycle per Dolt database: a separate file, opened on demand, closed after one hour without requests, and reopened to answer the next request. The owner decided this lifecycle on 2026-12-22.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "Inspect the data directory and confirm each Dolt database has a separate SQLite file.",
+            "checked": false
+          },
+          {
+            "text": "Drive the first request for a database and observe that its SQLite file opens.",
+            "checked": false
+          },
+          {
+            "text": "Advance a controlled clock to 1 hour after the database\u2019s last request and observe the file close.",
+            "checked": false
+          },
+          {
+            "text": "Issue a request after the database\u2019s file has closed and observe that the file reopens and supplies the answer.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1121",
+      "title": "Outbox after-edges to pending local creates",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write."
+          },
+          {
+            "modal": "Must",
+            "text": "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+          }
+        ]
+      },
+      "rationale": "ANC-012 and plan \u00a73.3 require cross-issue prerequisites to be recorded atomically with the local write. The referenced local issues are a dependency target, a create's `parent_id` or `dependencies`, or a child id of the form `parent.N`. A refused or conflicted prerequisite leaves the dependent entry pending. REQ-BDC-1109 governs delivery order over the recorded edges.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "A controlled write referencing pending local creates through each listed reference form records the corresponding after-edges in the write transaction.",
+            "checked": false
+          },
+          {
+            "text": "A controlled transaction failure commits neither the write nor its new after-edges.",
+            "checked": false
+          },
+          {
+            "text": "A dependent entry remains pending when an after-edge target is in state `refused` or `conflict`.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1122",
+      "title": "Outbox entries after a conflict is resolved",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Resolving a conflict MUST set its outbox entry to state resolved."
+          },
+          {
+            "modal": "Must",
+            "text": "For each pending outbox entry sent for the issue after resolving a conflict, its expected revision MUST equal theirs' revision if it is the first such entry, or the revision bd confirmed for the preceding entry otherwise."
+          }
+        ]
+      },
+      "rationale": "Resolving a conflict releases its outbox entry without resending that entry. Later pending entries start from the recorded bd revision, then follow the revisions bd confirms as those entries are delivered.",
+      "success_criteria": {
+        "text": "- Resolving a conflict leaves its outbox entry in state resolved.\n- The first later pending entry is sent with theirs' revision as expected; each following entry is sent with the revision bd confirmed for its predecessor.",
+        "acceptance_criteria": [],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "REQ-BDC-1123",
+      "title": "Offline claims stand locally; a later refusal is not a conflict",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store."
+          },
+          {
+            "modal": "Must",
+            "text": "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`."
+          },
+          {
+            "modal": "Must",
+            "text": "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
+          }
+        ]
+      },
+      "rationale": "ANC-012 and owner decision D-1 establish that an admitted offline claim stands locally. The owner\u2019s words are \u201cif claim succeeds offline, we move on.\u201d A later refusal resolves the claim\u2019s entry and replaces the local row with bd\u2019s current row. REQ-BDC-1112 defines why a refused claim is not a conflict. The resolved state releases later entries under REQ-BDC-1109; an entry based on the refused claim can then meet bd\u2019s newer revision and become a conflict under REQ-BDC-1112.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "With bd unreachable, an admitted /v0 claim returns success from the local store.",
+            "checked": false
+          },
+          {
+            "text": "After bd refuses that claim, its outbox entry has state resolved.",
+            "checked": false
+          },
+          {
+            "text": "When bd refuses that claim, the local issue row equals bd\u2019s current row.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-BDC-1101",
+      "title": "Regenerate on the sc-runtime 0.7 scaffold",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "bd is too slow for the offline work beads-cache must support. sc-runtime now supplies daemon, storage, cron and MCP services. Phase E needs a platform basis that uses those services rather than inheriting the old application design.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "The sc-runtime platform owns runtime services while beads-cache keeps its domain code. The current crates provide implementation and test references without passing their design to the new application. Sources: ANC-001, ANC-002 and ANC-020; the owner\u2019s Q23 places the size estimate after the design is final.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "",
+        "positive": [
+          "sc-runtime owns daemon, config, logging, storage, cron and MCP code, leaving beads-cache its own domain code; its size is estimated when the design is final.",
+          "No design is inherited from the old crates."
+        ],
+        "negative": [
+          "The application is rebuilt from scratch, so working features must be re-earned and re-tested.",
+          "Phase D work on integrate/phase-d is discarded.",
+          "beads-cache now tracks sc-runtime releases."
+        ],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": [
+          {
+            "name": "Upgrade in place",
+            "description": "Upgrade the current application rather than regenerate it.",
+            "pros": [],
+            "cons": [
+              "Architectural inertia in the existing 67k lines."
+            ],
+            "why_rejected": "The existing application brings architectural inertia across 67k lines."
+          },
+          {
+            "name": "Merge phase D first",
+            "description": "Merge integrate/phase-d before regenerating.",
+            "pros": [],
+            "cons": [
+              "Phase D uses the sc-runtime 0.5 scaffold and is abandoned."
+            ],
+            "why_rejected": "Phase D uses the sc-runtime 0.5 scaffold and is abandoned."
+          }
+        ]
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "ADR-BDC-1102",
+      "title": "Serve bd /v0 on per-database mounts",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "Stock `bd connect` takes a mount root, while bd serves one project per server. The deployment has 30\u201350 Dolt databases, with 5\u201310 active. The daemon needs to serve these databases through bd's HTTP contract so stock clients can connect without changing bd.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "ANC-005, ANC-006, ANC-016 and ANC-018 establish the protocol and mount layout. The `/v0` API lets stock `bd connect` use the cache, and one daemon avoids a process for each database. bd's OpenAPI document remains the contract; BDP is deferred.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "",
+        "positive": [
+          "Stock `bd connect` works against the cache without a bd change.",
+          "One process serves every database.",
+          "bd's OpenAPI document is the contract."
+        ],
+        "negative": [
+          "The daemon must follow bd's `/v0` wire changes on every bd upgrade.",
+          "bd's routes remain outside sc-runtime's generated OpenAPI and require their own spec path and the `split_verb` workaround.",
+          "BDP clients remain unsupported until a later phase."
+        ],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": [
+          {
+            "name": "One daemon per database",
+            "description": "Run a separate daemon for each database.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "This increases the process count across 30\u201350 databases."
+          },
+          {
+            "name": "Own API",
+            "description": "Serve a beads-cache API instead of bd's API.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "Stock `bd connect` could not connect to that API."
+          },
+          {
+            "name": "BDP now",
+            "description": "Serve BDP in this phase.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "BDP exists only on bd main, is experimental, and is deferred."
+          }
+        ]
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "ADR-BDC-1103",
+      "title": "Local source of truth with a transactional outbox",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "bd is slow, and VPN or Wi-Fi connections can drop. Reads and writes need to continue without waiting on bd or a working connection.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "ANC-012 makes local completion independent of bd latency and connectivity. Write-through to bd was rejected because it blocks on bd. A queue outside the write transaction was rejected because it can lose writes on a crash.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "",
+        "positive": [
+          "Reads and writes answer without waiting on bd and continue working when the VPN or Wi-Fi drops.",
+          "An acknowledged write survives a crash because its outbox entry commits with it."
+        ],
+        "negative": [
+          "bd sees local writes late, so other bd users read stale data until delivery.",
+          "The cache can diverge from bd, creating conflicts that someone must resolve.",
+          "The durable outbox, its delivery code and conflict tables are code and storage the cache must own and test."
+        ],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": []
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "ADR-BDC-1104",
+      "title": "Dolt-shaped conflicts",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "bd is backed by Dolt. A local write and a bd change can collide; edits on both sides are rare, but neither version may be discarded.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "ANC-014 supplies the conflict model. Last-writer-wins is rejected because it loses data. Refuse-on-conflict is rejected because it blocks offline work.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "",
+        "positive": [
+          "Neither version is discarded.",
+          "The shape matches Dolt, which backs bd, so resolution is familiar.",
+          "A hook can notify whoever must resolve the conflict."
+        ],
+        "negative": [
+          "Unresolved conflicts accumulate until a person or agent resolves them.",
+          "The local version is served while a conflict is open, so the cache and bd disagree for that issue.",
+          "Storing base, ours and theirs triples the rows for conflicted issues."
+        ],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": []
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "ADR-BDC-1105",
+      "title": "CLI transport first, HTTP only for remote",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "The cache needs a transport to bd that works today without managing a local bd server process. The bd CLI works today; bd connect HTTP mode is experimental in 1.4.0.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "The default transport uses the working bd CLI, while HTTP is reserved for an already configured remote bd server. Monty is reserved for scripted jobs and hooks rather than calling bd. Source: ANC-011 and the owner-approved Phase E transport brief.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "",
+        "positive": [
+          "The bd CLI transport works today, with no server to start.",
+          "HTTP is used only where a remote server already exists.",
+          "The daemon manages no child server process."
+        ],
+        "negative": [
+          "Each bd CLI call spawns a process and is slow. The cache hides this cost from callers, but the pusher still pays it.",
+          "The two transports must pass one contract suite.",
+          "A local bd serve, if present, is not used."
+        ],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": [
+          {
+            "name": "Supervising a local bd serve",
+            "description": "Start and supervise a local bd HTTP server.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "This requires process management outside the scope of sc-invoke."
+          },
+          {
+            "name": "HTTP only",
+            "description": "Use HTTP as the only transport to bd.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "The bd CLI works today, while bd connect HTTP mode is experimental in 1.4.0."
+          },
+          {
+            "name": "Calling bd through monty-invoke",
+            "description": "Use monty-invoke to call bd.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "The owner declined this: Monty is for scripted jobs and hooks, not for calling bd."
+          }
+        ]
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "ADR-BDC-1106",
+      "title": "Three published backend crates shared with btit",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "btit and beads-cache both need to read and write bd. Today each would carry its own copy of the backend code: btit's traits live inside its src-tauri app, and sc-beads is an unpublished verbatim copy. Fixes therefore drift between the copies.\n\nA consumer using the CLI transport must not be forced to compile an HTTP client, and an HTTP consumer must not be forced to compile the CLI transport. Both consumers use tokio, while the two transports need to share one backend trait.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "A shared backend trait gives btit and beads-cache one tested backend API, while separate transport crates let a consumer link only the transport it uses. The async default matches both tokio consumers.\n\nRejected alternative: one crate with both transports. It was rejected because it forces transport dependencies on consumers that do not use them.\n\nRejected alternative: sync-only trait. It was rejected because both consumers use tokio.\n\nSources: ANC-009 and ANC-010, and the clarified backend-crate brief in the Phase E plan.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "Positive consequences:\n\n- btit and beads-cache share one tested backend API.\n- A consumer links only the transport it uses.\n- The async default matches both tokio consumers.\n\nNegative consequences:\n\n- Three crates must be versioned and published together on crates.io.\n- A backend trait change needs agreement with btit.\n- The sync feature doubles the trait surface that must be tested.",
+        "positive": [],
+        "negative": [],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": []
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    },
+    {
+      "id": "ADR-BDC-1107",
+      "title": "Conflict hook as a consumer extension point",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "decision_date": "2026-12-22",
+      "context": {
+        "text": "A recorded conflict needs a person or agent to resolve it, so someone must be told. The team running beads-cache today uses agent messaging, while other consumers use different systems or plain bd. Each consumer wants to react differently, so product notification behavior must remain consumer-neutral.",
+        "background": "",
+        "problem_statement": ""
+      },
+      "decision": {
+        "text": "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "rationale": {
+        "text": "Consumers need different reactions to recorded conflicts without product changes. Keeping hook scripts and messaging in consumer tooling carries ADR-BDC-0010 forward; scripts/lint_no_atm.py enforces the product boundary mechanically. Sources: ANC-015 and the owner's D-6 decision dated 2026-12-22.",
+        "benefits": [],
+        "trade_offs": []
+      },
+      "consequences": {
+        "text": "",
+        "positive": [
+          "Any consumer can react to conflicts its own way without a product change.",
+          "The hook uses the same job model operators already configure for cron.",
+          "scripts/lint_no_atm.py mechanically enforces consumer neutrality."
+        ],
+        "negative": [
+          "A consumer that wants notifications must write and configure a hook script.",
+          "The product offers no notification out of the box."
+        ],
+        "neutral": []
+      },
+      "alternatives": {
+        "text": "",
+        "groups": [
+          {
+            "name": "Built-in agent-messaging call",
+            "description": "Call the current team's agent-messaging system from the product.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "It couples the product to one consumer and breaks ADR-BDC-0010."
+          },
+          {
+            "name": "Shipped hook with one notify command",
+            "description": "Ship a hook script with a single notify command.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "It fixes the hook to one message to one recipient, while consumers want different actions."
+          },
+          {
+            "name": "Compiled messaging plugins",
+            "description": "Compile a plugin interface for each messaging system into the daemon.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "Each new consumer would need a product change and release."
+          },
+          {
+            "name": "No notification",
+            "description": "Leave users to poll bdc cache conflicts list.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "Conflicts would go unnoticed and pile up because nothing is discarded."
+          },
+          {
+            "name": "Reuse bd hooks",
+            "description": "Use bd's own hooks for local cache conflicts.",
+            "pros": [],
+            "cons": [],
+            "why_rejected": "bd no longer runs hooks for this, and bd never sees the cache's local conflicts."
+          }
+        ]
+      },
+      "implementation": {
+        "text": "",
+        "key_components": [],
+        "integration_points": [],
+        "code_examples": ""
+      },
+      "impact_analysis": {
+        "text": "",
+        "affected_components": "",
+        "performance_impact": "",
+        "security_impact": "",
+        "maintainability_impact": ""
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  ],
+  "diagnostics": {
+    "issues": [],
+    "summary": {
+      "records": 32,
+      "counts": {},
+      "groups": [],
+      "aliases": {}
+    }
+  }
+}
