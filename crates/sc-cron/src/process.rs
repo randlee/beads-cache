@@ -412,8 +412,8 @@ wait
 
             fn spec(&self) -> ChildSpec<'_> {
                 ChildSpec {
-                    program: &self.script,
-                    args: vec![self.dir.path().into()],
+                    program: Path::new("/bin/sh"),
+                    args: vec![self.script.clone().into(), self.dir.path().into()],
                     cwd: self.dir.path(),
                     input: b"",
                     env: ChildEnv::Inherit,
@@ -496,8 +496,8 @@ wait
             .expect("script");
             fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).expect("chmod");
             let spec = ChildSpec {
-                program: &script,
-                args: vec![tree.dir.path().into()],
+                program: Path::new("/bin/sh"),
+                args: vec![script.clone().into(), tree.dir.path().into()],
                 cwd: tree.dir.path(),
                 input: b"",
                 env: ChildEnv::Inherit,
@@ -548,8 +548,8 @@ wait
             .expect("script");
             fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).expect("chmod");
             let spec = ChildSpec {
-                program: &script,
-                args: vec![tree.dir.path().into()],
+                program: Path::new("/bin/sh"),
+                args: vec![script.clone().into(), tree.dir.path().into()],
                 cwd: tree.dir.path(),
                 input: b"",
                 env: ChildEnv::Inherit,

@@ -534,8 +534,17 @@ exit 0
                 .expect("stub dir");
             let interpreter = dir.path().join("python");
             let script = SCRIPT.replace("@DIR@", &dir.path().display().to_string());
-            fs::write(&interpreter, script).expect("write stub");
-            fs::set_permissions(&interpreter, fs::Permissions::from_mode(0o755)).expect("chmod");
+            // Written by a `sh` child so this multi-threaded test process never
+            // holds a write fd a concurrent fork could inherit (ETXTBSY on exec).
+            let status = std::process::Command::new("/bin/sh")
+                .arg("-c")
+                .arg("printf '%s' \"$1\" > \"$2\" && chmod 755 \"$2\"")
+                .arg("sh")
+                .arg(&script)
+                .arg(&interpreter)
+                .status()
+                .expect("write stub");
+            assert!(status.success(), "write stub");
             Self { dir, interpreter }
         }
 
