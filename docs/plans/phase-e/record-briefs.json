@@ -426,7 +426,7 @@
   "file": "docs/records/REQ-BDC-1120.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Four separate obligations, one statement each. (1) Each mount (a Dolt database and branch, REQ-BDC-1105) has its own SQLite file in the data directory. (2) A mount's file is opened on the first request to a cached operation (REQ-BDC-1106) for that mount. (3) A mount's file is closed after 1 hour with no request to a cached operation for it. (4) A request to a cached operation for a mount whose file was closed reopens the file and is answered from it. Forwarded requests (REQ-BDC-1126) neither open nor keep open a mount's file. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; ANC-025; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Four separate obligations, one statement each. (1) Each mount (a Dolt database and branch, REQ-BDC-1105) has its own SQLite file in the data directory. (2) A mount's file is opened on the first request to a cached operation (REQ-BDC-1106) for that mount. (3) A mount's file is closed after 1 hour with no request to a cached operation for it. (4) A request to a cached operation for a mount whose file was closed reopens the file. (Rationale, not an obligation here: the request is then answered from the local store under NFR-BDC-1101.) (Scope note: (2)–(4) count only requests to cached operations; forwarded requests under REQ-BDC-1126 do not.) (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; ANC-025; locked anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1120",
@@ -722,7 +722,7 @@
   "file": "docs/records/REQ-BDC-1123.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim and still holds the issue, the cache replaces the local issue row with bd's current row; when bd refuses it with 404 not_found (the issue was deleted in bd), the cache removes the local issue row as a bd deletion under REQ-BDC-1111 (3). (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Four separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim and still holds the issue, the cache replaces the local issue row with bd's current row. (4) When bd refuses that claim with 404 not_found (the issue was deleted in bd), the cache removes the local issue row as a bd deletion under REQ-BDC-1111 (3). (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1123",
@@ -734,7 +734,7 @@
    "owner": "arch-bdc"
   },
   "concern": "Claims made while bd is unreachable",
-  "statement_limit": 3,
+  "statement_limit": 4,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
   "architect_notes": [
