@@ -1,0 +1,58 @@
+{
+  "bead": "bdc-49h.19",
+  "phase_accepted": false,
+  "source_rulings": [
+    {
+      "commit": "4934353d",
+      "message_id": "01MAH1QFJ3ZDA3SHEK1DTKA8AW",
+      "ruling": "Ownerlostclaimonpushbecomesfullconflict;rewrite1112/1123andnew1128."
+    },
+    {
+      "commit": null,
+      "message_id": "01MAH1V235WCZV9F51J16GJG9E",
+      "ruling": "Exactgenericconflictdefinitionapprovedandnineunchangedconsumerchecks;1128four separatedduties,no-resend1109/resolution1122rationale."
+    },
+    {
+      "commit": "ab305fba",
+      "message_id": "01MAH1WPCM3DB5X0FAPE979EGP",
+      "ruling": "1128entry-stateonlyS4;1123deletedissue404entryterminalresolvedthenrowremovalunder1111(3)."
+    },
+    {
+      "commit": "e13a341d",
+      "message_id": "01MAH1Y98HNR6G1QCGJD03YGC9",
+      "ruling": "1123four statementsauthorized,404stateanddeletionseparated;nosilentresolutionboundarynotfifthduty."
+    },
+    {
+      "commit": "36cdf946",
+      "message_id": "01MAH1ZBGZCBA9BQRXVT48VTTV",
+      "ruling": "1123statement_limitmetadatafixed4;explicitrulingalreadyusedinofficialauthorinput."
+    },
+    {
+      "commit": "b226a919",
+      "message_id": "01MAH2BB14RRB9EA9W9VACJDZR",
+      "ruling": "Ownerconfirmedrealoutbox-entryretentiongap;1112fourthdutyretainconflictedentryinstatconflictuntilresolution;commitcorrectsinitialwrong36cdf946citation."
+    }
+  ],
+  "findings": [
+    {
+      "pair": [
+        "REQ-BDC-1112",
+        "REQ-BDC-1109"
+      ],
+      "kind": "gap",
+      "source": "1109sourceassignsretainingrefusedconflictedoutboxentryto1112,butinitial1112onlyretainsversions.",
+      "owner_ruling": "01MAH2B0AY7X5BV3AGZJVTN8BW / 01MAH2BB14RRB9EA9W9VACJDZR",
+      "resolution": "b226a919adds4thretentionduty,fresh1112v2actual3pass;finalwholecorpusreview/deltasverify.",
+      "status": "resolved"
+    }
+  ],
+  "intake_clarifications": [
+    "1128clause4wasstatechangeplusno-resend;ownersplitownershipexplicitbeforeauthoring.",
+    "1123deletedissuebranchrequiresresolvedentrythenrowdeletion;owneraddedterminalstateandsplitfour.",
+    "1123metadata3corrected4usingexplicitownerpriorauthorization."
+  ],
+  "quality_selection": "Original1112three-dutycandidatepassedqualitybutsourcecoveragegapblockedacceptance. Newownerfour-dutybriefrequiredfreshcandidate;oldruns/record/reviewpreserved. No qualitythreshold/treechangeorconfidenceoptimization.",
+  "provider_coordination": "Parentunusedlateclaim-conflictfragmentdiscarded;alreadyjudged1128body+IRIretainedsoleprovider,1123genericconflictunder1128unchanged. No extraqualitycalls or post-r1recordedits.",
+  "review_complete": true,
+  "unresolved_findings": []
+}

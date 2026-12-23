@@ -1,0 +1,189 @@
+{
+  "candidate": "REQ-BDC-1113",
+  "changed_peer": "REQ-BDC-1112",
+  "unchanged_candidate_and_context": true,
+  "unchanged_other_peers": [
+    {
+      "record_id": "ADR-BDC-1101",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "ADR-BDC-1102",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "ADR-BDC-1103",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "ADR-BDC-1104",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "ADR-BDC-1105",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "ADR-BDC-1106",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "ADR-BDC-1107",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "NFR-BDC-1101",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "NFR-BDC-1102",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "NFR-BDC-1103",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1101",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1102",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1103",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1104",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1105",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1106",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1107",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1108",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1109",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1110",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1111",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1114",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1115",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1116",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1117",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1118",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1119",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1120",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1121",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1122",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1123",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1124",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1125",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1126",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1127",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "record_id": "REQ-BDC-1128",
+      "object_equal": true,
+      "context_equal": true
+    }
+  ],
+  "index_sha256": "bbcb513e176b05cbd59b02b986396787e12d0ff68201aae52a262f9f2cbddac8",
+  "definitions_sha256": "4ae94a4bbb313572d889c5ffe2c9de5a2cc0445c4db56a9bdf0c1a6dcd87ad64"
+}

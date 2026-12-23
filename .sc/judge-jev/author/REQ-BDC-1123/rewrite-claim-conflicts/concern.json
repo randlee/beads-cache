@@ -1,0 +1,27 @@
+{
+  "concern": "Claims made while bd is unreachable",
+  "statement_limit": 4,
+  "owner_authorization": "01MAH1Y98HNR6G1QCGJD03YGC9 explicitly authorizes four; e13a341d brief statement_limit still3",
+  "statements": [
+    {
+      "statement": 1,
+      "duty": "local success",
+      "concern_check": "Handles one outcome of a claim made while bd is unreachable; one independent duty."
+    },
+    {
+      "statement": 2,
+      "duty": "later refusal on existing issue becomes conflict",
+      "concern_check": "Handles one outcome of a claim made while bd is unreachable; one independent duty."
+    },
+    {
+      "statement": 3,
+      "duty": "404 refusal resolves entry",
+      "concern_check": "Handles one outcome of a claim made while bd is unreachable; one independent duty."
+    },
+    {
+      "statement": 4,
+      "duty": "guarded local deletion following resolved entry",
+      "concern_check": "Handles one outcome of a claim made while bd is unreachable; one independent duty."
+    }
+  ]
+}

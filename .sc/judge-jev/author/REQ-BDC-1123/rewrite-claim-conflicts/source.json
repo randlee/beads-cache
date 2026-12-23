@@ -1,0 +1,10 @@
+{
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Four separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim and still holds the issue, the refusal is recorded as a claim conflict under REQ-BDC-1128; it is never resolved silently. (3) When bd refuses that claim with 404 not_found (the issue was deleted in bd), the claim's outbox entry is set to state resolved, its terminal state. (4) After (3), the cache removes the local issue row as a bd deletion under REQ-BDC-1111 (3); REQ-BDC-1111's guard for pending entries and open conflicts still applies, and the resolved entry no longer holds the row. Statement (2)'s 'never resolved silently' is the boundary with REQ-BDC-1128 and REQ-BDC-1122, not a separate duty. Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" Owner 2026-12-23, verbatim: \"We can not get our changes overwritten with no notify.\" (Sources: ANC-012, ANC-014, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "owner_authorization": "01MAH1Y98HNR6G1QCGJD03YGC9 explicitly authorizes four; e13a341d brief statement_limit still3",
+  "boundary": "Never resolved silently belongs to REQ-BDC-1128/1122; no fifth duty",
+  "provider_sha256": "2a28599ed210dcde72d6ff6bab8a0b95e1ed9c43d103c881183bc26a51b40142",
+  "baseline": ".sc/judge-jev/review/claim-conflicts/before-index.json"
+}

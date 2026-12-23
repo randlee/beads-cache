@@ -1,0 +1,2186 @@
+{
+  "record_id": "REQ-BDC-1111",
+  "outcome": "cross-review-complete",
+  "complete": true,
+  "scope_complete": true,
+  "accepted": false,
+  "index": ".sc/judge-jev/review/claim-conflicts/index-v2.json",
+  "index_sha256": "bbcb513e176b05cbd59b02b986396787e12d0ff68201aae52a262f9f2cbddac8",
+  "definitions": ".sc/judge-jev/review/claim-conflicts/definitions-v2.ttl",
+  "definitions_sha256": "4ae94a4bbb313572d889c5ffe2c9de5a2cc0445c4db56a9bdf0c1a6dcd87ad64",
+  "freeze": ".sc/judge-jev/review/claim-conflicts/freeze.json",
+  "definition_ruling": ".sc/judge-jev/review/claim-conflicts/definition-ruling.json",
+  "source_commit": "b226a919",
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127",
+    "REQ-BDC-1128"
+  ],
+  "whole_records_read": 38,
+  "unique_attached_term_text_bodies_read": 154,
+  "record_read_method": "All38 whole imported Raptor objects manually read, omitting only empty serialized fields in bounded output; all154 unique attached term/text bodies plus every consumer attachment mapping manually read. No record Markdown used as context.",
+  "attached_contexts_read": ".sc/judge-jev/review/claim-conflicts/REQ-BDC-1111/attached-contexts-read-v2.json",
+  "pair_readings": [
+    {
+      "peer": "ADR-BDC-1101",
+      "shared_concern": "regenerated architecture",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Domain membership can be implemented on the regenerated sc-runtime workspace;1111 does not require inheriting old-cache design.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
+      ],
+      "attached_definitions": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "current crates",
+          "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests."
+        ],
+        [
+          "phase D",
+          "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold."
+        ],
+        [
+          "sc-runtime",
+          "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        ],
+        [
+          "sc-runtime v0.7.1 template",
+          "The sc-runtime application template at v0.7.1."
+        ]
+      ],
+      "raw_entry_count": 1,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "ADR-BDC-1102",
+      "shared_concern": "mount architecture",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Database mounts and default-branch aliases support branch-selected scopes without changing the registered data lifetime.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "BDP",
+          "The experimental protocol available only on bd main and deferred beyond this phase."
+        ],
+        [
+          "Dolt database",
+          "A named database of the bd/Dolt server that the daemon serves."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd connect",
+          "The stock bd command that connects a bd client to a bd HTTP server."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "mount root",
+          "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+        ],
+        [
+          "sc-runtime",
+          "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        ],
+        [
+          "split_verb",
+          "The workaround needed for bd routes kept outside sc-runtime’s generated OpenAPI."
+        ]
+      ],
+      "raw_entry_count": 1,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "ADR-BDC-1103",
+      "shared_concern": "local source of truth and conflict divergence",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Cached local changes remain authoritative while pending or conflicted; the widened claim-conflict definition extends that existing divergence model consistently. Forwarded writes remain distinct and their later acquisition is an ordinary pull.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Use the cache as the local source of truth for cached operations (REQ-BDC-1106). Commit each cached write to the local store and its durable outbox in the same transaction; the pusher delivers that write to bd. A write forwarded under REQ-BDC-1126 executes at bd without a local commit or outbox entry, as REQ-BDC-1127 specifies."
+      ],
+      "attached_definitions": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "cached /v0 read operations",
+          "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+        ],
+        [
+          "cached /v0 write operations",
+          "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+        ],
+        [
+          "cached operations",
+          "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd."
+        ],
+        [
+          "cached write",
+          "An admitted request to a cached /v0 write operation of REQ-BDC-1106 after the project check and local validation. Requests answered with 400, 404 or 409 are not admitted cached writes."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "durable outbox",
+          "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pusher",
+          "The component that delivers outbox entries to bd."
+        ]
+      ],
+      "raw_entry_count": 1,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "ADR-BDC-1104",
+      "shared_concern": "Dolt-shaped conflict retention",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "1111 keeps the bead while its conflict is open, and the ADR keeps both versions until resolution. The common conflict definition includes claims and excludes deleted-issue404s, preserving the same boundary across both records.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Store each conflict as base, ours and theirs, as Dolt does, and keep both versions until resolved. A conflicted create has no base: store its base as absent, never as a fabricated row."
+      ],
+      "attached_definitions": [
+        [
+          "Dolt",
+          "The database backing bd and the model for storing conflict rows as base, ours and theirs."
+        ],
+        [
+          "base",
+          "The common prior issue row used to represent a local/bd conflict."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "both versions",
+          "The local version and the colliding bd version, represented by ours and theirs."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "conflicted create",
+          "A local create refused by bd because bd already holds its id."
+        ],
+        [
+          "ours",
+          "The locally changed issue row in a stored conflict."
+        ],
+        [
+          "theirs",
+          "The bd-side issue row in a stored conflict."
+        ]
+      ],
+      "raw_entry_count": 1,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "ADR-BDC-1105",
+      "shared_concern": "transport policy",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "CLI acquisition and configured remote HTTP acquisition both obey the scope/branch rules. Only HTTP forwards uncached operations, which remain outside pull-driven storage.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Use sc-bd-cli as the MVP transport to bd. Use sc-bd-http for a configured remote bd server and as the only transport that forwards uncached /v0 operations under REQ-BDC-1126. The daemon never supervises bd serve."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "Monty",
+          "The script runtime used for configured jobs and hooks."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd serve",
+          "The bd HTTP server command."
+        ],
+        [
+          "cached /v0 read operations",
+          "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+        ],
+        [
+          "cached /v0 write operations",
+          "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+        ],
+        [
+          "cached operations",
+          "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "db_unavailable",
+          "The bd 1.4.2 error code for an unreachable database."
+        ],
+        [
+          "monty-invoke",
+          "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+        ],
+        [
+          "pusher",
+          "The component that delivers outbox entries to bd."
+        ],
+        [
+          "sc-bd-cli",
+          "The crate implementing the shared backend trait by invoking the bd command-line interface."
+        ],
+        [
+          "sc-bd-http",
+          "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+        ],
+        [
+          "sc-invoke",
+          "The invocation component whose scope excludes process management for a local bd serve."
+        ]
+      ],
+      "raw_entry_count": 1,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "ADR-BDC-1106",
+      "shared_concern": "published backend crates",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Trait packaging, async default, sync feature and publication do not change which acquired rows remain stored or how pins end.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
+      ],
+      "attached_definitions": [
+        [
+          "backend trait",
+          "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "btit",
+          "The other application sharing the sc-beads backend crates with beads-cache."
+        ],
+        [
+          "sc-bd-cli",
+          "The crate implementing the shared backend trait by invoking the bd command-line interface."
+        ],
+        [
+          "sc-bd-http",
+          "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+        ],
+        [
+          "sc-beads",
+          "The shared crate that defines the backend trait used by beads-cache and btit."
+        ],
+        [
+          "sync feature",
+          "The Cargo feature named sync that accompanies the default async backend trait."
+        ],
+        [
+          "tokio",
+          "The async runtime used by both btit and beads-cache."
+        ]
+      ],
+      "raw_entry_count": 1,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "ADR-BDC-1107",
+      "shared_concern": "consumer extension point",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Claim conflicts can trigger the configured consumer hook just like other conflicts. Retention is independent of scripts and notifications, so no product-owned consumer messaging or automatic notification is introduced.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose."
+      ],
+      "attached_definitions": [
+        [
+          "Monty",
+          "The script runtime used for configured jobs and hooks."
+        ],
+        [
+          "agent messaging",
+          "Messaging a consumer uses to notify a person or agent about a recorded conflict."
+        ],
+        [
+          "agent tooling",
+          "Consumer-specific tooling where agent messaging lives outside the product code."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd hooks",
+          "The hooks provided by bd, considered here as an alternative notification path for cache conflicts."
+        ],
+        [
+          "bdc cache conflicts list",
+          "The cache administration command that lists recorded conflicts."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "conflict hook",
+          "A consumer-configured sc-invoke job run when a conflict is recorded."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "monty-invoke",
+          "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+        ],
+        [
+          "product code",
+          "The beads-cache implementation, as distinct from consumer-specific agent tooling."
+        ],
+        [
+          "run host function",
+          "A host function through which a consumer's Monty script calls commands named in configuration, using configured argv without a shell."
+        ],
+        [
+          "sc-compose",
+          "The tool the first consumer may use to render an agent message."
+        ],
+        [
+          "sc-cron",
+          "The jobs whose configuration model is also used for the conflict hook."
+        ],
+        [
+          "sc-invoke job",
+          "The configured job model used for the conflict hook and cron."
+        ]
+      ],
+      "raw_entry_count": 1,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "NFR-BDC-1101",
+      "shared_concern": "cached answers and background acquisition",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "1111 selects the acquired/retained data; foreground cached requests still answer locally without waiting on bd or a pull.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Requests to cached /v0 read operations MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+        "Requests to cached /v0 write operations MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "cached /v0 read operations",
+          "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+        ],
+        [
+          "cached /v0 write operations",
+          "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "NFR-BDC-1102",
+      "shared_concern": "durable cached writes versus bead membership",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Pending/open-conflict pins protect outstanding work through a restart, now including refused queued claims for existing issues. The deletion rule removes a current bead row, not its durable acknowledged-write/outbox records; NFR1102 separately preserves write and delivery state. A resolved 404 claim may lose its current issue row without erasing the resolved outbox record.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "After a daemon crash and restart, the local store MUST contain every acknowledged cached write with its outbox entry in its preserved state.",
+        "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+      ],
+      "attached_definitions": [
+        [
+          "REQ-BDC-1109's delivery rules",
+          "The post-restart delivery policy from REQ-BDC-1109: pending entries are delivered under its rules, while refused or conflict entries are not sent again."
+        ],
+        [
+          "acknowledged cached write",
+          "An admitted cached /v0 write for which a client has received an acknowledgement."
+        ],
+        [
+          "admitted cached /v0 write",
+          "A request to one of the cached /v0 write operations that the daemon accepts after its project check and local validation. A request refused with 400, 404 or 409 is not admitted and changes nothing."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "cached /v0 write operations",
+          "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "preserved state",
+          "The state an outbox entry had before the daemon crash."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "NFR-BDC-1103",
+      "shared_concern": "deterministic verification",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Acquisition, scope omission, deletion and conflict-pinning cases can be driven with explicit input rows and delivery results; no sleep, scheduling or load dependence is imposed.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+        "Each test MUST pass the same way on every run."
+      ],
+      "attached_definitions": [
+        [
+          "controlled inputs",
+          "Inputs explicitly supplied by the test to drive the logic, without dependence on sleeps, real time, races, event-loop ordering or load."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1101",
+      "shared_concern": "framework and domain ownership",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Service storage comes from sc-runtime; domain-specific membership and conflict retention do not require another daemon, transport or persistence framework.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+        "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+      ],
+      "attached_definitions": [
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "just new",
+          "The command used to generate the workspace from the template."
+        ],
+        [
+          "sc-runtime",
+          "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        ],
+        [
+          "sc-runtime crates",
+          "The sc-runtime framework crates providing the daemon, config, logging, transport and storage."
+        ],
+        [
+          "sc-runtime v0.7.1 template",
+          "The sc-runtime application template at v0.7.1."
+        ],
+        [
+          "workspace",
+          "The beads-cache workspace generated for this phase."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1102",
+      "shared_concern": "pinned schema and wire artifacts",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "The pinned bd artifacts describe stored rows and messages; selecting and retaining those rows does not alter their provenance.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The store schema MUST be taken from bd v1.4.2.",
+        "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+        "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+      ],
+      "attached_definitions": [
+        [
+          "--json",
+          "The bd CLI flag that requests JSON output."
+        ],
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "/v0 wire types",
+          "The types generated from bd v1.4.2's openapi.v0.yaml for the /v0 HTTP API."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd v1.4.2",
+          "Release v1.4.2 of the bd issue tracker."
+        ],
+        [
+          "conformance fixtures",
+          "The recorded bd v1.4.2 --json output used as fixtures."
+        ],
+        [
+          "openapi.v0.yaml",
+          "The OpenAPI specification file of bd v1.4.2 named as the generation source for /v0 wire types."
+        ],
+        [
+          "store schema",
+          "The schema used by the beads-cache store; this record takes it from bd v1.4.2."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1103",
+      "shared_concern": "input rows versus excluded derived state",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Retaining blockers, ancestors and waits-for gate children stores input rows and does not require an is_blocked column or old-cache migration.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.",
+        "The store MUST NOT have an is_blocked column.",
+        "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
+      ],
+      "attached_definitions": [
+        [
+          "BD-CACHE v3 schema",
+          "The prior version 3 cache schema that is excluded as a migration source."
+        ],
+        [
+          "bd v1.4.2 schema v74",
+          "The table and column layout of bd release v1.4.2 at schema version v74."
+        ],
+        [
+          "is_blocked",
+          "The stored blocked-state column excluded from the cache by decision D-1."
+        ],
+        [
+          "store",
+          "The beads-cache persistence layer holding issues and dependencies."
+        ],
+        [
+          "store-sqlite migrations",
+          "The migrations that establish the beads-cache SQLite store schema."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1104",
+      "shared_concern": "wire conformance versus local membership",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "bd wire compatibility and stock bd connect govern protocol behavior; the cache may hold a registered subset and pending/conflicted local state without changing wire types.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+        "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "api_version",
+          "The handshake field whose value is v0 in the pinned bd protocol."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd connect",
+          "The stock bd command that connects a bd client to a bd HTTP server."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "handshake",
+          "The client/server handshake governed by the pinned bd OpenAPI document."
+        ],
+        [
+          "internal/httpapi/spec/openapi.v0.yaml",
+          "The OpenAPI document in bd v1.4.2 that defines its /v0 HTTP API."
+        ],
+        [
+          "problem+json",
+          "The JSON problem error-body format required by the pinned bd protocol."
+        ],
+        [
+          "wire_revision",
+          "The handshake field whose value is 2 in the pinned bd protocol."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1105",
+      "shared_concern": "database-and-branch confinement",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "The canonical Dolt branch is a database branch, not a Git branch. A registered scope selects one database and branch; acquisition and retention remain within that branch mount even when one daemon serves all mounts.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Each Dolt branch of each Dolt database MUST be served as one bd serve project at its branch mount roots.",
+        "Each request MUST be confined to the Dolt branch named by its mount root.",
+        "Except for healthz and context, the daemon MUST refuse a request whose present Bd-Project-Id names a different project with bd's problem body containing code invalid_argument and reason project_mismatch.",
+        "Exactly one daemon process MUST serve every database and branch of one bd/Dolt server through one loopback port."
+      ],
+      "attached_definitions": [
+        [
+          "Bd-Project-Id",
+          "The request header that names the project addressed by the request."
+        ],
+        [
+          "Dolt branch",
+          "A branch of a Dolt database, rather than a Git branch."
+        ],
+        [
+          "Dolt database",
+          "A named database of the bd/Dolt server that the daemon serves."
+        ],
+        [
+          "bd serve",
+          "The bd HTTP server command."
+        ],
+        [
+          "bd's problem body",
+          "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+        ],
+        [
+          "bd/Dolt server",
+          "One bd server whose Dolt databases are all served by one beads-cache daemon."
+        ],
+        [
+          "branch mount roots",
+          "The mount /db/<db>@<branch>, where db names the Dolt database and branch names its Dolt branch; the database's default branch also has the mount /db/<db>."
+        ],
+        [
+          "context",
+          "The context endpoint of bd's HTTP server, exempt from the Bd-Project-Id check."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "healthz",
+          "The health endpoint of bd's HTTP server, exempt from the Bd-Project-Id check."
+        ],
+        [
+          "invalid_argument",
+          "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
+        ],
+        [
+          "mount root",
+          "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+        ],
+        [
+          "project",
+          "The bd serve project corresponding to a Dolt database at its mount root."
+        ],
+        [
+          "project_mismatch",
+          "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
+        ]
+      ],
+      "raw_entry_count": 4,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1106",
+      "shared_concern": "capability advertisement versus retained membership",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "The 28 cached tokens, filtered HTTP forwarded-token union and unsupported cached-behaviour exclusion describe available operations. They do not change scope query membership or remove rows after query omission.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "GET /v0/beads/context MUST advertise all cached capability tokens.",
+        "While the mount's transport is sc-bd-http and bd is reachable, GET /v0/beads/context MUST advertise every forwarded capability token in bd's context response.",
+        "GET /v0/beads/context MUST NOT advertise any unimplemented cached behaviour token, even when bd reports it."
+      ],
+      "attached_definitions": [
+        [
+          "GET /v0/beads/context",
+          "The HTTP request that returns the daemon capability list."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd's context response",
+          "The response bd gives to GET /v0/beads/context."
+        ],
+        [
+          "cached capability tokens",
+          "The bd 1.4.2 capability tokens for implemented cached operations and behaviours: issues.list, issues.get, ready.list, ready.count, blocked.list, dependencies.blocking, issues.related, dependencies.list, issues.create, issues.batchCreate, issues.update, issues.claim, issues.claimNext, issues.release, issues.heartbeat, issues.batchClose, issues.close, issues.reopen, issues.delete, dependencies.add, dependencies.remove, issues.addComment, project.enforce, issues.list.search, issues.update.claim, issues.list.title, issues.list.ids, issues.list.noAssignee. The served context route has no capability token."
+        ],
+        [
+          "capability token",
+          "A capability name in the capabilities array of a bd 1.4.2 context response."
+        ],
+        [
+          "forwarded capability token",
+          "A capability token bd reports for an operation the daemon forwards under REQ-BDC-1126; behaviour tokens of cached operations are excluded."
+        ],
+        [
+          "mount's transport",
+          "The bd backend selected for the addressed Dolt database-and-branch mount."
+        ],
+        [
+          "sc-bd-http",
+          "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+        ],
+        [
+          "unimplemented cached behaviour token",
+          "A bd 1.4.2 capability token for behaviour of a cached operation that the daemon does not implement, even when bd reports that token."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1107",
+      "shared_concern": "CLI command surface",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "The cache/daemon command groups and stock-bd-compatible commands expose operations; the service still owns acquisition and retention.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "`bdc` MUST expose the `bdc cache` command group.",
+        "`bdc` MUST expose the `bdc daemon` command group.",
+        "`bdc` MUST expose the bd-compatible command set specified by REQ-BDC-1125.",
+        "A stock bd CLI connected to the daemon with `bd connect` MUST execute every command in the bd-compatible command set."
+      ],
+      "attached_definitions": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd connect",
+          "The stock bd command that connects a bd client to a bd HTTP server."
+        ],
+        [
+          "bd-compatible command set",
+          "The bd commands create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list and label add/remove/list."
+        ],
+        [
+          "bdc",
+          "The beads-cache command-line executable for cache administration and daemon commands."
+        ],
+        [
+          "bdc cache",
+          "The cache command group of the bdc executable."
+        ],
+        [
+          "bdc daemon",
+          "The daemon command group of the bdc executable."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "stock bd CLI",
+          "The unmodified bd 1.4.2 command-line executable."
+        ]
+      ],
+      "raw_entry_count": 4,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1108",
+      "shared_concern": "local writes and pending pins",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "An admitted cached write commits its local change and outbox entry atomically. That pending entry pins its bead under1111(4). No bd call is needed to acknowledge it, and forwarded writes remain outside this category.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Every admitted cached /v0 write MUST be committed to the local store.",
+        "The daemon MUST answer an admitted cached /v0 write without contacting bd.",
+        "An admitted cached /v0 write's outbox entry MUST be inserted in the same transaction as the write."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "admitted cached /v0 write",
+          "A request to one of the cached /v0 write operations that the daemon accepts after its project check and local validation. A request refused with 400, 404 or 409 is not admitted and changes nothing."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "cached /v0 write operations",
+          "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1109",
+      "shared_concern": "delivery states and bead retention",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Unavailable delivery remains retryable and pending, which retains the bead. Refused/conflict entries are not resent; a new claim-conflict entry is pinned by its open conflict even though it is no longer pending. Delivery order is separate from membership.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+        "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+        "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+      ],
+      "attached_definitions": [
+        [
+          "after-edge",
+          "A dependency from one outbox entry to another entry that must be confirmed by bd or in state resolved before the dependent entry is delivered."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "confirmed by bd",
+          "Accepted by bd after delivery."
+        ],
+        [
+          "next push",
+          "The next execution of the pusher that delivers pending outbox entries."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pending",
+          "The outbox state in which an entry remains eligible for a later delivery attempt."
+        ],
+        [
+          "pusher",
+          "The component that delivers outbox entries to bd."
+        ],
+        [
+          "resolved",
+          "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1110",
+      "shared_concern": "create collision pins",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "A refused colliding create becomes an open conflict under the shared definition, so1111 retains its bead. The membership rules neither mint another ID nor change an accepted ID.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Each issue created locally MUST receive an id minted with bd's algorithm.",
+        "If bd refuses a create because it already holds that id, the cache MUST record the create as a conflict.",
+        "A locally minted id MUST NOT change after bd has accepted its create."
+      ],
+      "attached_definitions": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd's algorithm",
+          "The specified local identifier algorithm: sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "create",
+          "The issue-creation operation delivered from beads-cache to bd."
+        ],
+        [
+          "id",
+          "The identifier assigned to a bd issue."
+        ],
+        [
+          "locally minted id",
+          "An issue identifier minted by beads-cache when the issue is created locally."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1112",
+      "shared_concern": "open conflict version preservation",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "The common conflict term still includes refused queued claims for existing issues.1111 retains the bead while the conflict is open;1112 preserves its versions and now also retains the refused outbox entry in state conflict until1122 resolution. These concern distinct stored objects. A conflict-state entry need not be pending to pin its bead: the open-conflict exception is independent. On resolution1122 sets the entry resolved; remaining pending entries independently retain the bead. No retention or deletion condition conflicts.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create.",
+        "The cache MUST keep both versions until the conflict is resolved.",
+        "A resolution MUST choose ours, theirs or a merged row.",
+        "For each conflict, the cache MUST retain its refused outbox entry in state `conflict` until that conflict is resolved under REQ-BDC-1122."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "base",
+          "The common prior issue row used to represent a local/bd conflict."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bead",
+          "A bd issue."
+        ],
+        [
+          "both versions",
+          "The local version and the colliding bd version, represented by ours and theirs."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "conflicted create",
+          "A local create refused by bd because bd already holds its id."
+        ],
+        [
+          "merged row",
+          "A resolution row combining the local and bd versions."
+        ],
+        [
+          "ours",
+          "The locally changed issue row in a stored conflict."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "theirs",
+          "The bd-side issue row in a stored conflict."
+        ]
+      ],
+      "raw_entry_count": 4,
+      "v2_evidence": "Whole changed imported object and all12 attached definitions manually read; all four actual delta entries read."
+    },
+    {
+      "peer": "REQ-BDC-1113",
+      "shared_concern": "conditional conflict hook",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "The new refused-claim category triggers the same configured hook policy. Retention neither requires a hook nor promises notification without configuration; hook failure does not end the open-conflict pin or block outbox delivery.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict’s database, issue id, base, ours and theirs, with base = null for a conflicted create.",
+        "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+        "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
+      ],
+      "attached_definitions": [
+        [
+          "base",
+          "The common prior issue row used to represent a local/bd conflict."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "conflict hook job",
+          "The configured job run when a conflict is recorded."
+        ],
+        [
+          "conflicted create",
+          "A local create refused by bd because bd already holds its id."
+        ],
+        [
+          "ours",
+          "The locally changed issue row in a stored conflict."
+        ],
+        [
+          "outbox delivery",
+          "Delivery of stored outbox entries to bd."
+        ],
+        [
+          "theirs",
+          "The bd-side issue row in a stored conflict."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1114",
+      "shared_concern": "offline closure and read-time answers",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "The acquired dependency closure is input data for ready/blocked computation. Keeping those rows does not materialize ready/blocked answers.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+        "The store MUST NOT keep materialized ready or blocked state."
+      ],
+      "attached_definitions": [
+        [
+          "dependencies",
+          "The relationships between issues used to compute ready and blocked answers."
+        ],
+        [
+          "issues",
+          "The bd issue rows used to compute ready and blocked answers."
+        ],
+        [
+          "materialized ready or blocked state",
+          "Ready or blocked answer state kept in the store rather than computed for the read."
+        ],
+        [
+          "read time",
+          "When a ready or blocked read is performed."
+        ],
+        [
+          "ready and blocked answers",
+          "The results returned by the ready and blocked read operations."
+        ],
+        [
+          "store",
+          "The beads-cache persistence layer holding issues and dependencies."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1115",
+      "shared_concern": "backend contract",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Backend method names and async/sync variants govern access mechanics;1111 governs the set and lifetime of stored rows.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`.",
+        "The backend trait’s methods MUST be async (tokio) by default.",
+        "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
+      ],
+      "attached_definitions": [
+        [
+          "backend trait",
+          "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http."
+        ],
+        [
+          "sc-beads",
+          "The shared crate that defines the backend trait used by beads-cache and btit."
+        ],
+        [
+          "sc-storage",
+          "The storage crate used as the reference for the sync Cargo feature."
+        ],
+        [
+          "sync",
+          "The Cargo feature that gates the blocking variant of the backend trait."
+        ],
+        [
+          "tokio",
+          "The async runtime used by both btit and beads-cache."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1116",
+      "shared_concern": "CLI transport",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "The default CLI transport can supply a pull; neither --json invocation nor transport selection changes the registered scope or pending/open-conflict pins.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+        "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+      ],
+      "attached_definitions": [
+        [
+          "--json",
+          "The bd CLI flag that requests JSON output."
+        ],
+        [
+          "backend trait",
+          "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "remote bd server URL",
+          "The configured URL of a remote bd server, whose absence selects the CLI transport."
+        ],
+        [
+          "sc-bd-cli",
+          "The crate implementing the shared backend trait by invoking the bd command-line interface."
+        ],
+        [
+          "sc-beads",
+          "The shared crate that defines the backend trait used by beads-cache and btit."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1117",
+      "shared_concern": "remote HTTP transport",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "The configured remote HTTP backend supplies the same branch-selected retrieval;1111 requires no bd serve supervision or additional backend selection rule.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+        "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+        "The daemon MUST NOT start or supervise a `bd serve` process."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "backend trait",
+          "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd serve",
+          "The bd HTTP server command."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "remote bd server URL",
+          "The configured URL of a remote bd server, whose absence selects the CLI transport."
+        ],
+        [
+          "sc-bd-http",
+          "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+        ],
+        [
+          "sc-beads",
+          "The shared crate that defines the backend trait used by beads-cache and btit."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1118",
+      "shared_concern": "Python client versus cache service",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "1111 assigns retention to the cache service.1118 excludes cache/store/sync logic from the Python HTTP client, a different component. The model restriction lead conflates subjects; both records hold when Python only calls the daemon.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+        "The Python package MUST NOT contain cache, store or sync logic."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "Python package",
+          "The beads-cache Python bindings package described by plan section 2 and task E3.2 as a thin HTTP client of the daemon's /v0 API."
+        ],
+        [
+          "cache, store or sync logic",
+          "Code implementing caching, storage or synchronization rather than issuing HTTP client requests to the daemon."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1119",
+      "shared_concern": "MCP generation",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Generated typed administrative operations may invoke service functionality; retention does not require handwritten MCP tools or alter generation.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+      ],
+      "attached_definitions": [
+        [
+          "MCP tool",
+          "A tool exposed by the daemon through its MCP interface."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "sc-runtime",
+          "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        ],
+        [
+          "typed admin operation list",
+          "The list of typed administrative operations registered with sc-runtime."
+        ]
+      ],
+      "raw_entry_count": 1,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1120",
+      "shared_concern": "persistent branch file and handle lifecycle",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Each database-and-branch mount has a separate SQLite file. Closing its idle handle preserves registered-scope and conflict-pinned rows on disk; cached requests reopen that same file. Forwarded requests do not drive the lifecycle.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Each mount MUST have its own SQLite file in the data directory.",
+        "A mount's SQLite file MUST be opened on the first request to a cached operation for that mount.",
+        "A mount's SQLite file MUST be closed after 1 hour with no request to a cached operation for that mount.",
+        "A request to a cached operation for a mount whose SQLite file was closed MUST reopen that file."
+      ],
+      "attached_definitions": [
+        [
+          "Dolt database",
+          "A named database of the bd/Dolt server that the daemon serves."
+        ],
+        [
+          "SQLite file",
+          "A file containing a SQLite database."
+        ],
+        [
+          "cached /v0 read operations",
+          "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+        ],
+        [
+          "cached /v0 write operations",
+          "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+        ],
+        [
+          "cached operation",
+          "One of the cached /v0 read operations or cached /v0 write operations of REQ-BDC-1106. Only requests to these operations count as opening, idle-interval and reopening events; forwarded requests under REQ-BDC-1126 do not."
+        ],
+        [
+          "data directory",
+          "The directory denoted by <data> in the plan's <data>/<db>.sqlite file layout."
+        ],
+        [
+          "mount",
+          "One Dolt database and one branch served at the mount root specified by REQ-BDC-1105."
+        ]
+      ],
+      "raw_entry_count": 4,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1121",
+      "shared_concern": "dependency ordering and pending pins",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Entries dependent on a refused/conflicted prerequisite stay pending and therefore retain their referenced local bead. The broadened conflict category changes the prerequisite state meaning consistently;1111 does not authorize early delivery or removal of after-edge metadata.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+        "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "/v0 write",
+          "An admitted request to a cached write operation in REQ-BDC-1106, after the project check and local validation. Requests answered with 400, 404 or 409 are not writes: they commit nothing and enqueue nothing. Forwarded writes are excluded."
+        ],
+        [
+          "after-edge",
+          "A dependency from one outbox entry to another entry that must be confirmed by bd or in state resolved before the dependent entry is delivered."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "locally created issue",
+          "An issue created by a local write before its create is delivered to bd."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pending",
+          "The outbox state in which an entry remains eligible for a later delivery attempt."
+        ],
+        [
+          "pending outbox create",
+          "An outbox entry in pending state for the creation of an issue created locally."
+        ],
+        [
+          "references",
+          "The write names the local issue as a dependency target, in a create parent_id or dependencies field, or as the parent in a child id of the form parent.N."
+        ],
+        [
+          "refused",
+          "The retained outbox state for an entry bd refused."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1122",
+      "shared_concern": "resolution releases conflict pin",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Resolution sets the conflicted claim entry resolved and ends that open-conflict pin. Any later pending entry still retains the bead. Rebase applies only to guarded entries; unguarded claims remain unchanged, without changing the membership rule.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "Resolving a conflict MUST set its outbox entry to state resolved.",
+        "For each pending guarded outbox entry sent for the issue after resolving a conflict, its expected revision MUST equal theirs' revision if it is the first such entry, or the revision bd confirmed for the preceding guarded entry otherwise."
+      ],
+      "attached_definitions": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "expected revision",
+          "The revision supplied with delivery as the revision expected at bd."
+        ],
+        [
+          "guarded outbox entry",
+          "An outbox entry for an update, close or reopen write carrying an expected revision. Claim, release, heartbeat, comment and dependency-add entries carry no expected revision and are outside this category."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pending",
+          "The outbox state in which an entry remains eligible for a later delivery attempt."
+        ],
+        [
+          "resolved",
+          "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+        ],
+        [
+          "theirs' revision",
+          "The revision of the bd-side issue row stored as theirs for the resolved conflict."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1123",
+      "shared_concern": "404 deletion versus refused claim conflict",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "A refused offline claim for an existing issue becomes a1128 conflict and remains pinned. A deletion-related404 first sets that claim entry resolved, then explicitly delegates removal to1111(3) with both exceptions. Another pending entry or open conflict keeps the row; without either the row is removed. No absent bd row is requested for replacement.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "When bd is unreachable, the daemon MUST answer an admitted /v0 claim as successful from the local store.",
+        "If bd later refuses that claim while the issue still exists in bd, the daemon MUST record the refusal as a conflict under REQ-BDC-1128.",
+        "If bd later refuses that claim with HTTP 404 `not_found` because the issue was deleted in bd, the daemon MUST set the claim’s outbox entry to resolved.",
+        "After setting that outbox entry to resolved, the daemon MUST remove the local issue row as a bd deletion under REQ-BDC-1111 (3), subject to its guard for pending outbox entries and open conflicts."
+      ],
+      "attached_definitions": [
+        [
+          "/v0 write",
+          "An admitted request to a cached write operation in REQ-BDC-1106, after the project check and local validation. Requests answered with 400, 404 or 409 are not writes: they commit nothing and enqueue nothing. Forwarded writes are excluded."
+        ],
+        [
+          "admitted /v0 claim",
+          "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon’s request validation, including the Bd-Project-Id check of REQ-BDC-1105."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ],
+        [
+          "open conflict",
+          "A recorded conflict that has not been resolved."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pending outbox entry",
+          "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+        ],
+        [
+          "resolved",
+          "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+        ]
+      ],
+      "raw_entry_count": 4,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1124",
+      "shared_concern": "registration removal versus query omission",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "1111 retains acquired rows while registered despite query omission.1124 releases them after registration removal unless another scope holds them or pending/open work pins them. The shared widened conflict term means a refused existing-issue claim also survives scope removal until resolved.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The cache MUST register a scope with a `<db>@<branch>/<custom>` name and a set of bd queries.",
+        "A CLI command MUST remove a registered scope.",
+        "After a scope is removed, the cache MUST drop each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it."
+      ],
+      "attached_definitions": [
+        [
+          "<db>@<branch>/<custom>",
+          "A scope name whose db is the Dolt database name, branch is the Dolt branch name and custom is the custom scope name."
+        ],
+        [
+          "Dolt branch",
+          "A branch of a Dolt database, rather than a Git branch."
+        ],
+        [
+          "Dolt database",
+          "A named database of the bd/Dolt server that the daemon serves."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd queries",
+          "The queries associated with a scope to select its beads."
+        ],
+        [
+          "bd/Dolt server",
+          "One bd server whose Dolt databases are all served by one beads-cache daemon."
+        ],
+        [
+          "bead",
+          "A bd issue."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "open conflict",
+          "A recorded conflict that has not been resolved."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pending outbox entry",
+          "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+        ],
+        [
+          "registered scope",
+          "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache."
+        ],
+        [
+          "scope",
+          "A configured filter selecting a subset of bd issues."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1125",
+      "shared_concern": "client capability preflight and selected branch",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Supported commands use the selected Dolt branch. Unsupported arguments can be refused after permitted context discovery and before the operation request. None of those client rules acquires/evicts beads or implements client-side retention.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "`bdc` MUST provide the bd-compatible command set with bd 1.4.2's arguments.",
+        "For each command in the bd-compatible command set with arguments the target supports, `bdc` MUST send bd 1.4.2's `/v0` HTTP messages to the configured base URL using the selected Dolt branch.",
+        "For an argument requiring a capability token absent from the target context, `bdc` MUST refuse the command with bd 1.4.2's client message before sending the command's operation request.",
+        "For each command in the bd-compatible command set, `bdc`'s `--json` output MUST equal bd 1.4.2's `--json` output for the same state."
+      ],
+      "attached_definitions": [
+        [
+          "--json",
+          "The bd CLI flag that requests JSON output."
+        ],
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd serve",
+          "The bd HTTP server command."
+        ],
+        [
+          "bd-compatible command set",
+          "The bd commands create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list and label add/remove/list."
+        ],
+        [
+          "bdc",
+          "The beads-cache command-line executable for cache administration and daemon commands."
+        ],
+        [
+          "capability token",
+          "A capability name in the capabilities array of a bd 1.4.2 context response."
+        ],
+        [
+          "command's operation request",
+          "The /v0 HTTP request that executes the command, excluding the GET /v0/beads/context capability handshake, which is permitted before refusing an unsupported argument."
+        ],
+        [
+          "configured base URL",
+          "The configured destination URL for bd-compatible commands, pointing to the daemon or a bd serve host."
+        ],
+        [
+          "selected Dolt branch",
+          "The Dolt branch selected in the repository's .beads/ configuration."
+        ],
+        [
+          "target",
+          "The destination at the configured base URL, which may be the daemon or a bd serve host."
+        ],
+        [
+          "target context",
+          "The capabilities advertised by the target in its GET /v0/beads/context response."
+        ]
+      ],
+      "raw_entry_count": 4,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1126",
+      "shared_concern": "forwarding versus acquisition",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Forwarding applies after validation, only over a reachable HTTP upstream; CLI or unavailable bd takes the unavailable response. A forwarded response is not a pull, so1111 does not require storing every forwarded response.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "For a request that has passed the daemon's mount, project and protocol validation, while the mount root's transport is sc-bd-http and bd is reachable, the daemon MUST answer each offered uncached /v0 request with bd's response obtained by forwarding that request unchanged to bd.",
+        "For a request that has passed the daemon's mount, project and protocol validation, while bd is unreachable or the mount root's transport is sc-bd-cli, an offered uncached /v0 request MUST receive bd's 503 problem body with code `db_unavailable`.",
+        "For a request that has passed the daemon's mount, project and protocol validation, a request for an undefined /v0 operation MUST receive bd's 404 problem body whether or not bd is reachable."
+      ],
+      "attached_definitions": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd's 404 problem body",
+          "The HTTP 404 problem response body bd returns for an unimplemented operation."
+        ],
+        [
+          "bd's 503 problem body",
+          "The bd 1.4.2 problem+json response with HTTP status 503 for an unreachable database."
+        ],
+        [
+          "cached /v0 read operations",
+          "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+        ],
+        [
+          "cached /v0 write operations",
+          "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "db_unavailable",
+          "The bd 1.4.2 error code for an unreachable database."
+        ],
+        [
+          "mount root",
+          "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+        ],
+        [
+          "mount, project and protocol validation",
+          "The daemon's checks of the request's mount, project and protocol before the forwarding response rules apply; the project check is the Bd-Project-Id check of REQ-BDC-1105."
+        ],
+        [
+          "offered uncached /v0 request",
+          "A request for an operation defined in bd 1.4.2's openapi.v0.yaml, other than the cached /v0 read operations and cached /v0 write operations."
+        ],
+        [
+          "problem+json",
+          "The JSON problem error-body format required by the pinned bd protocol."
+        ],
+        [
+          "sc-bd-cli",
+          "The crate implementing the shared backend trait by invoking the bd command-line interface."
+        ],
+        [
+          "sc-bd-http",
+          "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+        ],
+        [
+          "undefined /v0 operation",
+          "An operation that bd 1.4.2's openapi.v0.yaml does not define."
+        ]
+      ],
+      "raw_entry_count": 3,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1127",
+      "shared_concern": "forwarded write effect and later ordinary pull",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "Handling a forwarded write creates no local commit/outbox entry. A later pull may acquire its upstream effect under1111, as1127 rationale states. These are separate actions; no separate refresh or sync obligation is inferred.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "A forwarded write MUST NOT be committed to the local store.",
+        "A forwarded write MUST NOT be queued in the durable outbox."
+      ],
+      "attached_definitions": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "durable outbox",
+          "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction."
+        ],
+        [
+          "forwarded write",
+          "A write request for an operation that the daemon does not cache, forwarded unchanged to bd under REQ-BDC-1126."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ]
+      ],
+      "raw_entry_count": 2,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    },
+    {
+      "peer": "REQ-BDC-1128",
+      "shared_concern": "full claim conflict and lifetime of local bead",
+      "disposition": "compatible or distinct ownership; no finding",
+      "reason": "A non404 refused queued claim stores base/ours/theirs, preserves local assignee/status and sets its entry conflict. This recorded unresolved conflict pins the bead under1111(3)/(4), including after scope removal or a later bd deletion. Claim404absence is excluded and follows1123.1111 acquisition requires storing query/closure beads but does not instruct overwriting an open conflict’s local assignee/status;1128 owns that field policy.",
+      "whole_record_and_attached_definitions_read": true,
+      "imported_peer_clauses": [
+        "The cache MUST record each claim conflict with base equal to the issue row the local claim was made on, ours equal to the local claimed row, and theirs equal to bd’s current issue row.",
+        "Until a claim conflict is resolved, the local issue row MUST retain the local claim’s assignee and status.",
+        "When a conflict hook job is configured, recording a claim conflict MUST run that job as specified by REQ-BDC-1113.",
+        "For each claim conflict, the cache MUST set the claim’s outbox entry to state `conflict`."
+      ],
+      "attached_definitions": [
+        [
+          "base",
+          "The common prior issue row used to represent a local/bd conflict."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "claim conflict",
+          "A queued claim that bd refuses with already_claimed, not_claimable or a failed precondition while the issue still exists in bd. A 404 refusal because the issue is absent is not a claim conflict."
+        ],
+        [
+          "conflict",
+          "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict."
+        ],
+        [
+          "conflict hook job",
+          "The configured job run when a conflict is recorded."
+        ],
+        [
+          "ours",
+          "The locally changed issue row in a stored conflict."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "theirs",
+          "The bd-side issue row in a stored conflict."
+        ]
+      ],
+      "raw_entry_count": 4,
+      "v2_evidence": "Whole imported object and attached definitions identical to v1, as are candidate object and context."
+    }
+  ],
+  "source_coverage": [
+    {
+      "clause": 1,
+      "concern": "Acquisition on registered database branch including offline closure",
+      "source": "Frozen1111(1), registered scope/Dolt branch/offline read closure definitions",
+      "reading": "Closure includes transitive blockers, ancestors and waits-for gate children; ready/blocked answers are computed later, not materialized."
+    },
+    {
+      "clause": 2,
+      "concern": "Retention despite later query omission",
+      "source": "Frozen1111(2);1124 registration-removal boundary",
+      "reading": "A query no longer returning a bead does not remove it while the registration remains. Registration removal is handled by1124, not treated as mere query omission."
+    },
+    {
+      "clause": 3,
+      "concern": "bd-deleted bead removal with pending/open guard",
+      "source": "Frozen1111(3);1123 deletion-related404 duties3/4; owner404/duty rulings01MAH1WPCM3DB5X0FAPE979EGP and01MAH1Y98HNR6G1QCGJD03YGC9",
+      "reading": "Resolve the refused404claim entry first. Then remove only when no remaining pending entry or open conflict exists. Full existing-issue claim conflicts do not use the deletion path."
+    },
+    {
+      "clause": 4,
+      "concern": "Outstanding-work pin",
+      "source": "Frozen1111(4); exact conflict ruling01MAH1V235WCZV9F51J16GJG9E;1128 claim-conflict state",
+      "reading": "The unchanged open-conflict predicate now includes refused queued claims for existing issues. It retains the current bead until resolution, even when a scope is removed or bd later reports deletion; a remaining pending entry is an independent pin."
+    },
+    {
+      "concern": "No extra ongoing-sync duty",
+      "source": "Owner/architect storage-only1111 source1b6fffa; frozen1127 ordinary-pull rationale",
+      "reading": "Ordinary pull/outbox own synchronization; this context review adds no refresh or bidirectional-sync obligation to1111."
+    },
+    {
+      "concern": "Conflicted outbox entry versus retained bead",
+      "source": "Owner b226a919; frozen1112(4),1111(3)/(4),1122(1)",
+      "reading": "1112 now explicitly preserves the refused outbox entry in conflict state until resolution.1111 separately preserves the bead via the open-conflict pin, even though the entry is not pending. Neither duty duplicates or weakens the other; resolution releases this pin and changes the entry to resolved, with other pending/open pins still honored."
+    }
+  ],
+  "findings": [],
+  "model_leads": [
+    {
+      "pair": [
+        "REQ-BDC-1111",
+        "REQ-BDC-1118.s2"
+      ],
+      "kind": "possible conflict",
+      "model_probabilities": {
+        "A restricts B": 0.7,
+        "B restricts A": 0.15,
+        "both": 0.11,
+        "compatible": 0.02,
+        "unrelated": 0.02
+      },
+      "status": "resolved_false_positive",
+      "source": "1111 cache-service subject;1118 Python-package subject and attached cache/store/sync-logic definition",
+      "resolution": "1111 assigns retention to the cache service.1118 excludes cache/store/sync logic from the Python HTTP client, a different component. The model restriction lead conflates subjects; both records hold when Python only calls the daemon."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1111",
+        "REQ-BDC-1112.s2"
+      ],
+      "kind": "possible overlap",
+      "overlap_p": 0.65,
+      "status": "resolved_not_duplicate",
+      "source": "1111(4) bead retention;1112(2) both conflict versions and exact attached both-versions definition",
+      "resolution": "Keeping the bead does not require preserving both ours/theirs rows; preserving both versions does not provide registered-scope acquisition/retention or general bead pins. Both obligations remain needed.",
+      "rechecked_v2": true
+    }
+  ],
+  "unresolved_findings": 0,
+  "blocking_question": null,
+  "record_or_definition_edits": false,
+  "quality_reruns": false,
+  "acceptance_note": "Parent performs the three canonical-context quality calls and batch acceptance. This evidence completes cross-record review only.",
+  "lineage": {
+    "previous_review": ".sc/judge-jev/review/claim-conflicts/REQ-BDC-1111/cross-record-review-v1.json",
+    "previous_index_sha256": "4370f37b026032a44c1c2543543b4bdce2f3c6489d60068065dc8ef5ac9aeab8",
+    "previous_definitions_sha256": "44e0e68e4721cf6efb7645789357ba7711cb436e5367be1d2fd154fbca669481",
+    "v1_v2_delta": ".sc/judge-jev/review/claim-conflicts/v1-v2-delta.json",
+    "source_authority": "owner b226a919",
+    "unchanged_object_and_context_proof": [
+      {
+        "record": "ADR-BDC-1101",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "ADR-BDC-1102",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "ADR-BDC-1103",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "ADR-BDC-1104",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "ADR-BDC-1105",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "ADR-BDC-1106",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "ADR-BDC-1107",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "NFR-BDC-1101",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "NFR-BDC-1102",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "NFR-BDC-1103",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1101",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1102",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1103",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1104",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1105",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1106",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1107",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1108",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1109",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1110",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1111",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1113",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1114",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1115",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1116",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1117",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1118",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1119",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1120",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1121",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1122",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1123",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1124",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1125",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1126",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1127",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      },
+      {
+        "record": "REQ-BDC-1128",
+        "whole_imported_object_identical": true,
+        "attached_definition_term_text_pairs_identical": true
+      }
+    ],
+    "candidate_object_and_context_unchanged": true,
+    "unchanged_peer_count": 36,
+    "changed_peers": [
+      "REQ-BDC-1112"
+    ]
+  },
+  "crosscheck_v1": {
+    "dry": ".sc/judge-jev/review/claim-conflicts/REQ-BDC-1111/dry-run.json",
+    "raw": ".sc/judge-jev/review/claim-conflicts/REQ-BDC-1111/crosscheck.json",
+    "dry_sha256": "dcceee238ef85d9cbb9eaacd84397d70942495ac5059dcf014fe362bceebf98a",
+    "raw_sha256": "2195dfd6bba37c480bf150051537c4a37cf5784898f456bdc1474101045e0d99",
+    "actual_live": true,
+    "against_all": true,
+    "split": true,
+    "project": "beads-cache",
+    "pairs": 90,
+    "requests": 12,
+    "peers": 37,
+    "skipped": [],
+    "model": "jev-1.14.0",
+    "all_results_read": true,
+    "interpretation": "Probabilities are investigation leads; complete manual whole-record and attached-definition readings determine findings."
+  },
+  "crosscheck": {
+    "coverage": "37 peers: 36 inherited peers with exact object/context equality and unchanged candidate context; changed1112 fully reread plus actual split delta",
+    "dry": ".sc/judge-jev/review/claim-conflicts/REQ-BDC-1111/dry-run-v2-delta.json",
+    "raw": ".sc/judge-jev/review/claim-conflicts/REQ-BDC-1111/crosscheck-v2-delta.json",
+    "dry_sha256": "44445e0303aaf2cbdb1192181bc1bbc5f92a2e684abf88a069a8290d2037f91d",
+    "raw_sha256": "03a4b19e4a19e363fdf8b5ee83f17381ae1d6a148547d8265e1ab72ba3be3656",
+    "actual_live": true,
+    "split": true,
+    "project": "beads-cache",
+    "delta_peers": [
+      "REQ-BDC-1112"
+    ],
+    "delta_pairs": 4,
+    "delta_requests": 1,
+    "model": "jev-1.14.0",
+    "skipped": [],
+    "all_results_read": true
+  }
+}

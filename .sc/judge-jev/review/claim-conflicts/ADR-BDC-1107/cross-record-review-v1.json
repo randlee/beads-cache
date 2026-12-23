@@ -1,0 +1,488 @@
+{
+  "record_id": "ADR-BDC-1107",
+  "complete": true,
+  "comparison_complete": true,
+  "accepted": false,
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127",
+    "REQ-BDC-1128"
+  ],
+  "index": ".sc/judge-jev/review/claim-conflicts/index.json",
+  "index_sha256": "4370f37b026032a44c1c2543543b4bdce2f3c6489d60068065dc8ef5ac9aeab8",
+  "definitions": ".sc/judge-jev/review/claim-conflicts/definitions.ttl",
+  "definitions_sha256": "44e0e68e4721cf6efb7645789357ba7711cb436e5367be1d2fd154fbca669481",
+  "record_count": 38,
+  "whole_imported_records_read": true,
+  "attached_definitions_read": true,
+  "definition_export_verified_against_TTL": true,
+  "unique_attached_definition_nodes": 154,
+  "attached_definition_bodies_read": 323,
+  "definition_read_evidence": ".sc/judge-jev/review/claim-conflicts/ADR-BDC-1107/attached-definitions-read.json",
+  "dry_run": ".sc/judge-jev/review/claim-conflicts/ADR-BDC-1107/dry-run.json",
+  "actual_results": ".sc/judge-jev/review/claim-conflicts/ADR-BDC-1107/crosscheck.json",
+  "actual_pairs": 93,
+  "requests": 12,
+  "skipped": [],
+  "model": "jev-1.14.0",
+  "probability_leads": [],
+  "probability_policy": "All37peers manually reviewed regardless of probability. Probabilities are reading leads, never finding classifications or acceptance thresholds.",
+  "findings": [],
+  "pair_readings": [
+    {
+      "partner": "ADR-BDC-1101",
+      "result": "no finding",
+      "reason": "Regenerating on sc-runtime and taking framework-owned services supports sc-invoke job configuration. ADR1107 keeps consumer scripts outside product code without reviving inherited application design.",
+      "whole_object_sha256": "20a9ac7839b75ae8ccfbcd20db22ee0476ffca92c9630642b6eddcfe1ac1a883",
+      "attached_definition_count": 5,
+      "split_comparisons": 1,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.02
+    },
+    {
+      "partner": "ADR-BDC-1102",
+      "result": "no finding",
+      "reason": "Inbound bd /v0 mounts do not prescribe conflict notification content or consumer names. A consumer hook remains independent of mount and protocol layout.",
+      "whole_object_sha256": "4b621de36dec7c60bc83190a7ca2c9fbfb0cdf695eb740d842504c35e9d33fdc",
+      "attached_definition_count": 10,
+      "split_comparisons": 1,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "ADR-BDC-1103",
+      "result": "no finding",
+      "reason": "Transactional local writes can diverge from bd and require resolution; the extension hook provides configurable reactions without changing local completion/outbox ownership.",
+      "whole_object_sha256": "3aa8b1b6f5e232c9c079c84ceb1b1f9c770c9382e1088b7496ed2bdf2ef253e5",
+      "attached_definition_count": 11,
+      "split_comparisons": 1,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "ADR-BDC-1104",
+      "result": "no finding",
+      "reason": "Its hook-can-notify consequence is conditional capability, not an unconditional product notification. The revised conflict definition includes lost claims, so preserving their rows and invoking configured hooks agrees.",
+      "whole_object_sha256": "d48f5157bc9f8363f66c0772dbc0205aa72b35438e6df44e03e6b5b8718f66a0",
+      "attached_definition_count": 9,
+      "split_comparisons": 1,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "ADR-BDC-1105",
+      "result": "no finding",
+      "reason": "Monty is allowed for scripted jobs and conflict hooks; rejecting monty-invoke as the ordinary bd backend transport does not prohibit consumer hook scripts.",
+      "whole_object_sha256": "30a3996b934afbbc9045ac370a47b352ac5c8580ba629695eb22ebca2e2da5b1",
+      "attached_definition_count": 14,
+      "split_comparisons": 1,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.02
+    },
+    {
+      "partner": "ADR-BDC-1106",
+      "result": "no finding",
+      "reason": "Published backend crates and consumer-selectable transport dependencies do not embed consumer messaging or prescribe hook content; the same generic extension point can serve multiple consumers.",
+      "whole_object_sha256": "603833bd891041359f4237f4febd2c224f7b821dcd9354919fd584f2476b4a60",
+      "attached_definition_count": 8,
+      "split_comparisons": 1,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "NFR-BDC-1101",
+      "result": "no finding",
+      "reason": "Cached requests answer locally without waiting on bd. Hooks run upon recording delivery conflicts and need not turn request completion into an upstream wait.",
+      "whole_object_sha256": "8a683b5fe1c92959df913fa79d1d593efec96fc5ef54b68109944a1b7d9648f4",
+      "attached_definition_count": 5,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "NFR-BDC-1102",
+      "result": "no finding",
+      "reason": "Persisting cached writes and their outbox states does not require shipping a hook script or builtin notification, and configured hook execution does not discard durable conflict state.",
+      "whole_object_sha256": "7abb7422e3d6925a0bc3a560542c46d34beeae81ee668b144f1589f73da9536c",
+      "attached_definition_count": 9,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "NFR-BDC-1103",
+      "result": "no finding",
+      "reason": "Hook invocation and configured argv can be tested with controlled invokers; ADR1107 imposes no timing-dependent test or polling requirement.",
+      "whole_object_sha256": "491279f62ce744e55fd6a525145b985c22b0aef88969826056d27599cf8e1cdc",
+      "attached_definition_count": 1,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.01
+    },
+    {
+      "partner": "REQ-BDC-1101",
+      "result": "no finding",
+      "reason": "The framework supplies invocation/runtime services while the product supplies a consumer-neutral extension point and consumers supply scripts. No runtime service is reimplemented by the ADR.",
+      "whole_object_sha256": "779450ef004752115f55359c05fa7fd3859c98d642efc7990285d3630140b510",
+      "attached_definition_count": 6,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.04
+    },
+    {
+      "partner": "REQ-BDC-1102",
+      "result": "no finding",
+      "reason": "Pinned bd schema, wire types and fixtures do not constrain the choice of consumer-specific hook actions or change the sc-invoke job model.",
+      "whole_object_sha256": "390e3c41841ef6d0826701adb9b09aa94ed13be1b84f8746ced29e79c974629c",
+      "attached_definition_count": 8,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.01
+    },
+    {
+      "partner": "REQ-BDC-1103",
+      "result": "no finding",
+      "reason": "Schema table/column provenance and no materialized blocked state or legacy migration are compatible with stored local conflict versions and configured external actions.",
+      "whole_object_sha256": "2c8e559c71b06a3a592f07f34bd381dd0f8e57a8353ed606543f8d79e2dabf9b",
+      "attached_definition_count": 5,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1104",
+      "result": "no finding",
+      "reason": "Serving bd /v0 and stock bd connect acceptance does not require bd itself to observe local cache conflicts or run their hook scripts.",
+      "whole_object_sha256": "829c1eec4769f05b4f0b608f831d83292336fd8dc421fb998bacdd9e59d48653",
+      "attached_definition_count": 9,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.02
+    },
+    {
+      "partner": "REQ-BDC-1105",
+      "result": "no finding",
+      "reason": "Database/branch confinement and project validation govern domain requests; hook inputs carry the conflict database under1113 without changing request routing or embedding a consumer.",
+      "whole_object_sha256": "07779236a336306111ffa735a6ad4dc4e0d1b76a4d8feb16f6db0cbb7b31281e",
+      "attached_definition_count": 14,
+      "split_comparisons": 4,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1106",
+      "result": "no finding",
+      "reason": "Capability advertisement and HTTP-only upstream union are separate from configured notification jobs; the ADR adds no consumer-specific capability or wire token.",
+      "whole_object_sha256": "dcde5478b2bdea7293ad975c65a8197830d8306f0a6f0bd468551289486e245e",
+      "attached_definition_count": 9,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1107",
+      "result": "no finding",
+      "reason": "Cache and daemon admin groups coexist with consumer hook configuration. Exposing generic cache commands is not shipping a product notification script or naming a consumer.",
+      "whole_object_sha256": "59d83ebf5e25efc56d531281e62b1dcd7d5bd951075e2370060d37778d16e308",
+      "attached_definition_count": 8,
+      "split_comparisons": 4,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.23
+    },
+    {
+      "partner": "REQ-BDC-1108",
+      "result": "no finding",
+      "reason": "Cached local commit/acknowledgement and atomic outbox insertion precede possible delivery conflicts; configurable hook invocation changes neither admission nor local write durability.",
+      "whole_object_sha256": "e71299edb87ea30da7bc050adcb635151b5954d59559bcf9ca27d91fe52c10d6",
+      "attached_definition_count": 7,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1109",
+      "result": "no finding",
+      "reason": "Delivery ordering and refusal nonresend remain regardless of hook success.1113 explicitly isolates hook failure from delivery; blocking one conflicted issue until resolution is delivery-state logic, not hook-caused suspension.",
+      "whole_object_sha256": "9784d214a0abe2b232d744477b8d0ed26bbb0eb566d7801109835a3b3c403ab2",
+      "attached_definition_count": 8,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1110",
+      "result": "no finding",
+      "reason": "A create-ID collision is a recorded conflict and therefore uses the same configured generic hook; no new builtin recipient or message form is required.",
+      "whole_object_sha256": "d60b8eddd86a2fbec17720952c17bd8cd4f2b7d2325c00fa8c300b68e272d8b6",
+      "attached_definition_count": 6,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.01
+    },
+    {
+      "partner": "REQ-BDC-1111",
+      "result": "no finding",
+      "reason": "Pending work and open conflicts protect rows from deletion. Consumer notification may request resolution but does not authorize dropping protected rows or override registered-scope retention.",
+      "whole_object_sha256": "e00ab7f241e94bce56f082c4da51e90416ccd06ab3b86e17511aa2a3498e7570",
+      "attached_definition_count": 12,
+      "split_comparisons": 4,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.01
+    },
+    {
+      "partner": "REQ-BDC-1112",
+      "result": "no finding",
+      "reason": "The exact owner-authorized conflict definition now includes refused queued claims for existing issues. Its preserved base/ours/theirs storage supplies the generic hook data without defining consumer reaction policy.",
+      "whole_object_sha256": "3ba76f416d744dde21dfcc96a432c0ea99b1995543814fc141f84a416b638c3b",
+      "attached_definition_count": 11,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.01,
+      "maximum_restriction_sum": 0.06
+    },
+    {
+      "partner": "REQ-BDC-1113",
+      "result": "no finding",
+      "reason": "This is the concrete execution contract for the ADR extension point: configured job once with conflict fields, no job when unconfigured, and failure isolation. Execution and consumer policy have clear separate ownership, so compatible refinement is not duplicate conflicting ownership.",
+      "whole_object_sha256": "6c6fe719a3d98793de00c39aa13f179c746d2c787a4403863aa9d8eb7b765cae",
+      "attached_definition_count": 7,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.03,
+      "maximum_restriction_sum": 0.39
+    },
+    {
+      "partner": "REQ-BDC-1114",
+      "result": "no finding",
+      "reason": "Read-time ready/blocked computation and prohibition of stored materialized state do not require any particular hook action or consumer identifier.",
+      "whole_object_sha256": "cd50cbf247df3de9216758a5d96ed514086cf0537a118b5fa902fa630db5883c",
+      "attached_definition_count": 6,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1115",
+      "result": "no finding",
+      "reason": "Shared async backend trait and optional sync variant are transport/library boundaries; configured sc-invoke hook jobs need not alter that interface or embed notification logic there.",
+      "whole_object_sha256": "f288f9f28dfd2819eed6da205cc2afe6d12df644de015705701945b3ba4f6f19",
+      "attached_definition_count": 5,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1116",
+      "result": "no finding",
+      "reason": "CLI backend invokes bd --json. The ADR does not replace this transport with a Monty script; hook execution remains a separate extension mechanism.",
+      "whole_object_sha256": "5d6a6b5cb56745d1941f91d7d121daae358edc3b4f7bfd184bd5bbfc68061a1b",
+      "attached_definition_count": 7,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.13
+    },
+    {
+      "partner": "REQ-BDC-1117",
+      "result": "no finding",
+      "reason": "Using configured remote HTTP and never starting/supervising bd serve does not prohibit running a configured conflict hook job; the job does not become bd serve supervision.",
+      "whole_object_sha256": "8f7387df4354a7410035b1f0482ad77d1d33d7aed2044f466652ec8d97e5d839",
+      "attached_definition_count": 8,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1118",
+      "result": "no finding",
+      "reason": "Python remains an HTTP client with no cache/store/sync implementation; consumer-owned hooks can live in tooling outside product bindings without moving cache conflict logic into Python.",
+      "whole_object_sha256": "23546d78cc81499f4315adb7f1829ed110dcc4cbc12c977326c4b25d461cb8b2",
+      "attached_definition_count": 4,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.03
+    },
+    {
+      "partner": "REQ-BDC-1119",
+      "result": "no finding",
+      "reason": "Generating administrative MCP tools from typed ops remains compatible with configurable hooks. ADR1107 prescribes no handwritten MCP tool or consumer-specific generated operation.",
+      "whole_object_sha256": "ec82a56cb573433738f03f6f0dd4afb057bd1d63561282c0b59b1c5140175bd7",
+      "attached_definition_count": 4,
+      "split_comparisons": 1,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.2
+    },
+    {
+      "partner": "REQ-BDC-1120",
+      "result": "no finding",
+      "reason": "SQLite handle lifecycle is triggered by cached operations and is orthogonal to who configures hook scripts; no file is deleted merely because a notification is absent or fails.",
+      "whole_object_sha256": "b365986f5dc0061c9252ed0ce54b089fb527d17142bab6768f0027fc4b27ad8a",
+      "attached_definition_count": 7,
+      "split_comparisons": 4,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1121",
+      "result": "no finding",
+      "reason": "Refused/conflict after-edge prerequisites keep dependents pending. A consumer hook can initiate resolution, but configured job success alone does not change the outbox ordering rules.",
+      "whole_object_sha256": "f2c13df7974039e644ca3ab5135ba8a006ac2eee5ec4679e3e3120442ac5ec32",
+      "attached_definition_count": 12,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.01
+    },
+    {
+      "partner": "REQ-BDC-1122",
+      "result": "no finding",
+      "reason": "Resolving a conflict marks its entry resolved and rebases later guarded entries. Hook configuration and notification do not themselves constitute resolution or prescribe a chosen version.",
+      "whole_object_sha256": "2cfbccea74b39d5264ab5dc0eb1d2d460273ea8d0f6cae3f475e47b965d4f74b",
+      "attached_definition_count": 8,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.04
+    },
+    {
+      "partner": "REQ-BDC-1123",
+      "result": "no finding",
+      "reason": "Offline success remains local; a later refusal for an existing issue enters1128 conflict handling, while deletion404 resolves under guarded removal. Only the conflict branch invokes the configured1113 hook, with no unconditional notification promise.",
+      "whole_object_sha256": "7d4ecde48f408a7f0f53e82f607dd98b3f55743c47e4d09f9aa35c52859c0d4b",
+      "attached_definition_count": 10,
+      "split_comparisons": 4,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.06
+    },
+    {
+      "partner": "REQ-BDC-1124",
+      "result": "no finding",
+      "reason": "Scope removal waits for pending work/open conflicts and other registrations. Hooks may notify a consumer but do not remove a scope, drop protected beads or bypass retention guards.",
+      "whole_object_sha256": "5f401251e891ed0ede42ad5a2dcba06242517c1d2694e1a58c769381eb669786",
+      "attached_definition_count": 14,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.01
+    },
+    {
+      "partner": "REQ-BDC-1125",
+      "result": "no finding",
+      "reason": "bd-compatible client commands and capability preflight govern inbound command behavior; consumer hook argv/job configuration is independent and need not change client JSON results.",
+      "whole_object_sha256": "9180a18b8c60e6eab393733257ed7a1582da2740842dbc5e810c50c15c57f6f7",
+      "attached_definition_count": 12,
+      "split_comparisons": 4,
+      "maximum_overlap_p": 0.01,
+      "maximum_restriction_sum": 0.2
+    },
+    {
+      "partner": "REQ-BDC-1126",
+      "result": "no finding",
+      "reason": "Forwarded uncached requests use upstream HTTP responses or protocol refusals; the ADR generic hook applies to locally recorded conflicts rather than adding local conflict processing to all forwarded failures.",
+      "whole_object_sha256": "e13a802c871b8520ac3c709bdf9db18115324fd6e90c69dccc9c650370c9942a",
+      "attached_definition_count": 15,
+      "split_comparisons": 3,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1127",
+      "result": "no finding",
+      "reason": "Forwarded writes leave no local commit/outbox entry, so no local queued-write conflict or configured hook is implied by a forwarded failure.",
+      "whole_object_sha256": "f01b1366ef9a5a8b3e4b03a93b780f5a9c1b41bf1eab042da77126daba504cc8",
+      "attached_definition_count": 5,
+      "split_comparisons": 2,
+      "maximum_overlap_p": 0.0,
+      "maximum_restriction_sum": 0.0
+    },
+    {
+      "partner": "REQ-BDC-1128",
+      "result": "no finding",
+      "reason": "Recording a claim conflict explicitly invokes1113 only when configured. Its rationale explicitly says no notification without a configured hook. This preserves consumer neutrality and no out-of-box notification while extending the existing hook to full claim conflicts; the cross-reference means one1113 invocation, not two independent calls.",
+      "whole_object_sha256": "c15fadcd3419962f5958ebcb744e416eed8afd4e610dd8bc31ad08041cb8cee6",
+      "attached_definition_count": 9,
+      "split_comparisons": 4,
+      "maximum_overlap_p": 0.08,
+      "maximum_restriction_sum": 0.27
+    }
+  ],
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: the conflict hook is an extension point for consumers, as sc-cron jobs are. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function (argv from configuration, never a shell). The product ships no hook script and its code names no consumer, carrying ADR-BDC-0010 forward, enforced by scripts/lint_no_atm.py. The first consumer's hook, kept in its agent tooling outside the product, sends an agent message through monty-invoke and may render it with sc-compose. Problem: a recorded conflict needs a person or agent to resolve it, so someone must be told; the team that runs beads-cache today uses an agent-messaging system, but beads-cache is also used by btit and by plain bd users who do not, and each consumer wants to react differently. Alternatives rejected: (1) A built-in call to the team's agent-messaging system: it couples the product to one consumer and breaks ADR-BDC-0010. (2) A shipped hook script with a single notify command: it fixes what a consumer can do (one message to one recipient) when consumers want different actions. (3) A plugin interface compiled into the daemon for each messaging system: every new consumer would need a product change and release. (4) No notification, leaving users to poll `bdc cache conflicts list`: conflicts would go unnoticed and pile up, since nothing is discarded. (5) Reusing bd's own hooks: bd no longer runs hooks for this, and bd never sees the cache's local conflicts. Consequences. Positive: any consumer can act on conflicts its own way with no product change; the hook uses the same job model operators already configure for cron; lint_no_atm.py enforces neutrality mechanically. Negative: a consumer that wants notifications must write and configure a hook script; the product offers no notification out of the box. (Sources: ANC-015, ADR-BDC-0010, D-6 decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "source_coverage": [
+    {
+      "source_clause": "Recorded conflicts need resolution; different consumers use different messaging systems and reactions.",
+      "coverage": "ADR context names this problem and forces; claim conflicts now share the exact conflict definition and therefore this consumer-neutral context."
+    },
+    {
+      "source_clause": "Hook as consumer extension point using the sc-cron/sc-invoke job model.",
+      "coverage": "ADR decision first paragraph;1113 supplies execution rules and1128.S3 delegates claim-conflict execution to1113."
+    },
+    {
+      "source_clause": "Consumer names allowed commands; Monty invokes generic run host function using configured argv, never shell.",
+      "coverage": "ADR decision explicitly preserves all three constraints; no related record adds a builtin consumer command."
+    },
+    {
+      "source_clause": "Product ships no hook script and names no consumer; first consumer hook stays in external agent tooling.",
+      "coverage": "ADR decision second paragraph and boundary-lint rationale.1128 does not introduce a product script, consumer name or fixed recipient."
+    },
+    {
+      "source_clause": "First consumer sends agent message through monty-invoke and may render via sc-compose.",
+      "coverage": "ADR decision describes external consumer implementation, not a mandatory product notification or new builtin job."
+    },
+    {
+      "source_clause": "Five rejected alternatives with reasons.",
+      "coverage": "Full imported Alternatives Considered retains builtin messaging, shipped notify script, compiled messaging plugins, no notification/polling only, and reusing bd hooks, all with original reasons."
+    },
+    {
+      "source_clause": "Positive consumer freedom/job-model reuse/boundary lint; negative consumer setup and no notification out of box.",
+      "coverage": "Both consequences lists retain these effects.1113.S2 and1128 rationale explicitly preserve no configured hook => no invocation/no promised notification."
+    },
+    {
+      "source_clause": "Owner01MAH1V235WCZV9F51J16GJG9E extends shared conflict definition to queued claims refused for existing issues; deleted-issue claim is excluded.",
+      "coverage": "Exact shared definition verified in frozen TTL/export, consumed byADR1107andhook-relatedrecords.1123existing-issue branch and1128claim-conflict hook use that category;404deletion does not trigger it."
+    }
+  ],
+  "definition_ruling": ".sc/judge-jev/review/claim-conflicts/definition-ruling.json",
+  "rawpaths": {
+    "index": ".sc/judge-jev/review/claim-conflicts/index.json",
+    "definitions": ".sc/judge-jev/review/claim-conflicts/definitions.ttl",
+    "export": ".sc/judge-jev/review/claim-conflicts/definitions-by-record.json",
+    "dry": ".sc/judge-jev/review/claim-conflicts/ADR-BDC-1107/dry-run.json",
+    "actual": ".sc/judge-jev/review/claim-conflicts/ADR-BDC-1107/crosscheck.json",
+    "attached_definitions": ".sc/judge-jev/review/claim-conflicts/ADR-BDC-1107/attached-definitions-read.json"
+  },
+  "quality_rejudged": false,
+  "record_edits": 0,
+  "shared_graph_edits": 0,
+  "summary": "No conflict, unclear overlap or source gap. Full claim conflicts reuse the configured consumer-neutral hook; no builtin notification and no unconditional delivery-to-agent promise."
+}

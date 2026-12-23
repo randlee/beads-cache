@@ -1,0 +1,1386 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:ADR-BDC-1106/sync ('sync feature') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:ADR-BDC-1106/sync",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:ADR-BDC-1106/tokio ('tokio') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:ADR-BDC-1106/tokio",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:ADR-BDC-1107/expanded/3 ('agent tooling') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:ADR-BDC-1107/expanded/3",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:ADR-BDC-1107/expanded/4 ('agent messaging') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:ADR-BDC-1107/expanded/4",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:ADR-BDC-1107/expanded/6 ('product code') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:ADR-BDC-1107/expanded/6",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:ADR-BDC-1107/expanded/7 ('bdc cache conflicts list') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:ADR-BDC-1107/expanded/7",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:ADR-BDC-1107/expanded/8 ('bd hooks') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:ADR-BDC-1107/expanded/8",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1103/1 ('store-sqlite migrations') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1103/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1103/2 ('bd v1.4.2 schema v74') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1103/2",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1103/3 ('BD-CACHE v3 schema') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1103/3",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1107/2 ('bdc cache') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1107/2",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1107/3 ('bdc daemon') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1107/3",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1109/1 ('pusher') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1109/1",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1109/2 ('after-edge') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1109/2",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1109/3 ('pending') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1109/3",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1109/4 ('next push') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1109/4",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1109/5 ('refused') has source '.sc/judge-jev/author/REQ-BDC-1109/definitions-3.ttl': .sc/judge-jev/author/REQ-BDC-1109/definitions-3.ttl does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1109/5",
+        "source": ".sc/judge-jev/author/REQ-BDC-1109/definitions-3.ttl"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1109/6 ('confirmed by bd') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1109/6",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1109/resolved ('resolved') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1123, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1123"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1109/resolved ('resolved') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1114/1 ('ready and blocked answers') has source 'docs/plans/phase-e/anchors.json': docs/plans/phase-e/anchors.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1114/1",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1114/2 ('read time') has source 'docs/plans/phase-e/anchors.json': docs/plans/phase-e/anchors.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1114/2",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1114/3 ('issues') has source 'docs/plans/phase-e/anchors.json': docs/plans/phase-e/anchors.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1114/3",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1114/4 ('dependencies') has source 'docs/plans/phase-e/anchors.json': docs/plans/phase-e/anchors.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1114/4",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1114/5 ('store') has source 'docs/plans/phase-e/anchors.json': docs/plans/phase-e/anchors.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1114/5",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1114/6 ('materialized ready or blocked state') has source 'docs/plans/phase-e/anchors.json': docs/plans/phase-e/anchors.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1114/6",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1121/0 ('pending outbox create') has source '.sc/judge-jev/author/REQ-BDC-1121/input.json': .sc/judge-jev/author/REQ-BDC-1121/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1121/0",
+        "source": ".sc/judge-jev/author/REQ-BDC-1121/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1121/1 ('locally created issue') has source '.sc/judge-jev/author/REQ-BDC-1121/input.json': .sc/judge-jev/author/REQ-BDC-1121/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1121/1",
+        "source": ".sc/judge-jev/author/REQ-BDC-1121/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1121/2 ('references') has source '.sc/judge-jev/author/REQ-BDC-1121/input.json': .sc/judge-jev/author/REQ-BDC-1121/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1121/2",
+        "source": ".sc/judge-jev/author/REQ-BDC-1121/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1122/expected-revision ('expected revision') has source '.sc/judge-jev/author/REQ-BDC-1122/input-2.json': .sc/judge-jev/author/REQ-BDC-1122/input-2.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1122/expected-revision",
+        "source": ".sc/judge-jev/author/REQ-BDC-1122/input-2.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:REQ-BDC-1122/theirs-revision (\"theirs' revision\") has source '.sc/judge-jev/author/REQ-BDC-1122/input-2.json': .sc/judge-jev/author/REQ-BDC-1122/input-2.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:REQ-BDC-1122/theirs-revision",
+        "source": ".sc/judge-jev/author/REQ-BDC-1122/input-2.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0 ('cached operations') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/1 ('cached write') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt ('Dolt') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/ADR-BDC-1105/owner-design/1 ('sc-invoke') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/ADR-BDC-1105/owner-design/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/0 ('conflict hook') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/1 ('sc-invoke job') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/2 ('sc-cron') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/2",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/3 ('run host function') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/3",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/5 ('sc-compose') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/5",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0 ('cached /v0 read operations') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1 ('cached /v0 write operations') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/NFR-BDC-1102/branch-scopes/acknowledged-cached-write ('acknowledged cached write') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/NFR-BDC-1102/branch-scopes/acknowledged-cached-write",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template ('sc-runtime v0.7.1 template') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1103/owner-design/is_blocked ('is_blocked') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1103/owner-design/is_blocked",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1105/branch-scopes/1 ('branch mount roots') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/branch-scopes/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0 ('project_mismatch') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1 ('invalid_argument') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2 (\"bd's problem body\") has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/0 ('healthz') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/1 ('context') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/0 ('cached capability tokens') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/1 ('unimplemented cached behaviour token') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/2 (\"mount's transport\") has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/2",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/3 ('forwarded capability token') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/3",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/1 ('capability token') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/2 (\"bd's context response\") has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/2",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1107/branch-scopes/0 ('stock bd CLI') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1107/branch-scopes/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1108/branch-scopes/admitted-cached-write ('admitted cached /v0 write') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1108/branch-scopes/admitted-cached-write",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/2 ('offline read closure') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/2",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/0 ('pull') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2 ('pending outbox entry') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1123, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1123"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2 ('pending outbox entry') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3 ('open conflict') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1123, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1123"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3 ('open conflict') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/1 ('both versions') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/1",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/2 ('merged row') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/2",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict ('conflict') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1123, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1123"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict ('conflict') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create ('conflicted create') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job ('conflict hook job') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1115/list-page/sc-storage ('sc-storage') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1115/list-page/sc-storage",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1120/branch-scopes/0 ('mount') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1120/branch-scopes/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1120/branch-scopes/1 ('cached operation') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1120/branch-scopes/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry ('guarded outbox entry') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim ('admitted /v0 claim') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1123, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1123"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim ('admitted /v0 claim') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes-v2/0 ('target') has source '.sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json': .sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes-v2/0",
+        "source": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes-v2/1 ('target context') has source '.sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json': .sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes-v2/1",
+        "source": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes-v2/2 (\"command's operation request\") has source '.sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json': .sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes-v2/2",
+        "source": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/0 ('bd-compatible command set') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/1 ('configured base URL') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/2 ('selected Dolt branch') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/2",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/0 ('offered uncached /v0 request') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/0",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/1 ('undefined /v0 operation') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/2 (\"bd's 503 problem body\") has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/2",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/3 ('db_unavailable') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/3",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v4/validation ('mount, project and protocol validation') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v4/validation",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write ('forwarded write') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/branch-scopes/bd-queries ('bd queries') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/branch-scopes/bd-queries",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch ('Dolt branch') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/branch-scopes/name-format ('<db>@<branch>/<custom>') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/branch-scopes/name-format",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope ('registered scope') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/shared/monty-invoke ('monty-invoke') has source '.sc/judge-jev/review/d4-d6/definition-rulings.json': .sc/judge-jev/review/d4-d6/definition-rulings.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/shared/monty-invoke",
+        "source": ".sc/judge-jev/review/d4-d6/definition-rulings.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/ADR-BDC-1101/1 ('phase D') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/1",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/ADR-BDC-1101/2 ('current crates') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/2",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/ADR-BDC-1102/3 ('BDP') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/3",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/ADR-BDC-1102/4 ('split_verb') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/4",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-2 ('preserved state') has source '.sc/judge-jev/author/NFR-BDC-1102/input.json': .sc/judge-jev/author/NFR-BDC-1102/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-2",
+        "source": ".sc/judge-jev/author/NFR-BDC-1102/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-3 (\"REQ-BDC-1109's delivery rules\") has source '.sc/judge-jev/author/NFR-BDC-1102/input.json': .sc/judge-jev/author/NFR-BDC-1102/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-3",
+        "source": ".sc/judge-jev/author/NFR-BDC-1102/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/NFR-BDC-1103/controlled-inputs ('controlled inputs') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/NFR-BDC-1103/controlled-inputs",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1101/1 ('workspace') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1101/3 ('just new') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/3",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1101/4 ('sc-runtime crates') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/4",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/1 ('store schema') has source '.sc/judge-jev/author/REQ-BDC-1102/input.json': .sc/judge-jev/author/REQ-BDC-1102/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/1",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/2 ('/v0 wire types') has source '.sc/judge-jev/author/REQ-BDC-1102/input.json': .sc/judge-jev/author/REQ-BDC-1102/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/2",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/3 ('conformance fixtures') has source '.sc/judge-jev/author/REQ-BDC-1102/input.json': .sc/judge-jev/author/REQ-BDC-1102/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/3",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/4 ('bd v1.4.2') has source '.sc/judge-jev/author/REQ-BDC-1102/input.json': .sc/judge-jev/author/REQ-BDC-1102/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/4",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/5 ('openapi.v0.yaml') has source '.sc/judge-jev/author/REQ-BDC-1102/input.json': .sc/judge-jev/author/REQ-BDC-1102/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/5",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6 ('--json') has source '.sc/judge-jev/batches/definition-rulings.json': .sc/judge-jev/batches/definition-rulings.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1104/1 ('internal/httpapi/spec/openapi.v0.yaml') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/1",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1104/2 ('handshake') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/2",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1104/3 ('api_version') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/3",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1104/4 ('wire_revision') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/4",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1104/5 ('problem+json') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/5",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1105/1 ('Dolt database') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1105/3 ('mount root') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1105/4 ('project') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/4",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1105/5 ('Bd-Project-Id') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/5",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1105/7 ('bd/Dolt server') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/7",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1106/1 ('GET /v0/beads/context') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1106/1",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1106/3 (\"bd's 404 problem body\") has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1106/3",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1110/1 ('id') has source '.sc/judge-jev/author/REQ-BDC-1110/input.json': .sc/judge-jev/author/REQ-BDC-1110/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/1",
+        "source": ".sc/judge-jev/author/REQ-BDC-1110/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1110/2 (\"bd's algorithm\") has source '.sc/judge-jev/author/REQ-BDC-1110/input.json': .sc/judge-jev/author/REQ-BDC-1110/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/2",
+        "source": ".sc/judge-jev/author/REQ-BDC-1110/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1110/3 ('locally minted id') has source '.sc/judge-jev/author/REQ-BDC-1110/input.json': .sc/judge-jev/author/REQ-BDC-1110/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/3",
+        "source": ".sc/judge-jev/author/REQ-BDC-1110/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1110/4 ('create') has source '.sc/judge-jev/author/REQ-BDC-1110/input.json': .sc/judge-jev/author/REQ-BDC-1110/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/4",
+        "source": ".sc/judge-jev/author/REQ-BDC-1110/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1113/outbox-delivery ('outbox delivery') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1113/outbox-delivery",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1115/2 ('sync') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1115/2",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2 ('remote bd server URL') has source '.sc/judge-jev/author/REQ-BDC-1116/input.json': .sc/judge-jev/author/REQ-BDC-1116/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2",
+        "source": ".sc/judge-jev/author/REQ-BDC-1116/input.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1118/excluded-logic ('cache, store or sync logic') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/excluded-logic",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1118/python-package ('Python package') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/python-package",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1119/mcp-tool ('MCP tool') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1119/mcp-tool",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1119/typed-admin-operation-list ('typed admin operation list') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1119/typed-admin-operation-list",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/1 ('SQLite file') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/1",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/2 ('data directory') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/2",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/10 ('bd serve') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/10",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/11 ('sc-runtime') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/11",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/12 ('sc-beads') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/12",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/13 ('sc-bd-cli') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/13",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/14 ('sc-bd-http') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/14",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/15 ('btit') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/15",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/17 ('base') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/17",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/18 ('ours') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/18",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/19 ('theirs') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/19",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/1 ('bd') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1123, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:phase-e/shared/1",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1123"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/1 ('bd') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/1",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/20 ('Monty') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/20",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/21 ('scope') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/21",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/22 ('bead') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/22",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/2 ('/v0') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/2",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/3 ('daemon') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/3",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/4 ('bdc') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/4",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/5 ('cache') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/5",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/6 ('local store') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1123, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:phase-e/shared/6",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1123"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/6 ('local store') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/6",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/7 ('durable outbox') has source '.sc/judge-jev/batches/definition-rulings.json': .sc/judge-jev/batches/definition-rulings.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/7",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/8 ('outbox entry') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1123, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:phase-e/shared/8",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1123"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/8 ('outbox entry') has source '.sc/judge-jev/batches/definition-rulings.json': .sc/judge-jev/batches/definition-rulings.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/8",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/9 ('bd connect') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/9",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/backend-trait ('backend trait') has source 'docs/plans/phase-e/plan.md': docs/plans/phase-e/plan.md does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/v0-write ('/v0 write') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1123, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:phase-e/shared/v0-write",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1123"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/v0-write ('/v0 write') has source 'docs/plans/phase-e/record-briefs.json': docs/plans/phase-e/record-briefs.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:phase-e/shared/v0-write",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.SOURCE_MISSING",
+        "file": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/record.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1128/claim-conflicts/claim-conflict ('claim conflict') has source '.sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/input.json': .sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/input.json does not exist in the repository",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1128/claim-conflicts/claim-conflict",
+        "source": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/input.json"
+      }
+    ],
+    "notes": [],
+    "checked": [
+      {
+        "kind": "Raptor import index",
+        "path": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/index.json"
+      },
+      {
+        "kind": "crosscheck questions",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/crosscheck.json"
+      },
+      {
+        "kind": "question set",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/dev.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/diag-adr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/diag-nfr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/diag-req.json"
+      },
+      {
+        "kind": "implements questions",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/implements.json"
+      },
+      {
+        "kind": "question set",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/plan.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/quality-adr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/quality-adr.ttl"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/quality-nfr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/quality-nfr.ttl"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/quality-req.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-claim-conflict-records/.codex/skills/judge-jev/assets/questions/quality-req.ttl"
+      },
+      {
+        "kind": "definitions",
+        "path": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl"
+      },
+      {
+        "kind": "definitions",
+        "path": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/record.definitions.ttl"
+      }
+    ],
+    "counts": {
+      "files": 16,
+      "errors": 0,
+      "warnings": 163
+    }
+  }
+}

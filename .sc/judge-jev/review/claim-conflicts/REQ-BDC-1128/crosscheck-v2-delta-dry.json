@@ -1,0 +1,99 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": true,
+    "pairs": 4,
+    "requests": 1,
+    "skipped": [],
+    "request_bodies": [
+      {
+        "model": "jev-latest",
+        "state": {
+          "a": {
+            "id": "REQ-BDC-1128",
+            "text": "- The cache MUST record each claim conflict with base equal to the issue row the local claim was made on, ours equal to the local claimed row, and theirs equal to bd’s current issue row.\n- Until a claim conflict is resolved, the local issue row MUST retain the local claim’s assignee and status.\n- When a conflict hook job is configured, recording a claim conflict MUST run that job as specified by REQ-BDC-1113.\n- For each claim conflict, the cache MUST set the claim’s outbox entry to state `conflict`."
+          }
+        },
+        "questions": {
+          "b1_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1112.s1) is: For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b1_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1112.s1) is: For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b2_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1112.s2) is: The cache MUST keep both versions until the conflict is resolved.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b2_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1112.s2) is: The cache MUST keep both versions until the conflict is resolved.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b3_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1112.s3) is: A resolution MUST choose ours, theirs or a merged row.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b3_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1112.s3) is: A resolution MUST choose ours, theirs or a merged row.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          },
+          "b4_restates": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1112.s4) is: For each conflict, the cache MUST retain its refused outbox entry in state `conflict` until that conflict is resolved under REQ-BDC-1122.. Does record B state an obligation that record A also states, so that one of the two statements could be deleted without losing a requirement?",
+            "criteria": {
+              "yes": "Yes.",
+              "no": "No."
+            }
+          },
+          "b4_relation": {
+            "type": "choice",
+            "instructions": "`a` is record A. Record B (REQ-BDC-1112.s4) is: For each conflict, the cache MUST retain its refused outbox entry in state `conflict` until that conflict is resolved under REQ-BDC-1122.. How do record A and record B relate?",
+            "criteria": {
+              "unrelated": "they govern different behaviour, data or decisions.",
+              "compatible": "they govern the same behaviour, data or decision, and a system can satisfy both at once.",
+              "A restricts B": "A forbids or narrows something B requires or permits, so a system cannot satisfy both.",
+              "B restricts A": "the reverse.",
+              "both": "each forbids or narrows something the other requires or permits."
+            }
+          }
+        }
+      }
+    ]
+  }
+}

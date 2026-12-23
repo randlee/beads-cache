@@ -1,0 +1,34 @@
+{
+  "index": ".sc/judge-jev/review/claim-conflicts/index-v2.json",
+  "index_sha256": "bbcb513e176b05cbd59b02b986396787e12d0ff68201aae52a262f9f2cbddac8",
+  "definitions": ".sc/judge-jev/review/claim-conflicts/definitions-v2.ttl",
+  "definitions_sha256": "4ae94a4bbb313572d889c5ffe2c9de5a2cc0445c4db56a9bdf0c1a6dcd87ad64",
+  "definition_export": ".sc/judge-jev/review/claim-conflicts/definitions-by-record-v2.json",
+  "record_count": 38,
+  "normative_object_changes_from_previous_index": [
+    "REQ-BDC-1112",
+    "REQ-BDC-1123",
+    "REQ-BDC-1128"
+  ],
+  "context_refresh": [
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1107",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1113",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1124"
+  ],
+  "unchanged_objects": 35,
+  "unchanged_objects_and_contexts": 26,
+  "held_record": null,
+  "phase_accepted": false,
+  "source_commit": "b226a919",
+  "definition_ruling": "01MAH1V235WCZV9F51J16GJG9E",
+  "404_and_duty_rulings": [
+    "01MAH1WPCM3DB5X0FAPE979EGP",
+    "01MAH1Y98HNR6G1QCGJD03YGC9"
+  ]
+}

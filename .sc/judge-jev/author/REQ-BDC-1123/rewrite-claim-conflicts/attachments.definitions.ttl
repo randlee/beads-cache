@@ -1,0 +1,2 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/claim-conflicts/daemon> a jj:Attachment ; jj:definition <urn:judge-jev:definition:phase-e/shared/3> ; jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .

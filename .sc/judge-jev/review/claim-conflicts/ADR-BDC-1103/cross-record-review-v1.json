@@ -1,0 +1,714 @@
+{
+  "record_id": "ADR-BDC-1103",
+  "review_version": "claim-conflicts-frozen-full-review",
+  "complete": true,
+  "accepted": true,
+  "scope": "All38 complete Raptor objects and every attached term body freshly read from this frozen snapshot; ADR1103 manually compared with all37 peers. No raw record Markdown used. This is own-record cross-review acceptance, not phase acceptance.",
+  "record_count": 38,
+  "peer_count": 37,
+  "compared_records": [
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127",
+    "REQ-BDC-1128",
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107"
+  ],
+  "index": ".sc/judge-jev/review/claim-conflicts/index.json",
+  "index_sha256": "4370f37b026032a44c1c2543543b4bdce2f3c6489d60068065dc8ef5ac9aeab8",
+  "definitions": ".sc/judge-jev/review/claim-conflicts/definitions.ttl",
+  "definitions_sha256": "44e0e68e4721cf6efb7645789357ba7711cb436e5367be1d2fd154fbca669481",
+  "definition_export": ".sc/judge-jev/review/claim-conflicts/definitions-by-record.json",
+  "definition_export_sha256": "ec1724c0d4456e8b1bac213de50a294c880b36ac34307ebde9cfd2faeb5501c8",
+  "freeze": ".sc/judge-jev/review/claim-conflicts/freeze.json",
+  "freeze_sha256": "647fd6dc53286ceb8afd7303bd0867f38bc4f2389c98918ddc3f2df8fad8b722",
+  "pair_readings": [
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "NFR-BDC-1101"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "compatible",
+      "manual_reasoning": "Cached read/write local responses and no-wait availability, including disconnected use, implement the ADR cached-only local truth. Forwarded availability is explicitly outside scope.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.15,
+      "max_conflict_p": 0.12000000000000001
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "NFR-BDC-1102"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 9,
+      "classification": "compatible",
+      "manual_reasoning": "Crash recovery preserves acknowledged cached writes and their existing outbox states, and resumes1109 delivery rather than resending conflict/refused entries. This refines transactional durability, without promising permanence after a deliberate resolved deletion.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.13,
+      "max_conflict_p": 0.09
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "NFR-BDC-1103"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 1,
+      "classification": "independent_compatible",
+      "manual_reasoning": "Controlled deterministic testing constrains verification of local transactions, pusher and conflicts, without changing persistence or forwarding ownership.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.04
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1101"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 6,
+      "classification": "compatible",
+      "manual_reasoning": "Framework-provided runtime and storage can host cache-domain transactional outbox/pusher logic; the ADR own/test domain code cost does not require replacing sc-runtime services.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.07
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1102"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "independent_compatible",
+      "manual_reasoning": "Pinned schema/wire/fixture provenance is independent of cached versus forwarded commit ownership and does not conflict with the transactional write path.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.02
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1103"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "compatible",
+      "manual_reasoning": "Pinned table names and absence of stored is_blocked/v3 migration permit the local issue/outbox/conflict storage selected by the ADR.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.01
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1104"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 9,
+      "classification": "compatible",
+      "manual_reasoning": "bd HTTP wire compatibility and stock client acceptance permit local cached response semantics and an upstream-forwarded path in the daemon.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.01
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1105"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 14,
+      "classification": "compatible",
+      "manual_reasoning": "Branch-local request confinement and project validation protect both paths; an admitted cached write in the ADR has already passed the project check. Mount aliases do not expand local guarantees to forwarded operations.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.03
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1106"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 9,
+      "classification": "compatible",
+      "manual_reasoning": "The28 cached tokens name implemented operations/behaviours; reachable HTTP adds only forwarded tokens and excludes unsupported cached behaviours. This preserves the ADR cached scope and does not give forwarded writes local durability/offline support.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.08
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1107"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "compatible",
+      "manual_reasoning": "CLI and admin command surfaces are entry points to the same daemon paths. They neither relocate store logic to clients nor require uncached forwarding offline.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.09999999999999999
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1108"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 7,
+      "classification": "compatible",
+      "manual_reasoning": "Local commit, no upstream wait and same-transaction outbox insertion directly implement the ADR architectural choice. Refused400/404/409 requests are outside admission in both definitions. High model overlap reflects architecture and operational requirements, not an obligation to delete either record.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.89,
+      "max_conflict_p": 0.24000000000000002
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1109"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "compatible",
+      "manual_reasoning": "Delivery eligibility, predecessor/after-edge barriers, unavailable retry and no resend after refusal refine the pusher role. The ADR delivery phrase names the component role, not a guarantee that bd accepts a refused entry. A claim in conflict remains stopped until1122 resolution.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.03,
+      "max_conflict_p": 0.1
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1110"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 6,
+      "classification": "compatible",
+      "manual_reasoning": "Local IDs and create-collision conflict handling are cached-create details. Its refreshed exact conflict body includes queued claim refusals for existing issues and excludes deletion claims; this does not contradict ADR divergence/conflict consequences.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.01,
+      "max_conflict_p": 0.14
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1111"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 12,
+      "classification": "compatible",
+      "manual_reasoning": "Scope rows and offline closure provide local data; pending work and open conflicts retain rows, including a now-lost claim conflict. A deletion can remove a row only under its retention guard, compatible with acknowledged writes later reaching a resolved terminal outcome.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.05,
+      "max_conflict_p": 0.17
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1112"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 11,
+      "classification": "compatible",
+      "manual_reasoning": "New shared conflict body includes lost queued claims for existing bd issues. Base/ours/theirs retention and explicit resolution implement the ADR acknowledged-local-write divergence consequence. The ADR contains no revision-only or no-claim-conflict exception, so the refreshed context does not alter its local transaction choice.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.01,
+      "max_conflict_p": 0.14
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1113"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 7,
+      "classification": "compatible",
+      "manual_reasoning": "Configured once-only conflict hooks now naturally apply to claim conflicts through the shared definition. No configured hook means none runs; failure isolation permits other delivery. ADR has no built-in/unconditional notification promise.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.15000000000000002
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1114"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 6,
+      "classification": "compatible",
+      "manual_reasoning": "Ready/blocked computation from stored issues/dependencies at read time fits cached local truth; forbidding materialized answer state leaves ordinary issue/outbox/conflict storage intact.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.08
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1115"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "independent_compatible",
+      "manual_reasoning": "Backend method/async/sync-feature contract is a transport seam; it does not change local cached transaction ownership.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.01
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1116"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 7,
+      "classification": "compatible",
+      "manual_reasoning": "Default CLI transport carries upstream delivery; cached requests are locally acknowledged without invoking it, while1126 defines CLI uncached unavailable handling.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.02
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1117"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "compatible",
+      "manual_reasoning": "Configured remote HTTP transport and no supervised bd server are compatible with local cached handling and upstream pusher/forwarding traffic.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.08
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1118"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 4,
+      "classification": "compatible",
+      "manual_reasoning": "Python is a thin HTTP client and daemon owns cache/store/sync logic. Model restriction probability is dismissed: the ADR never assigns its local persistence or owned domain code to the Python package.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.81
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1119"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 4,
+      "classification": "independent_compatible",
+      "manual_reasoning": "Typed admin-generated MCP tools define another interface, with no change to local commit/outbox versus upstream-only forwarding.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1120"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 7,
+      "classification": "compatible",
+      "manual_reasoning": "Per-mount SQLite opening/idle/reopening is triggered only by cached operations. Forwarded requests do not trigger lifecycle events and are not required to answer from SQLite; compatible with the ADR split.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.06
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1121"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 12,
+      "classification": "compatible",
+      "manual_reasoning": "Attached /v0 write means admitted cached write and excludes forwarded requests. Same-transaction after-edges refine cached transactional persistence. A lost claim conflict blocks dependent work consistently with the refreshed conflict body.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.03,
+      "max_conflict_p": 0.1
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1122"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "compatible",
+      "manual_reasoning": "Conflict resolution changes entry to resolved and rebases later guarded revisions; unguarded claims retain payloads when later sent. The new claim-conflict category can use this resolution boundary even though claims do not carry expected revision. ADR does not require blind retries or automatic acceptance.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.08
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1123"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 10,
+      "classification": "compatible",
+      "manual_reasoning": "Offline admitted claim succeeds locally, then a later refusal for an existing issue becomes a full conflict under1128. Deletion404 resolves the entry before1111 guarded cleanup. No silent replacement remains; the ADR local truth and divergence consequence accommodate both explicit conflict and terminal deletion paths.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.03,
+      "max_conflict_p": 0.19
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1124"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 14,
+      "classification": "compatible",
+      "manual_reasoning": "Scope removal retains beads with pending entries or open conflicts, now including claim conflicts. This protects locally acknowledged work until its resolution and does not store forwarded writes.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.06
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1125"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 12,
+      "classification": "compatible",
+      "manual_reasoning": "Client context discovery and refusal before unsupported operation requests leave local admission semantics intact; supported commands use bd HTTP on selected branch. No cache transaction ownership is assigned to the client.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.01,
+      "max_conflict_p": 0.21
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1126"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 15,
+      "classification": "compatible",
+      "manual_reasoning": "Only validated reachable HTTP uncached requests forward; CLI/unreachable produces503 and undefined valid operations404. An ADR write forwarded under1126 belongs to bd, without local persistence. This neither requires CLI forwarding nor promises uncached offline support.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.2,
+      "max_conflict_p": 0.19
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1127"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "compatible",
+      "manual_reasoning": "Negative local-commit/outbox duties exactly match the ADR forwarded exclusion. Model overlap is intentional architecture versus operational prohibition; the ADR also retains rationale/forces/alternatives and transaction decision.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.91,
+      "max_conflict_p": 0.01
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1128"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 9,
+      "classification": "compatible",
+      "manual_reasoning": "Lost queued claims for existing issues record base/ours/theirs, retain local assignee/status, run configured1113 hook and mark outbox conflict. This is an instance of the ADR local truth plus divergence/conflict cost, not a new upstream acknowledgement precondition. Deleted-issue404 is explicitly outside category, and1109/1122 still own retry/resolution.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.11
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1101"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "compatible",
+      "manual_reasoning": "Regeneration/platform ownership leaves cache-specific persistence logic to be reimplemented and tested, consistent with outbox/pusher/conflict domain cost.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1102"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 10,
+      "classification": "compatible",
+      "manual_reasoning": "One daemon with bd mount/wire contract can host local cached operations and forwarded requests. Neither the decision nor its consequences require all requests local.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.01
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1104"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 9,
+      "classification": "compatible",
+      "manual_reasoning": "Dolt-shaped version preservation and serving local version while open support the ADR divergence consequence, now including claim conflicts through exact shared body. Absent create base remains a separate case.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.01
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1105"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 14,
+      "classification": "compatible",
+      "manual_reasoning": "CLI-first/remoteHTTP-only decision and consequences explicitly distinguish cached caller latency from forwarded waiting. No stale all-callers latency claim remains; pusher pays CLI cost for locally committed cached writes.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.02,
+      "max_conflict_p": 0.1
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1106"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "independent_compatible",
+      "manual_reasoning": "Published backend crates and shared async trait organize upstream transport reuse without changing local commit versus forwarding semantics.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1107"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 15,
+      "classification": "compatible",
+      "manual_reasoning": "Consumer-configured notification extension can react to any recorded conflict, including lost claims, through the shared definition. No shipped hook or unconditional notification is promised; this matches ADR conflict ownership and resolution consequences.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0
+    }
+  ],
+  "source_coverage": {
+    "record_source": "docs/plans/phase-e/record-briefs.json ADR-BDC-1103; author/ADR-BDC-1103/rewrite-branch-scopes/input.json source.clause",
+    "original_scoped_decision": "3e49dbc cached-only local truth and transactional outbox; forwarded1126writes are bd-owned with no local commit or queue1127. Decision/terms preserve this.",
+    "forces": "Slow bd plus VPN/Wi-Fi drops retained in context.",
+    "alternatives": "Named write-through rejected for bd wait; queue outside transaction rejected for crash loss. Both match source.",
+    "positive_consequences": "Availability and crash survival explicitly limited to cached operations/writes; no forwarded offline or durable local claim.",
+    "negative_consequences": "Delayed bd visibility/stale other users, divergence requiring conflict resolution, owned/tested outbox/pusher/conflict code and storage all retained.",
+    "new_owner_claim_ruling": "4934353d: a lost claim for an issue bd still holds is a full conflict, with local claim retained and configured hook reaction;1123/1128 carry this without altering local initial acknowledgement.",
+    "exact_shared_term_ruling": "01MAH1V235WCZV9F51J16GJG9E",
+    "exact_shared_term_verified": true,
+    "all_conflict_term_consumers_same_body": [
+      "REQ-BDC-1110",
+      "REQ-BDC-1111",
+      "REQ-BDC-1112",
+      "REQ-BDC-1113",
+      "REQ-BDC-1121",
+      "REQ-BDC-1122",
+      "REQ-BDC-1123",
+      "REQ-BDC-1124",
+      "REQ-BDC-1128",
+      "ADR-BDC-1103",
+      "ADR-BDC-1104",
+      "ADR-BDC-1107"
+    ],
+    "claim_deletion_rulings": [
+      "01MAH1WPCM3DB5X0FAPE979EGP",
+      "01MAH1Y98HNR6G1QCGJD03YGC9"
+    ],
+    "deletion_boundary": "1123 resolves the deletion-refused claim first, then1111 removal guard; existing-issue claim conflict preserves ours through1128. Neither contradicts durability or local-source choice.",
+    "source_snapshot_commit": "36cdf946",
+    "omissions": [],
+    "invented_obligations": []
+  },
+  "findings": [],
+  "unresolved_findings": [],
+  "review_dimensions_checked": [
+    "duplicates",
+    "contradictions",
+    "gaps",
+    "unnecessary_restrictions",
+    "source_coverage",
+    "term_body_scope"
+  ],
+  "crosscheck": {
+    "dry_success": true,
+    "actual_success": true,
+    "pairs": 93,
+    "requests": 12,
+    "skipped": [],
+    "covered_peer_ids": [
+      "ADR-BDC-1101",
+      "ADR-BDC-1102",
+      "ADR-BDC-1104",
+      "ADR-BDC-1105",
+      "ADR-BDC-1106",
+      "ADR-BDC-1107",
+      "NFR-BDC-1101",
+      "NFR-BDC-1102",
+      "NFR-BDC-1103",
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104",
+      "REQ-BDC-1105",
+      "REQ-BDC-1106",
+      "REQ-BDC-1107",
+      "REQ-BDC-1108",
+      "REQ-BDC-1109",
+      "REQ-BDC-1110",
+      "REQ-BDC-1111",
+      "REQ-BDC-1112",
+      "REQ-BDC-1113",
+      "REQ-BDC-1114",
+      "REQ-BDC-1115",
+      "REQ-BDC-1116",
+      "REQ-BDC-1117",
+      "REQ-BDC-1118",
+      "REQ-BDC-1119",
+      "REQ-BDC-1120",
+      "REQ-BDC-1121",
+      "REQ-BDC-1122",
+      "REQ-BDC-1123",
+      "REQ-BDC-1124",
+      "REQ-BDC-1125",
+      "REQ-BDC-1126",
+      "REQ-BDC-1127",
+      "REQ-BDC-1128"
+    ],
+    "model": "jev-1.14.0",
+    "probabilities_are_leads_only": true,
+    "entry_statement_text_matches_frozen_object": true,
+    "high_overlap_triage": "1108 cached transaction and1127 forwarded exclusion are compatible architectural choice/operational requirements, with distinct ADR rationale/tradeoffs.",
+    "restriction_lead_triage": "1118 Python package forbids store/sync implementation; ADR daemon-domain persistence remains compatible.",
+    "all_other_pairs": "All37 manual pair readings above, regardless of model probabilities."
+  },
+  "rawpaths": {
+    "dry": ".sc/judge-jev/review/claim-conflicts/ADR-BDC-1103/dry-run.json",
+    "actual": ".sc/judge-jev/review/claim-conflicts/ADR-BDC-1103/crosscheck.json"
+  },
+  "quality_gates": "Root runs the three authorized context gates; no duplicate quality judging performed.",
+  "mutations": "Only own review evidence directory; no shared snapshots, records, definitions, commits or bead changes."
+}

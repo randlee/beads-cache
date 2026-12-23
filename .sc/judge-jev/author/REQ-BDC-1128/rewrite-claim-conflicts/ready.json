@@ -1,0 +1,37 @@
+{
+  "record_id": "REQ-BDC-1128",
+  "file": "docs/records/REQ-BDC-1128.md",
+  "sha256": "8148c5ca97e51165bbfe4daa6440351ec1d8000bda27d043c8cc71309fb74f27",
+  "index": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/index.json",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/providers.definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/record.definitions.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.96,
+  "borderline": false,
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Four separate obligations, one statement each, about a claim conflict: a queued claim that bd refuses (already_claimed, not_claimable or a failed precondition) for an issue bd still holds. (1) The cache records the claim conflict with a base row (the issue row the local claim was made on), an ours row (the local claimed row) and a theirs row (bd's current row), as REQ-BDC-1112 stores conflicts. (2) Until the claim conflict is resolved, the local issue row keeps the claim's assignee and status. (3) Recording a claim conflict runs the conflict hook of REQ-BDC-1113. (4) The claim's outbox entry is set to state conflict. (Not sending it again is REQ-BDC-1109's duty and resolution is REQ-BDC-1122's; they are not obligations of this record.) Owner 2026-12-23, verbatim: \"We can not get our changes overwritten with no notify.\" and, approving: \"Approve\" (a claim lost on push is a full conflict; the agent keeps the claim; the hook notifies). (Sources: ANC-012, ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "doctor": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/doctor.json",
+  "quality_pass": true,
+  "status": "quality-ready",
+  "accepted": false,
+  "blocking_question": null,
+  "cross_record_review": {
+    "complete": false,
+    "owner": "parent final 38-record review"
+  },
+  "note": "All three passed runs, record text and private judging context kept unchanged. Parent will adopt the already judged claim-conflict body and IRI as the sole canonical provider in the combined graph; final cross-record review pending."
+}

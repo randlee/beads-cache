@@ -1,0 +1,2021 @@
+{
+  "by_record": {
+    "NFR-BDC-1101": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0",
+        "term": "cached /v0 read operations",
+        "text": "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1",
+        "term": "cached /v0 write operations",
+        "text": "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/6",
+        "term": "local store",
+        "text": "The local database in which beads-cache commits writes before their later delivery to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "NFR-BDC-1102": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1",
+        "term": "cached /v0 write operations",
+        "text": "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1102/branch-scopes/acknowledged-cached-write",
+        "term": "acknowledged cached write",
+        "text": "An admitted cached /v0 write for which a client has received an acknowledgement.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1108/branch-scopes/admitted-cached-write",
+        "term": "admitted cached /v0 write",
+        "text": "A request to one of the cached /v0 write operations that the daemon accepts after its project check and local validation. A request refused with 400, 404 or 409 is not admitted and changes nothing.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-2",
+        "term": "preserved state",
+        "text": "The state an outbox entry had before the daemon crash.",
+        "source": ".sc/judge-jev/author/NFR-BDC-1102/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-3",
+        "term": "REQ-BDC-1109's delivery rules",
+        "text": "The post-restart delivery policy from REQ-BDC-1109: pending entries are delivered under its rules, while refused or conflict entries are not sent again.",
+        "source": ".sc/judge-jev/author/NFR-BDC-1102/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/6",
+        "term": "local store",
+        "text": "The local database in which beads-cache commits writes before their later delivery to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      }
+    ],
+    "NFR-BDC-1103": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/NFR-BDC-1103/controlled-inputs",
+        "term": "controlled inputs",
+        "text": "Inputs explicitly supplied by the test to drive the logic, without dependence on sleeps, real time, races, event-loop ordering or load.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1101": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template",
+        "term": "sc-runtime v0.7.1 template",
+        "text": "The sc-runtime application template at v0.7.1.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/1",
+        "term": "workspace",
+        "text": "The beads-cache workspace generated for this phase.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/3",
+        "term": "just new",
+        "text": "The command used to generate the workspace from the template.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1101/4",
+        "term": "sc-runtime crates",
+        "text": "The sc-runtime framework crates providing the daemon, config, logging, transport and storage.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/11",
+        "term": "sc-runtime",
+        "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1102": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/1",
+        "term": "store schema",
+        "text": "The schema used by the beads-cache store; this record takes it from bd v1.4.2.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/2",
+        "term": "/v0 wire types",
+        "text": "The types generated from bd v1.4.2's openapi.v0.yaml for the /v0 HTTP API.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/3",
+        "term": "conformance fixtures",
+        "text": "The recorded bd v1.4.2 --json output used as fixtures.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/4",
+        "term": "bd v1.4.2",
+        "text": "Release v1.4.2 of the bd issue tracker.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/5",
+        "term": "openapi.v0.yaml",
+        "text": "The OpenAPI specification file of bd v1.4.2 named as the generation source for /v0 wire types.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1102/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6",
+        "term": "--json",
+        "text": "The bd CLI flag that requests JSON output.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1103": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1103/1",
+        "term": "store-sqlite migrations",
+        "text": "The migrations that establish the beads-cache SQLite store schema.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1103/2",
+        "term": "bd v1.4.2 schema v74",
+        "text": "The table and column layout of bd release v1.4.2 at schema version v74.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1103/3",
+        "term": "BD-CACHE v3 schema",
+        "text": "The prior version 3 cache schema that is excluded as a migration source.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1114/5",
+        "term": "store",
+        "text": "The beads-cache persistence layer holding issues and dependencies.",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1103/owner-design/is_blocked",
+        "term": "is_blocked",
+        "text": "The stored blocked-state column excluded from the cache by decision D-1.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      }
+    ],
+    "REQ-BDC-1104": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/1",
+        "term": "internal/httpapi/spec/openapi.v0.yaml",
+        "text": "The OpenAPI document in bd v1.4.2 that defines its /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/2",
+        "term": "handshake",
+        "text": "The client/server handshake governed by the pinned bd OpenAPI document.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/3",
+        "term": "api_version",
+        "text": "The handshake field whose value is v0 in the pinned bd protocol.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/4",
+        "term": "wire_revision",
+        "text": "The handshake field whose value is 2 in the pinned bd protocol.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/5",
+        "term": "problem+json",
+        "text": "The JSON problem error-body format required by the pinned bd protocol.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/9",
+        "term": "bd connect",
+        "text": "The stock bd command that connects a bd client to a bd HTTP server.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1105": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/branch-scopes/1",
+        "term": "branch mount roots",
+        "text": "The mount /db/<db>@<branch>, where db names the Dolt database and branch names its Dolt branch; the database's default branch also has the mount /db/<db>.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0",
+        "term": "project_mismatch",
+        "text": "The reason in bd's problem body for a request whose Bd-Project-Id names a different project.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1",
+        "term": "invalid_argument",
+        "text": "The code in bd's problem body for a request whose Bd-Project-Id names a different project.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2",
+        "term": "bd's problem body",
+        "text": "The bd response body used to refuse a request whose Bd-Project-Id names a different project.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/0",
+        "term": "healthz",
+        "text": "The health endpoint of bd's HTTP server, exempt from the Bd-Project-Id check.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/1",
+        "term": "context",
+        "text": "The context endpoint of bd's HTTP server, exempt from the Bd-Project-Id check.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch",
+        "term": "Dolt branch",
+        "text": "A branch of a Dolt database, rather than a Git branch.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "term": "Dolt database",
+        "text": "A named database of the bd/Dolt server that the daemon serves.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+        "term": "mount root",
+        "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/4",
+        "term": "project",
+        "text": "The bd serve project corresponding to a Dolt database at its mount root.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/5",
+        "term": "Bd-Project-Id",
+        "text": "The request header that names the project addressed by the request.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/7",
+        "term": "bd/Dolt server",
+        "text": "One bd server whose Dolt databases are all served by one beads-cache daemon.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/10",
+        "term": "bd serve",
+        "text": "The bd HTTP server command.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1106": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/0",
+        "term": "cached capability tokens",
+        "text": "The bd 1.4.2 capability tokens for implemented cached operations and behaviours: issues.list, issues.get, ready.list, ready.count, blocked.list, dependencies.blocking, issues.related, dependencies.list, issues.create, issues.batchCreate, issues.update, issues.claim, issues.claimNext, issues.release, issues.heartbeat, issues.batchClose, issues.close, issues.reopen, issues.delete, dependencies.add, dependencies.remove, issues.addComment, project.enforce, issues.list.search, issues.update.claim, issues.list.title, issues.list.ids, issues.list.noAssignee. The served context route has no capability token.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/1",
+        "term": "unimplemented cached behaviour token",
+        "text": "A bd 1.4.2 capability token for behaviour of a cached operation that the daemon does not implement, even when bd reports that token.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/2",
+        "term": "mount's transport",
+        "text": "The bd backend selected for the addressed Dolt database-and-branch mount.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v3/3",
+        "term": "forwarded capability token",
+        "text": "A capability token bd reports for an operation the daemon forwards under REQ-BDC-1126; behaviour tokens of cached operations are excluded.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/1",
+        "term": "capability token",
+        "text": "A capability name in the capabilities array of a bd 1.4.2 context response.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/2",
+        "term": "bd's context response",
+        "text": "The response bd gives to GET /v0/beads/context.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1106/1",
+        "term": "GET /v0/beads/context",
+        "text": "The HTTP request that returns the daemon capability list.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/14",
+        "term": "sc-bd-http",
+        "text": "The crate implementing the shared backend trait over a configured remote bd HTTP server.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1107": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1107/2",
+        "term": "bdc cache",
+        "text": "The cache command group of the bdc executable.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1107/3",
+        "term": "bdc daemon",
+        "text": "The daemon command group of the bdc executable.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1107/branch-scopes/0",
+        "term": "stock bd CLI",
+        "text": "The unmodified bd 1.4.2 command-line executable.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/0",
+        "term": "bd-compatible command set",
+        "text": "The bd commands create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list and label add/remove/list.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/4",
+        "term": "bdc",
+        "text": "The beads-cache command-line executable for cache administration and daemon commands.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/9",
+        "term": "bd connect",
+        "text": "The stock bd command that connects a bd client to a bd HTTP server.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1108": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1",
+        "term": "cached /v0 write operations",
+        "text": "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1108/branch-scopes/admitted-cached-write",
+        "term": "admitted cached /v0 write",
+        "text": "A request to one of the cached /v0 write operations that the daemon accepts after its project check and local validation. A request refused with 400, 404 or 409 is not admitted and changes nothing.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/6",
+        "term": "local store",
+        "text": "The local database in which beads-cache commits writes before their later delivery to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      }
+    ],
+    "REQ-BDC-1109": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/1",
+        "term": "pusher",
+        "text": "The component that delivers outbox entries to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/2",
+        "term": "after-edge",
+        "text": "A dependency from one outbox entry to another entry that must be confirmed by bd or in state resolved before the dependent entry is delivered.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/3",
+        "term": "pending",
+        "text": "The outbox state in which an entry remains eligible for a later delivery attempt.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/4",
+        "term": "next push",
+        "text": "The next execution of the pusher that delivers pending outbox entries.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/6",
+        "term": "confirmed by bd",
+        "text": "Accepted by bd after delivery.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+        "term": "resolved",
+        "text": "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      }
+    ],
+    "REQ-BDC-1110": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/1",
+        "term": "id",
+        "text": "The identifier assigned to a bd issue.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1110/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/2",
+        "term": "bd's algorithm",
+        "text": "The specified local identifier algorithm: sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1110/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/3",
+        "term": "locally minted id",
+        "text": "An issue identifier minted by beads-cache when the issue is created locally.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1110/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1110/4",
+        "term": "create",
+        "text": "The issue-creation operation delivered from beads-cache to bd.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1110/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1111": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1114/1",
+        "term": "ready and blocked answers",
+        "text": "The results returned by the ready and blocked read operations.",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/2",
+        "term": "offline read closure",
+        "text": "The beads needed transitively to compute the ready and blocked answers for a bead returned by a registered scope\u2019s queries without contacting bd: blockers, ancestors and waits-for gate children.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/0",
+        "term": "pull",
+        "text": "A traversal that fetches matching issues and their dependency context from bd into the cache.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+        "term": "pending outbox entry",
+        "text": "An outbox entry in pending state, awaiting delivery and confirmation by bd.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+        "term": "open conflict",
+        "text": "A recorded conflict that has not been resolved.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch",
+        "term": "Dolt branch",
+        "text": "A branch of a Dolt database, rather than a Git branch.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope",
+        "term": "registered scope",
+        "text": "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/22",
+        "term": "bead",
+        "text": "A bd issue.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      }
+    ],
+    "REQ-BDC-1112": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/1",
+        "term": "both versions",
+        "text": "The local version and the colliding bd version, represented by ours and theirs.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/2",
+        "term": "merged row",
+        "text": "A resolution row combining the local and bd versions.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create",
+        "term": "conflicted create",
+        "text": "A local create refused by bd because bd already holds its id.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/17",
+        "term": "base",
+        "text": "The common prior issue row used to represent a local/bd conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/18",
+        "term": "ours",
+        "text": "The locally changed issue row in a stored conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/19",
+        "term": "theirs",
+        "text": "The bd-side issue row in a stored conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/22",
+        "term": "bead",
+        "text": "A bd issue.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1113": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create",
+        "term": "conflicted create",
+        "text": "A local create refused by bd because bd already holds its id.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job",
+        "term": "conflict hook job",
+        "text": "The configured job run when a conflict is recorded.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1113/outbox-delivery",
+        "term": "outbox delivery",
+        "text": "Delivery of stored outbox entries to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/17",
+        "term": "base",
+        "text": "The common prior issue row used to represent a local/bd conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/18",
+        "term": "ours",
+        "text": "The locally changed issue row in a stored conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/19",
+        "term": "theirs",
+        "text": "The bd-side issue row in a stored conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1114": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1114/1",
+        "term": "ready and blocked answers",
+        "text": "The results returned by the ready and blocked read operations.",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1114/2",
+        "term": "read time",
+        "text": "When a ready or blocked read is performed.",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1114/3",
+        "term": "issues",
+        "text": "The bd issue rows used to compute ready and blocked answers.",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1114/4",
+        "term": "dependencies",
+        "text": "The relationships between issues used to compute ready and blocked answers.",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1114/5",
+        "term": "store",
+        "text": "The beads-cache persistence layer holding issues and dependencies.",
+        "source": "docs/plans/phase-e/anchors.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1114/6",
+        "term": "materialized ready or blocked state",
+        "text": "Ready or blocked answer state kept in the store rather than computed for the read.",
+        "source": "docs/plans/phase-e/anchors.json"
+      }
+    ],
+    "REQ-BDC-1115": [
+      {
+        "iri": "urn:judge-jev:definition:ADR-BDC-1106/tokio",
+        "term": "tokio",
+        "text": "The async runtime used by both btit and beads-cache.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1115/list-page/sc-storage",
+        "term": "sc-storage",
+        "text": "The storage crate used as the reference for the sync Cargo feature.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1115/2",
+        "term": "sync",
+        "text": "The Cargo feature that gates the blocking variant of the backend trait.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/12",
+        "term": "sc-beads",
+        "text": "The shared crate that defines the backend trait used by beads-cache and btit.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+        "term": "backend trait",
+        "text": "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1116": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6",
+        "term": "--json",
+        "text": "The bd CLI flag that requests JSON output.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2",
+        "term": "remote bd server URL",
+        "text": "The configured URL of a remote bd server, whose absence selects the CLI transport.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1116/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/12",
+        "term": "sc-beads",
+        "text": "The shared crate that defines the backend trait used by beads-cache and btit.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/13",
+        "term": "sc-bd-cli",
+        "text": "The crate implementing the shared backend trait by invoking the bd command-line interface.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+        "term": "backend trait",
+        "text": "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1117": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/2",
+        "term": "remote bd server URL",
+        "text": "The configured URL of a remote bd server, whose absence selects the CLI transport.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1116/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/10",
+        "term": "bd serve",
+        "text": "The bd HTTP server command.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/12",
+        "term": "sc-beads",
+        "text": "The shared crate that defines the backend trait used by beads-cache and btit.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/14",
+        "term": "sc-bd-http",
+        "text": "The crate implementing the shared backend trait over a configured remote bd HTTP server.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+        "term": "backend trait",
+        "text": "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1118": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/excluded-logic",
+        "term": "cache, store or sync logic",
+        "text": "Code implementing caching, storage or synchronization rather than issuing HTTP client requests to the daemon.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1118/python-package",
+        "term": "Python package",
+        "text": "The beads-cache Python bindings package described by plan section 2 and task E3.2 as a thin HTTP client of the daemon's /v0 API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1119": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1119/mcp-tool",
+        "term": "MCP tool",
+        "text": "A tool exposed by the daemon through its MCP interface.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1119/typed-admin-operation-list",
+        "term": "typed admin operation list",
+        "text": "The list of typed administrative operations registered with sc-runtime.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/11",
+        "term": "sc-runtime",
+        "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1120": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0",
+        "term": "cached /v0 read operations",
+        "text": "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1",
+        "term": "cached /v0 write operations",
+        "text": "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1120/branch-scopes/0",
+        "term": "mount",
+        "text": "One Dolt database and one branch served at the mount root specified by REQ-BDC-1105.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1120/branch-scopes/1",
+        "term": "cached operation",
+        "text": "One of the cached /v0 read operations or cached /v0 write operations of REQ-BDC-1106. Only requests to these operations count as opening, idle-interval and reopening events; forwarded requests under REQ-BDC-1126 do not.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "term": "Dolt database",
+        "text": "A named database of the bd/Dolt server that the daemon serves.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/1",
+        "term": "SQLite file",
+        "text": "A file containing a SQLite database.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/2",
+        "term": "data directory",
+        "text": "The directory denoted by <data> in the plan's <data>/<db>.sqlite file layout.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1121": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/2",
+        "term": "after-edge",
+        "text": "A dependency from one outbox entry to another entry that must be confirmed by bd or in state resolved before the dependent entry is delivered.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/3",
+        "term": "pending",
+        "text": "The outbox state in which an entry remains eligible for a later delivery attempt.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/5",
+        "term": "refused",
+        "text": "The retained outbox state for an entry bd refused.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1109/definitions-3.ttl"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1121/0",
+        "term": "pending outbox create",
+        "text": "An outbox entry in pending state for the creation of an issue created locally.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1121/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1121/1",
+        "term": "locally created issue",
+        "text": "An issue created by a local write before its create is delivered to bd.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1121/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1121/2",
+        "term": "references",
+        "text": "The write names the local issue as a dependency target, in a create parent_id or dependencies field, or as the parent in a child id of the form parent.N.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1121/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/v0-write",
+        "term": "/v0 write",
+        "text": "An admitted request to a cached write operation in REQ-BDC-1106, after the project check and local validation. Requests answered with 400, 404 or 409 are not writes: they commit nothing and enqueue nothing. Forwarded writes are excluded.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      }
+    ],
+    "REQ-BDC-1122": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/3",
+        "term": "pending",
+        "text": "The outbox state in which an entry remains eligible for a later delivery attempt.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+        "term": "resolved",
+        "text": "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1122/expected-revision",
+        "term": "expected revision",
+        "text": "The revision supplied with delivery as the revision expected at bd.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1122/input-2.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1122/theirs-revision",
+        "term": "theirs' revision",
+        "text": "The revision of the bd-side issue row stored as theirs for the resolved conflict.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1122/input-2.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry",
+        "term": "guarded outbox entry",
+        "text": "An outbox entry for an update, close or reopen write carrying an expected revision. Claim, release, heartbeat, comment and dependency-add entries carry no expected revision and are outside this category.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      }
+    ],
+    "REQ-BDC-1123": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+        "term": "resolved",
+        "text": "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+        "term": "pending outbox entry",
+        "text": "An outbox entry in pending state, awaiting delivery and confirmation by bd.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+        "term": "open conflict",
+        "text": "A recorded conflict that has not been resolved.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim",
+        "term": "admitted /v0 claim",
+        "text": "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon\u2019s request validation, including the Bd-Project-Id check of REQ-BDC-1105.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/6",
+        "term": "local store",
+        "text": "The local database in which beads-cache commits writes before their later delivery to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/v0-write",
+        "term": "/v0 write",
+        "text": "An admitted request to a cached write operation in REQ-BDC-1106, after the project check and local validation. Requests answered with 400, 404 or 409 are not writes: they commit nothing and enqueue nothing. Forwarded writes are excluded.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      }
+    ],
+    "REQ-BDC-1124": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+        "term": "pending outbox entry",
+        "text": "An outbox entry in pending state, awaiting delivery and confirmation by bd.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+        "term": "open conflict",
+        "text": "A recorded conflict that has not been resolved.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/bd-queries",
+        "term": "bd queries",
+        "text": "The queries associated with a scope to select its beads.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch",
+        "term": "Dolt branch",
+        "text": "A branch of a Dolt database, rather than a Git branch.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/name-format",
+        "term": "<db>@<branch>/<custom>",
+        "text": "A scope name whose db is the Dolt database name, branch is the Dolt branch name and custom is the custom scope name.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope",
+        "term": "registered scope",
+        "text": "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "term": "Dolt database",
+        "text": "A named database of the bd/Dolt server that the daemon serves.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/7",
+        "term": "bd/Dolt server",
+        "text": "One bd server whose Dolt databases are all served by one beads-cache daemon.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/21",
+        "term": "scope",
+        "text": "A configured filter selecting a subset of bd issues.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/22",
+        "term": "bead",
+        "text": "A bd issue.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      }
+    ],
+    "REQ-BDC-1125": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/1",
+        "term": "capability token",
+        "text": "A capability name in the capabilities array of a bd 1.4.2 context response.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes-v2/0",
+        "term": "target",
+        "text": "The destination at the configured base URL, which may be the daemon or a bd serve host.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes-v2/1",
+        "term": "target context",
+        "text": "The capabilities advertised by the target in its GET /v0/beads/context response.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes-v2/2",
+        "term": "command's operation request",
+        "text": "The /v0 HTTP request that executes the command, excluding the GET /v0/beads/context capability handshake, which is permitted before refusing an unsupported argument.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/0",
+        "term": "bd-compatible command set",
+        "text": "The bd commands create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list and label add/remove/list.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/1",
+        "term": "configured base URL",
+        "text": "The configured destination URL for bd-compatible commands, pointing to the daemon or a bd serve host.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/2",
+        "term": "selected Dolt branch",
+        "text": "The Dolt branch selected in the repository's .beads/ configuration.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6",
+        "term": "--json",
+        "text": "The bd CLI flag that requests JSON output.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/10",
+        "term": "bd serve",
+        "text": "The bd HTTP server command.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/4",
+        "term": "bdc",
+        "text": "The beads-cache command-line executable for cache administration and daemon commands.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1126": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0",
+        "term": "cached /v0 read operations",
+        "text": "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1",
+        "term": "cached /v0 write operations",
+        "text": "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/0",
+        "term": "offered uncached /v0 request",
+        "text": "A request for an operation defined in bd 1.4.2's openapi.v0.yaml, other than the cached /v0 read operations and cached /v0 write operations.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/1",
+        "term": "undefined /v0 operation",
+        "text": "An operation that bd 1.4.2's openapi.v0.yaml does not define.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/2",
+        "term": "bd's 503 problem body",
+        "text": "The bd 1.4.2 problem+json response with HTTP status 503 for an unreachable database.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/3",
+        "term": "db_unavailable",
+        "text": "The bd 1.4.2 error code for an unreachable database.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v4/validation",
+        "term": "mount, project and protocol validation",
+        "text": "The daemon's checks of the request's mount, project and protocol before the forwarding response rules apply; the project check is the Bd-Project-Id check of REQ-BDC-1105.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1104/5",
+        "term": "problem+json",
+        "text": "The JSON problem error-body format required by the pinned bd protocol.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+        "term": "mount root",
+        "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1106/3",
+        "term": "bd's 404 problem body",
+        "text": "The HTTP 404 problem response body bd returns for an unimplemented operation.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/13",
+        "term": "sc-bd-cli",
+        "text": "The crate implementing the shared backend trait by invoking the bd command-line interface.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/14",
+        "term": "sc-bd-http",
+        "text": "The crate implementing the shared backend trait over a configured remote bd HTTP server.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "REQ-BDC-1127": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write",
+        "term": "forwarded write",
+        "text": "A write request for an operation that the daemon does not cache, forwarded unchanged to bd under REQ-BDC-1126.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/6",
+        "term": "local store",
+        "text": "The local database in which beads-cache commits writes before their later delivery to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/7",
+        "term": "durable outbox",
+        "text": "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      }
+    ],
+    "REQ-BDC-1128": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job",
+        "term": "conflict hook job",
+        "text": "The configured job run when a conflict is recorded.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1128/claim-conflicts/claim-conflict",
+        "term": "claim conflict",
+        "text": "A queued claim that bd refuses with already_claimed, not_claimable or a failed precondition while the issue still exists in bd. A 404 refusal because the issue is absent is not a claim conflict.",
+        "source": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/input.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/17",
+        "term": "base",
+        "text": "The common prior issue row used to represent a local/bd conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/18",
+        "term": "ours",
+        "text": "The locally changed issue row in a stored conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/19",
+        "term": "theirs",
+        "text": "The bd-side issue row in a stored conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      }
+    ],
+    "ADR-BDC-1101": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template",
+        "term": "sc-runtime v0.7.1 template",
+        "text": "The sc-runtime application template at v0.7.1.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/1",
+        "term": "phase D",
+        "text": "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1101/2",
+        "term": "current crates",
+        "text": "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/11",
+        "term": "sc-runtime",
+        "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "ADR-BDC-1102": [
+      {
+        "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/3",
+        "term": "BDP",
+        "text": "The experimental protocol available only on bd main and deferred beyond this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/ADR-BDC-1102/4",
+        "term": "split_verb",
+        "text": "The workaround needed for bd routes kept outside sc-runtime\u2019s generated OpenAPI.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+        "term": "Dolt database",
+        "text": "A named database of the bd/Dolt server that the daemon serves.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/3",
+        "term": "mount root",
+        "text": "The database-specific URL root under which one Dolt database behaves as one bd serve project.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/11",
+        "term": "sc-runtime",
+        "text": "The upstream framework supplying daemon, configuration, logging, transport and storage crates.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/9",
+        "term": "bd connect",
+        "text": "The stock bd command that connects a bd client to a bd HTTP server.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "ADR-BDC-1103": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/1",
+        "term": "pusher",
+        "text": "The component that delivers outbox entries to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0",
+        "term": "cached operations",
+        "text": "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/1",
+        "term": "cached write",
+        "text": "An admitted request to a cached /v0 write operation of REQ-BDC-1106 after the project check and local validation. Requests answered with 400, 404 or 409 are not admitted cached writes.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0",
+        "term": "cached /v0 read operations",
+        "text": "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1",
+        "term": "cached /v0 write operations",
+        "text": "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/6",
+        "term": "local store",
+        "text": "The local database in which beads-cache commits writes before their later delivery to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/7",
+        "term": "durable outbox",
+        "text": "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/8",
+        "term": "outbox entry",
+        "text": "A stored record of one local write and its current delivery or resolution state.",
+        "source": ".sc/judge-jev/batches/definition-rulings.json"
+      }
+    ],
+    "ADR-BDC-1104": [
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1104/dolt",
+        "term": "Dolt",
+        "text": "The database backing bd and the model for storing conflict rows as base, ours and theirs.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/1",
+        "term": "both versions",
+        "text": "The local version and the colliding bd version, represented by ours and theirs.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create",
+        "term": "conflicted create",
+        "text": "A local create refused by bd because bd already holds its id.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/17",
+        "term": "base",
+        "text": "The common prior issue row used to represent a local/bd conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/18",
+        "term": "ours",
+        "text": "The locally changed issue row in a stored conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/19",
+        "term": "theirs",
+        "text": "The bd-side issue row in a stored conflict.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/5",
+        "term": "cache",
+        "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "ADR-BDC-1105": [
+      {
+        "iri": "urn:judge-jev:definition:REQ-BDC-1109/1",
+        "term": "pusher",
+        "text": "The component that delivers outbox entries to bd.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0",
+        "term": "cached operations",
+        "text": "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1105/owner-design/1",
+        "term": "sc-invoke",
+        "text": "The invocation component whose scope excludes process management for a local bd serve.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0",
+        "term": "cached /v0 read operations",
+        "text": "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1",
+        "term": "cached /v0 write operations",
+        "text": "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/3",
+        "term": "db_unavailable",
+        "text": "The bd 1.4.2 error code for an unreachable database.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/shared/monty-invoke",
+        "term": "monty-invoke",
+        "text": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers.",
+        "source": ".sc/judge-jev/review/d4-d6/definition-rulings.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/10",
+        "term": "bd serve",
+        "text": "The bd HTTP server command.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/13",
+        "term": "sc-bd-cli",
+        "text": "The crate implementing the shared backend trait by invoking the bd command-line interface.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/14",
+        "term": "sc-bd-http",
+        "text": "The crate implementing the shared backend trait over a configured remote bd HTTP server.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/2",
+        "term": "/v0",
+        "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/20",
+        "term": "Monty",
+        "text": "The script runtime used for configured jobs and hooks.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "ADR-BDC-1106": [
+      {
+        "iri": "urn:judge-jev:definition:ADR-BDC-1106/sync",
+        "term": "sync feature",
+        "text": "The Cargo feature named sync that accompanies the default async backend trait.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:ADR-BDC-1106/tokio",
+        "term": "tokio",
+        "text": "The async runtime used by both btit and beads-cache.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/12",
+        "term": "sc-beads",
+        "text": "The shared crate that defines the backend trait used by beads-cache and btit.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/13",
+        "term": "sc-bd-cli",
+        "text": "The crate implementing the shared backend trait by invoking the bd command-line interface.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/14",
+        "term": "sc-bd-http",
+        "text": "The crate implementing the shared backend trait over a configured remote bd HTTP server.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/15",
+        "term": "btit",
+        "text": "The other application sharing the sc-beads backend crates with beads-cache.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/backend-trait",
+        "term": "backend trait",
+        "text": "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ],
+    "ADR-BDC-1107": [
+      {
+        "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/3",
+        "term": "agent tooling",
+        "text": "Consumer-specific tooling where agent messaging lives outside the product code.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/4",
+        "term": "agent messaging",
+        "text": "Messaging a consumer uses to notify a person or agent about a recorded conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/6",
+        "term": "product code",
+        "text": "The beads-cache implementation, as distinct from consumer-specific agent tooling.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/7",
+        "term": "bdc cache conflicts list",
+        "text": "The cache administration command that lists recorded conflicts.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:ADR-BDC-1107/expanded/8",
+        "term": "bd hooks",
+        "text": "The hooks provided by bd, considered here as an alternative notification path for cache conflicts.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/0",
+        "term": "conflict hook",
+        "text": "A consumer-configured sc-invoke job run when a conflict is recorded.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/1",
+        "term": "sc-invoke job",
+        "text": "The configured job model used for the conflict hook and cron.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/2",
+        "term": "sc-cron",
+        "text": "The jobs whose configuration model is also used for the conflict hook.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/3",
+        "term": "run host function",
+        "text": "A host function through which a consumer's Monty script calls commands named in configuration, using configured argv without a shell.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/5",
+        "term": "sc-compose",
+        "text": "The tool the first consumer may use to render an agent message.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+        "term": "conflict",
+        "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+        "source": "docs/plans/phase-e/record-briefs.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:beads-cache/shared/monty-invoke",
+        "term": "monty-invoke",
+        "text": "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers.",
+        "source": ".sc/judge-jev/review/d4-d6/definition-rulings.json"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/1",
+        "term": "bd",
+        "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/20",
+        "term": "Monty",
+        "text": "The script runtime used for configured jobs and hooks.",
+        "source": "docs/plans/phase-e/plan.md"
+      },
+      {
+        "iri": "urn:judge-jev:definition:phase-e/shared/3",
+        "term": "daemon",
+        "text": "The beads-cache server that serves the bd /v0 HTTP API.",
+        "source": "docs/plans/phase-e/plan.md"
+      }
+    ]
+  },
+  "records": 38,
+  "unique_nodes": 154,
+  "export_verified": true
+}

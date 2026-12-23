@@ -1,0 +1,56 @@
+[
+  {
+    "term": "cache",
+    "iri": "urn:judge-jev:definition:phase-e/shared/5",
+    "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+    "provider": ".sc/judge-jev/review/claim-conflicts/authorized-providers.ttl"
+  },
+  {
+    "term": "bd",
+    "iri": "urn:judge-jev:definition:phase-e/shared/1",
+    "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+    "provider": ".sc/judge-jev/review/claim-conflicts/authorized-providers.ttl"
+  },
+  {
+    "term": "base",
+    "iri": "urn:judge-jev:definition:phase-e/shared/17",
+    "text": "The common prior issue row used to represent a local/bd conflict.",
+    "provider": ".sc/judge-jev/review/claim-conflicts/authorized-providers.ttl"
+  },
+  {
+    "term": "ours",
+    "iri": "urn:judge-jev:definition:phase-e/shared/18",
+    "text": "The locally changed issue row in a stored conflict.",
+    "provider": ".sc/judge-jev/review/claim-conflicts/authorized-providers.ttl"
+  },
+  {
+    "term": "theirs",
+    "iri": "urn:judge-jev:definition:phase-e/shared/19",
+    "text": "The bd-side issue row in a stored conflict.",
+    "provider": ".sc/judge-jev/review/claim-conflicts/authorized-providers.ttl"
+  },
+  {
+    "term": "conflict",
+    "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+    "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+    "provider": ".sc/judge-jev/review/claim-conflicts/authorized-providers.ttl"
+  },
+  {
+    "term": "outbox entry",
+    "iri": "urn:judge-jev:definition:phase-e/shared/8",
+    "text": "A stored record of one local write and its current delivery or resolution state.",
+    "provider": ".sc/judge-jev/review/claim-conflicts/authorized-providers.ttl"
+  },
+  {
+    "term": "conflict hook job",
+    "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job",
+    "text": "The configured job run when a conflict is recorded.",
+    "provider": ".sc/judge-jev/review/claim-conflicts/authorized-providers.ttl"
+  },
+  {
+    "term": "claim conflict",
+    "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1128/claim-conflicts/claim-conflict",
+    "text": "A queued claim that bd refuses with already_claimed, not_claimable or a failed precondition while the issue still exists in bd. A 404 refusal because the issue is absent is not a claim conflict.",
+    "provider": ".sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/record.definitions.ttl"
+  }
+]
