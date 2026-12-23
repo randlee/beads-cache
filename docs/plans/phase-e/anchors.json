@@ -517,7 +517,7 @@
       "id": "ANC-013",
       "source_type": "ANC",
       "source_ref": null,
-      "statement": "The cache holds every bead matching a configured scope, plus every bead it needs to answer ready and blocked for those beads offline: blockers, ancestors and waits-for gate children, transitively. Any bead with pending local work stays until bd confirms the write or the conflict is resolved. The cache does not hold the rest of the bd store.",
+      "statement": "A pull must store the beads a scope's queries return, plus the beads needed to answer ready and blocked for them offline.",
       "quote": "bdc only works on filtered list + bd blocking, not entire store.",
       "kind": "prohibition",
       "stated_by": "Rand",
@@ -531,7 +531,7 @@
         "fail": []
       },
       "question_overrides": {},
-      "version": 2,
+      "version": 3,
       "status": "locked",
       "promoted_to": null,
       "beads": {
@@ -556,6 +556,12 @@
           "event": "revised",
           "status": "locked",
           "note": "v2: offline closure (ancestors, gate children) and pending-work retention (D-7); owner Rand: \"cache is a local copy/source of truth of bd data. it works when bd not reachable due to network connectivity\"; \"lock\""
+        },
+        {
+          "at": "2026-12-23T01:00:00+00:00",
+          "event": "revised",
+          "status": "locked",
+          "note": "v3: split; retention moved to ANC-021 and ANC-022; owner Rand: \"Lock\""
         }
       ]
     },
@@ -876,6 +882,76 @@
           "event": "locked",
           "status": "locked",
           "note": "owner: \"lock anc-020\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-021",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "A cached bead with a pending outbox entry or an open conflict stays in the cache until bd confirms the write or the conflict is resolved.",
+      "quote": "aren't we keeping everything in the cache until the work is complete?",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T01:00:00+00:00",
+          "event": "created",
+          "status": "locked",
+          "note": "split from ANC-013 v2; owner Rand: \"Lock\""
+        }
+      ]
+    },
+    {
+      "id": "ANC-022",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "Every bead a scope's queries return, with its blockers, stays in the cache until that scope's phase is closed, even after a query stops returning it.",
+      "quote": "On anc-022 - brads stay in cache until phase is closed.  Cache runs off a set of queries and all results + blockers remain in cache until 'phase' is closed",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T01:00:00+00:00",
+          "event": "created",
+          "status": "locked",
+          "note": "owner Rand 2026-12-23"
         }
       ]
     }
