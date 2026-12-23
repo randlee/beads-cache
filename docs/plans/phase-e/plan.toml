@@ -50,7 +50,7 @@ n = 4
 review = "conservative"
 tracks = [
   { id = "E3.1", module = "sc-bd-http", dev = "bcl", paths = ["crates/sc-bd-http/"], records = ["REQ-BDC-1117", "ADR-BDC-1105"], needs = ["E0.2: sc_beads::Backend, v0 types", "E1.2: contract suite"] },
-  { id = "E3.2", module = "cli-python", dev = "bct", paths = ["app/crates/cli/", "app/crates/api-types/", "app/crates/daemon/src/ops.rs", "app/crates/daemon/api/", "app/crates/service/src/admin.rs", "app/crates/daemon/src/composition.rs", "python/"], records = ["REQ-BDC-1107", "REQ-BDC-1118"], needs = ["E2.3: conflicts admin ops", "E2.2: outbox admin ops"] },
+  { id = "E3.2", module = "cli-python", dev = "bct", paths = ["app/crates/cli/", "app/crates/api-types/", "app/crates/daemon/src/ops.rs", "app/api/", "app/crates/service/src/admin.rs", "app/crates/daemon/src/composition.rs", "python/"], records = ["REQ-BDC-1107", "REQ-BDC-1118"], needs = ["E2.3: conflicts admin ops", "E2.2: outbox admin ops"] },
   { id = "E3.3", module = "e2e", dev = "bcs", paths = ["app/crates/daemon/tests/corpus_replay.rs", "app/crates/daemon/tests/fixtures/bd-1.4.2-corpus/", "app/crates/daemon/examples/bd_connect_e2e.rs", "app/Justfile"], records = ["REQ-BDC-1104", "REQ-BDC-1106"], needs = ["E2.4: /v0 writes", "E1.4: /v0 reads"] },
   { id = "E3.4", parallel_safe = false, after = ["E3.1", "E3.2", "E3.3"], module = "cutover", dev = "bcs", paths = ["app/", "Cargo.toml", "Cargo.lock", "Justfile", "rust-toolchain.toml", "deny.toml", "crates/bd-cache*", "crates/sc-cron", ".github/workflows/", "release/", "scripts/check_no_backend.py", "scripts/bd-compat/"], records = ["REQ-BDC-1119", "ADR-BDC-1101"], needs = ["E3.2: typed admin op list", "E3.3: e2e green before old crates are deleted"] },
 ]
