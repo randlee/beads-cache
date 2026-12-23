@@ -1,0 +1,31 @@
+{
+  "record_id": "REQ-BDC-1123",
+  "repository": "urn:raptor:repo:beads-cache",
+  "file": "docs/records/REQ-BDC-1123.md",
+  "file_sha256": "f397a665d182d27fa0801c49f6a76bb5d61957fbf44c86dd425a1a7a09d17982",
+  "index_sha256": "267e279588db54f3f815d2b15e60cff206d605a0d09f365438ec789bb19ce86c",
+  "provider_sha256": "2a28599ed210dcde72d6ff6bab8a0b95e1ed9c43d103c881183bc26a51b40142",
+  "attachments_sha256": "490e4252cbc818ba32bddf9198f17583b6e957601f7487360691735d953c6dce",
+  "statements": [
+    {
+      "modal": "Must",
+      "text": "When bd is unreachable, the daemon MUST answer an admitted /v0 claim as successful from the local store."
+    },
+    {
+      "modal": "Must",
+      "text": "If bd later refuses that claim while the issue still exists in bd, the daemon MUST record the refusal as a conflict under REQ-BDC-1128."
+    },
+    {
+      "modal": "Must",
+      "text": "If bd later refuses that claim with HTTP 404 `not_found` because the issue was deleted in bd, the daemon MUST set the claim\u2019s outbox entry to resolved."
+    },
+    {
+      "modal": "Must",
+      "text": "After setting that outbox entry to resolved, the daemon MUST remove the local issue row as a bd deletion under REQ-BDC-1111 (3), subject to its guard for pending outbox entries and open conflicts."
+    }
+  ],
+  "runs_use_identical_arguments_except_run_name": true,
+  "definitions_equal_across_runs": true,
+  "trees_equal_across_runs": true,
+  "statements_equal_across_runs": true
+}

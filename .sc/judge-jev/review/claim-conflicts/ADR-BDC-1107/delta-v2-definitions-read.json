@@ -1,0 +1,78 @@
+{
+  "record_id": "REQ-BDC-1112",
+  "definitions": [
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/1",
+      "term": "both versions",
+      "text": "The local version and the colliding bd version, represented by ours and theirs.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/2",
+      "term": "merged row",
+      "text": "A resolution row combining the local and bd versions.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+      "term": "conflict",
+      "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create",
+      "term": "conflicted create",
+      "text": "A local create refused by bd because bd already holds its id.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/1",
+      "term": "bd",
+      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/17",
+      "term": "base",
+      "text": "The common prior issue row used to represent a local/bd conflict.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/18",
+      "term": "ours",
+      "text": "The locally changed issue row in a stored conflict.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/19",
+      "term": "theirs",
+      "text": "The bd-side issue row in a stored conflict.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/2",
+      "term": "/v0",
+      "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/22",
+      "term": "bead",
+      "text": "A bd issue.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/5",
+      "term": "cache",
+      "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/8",
+      "term": "outbox entry",
+      "text": "A stored record of one local write and its current delivery or resolution state.",
+      "source": ".sc/judge-jev/batches/definition-rulings.json"
+    }
+  ],
+  "export_verified": true
+}

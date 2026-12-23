@@ -1,0 +1,54 @@
+from pathlib import Path
+import hashlib,json
+p=Path('.sc/judge-jev/review/claim-conflicts');w=p/'REQ-BDC-1128';idx=p/'index.json';defs=p/'definitions.ttl';ex=p/'definitions-by-record.json'
+sha=lambda q:hashlib.sha256(q.read_bytes()).hexdigest()
+assert sha(idx)=='4370f37b026032a44c1c2543543b4bdce2f3c6489d60068065dc8ef5ac9aeab8'
+assert sha(defs)=='44e0e68e4721cf6efb7645789357ba7711cb436e5367be1d2fd154fbca669481'
+x=json.loads(idx.read_text());terms=json.loads(ex.read_text())['by_record'];records=x['requirements']+x['decisions'];a=next(r for r in records if r['id']=='REQ-BDC-1128');peers=[r for r in records if r!=a]
+notes={
+'NFR-BDC-1101':'Local claim acknowledgement and cached responsiveness precede later bd refusal; 1128 processing adds no wait for bd to cached answers.',
+'NFR-BDC-1102':'Preserved outbox state across restart includes conflict; retaining claim state is compatible with recovery, and 1109 still prohibits redelivery.',
+'NFR-BDC-1103':'1128 criteria drive controlled refusal outcomes and controlled invoker observations; no sleep or scheduling condition is required.',
+'REQ-BDC-1101':'Runtime scaffold and runtime ownership are separate from domain claim-conflict storage and transitions.',
+'REQ-BDC-1102':'Pinned schema, wire types and fixtures do not redefine claim refusal; 1128 uses the same pinned bd term.',
+'REQ-BDC-1103':'The schema excludes materialized blocked state, not conflict rows or assignee/status; no storage-column contradiction.',
+'REQ-BDC-1104':'Protocol and stock client interoperability concern initial daemon HTTP exchanges, whereas 1128 concerns later queued delivery; neither changes wire responses.',
+'REQ-BDC-1105':'Branch mount confinement and project checking scope every admitted claim; 1128 creates no cross-branch exception.',
+'REQ-BDC-1106':'Claim/update-claim capability advertisement authorizes cached claim operations; 1128 specifies their asynchronous refusal handling, not new capabilities.',
+'REQ-BDC-1107':'CLI surface and stock-bd execution reach claim operations; their later conflict handling remains server domain behavior.',
+'REQ-BDC-1108':'Local admitted claim commits with outbox before delivery; a later refusal state transition does not negate its local commit or require bd contact before acknowledgement.',
+'REQ-BDC-1109':'No-resend is owned here: refusal/precondition failure never sends that same entry again. 1128 marks conflict and preserves local data; its rationale explicitly delegates retry prohibition, without adding a fifth duty.',
+'REQ-BDC-1110':'Create-id collisions and refused claims are separate conflict triggers. A claim has an existing base row; create base absence remains restricted to conflicted creates.',
+'REQ-BDC-1111':'Open claim conflicts retain their issue rows. A deletion-related 404 is excluded from 1128, so the guarded deletion path of 1123/1111 applies without fabricated theirs rows.',
+'REQ-BDC-1112':'General conflict storage owns base/ours/theirs, retention and resolution choices. 1128 explicitly refines the claim case by identifying each row and preserving assignee/status; the generic term includes claims while excluding deleted issues. Ownership is explicit, not unclear duplication.',
+'REQ-BDC-1113':'1128 invokes the configured hook exactly as 1113 specifies. The latter owns once-only invocation, payload, no-configured-hook behavior and failure/timeout isolation. 1128 rationale promises no notification without configuration; no second invocation is implied.',
+'REQ-BDC-1114':'Ready/blocked is computed from issue rows at read time; retaining claim assignee/status supplies those rows without materializing derived state.',
+'REQ-BDC-1115':'Backend trait methods and async/sync shape can transport claim refusal outcomes without altering the required conflict outcomes.',
+'REQ-BDC-1116':'CLI transport default and JSON invocation do not narrow refused-claim semantics; 1128 is transport independent.',
+'REQ-BDC-1117':'Remote HTTP transport selection and prohibition on supervising bd are independent of local claim-conflict handling.',
+'REQ-BDC-1118':'Python package only issues HTTP requests and contains no cache/store/sync logic. 1128 assigns cache behavior to the cache, not the Python client. The model restriction lead is a subject mismatch, not incompatible duties.',
+'REQ-BDC-1119':'Generated MCP admin tool provenance is independent of claim-conflict persistence and hook execution.',
+'REQ-BDC-1120':'File open/idle-close/reopen lifecycle does not delete persistent conflict/local rows; no demand to keep an idle file open appears in 1128.',
+'REQ-BDC-1121':'After-edges govern dependent entries and stay pending for refused/conflict targets. 1128 marks the refused claim entry itself conflict, not its dependents; no incompatible state transition.',
+'REQ-BDC-1122':'1128 governs unresolved claim conflicts; resolution then sets the entry resolved. 1109 continues to prevent resending that refused entry. Revision rebasing only applies to later guarded writes, and unguarded claim entries acquire no invented expected revision.',
+'REQ-BDC-1123':'Offline claim success routes later existing-issue refusal to 1128. Deleted-issue HTTP404 instead sets the claim entry resolved and invokes guarded local-row removal; conditions are disjoint from claim-conflict term, so retained local claims do not block deletion by definition.',
+'REQ-BDC-1124':'Removing a scope cannot drop an issue while its claim conflict is open. Once work/conflicts clear, scope retention rules apply; 1128 retention ends at resolution.',
+'REQ-BDC-1125':'bd-compatible client arguments, branch selection and JSON formatting govern the client request/result; asynchronous conflict processing does not add client commands or change the initial local claim success.',
+'REQ-BDC-1126':'Uncached forwarding and undefined-operation 404 responses are disjoint from queued cached claims. Deleted-issue 404 is distinguished by its cause rather than treating every 404 as a claim conflict.',
+'REQ-BDC-1127':'Forwarded writes have no local row or outbox. Claim-conflict term requires a queued claim, so 1128 does not impose persistence on forwarded writes.',
+'ADR-BDC-1101':'Regeneration and module-reference policy leave claim conflict as domain code on the selected scaffold.',
+'ADR-BDC-1102':'Per-database bd API mounts define where claims occur; 1128 neither adds a protocol nor changes mount layout.',
+'ADR-BDC-1103':'Local source-of-truth/outbox architecture intentionally permits divergence; 1128 supplies the refused-claim conflict consequence without extending local commits to forwarded operations.',
+'ADR-BDC-1104':'Dolt-shaped preservation requires both versions until resolution and allows local/bd divergence. 1128 identifies claim-specific versions and local assignee/status; the model restriction lead is compatible specialization, not last-writer-wins or data loss.',
+'ADR-BDC-1105':'Transport choice (CLI MVP/remote HTTP) and consumer-scripted hooks remain intact; 1128 does not call bd through Monty or supervise a server.',
+'ADR-BDC-1106':'Shared backend crate publication and trait design are separate from product claim-conflict behavior and add no competing duty.',
+'ADR-BDC-1107':'Consumer-configured extension point owns notification script; product ships no hook and offers no default notification. 1128 condition and rationale preserve that boundary and run only the configured job.'}
+assert len(notes)==37 and set(notes)=={r['id'] for r in peers}
+y=json.loads((w/'crosscheck-actual.json').read_text());assert y['success'];entries=y['data']['entries'];assert set(e['partner'] for e in entries)==set(notes);assert not y['data']['skipped']
+readings=[]
+for r in peers:
+ rid=r['id'];readings.append({'pair':['REQ-BDC-1128',rid],'compared_title':r['title'],'whole_record_read':True,'attached_terms_read':terms[rid],'record_object_sha256':hashlib.sha256(json.dumps(r,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'candidate_clauses':[s['text'] for s in a['requirement_statement']['statements']],'peer_clauses':[s['text'] for s in r['requirement_statement']['statements']] if 'requirement_statement' in r else r['decision'],'manual_reading':notes[rid],'finding':'none','probability_leads':[e for e in entries if e['partner']==rid]})
+source=json.loads(Path('.sc/judge-jev/author/REQ-BDC-1128/rewrite-claim-conflicts/input.json').read_text())['source']
+coverage=[{'source_clause':'Four separate obligations (1): base row the local claim was made on, ours local claimed row, theirs bd current row','records':['REQ-BDC-1128.s1','REQ-BDC-1112.s1'],'status':'covered; claim-specific refinement of generic conflict shape'}, {'source_clause':'(2) Keep local claim assignee and status until resolution','records':['REQ-BDC-1128.s2','REQ-BDC-1111.s4'],'status':'covered'}, {'source_clause':'(3) Recording claim conflict runs 1113 hook','records':['REQ-BDC-1128.s3','REQ-BDC-1113.s1','REQ-BDC-1113.s2','ADR-BDC-1107'],'status':'covered conditionally on configuration; no notification without configured consumer hook'}, {'source_clause':'(4) claim outbox entry state conflict','records':['REQ-BDC-1128.s4'],'status':'covered'}, {'source_clause':'No resend is 1109; resolution 1122, not extra 1128 duties','records':['REQ-BDC-1109.s3','REQ-BDC-1122.s1','REQ-BDC-1122.s2'],'status':'covered; resolved releases ordering without redelivering original refused entry'}, {'source_clause':'Existing issue refusal only; absent/deleted issue 404 excluded by owner ruling','records':['REQ-BDC-1128 claim conflict definition','REQ-BDC-1123.s3','REQ-BDC-1123.s4','REQ-BDC-1111.s3'],'status':'covered; deleted issue resolves entry then guarded removal'}]
+out={'record_id':'REQ-BDC-1128','complete':True,'result':'no findings','compared_records':[r['id'] for r in peers],'hashes':{'index_sha256':sha(idx),'definitions_sha256':sha(defs),'definition_export_sha256':sha(ex),'record_sha256':sha(Path('docs/records/REQ-BDC-1128.md'))},'index':str(idx),'definitions':str(defs),'definition_export':str(ex),'whole_record_count':38,'candidate_attached_terms':terms['REQ-BDC-1128'],'pair_readings':readings,'source':source,'sourcecoverage':coverage,'findings':[],'unresolved_findings':[],'rawpaths':{'dry':str(w/'crosscheck-dry.json'),'actual':str(w/'crosscheck-actual.json')},'crosscheck':{k:v for k,v in y['data'].items() if k!='entries'},'method':'Read all whole imported Raptor objects, including rationale, success criteria, ADR context, decision, alternatives and consequences, plus every attached term. Classified all 37 pairs manually; split probabilities are leads only and do not carry definitions. No record or quality-context edits.'}
+(w/'cross-record-review.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n');print(json.dumps({'complete':True,'peers':len(peers),'pairs':len(entries),'findings':0,'evidence':str(w/'cross-record-review.json')}))

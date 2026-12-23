@@ -1,0 +1,208 @@
+{
+  "previous_index": ".sc/judge-jev/review/claim-conflicts/index.json",
+  "previous_index_sha256": "4370f37b026032a44c1c2543543b4bdce2f3c6489d60068065dc8ef5ac9aeab8",
+  "index": ".sc/judge-jev/review/claim-conflicts/index-v2.json",
+  "index_sha256": "bbcb513e176b05cbd59b02b986396787e12d0ff68201aae52a262f9f2cbddac8",
+  "previous_definitions": ".sc/judge-jev/review/claim-conflicts/definitions.ttl",
+  "previous_definitions_sha256": "44e0e68e4721cf6efb7645789357ba7711cb436e5367be1d2fd154fbca669481",
+  "definitions": ".sc/judge-jev/review/claim-conflicts/definitions-v2.ttl",
+  "definitions_sha256": "4ae94a4bbb313572d889c5ffe2c9de5a2cc0445c4db56a9bdf0c1a6dcd87ad64",
+  "changed_objects_or_contexts": [
+    "REQ-BDC-1112"
+  ],
+  "all_38_checks": [
+    {
+      "id": "ADR-BDC-1101",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "ADR-BDC-1102",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "ADR-BDC-1103",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "ADR-BDC-1104",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "ADR-BDC-1105",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "ADR-BDC-1106",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "ADR-BDC-1107",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "NFR-BDC-1101",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "NFR-BDC-1102",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "NFR-BDC-1103",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1101",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1102",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1103",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1104",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1105",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1106",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1107",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1108",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1109",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1110",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1111",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1112",
+      "object_equal": false,
+      "context_equal": false
+    },
+    {
+      "id": "REQ-BDC-1113",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1114",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1115",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1116",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1117",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1118",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1119",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1120",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1121",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1122",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1123",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1124",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1125",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1126",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1127",
+      "object_equal": true,
+      "context_equal": true
+    },
+    {
+      "id": "REQ-BDC-1128",
+      "object_equal": true,
+      "context_equal": true
+    }
+  ],
+  "unchanged_candidate_plus_remaining_peers": 37,
+  "unchanged_remaining_peers_excluding_candidate": 36,
+  "definition_equality_basis": "Resolved definition IRI, exact term/text/source and attachment location for each record, independently computed from both RDF graphs."
+}

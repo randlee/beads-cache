@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "kind": "index",
+    "path": ".sc/judge-jev/review/claim-conflicts/index-v2.json",
+    "sha256": "bbcb513e176b05cbd59b02b986396787e12d0ff68201aae52a262f9f2cbddac8"
+  }
+}

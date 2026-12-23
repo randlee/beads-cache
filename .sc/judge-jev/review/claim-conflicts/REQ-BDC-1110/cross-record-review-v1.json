@@ -1,0 +1,461 @@
+{
+  "record_id": "REQ-BDC-1110",
+  "complete": true,
+  "comparison_complete": true,
+  "accepted": false,
+  "acceptance_eligible": true,
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127",
+    "REQ-BDC-1128"
+  ],
+  "total_peer_count": 37,
+  "record_count": 38,
+  "index": ".sc/judge-jev/review/claim-conflicts/index.json",
+  "index_sha256": "4370f37b026032a44c1c2543543b4bdce2f3c6489d60068065dc8ef5ac9aeab8",
+  "definitions": ".sc/judge-jev/review/claim-conflicts/definitions.ttl",
+  "definitions_sha256": "44e0e68e4721cf6efb7645789357ba7711cb436e5367be1d2fd154fbca669481",
+  "freeze": ".sc/judge-jev/review/claim-conflicts/freeze.json",
+  "dry_run": ".sc/judge-jev/review/claim-conflicts/REQ-BDC-1110/dry-run.json",
+  "actual_results": ".sc/judge-jev/review/claim-conflicts/REQ-BDC-1110/crosscheck.json",
+  "actual_pairs": 91,
+  "requests": 12,
+  "skipped": [],
+  "model": "jev-1.14.0",
+  "whole_imported_records_read": true,
+  "whole_imported_record_count": 38,
+  "attached_definitions_read": true,
+  "attached_context_proof": ".sc/judge-jev/review/claim-conflicts/REQ-BDC-1110/attached-context-proof.json",
+  "record_source": "Frozen Raptor index only; no Markdown record context read. Current author source brief is JSON docs/plans/phase-e/record-briefs.json; older author input and owner-design-final snapshot were inspected but superseded by the current brief for acceptance-after-create wording.",
+  "findings": [],
+  "pair_readings": [
+    {
+      "partner": "ADR-BDC-1101",
+      "result": "no finding",
+      "reason": "Regeneration and framework ownership do not change the domain ID algorithm or create-collision handling; no legacy implementation is required by1110.",
+      "source": [
+        "Frozen whole Raptor record ADR-BDC-1101",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "ADR-BDC-1102",
+      "result": "no finding",
+      "reason": "One daemon and per-database mounts can use bd-prefixed local IDs. A project mount is not a requirement to mint identifiers at bd instead of locally.",
+      "source": [
+        "Frozen whole Raptor record ADR-BDC-1102",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "ADR-BDC-1103",
+      "result": "no finding",
+      "reason": "Local source of truth and atomic outbox make a create local before delivery. A later bd collision enters the expanded conflict category without retroactively invalidating local acknowledgement; forwarded writes remain separate.",
+      "source": [
+        "Frozen whole Raptor record ADR-BDC-1103",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "ADR-BDC-1104",
+      "result": "no finding",
+      "reason": "A collided create is one of the exact shared conflict categories. It has no common prior row: ours and theirs share the collided ID and base is absent. Preserving both versions or resolving to theirs does not require changing an accepted local ID.",
+      "source": [
+        "Frozen whole Raptor record ADR-BDC-1104",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "ADR-BDC-1105",
+      "result": "no finding",
+      "reason": "CLI-default and configured remote HTTP are delivery transports, not alternative identifier authorities. Both can return the create refusal that1110 records as a conflict.",
+      "source": [
+        "Frozen whole Raptor record ADR-BDC-1105",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "ADR-BDC-1106",
+      "result": "no finding",
+      "reason": "Backend crate separation, publication and async/sync surfaces do not prescribe a different algorithm or forbid delivering a locally minted identifier.",
+      "source": [
+        "Frozen whole Raptor record ADR-BDC-1106",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "ADR-BDC-1107",
+      "result": "no finding",
+      "reason": "The collision is a conflict under the shared definition, so the consumer-configured hook path applies without requiring built-in agent messaging. No hook means no notification promise.",
+      "source": [
+        "Frozen whole Raptor record ADR-BDC-1107",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "NFR-BDC-1101",
+      "result": "no finding",
+      "reason": "Local ID assignment does not wait on bd; subsequent collision detection occurs on delivery, consistent with cached answers completing locally.",
+      "source": [
+        "Frozen whole Raptor record NFR-BDC-1101",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "NFR-BDC-1102",
+      "result": "no finding",
+      "reason": "Crash durability preserves the locally created ID and outbox state. Recovery does not require reminting an accepted ID or resending a retained conflict entry.",
+      "source": [
+        "Frozen whole Raptor record NFR-BDC-1102",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "NFR-BDC-1103",
+      "result": "no finding",
+      "reason": "Algorithm inputs, a controlled create acceptance/refusal and explicit collision outcomes can be driven deterministically;1110 mandates no real-time or scheduling-dependent test.",
+      "source": [
+        "Frozen whole Raptor record NFR-BDC-1103",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1101",
+      "result": "no finding",
+      "reason": "Domain ID minting and conflict classification coexist with sc-runtime platform service ownership.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1101",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1102",
+      "result": "no finding",
+      "reason": "The common bd1.4.2 pin for types/schema/fixtures is compatible with the bd algorithm definition and makes no different ID-stability demand.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1102",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1103",
+      "result": "no finding",
+      "reason": "The bd-shaped store schema and excluded is_blocked/legacy migrations do not replace the local ID algorithm or require rewriting accepted identifiers.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1103",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1104",
+      "result": "no finding",
+      "reason": "Serving the pinned protocol and accepting stock bd clients permits locally created IDs in cached create replies; create-collision handling is a later cache delivery action.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1104",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1105",
+      "result": "no finding",
+      "reason": "Mounts confine create/delivery/conflict data to the addressed Dolt database branch. Database prefix and selected branch routing coexist; no global cross-branch ID uniqueness or ID rewrite is required.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1105",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1106",
+      "result": "no finding",
+      "reason": "Cached create/capability advertisement describes the available operation. Token filtering and reachable-HTTP forwarding advertisement impose no different local identifier or collision rule.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1106",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1107",
+      "result": "no finding",
+      "reason": "bdc and stock-client command availability coexist with local creation and later delivery collisions; exposing create does not promise every create succeeds at bd.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1107",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1108",
+      "result": "no finding",
+      "reason": "An admitted cached create commits its minted ID and outbox locally without bd contact. A later collision records the conflict and does not undo the original local acknowledgement.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1108",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1109",
+      "result": "no finding",
+      "reason": "A refused collided-create entry is not sent again. It blocks dependent/same-issue entries until resolution under the delivery rules, rather than automatically reminting its ID and retrying.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1109",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1111",
+      "result": "no finding",
+      "reason": "A collided-create conflict is an open conflict under the expanded canonical term and protects the local bead against deletion/eviction until resolution. bd deletion and scope retention do not force changing an accepted ID.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1111",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1112",
+      "result": "no finding",
+      "reason": "1110 specifies the create-collision trigger;1112 specifies conflict storage and resolution. The canonical term now also includes queued-claim refusal, but does not remove the create category. Absent base for a create and ours/theirs retention are complementary duties, not duplicate triggers.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1112",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1113",
+      "result": "no finding",
+      "reason": "Recording a collided-create conflict triggers the configured hook once with base=null; no configured hook runs none. Hook failure does not resume the refused create or alter ID stability.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1113",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1114",
+      "result": "no finding",
+      "reason": "Read-time ready/blocked computation uses issue IDs and dependencies but does not prescribe alternative IDs or materialize a conflicting state.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1114",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1115",
+      "result": "no finding",
+      "reason": "The backend trait method inventory can deliver creates carrying local IDs and report collision results;1110 imposes no competing method surface or feature boundary.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1115",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1116",
+      "result": "no finding",
+      "reason": "The bd CLI backend can deliver the minted ID via bd --json; it need not mint a different ID or skip collision handling.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1116",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1117",
+      "result": "no finding",
+      "reason": "The remote HTTP backend can deliver the minted ID through /v0 and report collision without starting a local bd serve process.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1117",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1118",
+      "result": "no finding",
+      "reason": "ID creation/storage/conflict handling can reside in the daemon domain layer.1110 does not assign it to Python, so the Python client can remain free of cache/store/sync logic. The model restriction lead is a scope attribution error.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1118",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1119",
+      "result": "no finding",
+      "reason": "Generating admin MCP tools from the typed operation list does not change local create identity or require hand-written collision tools.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1119",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1120",
+      "result": "no finding",
+      "reason": "Per-mount SQLite files and cached-only handle lifecycle persist identifiers/conflicts without reminting accepted IDs. Closing a handle is not deleting the stored create or conflict.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1120",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1121",
+      "result": "no finding",
+      "reason": "After-edges reference local IDs and block on refused/conflicted creates. This agrees with recording the collision instead of remapping IDs; expanding conflict to claims does not turn a claim entry into a pending local create.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1121",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1122",
+      "result": "no finding",
+      "reason": "Resolving a collided create marks its entry resolved and releases ordering. Guarded later updates rebase revisions; rebasing an expected revision does not change the issue ID. Unguarded claim entries remain outside the guarded category.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1122",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1123",
+      "result": "no finding",
+      "reason": "Offline claims and local creates are distinct queued writes. A refused existing-issue claim now records a full conflict; a deletion-related404 instead resolves that claim and invokes guarded removal. None changes accepted-create ID stability or removes collided creates from the conflict definition.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1123",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1124",
+      "result": "no finding",
+      "reason": "Scope removal retains open conflicts, including collided creates under the shared term. Once work resolves, eviction removes cache rows rather than renaming the accepted issue.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1124",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1125",
+      "result": "no finding",
+      "reason": "bd-compatible client messages/output and capability preflight do not move local ID minting into the client. Selected-branch commands use the same cached-create path and later conflict handling.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1125",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1126",
+      "result": "no finding",
+      "reason": "Forwarding rules cover offered uncached operations after validation. Create is in the cached write set, so the local create/collision duties do not require applying a forwarded create locally.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1126",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1127",
+      "result": "no finding",
+      "reason": "A forwarded write has no local row/outbox entry, while1110 concerns issues created locally. The two paths have disjoint scope and no conflicting persistence duty.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1127",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    },
+    {
+      "partner": "REQ-BDC-1128",
+      "result": "no finding",
+      "reason": "Claim conflicts concern refused queued claims while bd still holds the issue; collided creates are a separate canonical conflict category. Claim base is the row claimed on, whereas collided-create base is absent. Both use1112 storage,1113 hooks and1122 resolution without changing the create ID.",
+      "source": [
+        "Frozen whole Raptor record REQ-BDC-1128",
+        "Frozen attached definitions for candidate and peer"
+      ]
+    }
+  ],
+  "probability_leads": [
+    {
+      "raw_result": {
+        "item": "REQ-BDC-1110",
+        "partner": "REQ-BDC-1118",
+        "statement_index": 2,
+        "statement": "The Python package MUST NOT contain cache, store or sync logic.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.59,
+          "B restricts A": 0.23,
+          "both": 0.12,
+          "compatible": 0.02,
+          "unrelated": 0.04
+        }
+      },
+      "status": "resolved",
+      "kind": "model lead dismissed",
+      "pair": [
+        "REQ-BDC-1110",
+        "REQ-BDC-1118"
+      ],
+      "source": [
+        "REQ-BDC-1110 all three duties",
+        "REQ-BDC-1118 (1)-(2)"
+      ],
+      "resolution": "ID creation/storage/conflict handling can reside in the daemon domain layer.1110 does not assign it to Python, so the Python client can remain free of cache/store/sync logic. The model restriction lead is a scope attribution error."
+    }
+  ],
+  "source_coverage": [
+    {
+      "statement": 1,
+      "source": "Current source brief obligation1: mint local issue identifiers with bd algorithm, database prefix and specified inputs.",
+      "coverage": "1110 statement1 plus the attached bd algorithm definition preserve all algorithm details."
+    },
+    {
+      "statement": 2,
+      "source": "Current source brief obligation3: bd refusal because its ID already exists is recorded as a conflict. Owner shared definition ruling01MAH1V235WCZV9F51J16GJG9E explicitly preserves create collisions while adding lost-claim conflicts.",
+      "coverage": "1110 statement2 retains the collision trigger.1112/ADR1104 supply absent-base storage,1113 hook,1122 resolution.1128 claim-specific base rules apply to claims only."
+    },
+    {
+      "statement": 3,
+      "source": "Current source brief obligation2: locally minted ID never changes once bd accepts its create.",
+      "coverage": "1110 statement3 pins acceptance as stability boundary; later revision rebasing or conflict resolution imposes no rename."
+    },
+    {
+      "source": "Owner claim-conflict category and deletion exception: ruling01MAH1V235WCZV9F51J16GJG9E,404/duty rulings01MAH1WPCM3DB5X0FAPE979EGP/01MAH1Y98HNR6G1QCGJD03YGC9.",
+      "coverage": "Exact attached canonical conflict term includes failed revision/create collision/queued claim refusal while issue exists and excludes deleted-issue claim refusal.1110 collision duty stays complete;1123/1128 separately implement claim paths."
+    }
+  ],
+  "governing_sources": [
+    "docs/plans/phase-e/record-briefs.json",
+    "01MAH1V235WCZV9F51J16GJG9E",
+    "01MAH1WPCM3DB5X0FAPE979EGP",
+    "01MAH1Y98HNR6G1QCGJD03YGC9"
+  ],
+  "source_commit": "36cdf946",
+  "record_edits": 0,
+  "definition_edits": 0,
+  "quality_rejudged": false,
+  "context_quality": "Parent coordinates actual three-call context gates; this review ran no quality calls."
+}

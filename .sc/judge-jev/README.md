@@ -1,34 +1,36 @@
 # Phase E record evidence
 
-The active corpus contains 37 Raptor records: 27 REQs, three NFRs and seven ADRs. `review/final-freeze.json` identifies the immutable imported index and definitions; `review/final-quality-summary.json` selects actual quality evidence and candidate acceptance. Phase acceptance and implementation compliance remain unclaimed.
+The active corpus contains 38 Raptor records: 28 REQs, three NFRs and seven ADRs. `review/final-freeze.json` identifies the immutable index and definitions; `review/final-quality-summary.json` selects quality and candidate acceptance evidence. Candidate acceptance does not claim phase acceptance or implementation compliance.
 
-The branch/scope batch contains fifteen fresh req-author candidates: ADR-1103/1105, NFR-1101/1102, REQ-1105/1106/1107/1108/1111/1120/1123 and new REQ-1124/1125/1126/1127 (all BDC IDs). The source separates cached operations from uncached forwarding, makes mounts database-and-branch specific, retains rows acquired by registered scopes, and specifies the bd-compatible client. REQ-1123 remains the offline-claim record; the new client is REQ-1125.
+The lost-claim batch freshly rewrites REQ-BDC-1112 and REQ-BDC-1123 and adds REQ-BDC-1128. An admitted offline claim still succeeds locally. If bd later refuses the queued claim while the issue exists, the cache records a full conflict, keeps the local claim, runs the configured conflict hook and leaves the outbox entry in conflict. A deletion-related 404 is outside that conflict: its entry becomes resolved before local deletion subject to pending-work/open-conflict guards. Conflict resolution and no-resend remain owned by REQ-BDC-1122 and REQ-BDC-1109.
 
-Every fresh candidate has three actual identical-input quality runs. The owner also changed the shared `/v0 write` definition to admitted cached writes, requiring fresh context checks for unchanged REQ-1121. Two fresh candidates, REQ-1105 and REQ-1111, received superseding three-run checks after the owner selected the existing shared Dolt branch definition. Byte-identical registered-scope definitions were consolidated without changing consumer context. Twenty-one unchanged objects and term/text contexts retain their frozen quality gates.
+Each fresh candidate has three actual identical-input quality runs. The owner also approved an exact shared conflict definition covering existing-issue claim refusals; nine otherwise unchanged consumers received three fresh context checks. All gating medians pass without borderline answers. Twenty-six unchanged objects and attached term/text contexts retain their frozen gates.
 
 | Evidence | Purpose |
 | --- | --- |
-| `review/final-freeze.json` | Current immutable index/definition graph and hashes |
-| `review/final-quality-summary.json` | Selected quality runs, gates, review lineage and acceptance for all 37 records |
-| `review/final-quality-table.md` | Quality results and current review coverage |
+| `review/final-freeze.json` | Current immutable import/definition graph and hashes |
+| `review/final-quality-summary.json` | Selected quality gates, raw runs, candidate acceptance and review lineage for all 38 records |
+| `review/final-quality-table.md` | Human-readable quality results |
 | `accepted.jsonl` | Append-only acceptance events; latest event per ID is current |
-| `definitions.ttl` | Active graph, identical to frozen graph |
-| `review/branch-scopes/rulings.json` | Source corrections, concern splits, findings and owner authorizations |
-| `review/branch-scopes/freeze-v3.py` | Imports/contexts/private run identity verification and canonical definition assembly |
-| `review/branch-scopes/package.py` | One-time offline acceptance packaging; do not run historical helpers |
-| `review/branch-scopes/<ID>/cross-record-review.json` | Final whole-corpus coverage, findings/resolutions, raw comparison paths and unchanged-pair proof |
-| `review/branch-scopes/v1-v2-delta.json`, `v2-v3-delta.json` | Versioned changes and exact unchanged object/context proofs |
-| `review/branch-scopes/canonical-context-r*.json` | Actual final-context runs for REQ-1105/1111 |
-| `review/branch-scopes/context-r*.json` | Actual cached-write context refresh; only unchanged REQ-1121 selected from these runs |
-| `author/<ID>/rewrite-branch-scopes*/` | Supplied scaffold, source, archived original, fresh candidate, private definitions and actual quality evidence |
-| `review/branch-scopes/previous-*` | Prior 33-record freeze, quality summary and evidence guide |
-| `review/r3/`, `review/owner-design-final/`, `review/d4-d6/`, `batches/` | Historical reviews and quality lineage |
+| `definitions.ttl` | Active graph, identical to the final frozen graph |
+| `review/claim-conflicts/rulings.json` | Owner source corrections, concern divisions and retention-gap resolution |
+| `review/claim-conflicts/definition-ruling.json` | Exact owner-authorized generic conflict body |
+| `review/claim-conflicts/freeze-v2.py` | Verifies fresh imports, actual run identities, private/final contexts and the nine changed consumers |
+| `review/claim-conflicts/package.py` | One-time offline selection/acceptance packaging; do not rerun historical helpers |
+| `review/claim-conflicts/<ID>/cross-record-review.json` | Final 37-peer scope, pair readings, source coverage, findings/resolutions, raw comparisons and version lineage |
+| `review/claim-conflicts/context-r*.json` | Three actual context runs for the nine unchanged consumers |
+| `review/claim-conflicts/v1-v2-delta.json` | Only REQ-1112 changes after initial review; other 37 object/context pairs remain exact |
+| `author/REQ-BDC-1112/rewrite-claim-conflicts-v2/` | Selected four-duty REQ-1112 candidate and quality evidence |
+| `author/REQ-BDC-1123/rewrite-claim-conflicts/`, `author/REQ-BDC-1128/rewrite-claim-conflicts/` | Selected source briefs, rendered scaffolds, provider snapshots and actual quality evidence |
+| `review/claim-conflicts/plan-record-reference-check.json` | Targeted C10 existence check: REQ-1128 resolves in E2.2, E2.3 and E2.4; not a full planning-checker claim |
+| `review/claim-conflicts/previous-*` | Prior 37-record freeze, quality summary and evidence guide |
+| `review/branch-scopes/`, `review/r3/`, older reviews and `batches/` | Historical quality and whole-corpus review lineage |
 
-Review covers every pair touching a fresh candidate or changed definition consumer. Reviewers read whole imported records and attached term bodies; crosscheck probabilities are leads, not findings. Fifteen candidates and REQ-1121 each have all 36 peers covered. Initial whole-corpus comparisons remain immutable; final live deltas replace changed peers only after exact object/context equality is proved for carried pairs. Unchanged-to-unchanged pairs retain prior evidence.
+The first REQ-1112 candidate passed quality, but cross-review found a genuine source gap: the delivery record assigned retention of the conflicted outbox entry to REQ-1112, while REQ-1112 retained only conflict versions. The owner added a fourth duty. A fresh req-author candidate from that corrected brief replaced the earlier candidate; its passed runs and blocked review remain historical evidence. No scores, thresholds, questions or verdict rules were changed.
 
-Cross-review corrected validation/error precedence, cached-only file lifecycle, absent-row claim refusal, transport-specific forwarding and stale ADR latency context. Source intake blockers and failed REQ-1107/REQ-1106 joined-list candidates are retained; sources were clarified before fresh authoring. No candidate was edited or selected to raise confidence. The superseded REQ-1126 v2/v3 and earlier REQ-1106/1125 passes remain historical, not selected. The final capability/client source includes 28 cached tokens, a filtered upstream union, and bd-compatible preflight refusal after permitted discovery. A pinned source trace and independent SHA256/blob/line verification accompany the resolved capability gap.
+All 12 affected records have complete review against every other record. Reviewers read whole Raptor objects and attached term bodies; crosscheck probabilities are leads. Original full-corpus comparisons are preserved, with actual final peer deltas and exact object/context proofs for carried pairs. Unchanged-to-unchanged pairs retain prior evidence.
 
-Raptor uses `.raptor/sources.toml` and `docs/records/*.md`. Validation and definition doctor report no errors or warnings; SQLite round-trip preserves all 30 REQ/NFR and seven ADR objects. Product boundary lint runs without widening its existing planning-provenance exclusion. No Rust implementation changes are included.
+Raptor imports have zero issues. The final definition doctor reports zero errors and warnings; isolated author-root source-path warnings remain in their original raw doctor results. SQLite round-trip preserves all 31 REQ/NFR and seven ADR objects. Product boundary lint runs. The records remain under `docs/records/` and use `.raptor/sources.toml`. No Rust implementation changes are included.
 
 ```sh
 RAPTOR=/absolute/path/to/raptor
@@ -37,4 +39,4 @@ uv run --script .codex/skills/judge-jev/scripts/jev_judge.py validate --index .s
 uv run --script .codex/skills/judge-jev/scripts/jev_judge.py doctor --index .sc/judge-jev/review/reproduced-index.json --repository-root .
 ```
 
-Fresh imports change generation timestamps; compare imported objects with the frozen index. Accepted unchanged records must not receive redundant live quality calls. Packaging appends acceptance events and runs once for this batch.
+A new import changes the timestamp; compare imported objects with the frozen index. Accepted unchanged records must not receive redundant live quality calls. Packaging appends acceptance events and runs once per batch.

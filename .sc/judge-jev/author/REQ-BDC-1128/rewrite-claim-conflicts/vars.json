@@ -1,0 +1,9 @@
+{
+  "id": "REQ-BDC-1128",
+  "title": "A refused claim is a conflict the agent is told about",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-23",
+  "last_updated": "2026-12-23",
+  "owner": "arch-bdc"
+}

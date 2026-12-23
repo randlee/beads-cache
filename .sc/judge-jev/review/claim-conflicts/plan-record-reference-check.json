@@ -1,0 +1,50 @@
+{
+  "check": "Targeted C10 record existence against final Raptor index; not a claim of running the full planning checker",
+  "source": "docs/plans/phase-e/plan.toml",
+  "success": true,
+  "tracks": [
+    {
+      "track": "E2.2",
+      "record_refs": [
+        "REQ-BDC-1109",
+        "REQ-BDC-1123",
+        "NFR-BDC-1102",
+        "REQ-BDC-1110",
+        "REQ-BDC-1121",
+        "REQ-BDC-1113",
+        "REQ-BDC-1128"
+      ],
+      "missing": [],
+      "new1128_resolves": true
+    },
+    {
+      "track": "E2.3",
+      "record_refs": [
+        "REQ-BDC-1112",
+        "REQ-BDC-1122",
+        "REQ-BDC-1113",
+        "ADR-BDC-1104",
+        "ADR-BDC-1107",
+        "REQ-BDC-1128"
+      ],
+      "missing": [],
+      "new1128_resolves": true
+    },
+    {
+      "track": "E2.4",
+      "record_refs": [
+        "REQ-BDC-1104",
+        "REQ-BDC-1108",
+        "REQ-BDC-1112",
+        "REQ-BDC-1106",
+        "REQ-BDC-1126",
+        "REQ-BDC-1127",
+        "NFR-BDC-1101",
+        "REQ-BDC-1123",
+        "REQ-BDC-1128"
+      ],
+      "missing": [],
+      "new1128_resolves": true
+    }
+  ]
+}
