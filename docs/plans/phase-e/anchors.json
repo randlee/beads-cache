@@ -1000,8 +1000,8 @@
       "id": "ANC-024",
       "source_type": "ANC",
       "source_ref": null,
-      "statement": "A scope's name must combine the Dolt database name with a custom name.",
-      "quote": "It could be a named set of queries. I don't know if we need to use the word 'phase', but we need a word to register bead queries[] (on a specified branch) While 'registered' the beads will maintain sync with remote. bd added/removed edited on either side will sync. When phase completes the 'named queries' will be removed by cli command and cache cleared as soon as all pending edits pushed to remote. The 'name' would need to combine dolt db name + custom-name (phase)",
+      "statement": "A scope's name must combine the Dolt database name, the Dolt branch and a custom name.",
+      "quote": "It could be a named set of queries. I don't know if we need to use the word 'phase', but we need a word to register bead queries[] (on a specified branch) While 'registered' the beads will maintain sync with remote. bd added/removed edited on either side will sync. When phase completes the 'named queries' will be removed by cli command and cache cleared as soon as all pending edits pushed to remote. The 'name' would need to combine dolt db name + custom-name (phase) | 2. Dolt branch, not git | This doesn't compute.  Dolt server allows query per branch.  A bd http server must support branch.  bd cli selects working branch in .beads/ on repo",
       "kind": "requirement",
       "stated_by": "Rand",
       "stated_at": "2026-12-23",
@@ -1025,6 +1025,47 @@
       "history": [
         {
           "at": "2026-12-23T01:30:00+00:00",
+          "event": "created",
+          "status": "proposed",
+          "note": "owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T02:00:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "branch is a Dolt branch; owner Rand 2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "ANC-025",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "The daemon must serve each Dolt branch of a database as its own bd serve project.",
+      "quote": "2. Dolt branch, not git | This doesn't compute.  Dolt server allows query per branch.  A bd http server must support branch.  bd cli selects working branch in .beads/ on repo",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "proposed",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T02:00:00+00:00",
           "event": "created",
           "status": "proposed",
           "note": "owner Rand 2026-12-23"
