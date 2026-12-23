@@ -254,18 +254,19 @@ Tests (FakeBackend implements the strict, second-truncated filter exactly as the
 pub fn mount(dbs: &Mounts) -> OpenApiRouter {
     let mut r = OpenApiRouter::new();
     for db in dbs.iter() {
-        let base = format!("/db/{}", db.name);
+        let base = format!("/db/{}", db.name); // db.name: MountKey, "<db>@<branch>" (default branch also "/db/<db>")
         r = r.route(&format!("{base}/healthz"), get(healthz))
              .route(&format!("{base}/v0/beads/context"), get(context))
              .route(&format!("{base}/v0/beads/ready"), get(ready))
              .route(&format!("{base}/v0/beads/blocked"), get(blocked))
              .route(&format!("{base}/v0/beads/issues"), get(list).post(create))
-             .route(&format!("{base}/v0/beads/issues:query"), get(query))
              // sc-runtime architect seam: one route per method; split `{id}` on its last ':' into id and verb.
              .route(&format!("{base}/v0/beads/issues/{{id}}"), get(issue_get).patch(issue_patch).post(issue_verb))
              .route(&format!("{base}/v0/beads/issues/{{id}}/comments"), post(comment))
              .route(&format!("{base}/v0/beads/dependencies"), get(deps))
              .route(&format!("{base}/v0/beads/dependencies:add"), post(deps_add))
+             // … the other cached routes (E1.4, E2.4); everything else in bd's spec:
+             .fallback(forward::fallback) // forwarded to bd, 503 db_unavailable offline, 404 if not in the spec
                           .layer(Extension(db.clone()));
     }
     r // OpenApiRouter::route keeps these out of the utoipa document; bd's spec is served at /db/<name>/v0/openapi.yaml
