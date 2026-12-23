@@ -322,7 +322,7 @@ async fn pull_adds_out_of_scope_blockers_transitively() {
 
 ### Wave 3: write path (order E2.1 → E2.3 → E2.2 → E2.4)
 - E2.1 `Writes::apply` and the local rules for create, batch create, patch, close, batch close, reopen, comment, dep add/remove, claim, claim-next, release, heartbeat and delete (tombstoned until bd confirms). Local ids (§3.4). Owns `service/src/lib.rs` in wave 3. Budget 1,090.
-- E2.2 Outbox and pusher (§3.3), triggered by enqueue and by sc-cron. Strict per-issue order, stop on `Unavailable`. Schedules pull, sweep, drain and idle close through `DbFiles::get_background`; writes `bdc.reachable` on push. Budget 745.
+- E2.2 Outbox and pusher (§3.3), triggered by enqueue and by sc-cron. Strict per-issue order, stop on `Unavailable`. Schedules pull, sweep, drain and idle close through `DbFiles::get_background`; writes `bdc.reachable` on push. A refused claim becomes a claim conflict that keeps the local claim (REQ-BDC-1128). Budget 760.
 - E2.3 Conflicts: `cache_conflicts`, `cache_issue_base`, and admin ops `bdc cache conflicts list|show|resolve --ours|--theirs|--merged <file>`. The conflict hook extension point: `HookConfig`, `run_host`, `on_conflict` (§3.5); no shipped hook script. Budget 555.
 - E2.4 `/v0` writes wired to `Writes`, with bd's 409 vocabulary. Budget 615.
 
@@ -388,7 +388,8 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | REQ-BDC-1121 | Outbox after-edges to pending local creates, recorded in the write's transaction | ANC-012, §3.3 (gap found in the cross-record review) |
 | REQ-BDC-1122 | Outbox entries after a conflict is resolved: state resolved, later entries rebased | ANC-012, ANC-014, §3.3 (cross-record review) |
 | REQ-BDC-1120 | Per-database SQLite file, opened on first use, closed after 1 h idle, reopened on the next request | D-4 (bdc-49h.1, decided) |
-| REQ-BDC-1123 | An offline claim stands locally; bd's later refusal is recorded as refused, not a conflict | D-1 |
+| REQ-BDC-1123 | An offline claim stands locally; bd's later refusal is a claim conflict (REQ-BDC-1128) | D-1, owner 2026-12-23 |
+| REQ-BDC-1128 | A refused claim is a conflict (base, ours, theirs); the local claim stays and the conflict hook runs | ANC-012, ANC-014, owner 2026-12-23 |
 | NFR-BDC-1101 | Cached reads and writes are answered from the local store without waiting on bd | ANC-012 |
 | REQ-BDC-1124 | Registering and removing a named scope | ANC-022, ANC-023, ANC-024 |
 | REQ-BDC-1125 | bdc client: bd-compatible commands over bd's HTTP messages | ANC-008, ANC-025 |
