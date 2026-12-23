@@ -269,8 +269,8 @@
       "id": "ANC-007",
       "source_type": "ANC",
       "source_ref": null,
-      "statement": "A /v0 operation the daemon does not implement is absent from GET /v0/beads/context capabilities and answers with bd's 404 problem body.",
-      "quote": "Error for mvp",
+      "statement": "A /v0 operation the daemon neither caches nor can forward to bd must answer with bd's 404 problem body.",
+      "quote": "Error for mvp | Owner 2026-12-23: uncached routes forwarded to bd while online.",
       "kind": "directive",
       "stated_by": "Rand",
       "stated_at": "2026-12-22",
@@ -283,8 +283,8 @@
         "fail": []
       },
       "question_overrides": {},
-      "version": 1,
-      "status": "locked",
+      "version": 2,
+      "status": "proposed",
       "promoted_to": null,
       "beads": {
         "anchor": null,
@@ -302,6 +302,12 @@
           "event": "locked",
           "status": "locked",
           "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        },
+        {
+          "at": "2026-12-23T03:00:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "forwarding model; owner Rand 2026-12-23"
         }
       ]
     },
@@ -309,8 +315,8 @@
       "id": "ANC-008",
       "source_type": "ANC",
       "source_ref": null,
-      "statement": "bd verbs, including bd create, run through the stock bd CLI connected to the daemon; the bdc CLI holds only bdc cache and bdc daemon commands.",
-      "quote": "revisit the cli and normalize it with bd as much as possible. We will need to support bd create and a few other commands.",
+      "statement": "The bdc CLI must offer bd's commands for the agent working set, sending bd's /v0 messages to the daemon or a bd host.",
+      "quote": "revisit the cli and normalize it with bd as much as possible. We will need to support bd create and a few other commands. | Since we have client and server, our client cli 'bdc' is interchangeable with bd and could speak to host. Our server has a 'bd-http' client speaking exact same messages when syncing.",
       "kind": "directive",
       "stated_by": "Rand",
       "stated_at": "2026-12-22",
@@ -323,8 +329,8 @@
         "fail": []
       },
       "question_overrides": {},
-      "version": 1,
-      "status": "locked",
+      "version": 2,
+      "status": "proposed",
       "promoted_to": null,
       "beads": {
         "anchor": null,
@@ -342,6 +348,12 @@
           "event": "locked",
           "status": "locked",
           "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        },
+        {
+          "at": "2026-12-23T03:00:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "bdc client model; owner Rand 2026-12-23"
         }
       ]
     },
