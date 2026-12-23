@@ -1,0 +1,39 @@
+{
+  "concern": "Conflict model",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: store conflicts as base, ours, theirs like Dolt (a conflicted create has no base, so base is absent, never fabricated) and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "source_commit": "3f773b1",
+  "ruling": "01MAG42MA06K1A0EGD1PQA394R",
+  "structure": "caller-rendered template filled once; no old candidate copied",
+  "term_lookup": [
+    {
+      "term": "cache"
+    },
+    {
+      "term": "bd"
+    },
+    {
+      "term": "Dolt"
+    },
+    {
+      "term": "conflict"
+    },
+    {
+      "term": "base"
+    },
+    {
+      "term": "ours"
+    },
+    {
+      "term": "theirs"
+    },
+    {
+      "term": "both versions"
+    },
+    {
+      "term": "conflicted create"
+    }
+  ]
+}

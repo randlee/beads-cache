@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "VALIDATION.INPUT",
+    "message": "jev_judge.py: unrecognized arguments: --definitions --definitions .sc/judge-jev/author/REQ-BDC-1110/rewrite-r3/providers.ttl",
+    "recoverable": false,
+    "suggested_action": "Run 'jev_judge.py <subcommand> --help' for the accepted arguments."
+  }
+}

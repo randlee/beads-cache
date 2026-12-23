@@ -1,0 +1,610 @@
+{
+  "record_id": "REQ-BDC-1105",
+  "complete": true,
+  "accepted": true,
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123"
+  ],
+  "index_sha256": "08a9ca61dc187c24af73876b087eca131b5b75e0c0401d493a6cc9bf1b6b5255",
+  "definitions_sha256": "0316b02d6b6a3e63d4c6485ff38ce9bce9dae2aafbda49df4327f2505f50a27c",
+  "index": ".sc/judge-jev/review/r3/index-v2.json",
+  "definitions": ".sc/judge-jev/review/r3/definitions-v2.ttl",
+  "crosscheck": ".sc/judge-jev/review/r3/REQ-BDC-1105/crosscheck.json",
+  "dry_run": ".sc/judge-jev/review/r3/REQ-BDC-1105/crosscheck-dry-run.json",
+  "actual_pairs": 70,
+  "actual_requests": 9,
+  "skipped": [],
+  "findings": [],
+  "sourcecoverage": [
+    {
+      "source_obligation": 1,
+      "covered_by": "REQ-BDC-1105.s1",
+      "evidence": "Each Dolt database MUST be served as one `bd serve` project whose mount root is `/db/<name>`."
+    },
+    {
+      "source_obligation": 2,
+      "covered_by": [
+        "REQ-BDC-1105.s2",
+        "REQ-BDC-1104.s1"
+      ],
+      "evidence": "1105 specifies refusal vocabulary and explicit healthz/context exemptions; the absent-header case is explicitly in its rationale/acceptance criteria and follows the complete pinned bd protocol required by 1104."
+    },
+    {
+      "source_obligation": 3,
+      "covered_by": "REQ-BDC-1105.s3",
+      "evidence": "Exactly one daemon process MUST serve all Dolt databases of one bd/Dolt server through one loopback port."
+    }
+  ],
+  "pairreading": [
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "ADR-BDC-1101"
+      ],
+      "shared_concern": "framework daemon",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
+      ],
+      "assessment": "The clean generated daemon supplies runtime services; domain project mounting does not port old architecture or revive phase D.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 1
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "ADR-BDC-1102"
+      ],
+      "shared_concern": "per-database mounts / one daemon",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
+      ],
+      "assessment": "Compatible decision-to-requirement refinement: ADR chooses one daemon with /db/<name> mounts; 1105 gives testable database mapping, exact project refusal and one loopback port. This is intentional refinement, not duplicate unresolved ownership.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 1
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "ADR-BDC-1103"
+      ],
+      "shared_concern": "local source of truth",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd."
+      ],
+      "assessment": "Header and mount checks use local project identity and do not turn local write acknowledgement into write-through.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 1
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "ADR-BDC-1104"
+      ],
+      "shared_concern": "local/bd collision",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Store each conflict as base, ours and theirs, as Dolt does, and keep both versions until resolved. A conflicted create has no base: store its base as absent, never as a fabricated row."
+      ],
+      "assessment": "The conflict model now explicitly represents absent base for a conflicted create. It applies after an admitted local write encounters a bd revision collision; inbound project-header rejection remains a distinct request-validation case. No conflicting routing, process or mount duty is introduced.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 1,
+      "refreshed_against_final_v2": true
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "ADR-BDC-1105"
+      ],
+      "shared_concern": "daemon / bd transport",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve."
+      ],
+      "assessment": "The cache inbound protocol and its one listening port are independent of CLI-default backing transport and the prohibition on supervising local bd serve.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 1
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "ADR-BDC-1106"
+      ],
+      "shared_concern": "shared backends",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
+      ],
+      "assessment": "Shared crate publication and async/sync API decisions impose no separate cache process per backend or database.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 1
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "ADR-BDC-1107"
+      ],
+      "shared_concern": "daemon / consumer hook",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose."
+      ],
+      "assessment": "The generic configured hook does not alter database mounts, loopback process topology or project validation.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 1
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "NFR-BDC-1101"
+      ],
+      "shared_concern": "daemon /v0 answers",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+        "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+      ],
+      "assessment": "Project-header refusal is a local protocol check and does not require waiting on bd; the database mounts do not change local answer provenance.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "NFR-BDC-1102"
+      ],
+      "shared_concern": "daemon / outbox persistence",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state.",
+        "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+      ],
+      "assessment": "One serving process and mount layout place no contrary obligation on crash-preserved writes or outbox-state recovery.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "NFR-BDC-1103"
+      ],
+      "shared_concern": "tests",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+        "Each test MUST pass the same way on every run."
+      ],
+      "assessment": "Mount, header and process-count criteria can be exercised with controlled configuration and requests; no timing or load requirement is imposed.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1101"
+      ],
+      "shared_concern": "daemon origin",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+        "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+      ],
+      "assessment": "The generated framework supplies daemon services; 1105 specifies their domain mount layout without replacing framework ownership.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1102"
+      ],
+      "shared_concern": "bd 1.4.2 wire contract",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The store schema MUST be taken from bd v1.4.2.",
+        "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+        "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+      ],
+      "assessment": "The project refusal uses the pinned bd problem vocabulary; 1105 does not select a different schema, wire-type source or fixture version.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1103"
+      ],
+      "shared_concern": "per-database persistence",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.",
+        "The store MUST NOT have an is_blocked column.",
+        "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
+      ],
+      "assessment": "HTTP project mapping imposes no alternative schema or legacy migration; storing each project independently is compatible.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1104"
+      ],
+      "shared_concern": "bd /v0 protocol and stock bd connect",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+        "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+      ],
+      "assessment": "1105 refines the general bd protocol contract with per-database mount and project-check rules, including exemptions. 1104 supplies the complete bd request semantics, including acceptance of missing headers, and 1105 acceptance criteria explicitly check this; no contradictory rule or ownership ambiguity.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1106"
+      ],
+      "shared_concern": "context/project.enforce/problem bodies",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "`GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`.",
+        "A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`.",
+        "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
+      ],
+      "assessment": "project.enforce advertises the project check specified in 1105; healthz/context exemptions do not add routes or remove the capability. Unknown-operation 404 and known-project mismatch refusal are distinct cases governed by bd protocol ordering.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1107"
+      ],
+      "shared_concern": "stock bd connected to daemon",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
+        "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
+      ],
+      "assessment": "The /db/<name> mount is what stock bd connects to. No new bd verbs or bdc command groups are introduced.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1108"
+      ],
+      "shared_concern": "project-checked writes",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Every /v0 write MUST be committed to the local store.",
+        "The daemon MUST answer a /v0 write without contacting bd.",
+        "A /v0 write\u2019s outbox entry MUST be inserted in the same transaction as the write."
+      ],
+      "assessment": "The attached /v0 write definition admits requests only after project check and local validation. A rejected project request therefore is not a write and does not conflict with local commit/outbox duties.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1109"
+      ],
+      "shared_concern": "daemon/outbox delivery",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+        "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+        "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+      ],
+      "assessment": "Mount selection does not alter delivery prerequisites, unavailable retry or permanent-refusal handling.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1110"
+      ],
+      "shared_concern": "database/id context",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Each issue created locally MUST receive an id minted with bd's algorithm.",
+        "If bd refuses a create because it already holds that id, the cache MUST record the create as a conflict.",
+        "A locally minted id MUST NOT change after bd has accepted its create."
+      ],
+      "assessment": "A project-specific database prefix and fixed accepted id coexist with database mounts; 1105 neither remaps ids nor changes collision behavior.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1111"
+      ],
+      "shared_concern": "per-database cache",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "A pull MUST store every bead matching a configured scope and every bead in its offline read closure.",
+        "The cache MUST exclude a bead that bd no longer returns or that neither matches a configured scope nor belongs to its offline read closure, unless statement 3 retains it.",
+        "The cache MUST retain a bead with a pending outbox entry until bd confirms its write, or with an open conflict until that conflict is resolved, even outside every configured scope and offline read closure."
+      ],
+      "assessment": "Project isolation is independent of owner-approved scope/offline-closure retention and pending/conflict exceptions.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1112"
+      ],
+      "shared_concern": "database/conflict context",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create.",
+        "The cache MUST keep both versions until the conflict is resolved.",
+        "A resolution MUST choose ours, theirs or a merged row."
+      ],
+      "assessment": "Mount/project checking is before admission; it is not a bd revision collision and adds no conflict or resolution duty.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1113"
+      ],
+      "shared_concern": "conflict database field",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs, with base = null for a conflicted create.",
+        "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+        "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
+      ],
+      "assessment": "Hook payload now carries null base for a conflicted create. It still carries the database identity corresponding to the mount. This payload representation and conditional job execution are independent of request project validation and process/port topology.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3,
+      "refreshed_against_final_v2": true
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1114"
+      ],
+      "shared_concern": "local read answers",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+        "The store MUST NOT keep materialized ready or blocked state."
+      ],
+      "assessment": "Mount layout and project checking do not require materialized readiness or change read-time derivation.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1115"
+      ],
+      "shared_concern": "backend context API",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`.",
+        "The backend trait\u2019s methods MUST be async (tokio) by default.",
+        "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
+      ],
+      "assessment": "Shared backend methods and feature gating do not prescribe a separate daemon process per project; HTTP mounting remains a consumer concern.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1116"
+      ],
+      "shared_concern": "daemon transport",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+        "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+      ],
+      "assessment": "The CLI default connects the daemon to backing bd; it is distinct from the inbound per-database HTTP mount.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1117"
+      ],
+      "shared_concern": "bd serve/project versus supervised process",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+        "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+        "The daemon MUST NOT start or supervise a `bd serve` process."
+      ],
+      "assessment": "Serving each database as one bd serve project describes its inbound protocol identity, not starting a bd serve process; one cache daemon and no supervised backing server coexist.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1118"
+      ],
+      "shared_concern": "HTTP client/project header",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+        "The Python package MUST NOT contain cache, store or sync logic."
+      ],
+      "assessment": "The thin Python HTTP client can address a mount and send a header under the same project-check rules; no cache/store logic is added.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1119"
+      ],
+      "shared_concern": "daemon/MCP operations",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+      ],
+      "assessment": "Mounts serve bd /v0; MCP comes from typed admin ops. The two surfaces have distinct ownership and no incompatible generation duty.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 1
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1120"
+      ],
+      "shared_concern": "one database per file / one daemon",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Each Dolt database MUST have its own SQLite file in the data directory.",
+        "A Dolt database\u2019s SQLite file MUST be opened on the first request for that database.",
+        "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database.",
+        "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
+      ],
+      "assessment": "One process serves all databases while each database has its own SQLite file; file idle-close/reopen does not require another daemon or port.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 4
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1121"
+      ],
+      "shared_concern": "project-local outbox references",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+        "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+      ],
+      "assessment": "Mount identity and project validation leave same-transaction after-edge prerequisites unchanged.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1122"
+      ],
+      "shared_concern": "outbox conflict resolution",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "Resolving a conflict MUST set its outbox entry to state resolved.",
+        "For each pending guarded outbox entry sent for the issue after resolving a conflict, its expected revision MUST equal theirs' revision if it is the first such entry, or the revision bd confirmed for the preceding guarded entry otherwise."
+      ],
+      "assessment": "No revision rebasing or outbox-state behavior is prescribed by mount/project validation.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 2
+    },
+    {
+      "pair": [
+        "REQ-BDC-1105",
+        "REQ-BDC-1123"
+      ],
+      "shared_concern": "admitted offline claim",
+      "finding": "none",
+      "imported_peer_clauses": [
+        "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+        "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`.",
+        "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
+      ],
+      "assessment": "The admitted claim definition includes this project check; local claim success applies only after admission. A wrong-project request is outside that category.",
+      "whole_record_and_attached_definitions_read": true,
+      "crosscheck_entries_reviewed": 3
+    }
+  ],
+  "notes": [
+    "All 32 whole imported peer records and the final attached definition graph were read.",
+    "Jev probabilities are leads only; no pair met restriction>=0.4 or overlap>=0.7, and all 70 results were semantically reviewed regardless.",
+    "crosscheck does not support --definitions in this release; final definitions were read separately as required by the skill.",
+    "Quality was not rerun and no record/definition text was edited during cross-review."
+  ],
+  "source": "docs/plans/phase-e/record-briefs.json (final freeze source 3f773b1)",
+  "fullscope_v1_evidence": ".sc/judge-jev/review/r3/REQ-BDC-1105/cross-record-review-v1.json",
+  "fullscope_v1_crosscheck": ".sc/judge-jev/review/r3/REQ-BDC-1105/crosscheck.json",
+  "delta_evidence": ".sc/judge-jev/review/r3/REQ-BDC-1105/crosscheck-delta.json",
+  "delta_dry_run": ".sc/judge-jev/review/r3/REQ-BDC-1105/crosscheck-delta-dry-run.json",
+  "delta_compared_records": [
+    "ADR-BDC-1104",
+    "REQ-BDC-1113"
+  ],
+  "delta_actual_pairs": 4,
+  "delta_actual_requests": 1,
+  "unchanged_peer_objects_and_contexts": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123"
+  ],
+  "unchanged_peer_count": 30,
+  "candidate_object_and_context_unchanged": true
+}

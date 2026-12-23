@@ -16,18 +16,20 @@
 
 **MUST statements:**
 
-- Each Dolt database MUST be served under its own mount root `/db/<name>`, behaving as one `bd serve` project.
-- A request whose `Bd-Project-Id` header names a different project MUST be refused with bd's problem body containing code `invalid_argument` and reason `project_mismatch`.
-- Exactly one daemon process, on one loopback port, MUST serve every Dolt database of one bd/Dolt server.
+- Each Dolt database MUST be served as one `bd serve` project whose mount root is `/db/<name>`.
+- Except for `healthz` and `context`, the daemon MUST refuse a request with bd's problem body containing code `invalid_argument` and reason `project_mismatch` when its `Bd-Project-Id` header is present and names a different project.
+- Exactly one daemon process MUST serve all Dolt databases of one bd/Dolt server through one loopback port.
+
 
 ### Rationale
 
-ANC-006 and ANC-016 map each Dolt database to its own bd serve project while one daemon serves the databases of one bd/Dolt server. The pinned bd 1.4.2 project-mismatch response distinguishes its invalid_argument code from its project_mismatch reason.
+Each database has its own project mount while the databases of one bd/Dolt server share the daemon. The header check follows bd: requests without Bd-Project-Id pass, and healthz and context are exempt.
+
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] Each Dolt database is served at its own `/db/<name>` mount root as one bd serve project.
-- [ ] A request whose Bd-Project-Id names a different project receives bd's problem body with code invalid_argument and reason project_mismatch.
-- [ ] One daemon process on one loopback port serves every database of the configured bd/Dolt server.
+- [ ] Each database is exposed as a bd serve project at `/db/<name>`.
+- [ ] A request with a header naming another project receives `invalid_argument` and reason `project_mismatch`; the check permits an absent header and exempts healthz and context.
+- [ ] All databases of one bd/Dolt server are served by exactly one daemon process on one loopback port.

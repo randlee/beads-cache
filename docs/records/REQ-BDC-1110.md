@@ -17,20 +17,20 @@
 **MUST statements:**
 
 - Each issue created locally MUST receive an id minted with bd's algorithm.
-- If bd already holds the id when the create is delivered, the create MUST be recorded as a conflict.
+- If bd refuses a create because it already holds that id, the cache MUST record the create as a conflict.
 
 **MUST NOT statements:**
 
-- A locally minted id MUST NOT change after delivery to bd.
+- A locally minted id MUST NOT change after bd has accepted its create.
 
 ### Rationale
 
-Phase E plan §3.4 and decision D-2 require locally minted bd-compatible identifiers to remain final after delivery. Recording an existing-id create as a conflict preserves the collision outcome rather than changing that identifier; this is consistent with the conflict-preservation concern of ANC-014.
+Locally created issues use bd's identifier algorithm. Acceptance of the create fixes the identifier; an identifier already held by bd is handled as a conflict.
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] An issue created locally has an id minted from the specified bd algorithm and the database prefix.
-- [ ] Delivering a local create to bd leaves its locally minted id unchanged.
-- [ ] Delivering a create whose id bd already holds records that create as a conflict.
+- [ ] A locally created issue receives an identifier produced by bd's algorithm.
+- [ ] An identifier remains unchanged after bd accepts its create.
+- [ ] A create refused because bd already holds its identifier is recorded as a conflict.

@@ -1,0 +1,10 @@
+{
+  "id": "ADR-BDC-1104",
+  "title": "Dolt-shaped conflicts",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-22",
+  "owner": "arch-bdc",
+  "decision_date": "2026-12-22"
+}

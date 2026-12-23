@@ -1,0 +1,72 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": false,
+    "pairs": 4,
+    "requests": 1,
+    "skipped": [],
+    "entries": [
+      {
+        "item": "REQ-BDC-1105",
+        "partner": "ADR-BDC-1104",
+        "statement_index": null,
+        "statement": null,
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1105",
+        "partner": "REQ-BDC-1113",
+        "statement_index": 1,
+        "statement": "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict’s database, issue id, base, ours and theirs, with base = null for a conflicted create.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1105",
+        "partner": "REQ-BDC-1113",
+        "statement_index": 2,
+        "statement": "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.0,
+          "unrelated": 1.0
+        }
+      },
+      {
+        "item": "REQ-BDC-1105",
+        "partner": "REQ-BDC-1113",
+        "statement_index": 3,
+        "statement": "A conflict hook job that fails or times out MUST NOT stop outbox delivery.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      }
+    ],
+    "model": "jev-1.14.0",
+    "models": [
+      "jev-1.14.0"
+    ]
+  }
+}

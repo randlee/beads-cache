@@ -1,0 +1,97 @@
+{
+  "success": false,
+  "data": {
+    "ok": false,
+    "errors": [
+      {
+        "severity": "error",
+        "code": "DEFINITIONS.INVALID",
+        "file": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/providers.definitions.ttl",
+        "message": "definition urn:judge-jev:definition:ADR-BDC-1106/sync is defined in both .sc/judge-jev/definitions.ttl and .sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/providers.definitions.ttl; an IRI names one definition"
+      }
+    ],
+    "warnings": [],
+    "notes": [],
+    "checked": [
+      {
+        "kind": "Raptor import index",
+        "path": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/index.json"
+      },
+      {
+        "kind": "crosscheck questions",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/crosscheck.json"
+      },
+      {
+        "kind": "question set",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/dev.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/diag-adr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/diag-nfr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/diag-req.json"
+      },
+      {
+        "kind": "implements questions",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/implements.json"
+      },
+      {
+        "kind": "question set",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/plan.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/quality-adr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/quality-adr.ttl"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/quality-nfr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/quality-nfr.ttl"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/quality-req.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-record-r3/.codex/skills/judge-jev/assets/questions/quality-req.ttl"
+      },
+      {
+        "kind": "definitions",
+        "path": ".sc/judge-jev/definitions.ttl"
+      },
+      {
+        "kind": "definitions",
+        "path": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/providers.definitions.ttl"
+      },
+      {
+        "kind": "definitions",
+        "path": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/definitions.ttl"
+      }
+    ],
+    "counts": {
+      "files": 17,
+      "errors": 1,
+      "warnings": 0
+    }
+  },
+  "error": {
+    "code": "DOCTOR.FAILED",
+    "message": "1 error(s) and 0 warning(s); first: DEFINITIONS.INVALID in .sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/providers.definitions.ttl: definition urn:judge-jev:definition:ADR-BDC-1106/sync is defined in both .sc/judge-jev/definitions.ttl and .sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/providers.definitions.ttl; an IRI names one definition",
+    "recoverable": false,
+    "suggested_action": "Fix each error in data.errors (each names its file and the rule), then rerun doctor."
+  }
+}

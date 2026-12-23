@@ -1,0 +1,641 @@
+{
+  "record_id": "REQ-BDC-1122",
+  "outcome": "pass",
+  "complete": true,
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1123"
+  ],
+  "index": ".sc/judge-jev/review/r3/index-v2.json",
+  "index_sha256": "08a9ca61dc187c24af73876b087eca131b5b75e0c0401d493a6cc9bf1b6b5255",
+  "definitions": ".sc/judge-jev/review/r3/definitions-v2.ttl",
+  "definitions_sha256": "0316b02d6b6a3e63d4c6485ff38ce9bce9dae2aafbda49df4327f2505f50a27c",
+  "candidate_imported_clauses": [
+    "Resolving a conflict MUST set its outbox entry to state resolved.",
+    "For each pending guarded outbox entry sent for the issue after resolving a conflict, its expected revision MUST equal theirs' revision if it is the first such entry, or the revision bd confirmed for the preceding guarded entry otherwise."
+  ],
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Two separate obligations, one statement each. (1) Resolving a conflict sets its outbox entry to state resolved. (The local version itself is kept by REQ-BDC-1112.) (2) After a conflict is resolved, the first later pending guarded outbox entry for that issue (an update, close or reopen, the writes that carry an expected revision) is sent with theirs' revision as its expected revision, and each later guarded entry with the revision bd confirmed for the guarded entry before it. Entries that carry no expected revision (claim, release, heartbeat, comment, dependency add) are sent unchanged. (Choosing ours, theirs or merged is REQ-BDC-1112; delivery order is REQ-BDC-1109.) (Sources: ANC-012, ANC-014, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "findings": [],
+  "sourcecoverage": [
+    {
+      "source_obligation": "Resolving a conflict sets its outbox entry to state resolved.",
+      "covered_by": "REQ-BDC-1122.s1",
+      "status": "covered"
+    },
+    {
+      "source_obligation": "First later pending guarded entry uses theirs revision; subsequent guarded entry uses bd-confirmed revision of previous guarded entry.",
+      "covered_by": "REQ-BDC-1122.s2",
+      "status": "covered"
+    },
+    {
+      "source_obligation": "Claim, release, heartbeat, comment, dependency-add carry no expected revision and are sent unchanged.",
+      "covered_by": "Exact guarded outbox entry definition bounds s2; rationale and success criterion retain explicit unchanged-payload boundary. Architect 9f10e2b ruling.",
+      "status": "covered"
+    },
+    {
+      "source_obligation": "Choosing ours/theirs/merged and delivery prerequisite order remain owned by1112 and1109.",
+      "covered_by": [
+        "REQ-BDC-1112.s3",
+        "REQ-BDC-1109.s1"
+      ],
+      "status": "covered"
+    }
+  ],
+  "pairreading": [
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "ADR-BDC-1101"
+      ],
+      "peer_title": "Regenerate on the sc-runtime 0.7 scaffold",
+      "peer_imported_clauses": [
+        "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 1,
+      "finding": "none",
+      "assessment": "Regenerate on the sc-runtime 0.7 scaffold governs a separate surface/provenance concern; its imported obligations impose no conflict-resolution outbox-state or expected-revision rule. Read all sections and definitions: no incompatible behavior, unclear duplicate ownership or source gap with1122."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "ADR-BDC-1102"
+      ],
+      "peer_title": "Serve bd /v0 on per-database mounts",
+      "peer_imported_clauses": [
+        "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 1,
+      "finding": "none",
+      "assessment": "Serve bd /v0 on per-database mounts governs a separate surface/provenance concern; its imported obligations impose no conflict-resolution outbox-state or expected-revision rule. Read all sections and definitions: no incompatible behavior, unclear duplicate ownership or source gap with1122."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "ADR-BDC-1103"
+      ],
+      "peer_title": "Local source of truth with a transactional outbox",
+      "peer_imported_clauses": [
+        "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 1,
+      "finding": "none",
+      "assessment": "The local-source-of-truth/transactional-outbox decision explains delayed bd delivery;1122 refines resolution state and subsequent revision values without weakening atomic local writes."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "ADR-BDC-1104"
+      ],
+      "peer_title": "Dolt-shaped conflicts",
+      "peer_imported_clauses": [
+        "Store each conflict as base, ours and theirs, as Dolt does, and keep both versions until resolved. A conflicted create has no base: store its base as absent, never as a fabricated row."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 1,
+      "finding": "none",
+      "assessment": "The revised ADR explicitly stores a conflicted create base as absent and never fabricates a row.1122 rebases later guarded entries onto theirs revision, not base, so this exception changes neither the resolved state nor revision chaining. Ours and theirs remain until resolution; allADRsections/definitions reviewed, no conflict/overlap/gap.",
+      "delta_review_complete": true
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "ADR-BDC-1105"
+      ],
+      "peer_title": "CLI transport first, HTTP only for remote",
+      "peer_imported_clauses": [
+        "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 1,
+      "finding": "none",
+      "assessment": "Default CLI/remote-only HTTP and common contract suite are orthogonal to transport-independent guard rebasing."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "ADR-BDC-1106"
+      ],
+      "peer_title": "Three published backend crates shared with btit",
+      "peer_imported_clauses": [
+        "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 1,
+      "finding": "none",
+      "assessment": "Published shared async backend crate design is compatible with outbox-specific guard state owned by the application; no new transport or trait surface imposed."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "ADR-BDC-1107"
+      ],
+      "peer_title": "Conflict hook as a consumer extension point",
+      "peer_imported_clauses": [
+        "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 1,
+      "finding": "none",
+      "assessment": "Consumer hook extension/argv boundary concerns recording notifications;1122 imposes no consumer command, messaging script or shell behavior."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "NFR-BDC-1101"
+      ],
+      "peer_title": "Answers do not wait on bd",
+      "peer_imported_clauses": [
+        "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+        "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "Local request answers remain independent of bd. The candidate governs delivery after resolution, not request acknowledgment, so its confirmed-revision chaining adds no bd contact to a /v0 request."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "NFR-BDC-1102"
+      ],
+      "peer_title": "Acknowledged writes survive a crash",
+      "peer_imported_clauses": [
+        "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state.",
+        "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "Preserving an entry in state resolved across restart is consistent with preserving every outbox state and resuming under 1109; resolution does not recreate or resend the conflicted entry."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "NFR-BDC-1103"
+      ],
+      "peer_title": "Deterministic tests",
+      "peer_imported_clauses": [
+        "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+        "Each test MUST pass the same way on every run."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "Resolution state and revision values can be driven through controlled store/backend inputs; the candidate imposes no real-time, load or scheduling requirement."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1101"
+      ],
+      "peer_title": "Workspace generated from the sc-runtime v0.7.1 template",
+      "peer_imported_clauses": [
+        "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+        "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "Workspace generated from the sc-runtime v0.7.1 template governs a separate surface/provenance concern; its imported obligations impose no conflict-resolution outbox-state or expected-revision rule. Read all sections and definitions: no incompatible behavior, unclear duplicate ownership or source gap with1122."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1102"
+      ],
+      "peer_title": "bd 1.4.2 is the pinned bd version",
+      "peer_imported_clauses": [
+        "The store schema MUST be taken from bd v1.4.2.",
+        "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+        "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "bd 1.4.2 is the pinned bd version governs a separate surface/provenance concern; its imported obligations impose no conflict-resolution outbox-state or expected-revision rule. Read all sections and definitions: no incompatible behavior, unclear duplicate ownership or source gap with1122."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1103"
+      ],
+      "peer_title": "Store schema matches bd v1.4.2 (v74)",
+      "peer_imported_clauses": [
+        "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.",
+        "The store MUST NOT have an is_blocked column.",
+        "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "Store schema matches bd v1.4.2 (v74) governs a separate surface/provenance concern; its imported obligations impose no conflict-resolution outbox-state or expected-revision rule. Read all sections and definitions: no incompatible behavior, unclear duplicate ownership or source gap with1122."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1104"
+      ],
+      "peer_title": "Daemon serves bd's /v0 API",
+      "peer_imported_clauses": [
+        "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+        "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "Daemon serves bd's /v0 API governs a separate surface/provenance concern; its imported obligations impose no conflict-resolution outbox-state or expected-revision rule. Read all sections and definitions: no incompatible behavior, unclear duplicate ownership or source gap with1122."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1105"
+      ],
+      "peer_title": "One mount root per Dolt database; one daemon per bd/Dolt server",
+      "peer_imported_clauses": [
+        "Each Dolt database MUST be served as one `bd serve` project whose mount root is `/db/<name>`.",
+        "Except for `healthz` and `context`, the daemon MUST refuse a request with bd's problem body containing code `invalid_argument` and reason `project_mismatch` when its `Bd-Project-Id` header is present and names a different project.",
+        "Exactly one daemon process MUST serve all Dolt databases of one bd/Dolt server through one loopback port."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "One mount root per Dolt database; one daemon per bd/Dolt server governs a separate surface/provenance concern; its imported obligations impose no conflict-resolution outbox-state or expected-revision rule. Read all sections and definitions: no incompatible behavior, unclear duplicate ownership or source gap with1122."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1106"
+      ],
+      "peer_title": "MVP operation set; unimplemented operations answer bd's 404",
+      "peer_imported_clauses": [
+        "`GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`.",
+        "A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`.",
+        "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "MVP operation set; unimplemented operations answer bd's 404 governs a separate surface/provenance concern; its imported obligations impose no conflict-resolution outbox-state or expected-revision rule. Read all sections and definitions: no incompatible behavior, unclear duplicate ownership or source gap with1122."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1107"
+      ],
+      "peer_title": "bdc holds only cache and daemon commands",
+      "peer_imported_clauses": [
+        "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
+        "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "bdc holds only cache and daemon commands governs a separate surface/provenance concern; its imported obligations impose no conflict-resolution outbox-state or expected-revision rule. Read all sections and definitions: no incompatible behavior, unclear duplicate ownership or source gap with1122."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1108"
+      ],
+      "peer_title": "/v0 writes commit locally without contacting bd",
+      "peer_imported_clauses": [
+        "Every /v0 write MUST be committed to the local store.",
+        "The daemon MUST answer a /v0 write without contacting bd.",
+        "A /v0 write\u2019s outbox entry MUST be inserted in the same transaction as the write."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "Initial local commit and same-transaction outbox insertion precede later conflict delivery/resolution. The candidate changes existing entry state and guards, not the atomicity or offline acknowledgment contract."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1109"
+      ],
+      "peer_title": "Outbox delivery order and retry",
+      "peer_imported_clauses": [
+        "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+        "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+        "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "1109 owns eligibility/order over every earlier same-issue entry and after-edge, unavailable retry, and never resending a refused/precondition-failed entry. 1122 owns resolved state and expected-revision values of later guarded entries; these are compatible refinements, with no duplicate ownership. Setting the failed entry resolved releases prerequisites without sending that failed entry again."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1110"
+      ],
+      "peer_title": "Locally minted bd-compatible ids",
+      "peer_imported_clauses": [
+        "Each issue created locally MUST receive an id minted with bd's algorithm.",
+        "If bd refuses a create because it already holds that id, the cache MUST record the create as a conflict.",
+        "A locally minted id MUST NOT change after bd has accepted its create."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "An already_exists create becomes a conflict; resolution state/guard chaining applies after that detection and does not change any identifier after bd accepts a create."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1111"
+      ],
+      "peer_title": "Cache holds scope members plus their blockers",
+      "peer_imported_clauses": [
+        "A pull MUST store every bead matching a configured scope and every bead in its offline read closure.",
+        "The cache MUST exclude a bead that bd no longer returns or that neither matches a configured scope nor belongs to its offline read closure, unless statement 3 retains it.",
+        "The cache MUST retain a bead with a pending outbox entry until bd confirms its write, or with an open conflict until that conflict is resolved, even outside every configured scope and offline read closure."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "The updated retention rule keeps pending writes until confirmation and open conflicts until resolution. Setting a conflict entry resolved changes that retention condition at the defined boundary, without forcing deletion of a member or another pending write."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1112"
+      ],
+      "peer_title": "Conflicts stored as base, ours and theirs",
+      "peer_imported_clauses": [
+        "For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create.",
+        "The cache MUST keep both versions until the conflict is resolved.",
+        "A resolution MUST choose ours, theirs or a merged row."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "1112 owns storing versions (base absent for create collision), preserving them until resolution, and choosing ours/theirs/merged. 1122 owns outbox effects after any choice. Reading theirs revision works even when base is absent; keeping the original payload is compatible with changing its state."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1113"
+      ],
+      "peer_title": "Recording a conflict runs the configured conflict hook",
+      "peer_imported_clauses": [
+        "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs, with base = null for a conflicted create.",
+        "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+        "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "The revised configured hook payload carries base=null for a conflicted create, matching absence of a prior row.1122 uses theirs revision after resolution and never demands a fabricated base; configured/unconfigured/failure hook duties remain separate from outbox resolution/guard values. AllREQsections/definitions reviewed, no conflict/overlap/gap.",
+      "delta_review_complete": true
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1114"
+      ],
+      "peer_title": "Ready and blocked computed at read time",
+      "peer_imported_clauses": [
+        "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+        "The store MUST NOT keep materialized ready or blocked state."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "Read-time ready/blocked computation and absence of materialized state do not conflict with stored outbox resolution/expected revisions, which are write-delivery state."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1115"
+      ],
+      "peer_title": "sc-beads backend trait: async, sync behind a feature",
+      "peer_imported_clauses": [
+        "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`.",
+        "The backend trait\u2019s methods MUST be async (tokio) by default.",
+        "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "Backend trait shape and async/sync feature choices do not prescribe expected-revision values; resolution can prepare the same abstract writes regardless of method execution mode."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1116"
+      ],
+      "peer_title": "sc-bd-cli implements the trait over the bd CLI",
+      "peer_imported_clauses": [
+        "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+        "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "CLI transport selection and --json use remain unchanged; pusher revision values are transport-independent."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1117"
+      ],
+      "peer_title": "sc-bd-http implements the trait over a remote bd serve",
+      "peer_imported_clauses": [
+        "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+        "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+        "The daemon MUST NOT start or supervise a `bd serve` process."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "Remote HTTP selection and no bd serve supervision remain unchanged; pusher revision values are transport-independent."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1118"
+      ],
+      "peer_title": "Python bindings are a thin /v0 client",
+      "peer_imported_clauses": [
+        "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+        "The Python package MUST NOT contain cache, store or sync logic."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "The candidate locates resolution/outbox semantics in the cache and adds no sync logic to the Python HTTP client."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1119"
+      ],
+      "peer_title": "MCP tools generated from typed admin ops",
+      "peer_imported_clauses": [
+        "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 1,
+      "finding": "none",
+      "assessment": "Typed admin-generated MCP tools can expose conflict resolution; the candidate changes semantics, not tool generation or registration ownership."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1120"
+      ],
+      "peer_title": "Per-database SQLite file: open on use, close when idle, reopen on request",
+      "peer_imported_clauses": [
+        "Each Dolt database MUST have its own SQLite file in the data directory.",
+        "A Dolt database\u2019s SQLite file MUST be opened on the first request for that database.",
+        "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database.",
+        "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 4,
+      "finding": "none",
+      "assessment": "Per-database file lifecycle is compatible with durable outbox state and does not reset the revision chain or require a different data location."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1121"
+      ],
+      "peer_title": "Outbox after-edges to pending local creates",
+      "peer_imported_clauses": [
+        "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+        "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 2,
+      "finding": "none",
+      "assessment": "An entry waiting on a refused/conflict prerequisite stays pending under1121. Once that prerequisite resolves,1122 changes its state and1109 permits delivery; revision rebasing does not bypass after-edge checks."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1122",
+        "REQ-BDC-1123"
+      ],
+      "peer_title": "Offline claims stand locally; a later refusal is not a conflict",
+      "peer_imported_clauses": [
+        "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+        "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`.",
+        "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
+      ],
+      "whole_record_and_attached_definitions_read": true,
+      "actual_comparisons": 3,
+      "finding": "none",
+      "assessment": "A refused unguarded claim is not a conflict:1123 resolves that claim and takes bd current row.1122 condition is resolution of a conflict, not any transition to resolved. Its guarded-entry definition excludes claim/release/heartbeat/comment/dependency-add, so unguarded payloads remain unchanged. A later guarded edit after a refused claim may still fail its old revision as1123 rationale permits;1122 does not preemptively rebase it absent conflict resolution."
+    }
+  ],
+  "crosscheck": {
+    "dry_run": ".sc/judge-jev/review/r3/REQ-BDC-1122/crosscheck-dry.json",
+    "actual": ".sc/judge-jev/review/r3/REQ-BDC-1122/crosscheck.json",
+    "pairs": 71,
+    "requests": 9,
+    "peers": 32,
+    "skipped": [],
+    "all_results_read": true,
+    "probabilities_used_as_leads_only": true,
+    "definitions_note": "crosscheck does not accept --definitions; reviewed full final attached definitions separately as required by crosscheck reference issue160.",
+    "delta": {
+      "pairs": 4,
+      "requests": 1,
+      "peers": 2,
+      "skipped": [],
+      "actual": ".sc/judge-jev/review/r3/REQ-BDC-1122/crosscheck-delta-v2.json",
+      "dry_run": ".sc/judge-jev/review/r3/REQ-BDC-1122/crosscheck-delta-v2-dry.json",
+      "all_results_read": true
+    },
+    "combined_scope_complete": true
+  },
+  "quality_gate": ".sc/judge-jev/author/REQ-BDC-1122/rewrite-r3/gate.json",
+  "quality_not_rerun": true,
+  "edits": [],
+  "blocking_question": null,
+  "previous_complete_review": ".sc/judge-jev/review/r3/REQ-BDC-1122/cross-record-review-v1.json",
+  "v1_full_scope_evidence": [
+    ".sc/judge-jev/review/r3/REQ-BDC-1122/crosscheck-dry.json",
+    ".sc/judge-jev/review/r3/REQ-BDC-1122/crosscheck.json"
+  ],
+  "delta_evidence": [
+    ".sc/judge-jev/review/r3/REQ-BDC-1122/crosscheck-delta-v2-dry.json",
+    ".sc/judge-jev/review/r3/REQ-BDC-1122/crosscheck-delta-v2.json"
+  ],
+  "unchanged_peer_objects_verified": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1123"
+  ],
+  "unchanged_peer_objects_count": 30,
+  "unchanged_peer_contexts_verified": true,
+  "candidate_object_and_context_unchanged": true,
+  "delta_changed_peers": [
+    "ADR-BDC-1104",
+    "REQ-BDC-1113"
+  ]
+}

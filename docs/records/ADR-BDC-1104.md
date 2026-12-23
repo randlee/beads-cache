@@ -15,26 +15,40 @@
 
 ### Context
 
-bd is backed by Dolt. A local write and a bd change can collide; edits on both sides are rare, but neither version may be discarded.
+The cache must preserve two-sided changes when a local write conflicts with bd. bd is backed by Dolt; edits on both sides are rare, but losing either version is unacceptable.
 
 ### Decision
 
-Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution.
+Store each conflict as base, ours and theirs, as Dolt does, and keep both versions until resolved. A conflicted create has no base: store its base as absent, never as a fabricated row.
 
 ### Rationale
 
-ANC-014 supplies the conflict model. Last-writer-wins is rejected because it loses data. Refuse-on-conflict is rejected because it blocks offline work.
+The Dolt conflict model preserves the two versions for resolution instead of discarding data or preventing offline work.
 
 ### Consequences
 
 **Positive:**
 
 - Neither version is discarded.
-- The shape matches Dolt, which backs bd, so resolution is familiar.
-- A hook can notify whoever must resolve the conflict.
+- Matching Dolt's conflict shape makes resolution familiar.
+- A hook can notify whoever must resolve a conflict.
 
 **Negative:**
 
 - Unresolved conflicts accumulate until a person or agent resolves them.
-- The local version is served while a conflict is open, so the cache and bd disagree for that issue.
-- Storing base, ours and theirs triples the rows for conflicted issues.
+- Serving the local version while a conflict is open means the cache and bd disagree for that issue.
+- For a conflict with an existing base, storing base, ours and theirs triples the rows; a conflicted create has no base row.
+
+### Alternatives Considered
+
+#### Alternative 1: Last-writer-wins
+
+**Why Rejected:**
+
+It loses data by discarding one version.
+
+#### Alternative 2: Refuse-on-conflict
+
+**Why Rejected:**
+
+It blocks offline work.

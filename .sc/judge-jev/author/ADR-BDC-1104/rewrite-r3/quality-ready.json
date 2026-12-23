@@ -1,0 +1,40 @@
+{
+  "record_id": "ADR-BDC-1104",
+  "outcome": "quality-ready",
+  "accepted": false,
+  "file": "docs/records/ADR-BDC-1104.md",
+  "sha256": "0b341224b8b025c6a8c5e9685d9c9fbcf48976e608762dde05d89981b32764f6",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: store conflicts as base, ours, theirs like Dolt (a conflicted create has no base, so base is absent, never fabricated) and keep both until resolved. Forces: bd is backed by Dolt; edits on both sides are rare but data must never be discarded. Rejected: last-writer-wins (loses data), refuse-on-conflict (blocks offline work). Consequences. Positive: no data is ever discarded; the shape matches Dolt, which backs bd, so resolution is familiar; a hook can notify whoever must resolve. Negative: unresolved conflicts accumulate until a person or agent resolves them; the local version is served while a conflict is open, so the cache and bd disagree for that issue; storing base, ours and theirs triples the rows for conflicted issues. (Sources: ANC-014; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/index.json",
+  "gate": ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/definitions.ttl",
+    ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/r1.json",
+    ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/r2.json",
+    ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.82,
+  "borderline": false,
+  "render_count": 1,
+  "record_edits_after_initial_write": 0,
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent coordinates final peer refresh after all seven candidates exist."
+  },
+  "blocking_question": null,
+  "private_import": false,
+  "import_record_count": 32,
+  "selected_input_identity_verified_across_three_actual_runs": true,
+  "source_check": ".sc/judge-jev/author/ADR-BDC-1104/rewrite-r3/source-check.json"
+}

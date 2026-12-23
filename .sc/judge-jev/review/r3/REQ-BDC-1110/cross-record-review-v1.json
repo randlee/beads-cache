@@ -1,0 +1,2356 @@
+{
+  "record_id": "REQ-BDC-1110",
+  "complete": true,
+  "outcome": "pass",
+  "index": ".sc/judge-jev/review/r3/index.json",
+  "index_sha256": "25810176a6ad17c240fd630f9d2906a7c41a18e6d5de50a81796c0f38caf3316",
+  "definitions": ".sc/judge-jev/review/r3/definitions.ttl",
+  "definitions_sha256": "4908d93f47d1c5269c82d48d2c19bd6dffed4b7866c8552146b2b9720a0771a5",
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123"
+  ],
+  "compared_record_count": 32,
+  "findings": [],
+  "sourcecoverage": {
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) An issue created locally receives an id minted with bd's algorithm (sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix). (2) A locally minted id is never changed once bd has accepted its create. (3) If bd refuses the create because it already holds that id, the create is recorded as a conflict. (Sources: plan.md 3.4, decision D-2; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "complete": true,
+    "obligations": [
+      {
+        "source_obligation": 1,
+        "imported_statement": 1,
+        "coverage": "Each local issue receives an id minted with bd's algorithm; the attached definition gives sha256 inputs, base36 and database prefix."
+      },
+      {
+        "source_obligation": 2,
+        "imported_statement": 3,
+        "coverage": "ID cannot change once bd accepts the create; before-acceptance remapping is not prohibited by this statement."
+      },
+      {
+        "source_obligation": 3,
+        "imported_statement": 2,
+        "coverage": "A create refused because bd already holds its ID is recorded as a conflict."
+      }
+    ],
+    "uncovered_source_obligations": []
+  },
+  "pairreading": [
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "ADR-BDC-1101",
+      "classification": "none",
+      "evidence": [
+        "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
+      ],
+      "definitions_reviewed": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "current crates",
+          "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests."
+        ],
+        [
+          "phase D",
+          "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold."
+        ],
+        [
+          "sc-runtime",
+          "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        ],
+        [
+          "sc-runtime v0.7.1 template",
+          "The sc-runtime application template at v0.7.1."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Fresh platform regeneration and reference-only old code impose no alternate identifier policy; the domain rule can be implemented from the source brief without inherited architecture.",
+      "live_comparisons": [
+        {
+          "statement_index": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "ADR-BDC-1102",
+      "classification": "none",
+      "evidence": [
+        "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
+      ],
+      "definitions_reviewed": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "BDP",
+          "The experimental protocol available only on bd main and deferred beyond this phase."
+        ],
+        [
+          "Dolt database",
+          "A named database of the bd/Dolt server that the daemon serves."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd connect",
+          "The stock bd command that connects a bd client to a bd HTTP server."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "mount root",
+          "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+        ],
+        [
+          "sc-runtime",
+          "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        ],
+        [
+          "split_verb",
+          "The workaround needed for bd routes kept outside sc-runtime\u2019s generated OpenAPI."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Per-database /v0 mounts and stock bd connect establish the API boundary; the local identifier rule is an implementation-independent domain behavior within that API.",
+      "live_comparisons": [
+        {
+          "statement_index": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.2,
+            "unrelated": 0.77
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "ADR-BDC-1103",
+      "classification": "none",
+      "evidence": [
+        "The cache is the local source of truth, with writes committed to the local store. A durable outbox committed in the same transaction as each write delivers that write to bd."
+      ],
+      "definitions_reviewed": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "conflict",
+          "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+        ],
+        [
+          "durable outbox",
+          "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Local source of truth and a transactional outbox require local create completion before delivery. Locally minted IDs and later collision classification supply that behavior without write-through.",
+      "live_comparisons": [
+        {
+          "statement_index": null,
+          "overlap_p": 0.01,
+          "relation": {
+            "A restricts B": 0.08,
+            "B restricts A": 0.05,
+            "both": 0.03,
+            "compatible": 0.74,
+            "unrelated": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "ADR-BDC-1104",
+      "classification": "none",
+      "evidence": [
+        "Store each conflict as base, ours and theirs rows, as Dolt does, and keep both versions until resolution."
+      ],
+      "definitions_reviewed": [
+        [
+          "Dolt",
+          "The database backing bd and the model for storing conflict rows as base, ours and theirs."
+        ],
+        [
+          "base",
+          "The common prior issue row used to represent a local/bd conflict."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "conflict",
+          "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+        ],
+        [
+          "ours",
+          "The locally changed issue row in a stored conflict."
+        ],
+        [
+          "theirs",
+          "The bd-side issue row in a stored conflict."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Dolt-shaped conflict storage and keeping both versions apply once the candidate classifies an ID collision. The conflicted-create absent-base rule is supplied by REQ1112; the architecture decision is the general model, not a competing classifier.",
+      "live_comparisons": [
+        {
+          "statement_index": null,
+          "overlap_p": 0.1,
+          "relation": {
+            "A restricts B": 0.03,
+            "B restricts A": 0.03,
+            "both": 0.01,
+            "compatible": 0.74,
+            "unrelated": 0.19
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "ADR-BDC-1105",
+      "classification": "none",
+      "evidence": [
+        "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve."
+      ],
+      "definitions_reviewed": [
+        [
+          "Monty",
+          "The script runtime used for configured jobs and hooks."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd connect",
+          "The stock bd command that connects a bd client to a bd HTTP server."
+        ],
+        [
+          "bd serve",
+          "The bd HTTP server command."
+        ],
+        [
+          "contract suite",
+          "The test suite that both bd transports must pass."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "monty-invoke",
+          "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+        ],
+        [
+          "pusher",
+          "The component that delivers outbox entries to bd."
+        ],
+        [
+          "sc-bd-cli",
+          "The crate implementing the shared backend trait by invoking the bd command-line interface."
+        ],
+        [
+          "sc-bd-http",
+          "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+        ],
+        [
+          "sc-invoke",
+          "The invocation component whose scope excludes process management for a local bd serve."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Either selected transport delivers the same local identifier and reports collision; no transport retry, bd serve supervision or Monty call is introduced by the candidate.",
+      "live_comparisons": [
+        {
+          "statement_index": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.08,
+            "unrelated": 0.91
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "ADR-BDC-1106",
+      "classification": "none",
+      "evidence": [
+        "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
+      ],
+      "definitions_reviewed": [
+        [
+          "backend trait",
+          "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "btit",
+          "The other application sharing the sc-beads backend crates with beads-cache."
+        ],
+        [
+          "sc-bd-cli",
+          "The crate implementing the shared backend trait by invoking the bd command-line interface."
+        ],
+        [
+          "sc-bd-http",
+          "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+        ],
+        [
+          "sc-beads",
+          "The shared crate that defines the backend trait used by beads-cache and btit."
+        ],
+        [
+          "sync feature",
+          "The Cargo feature named sync that accompanies the default async backend trait."
+        ],
+        [
+          "tokio",
+          "The async runtime used by both btit and beads-cache."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The three published crates share the backend contract; the candidate places no Python or consumer dependency into those crates and does not impose a conflicting API shape.",
+      "live_comparisons": [
+        {
+          "statement_index": null,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.08,
+            "unrelated": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "ADR-BDC-1107",
+      "classification": "none",
+      "evidence": [
+        "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose."
+      ],
+      "definitions_reviewed": [
+        [
+          "Monty",
+          "The script runtime used for configured jobs and hooks."
+        ],
+        [
+          "agent messaging",
+          "Messaging a consumer uses to notify a person or agent about a recorded conflict."
+        ],
+        [
+          "agent tooling",
+          "Consumer-specific tooling where agent messaging lives outside the product code."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd hooks",
+          "The hooks provided by bd, considered here as an alternative notification path for cache conflicts."
+        ],
+        [
+          "bdc cache conflicts list",
+          "The cache administration command that lists recorded conflicts."
+        ],
+        [
+          "conflict",
+          "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+        ],
+        [
+          "conflict hook",
+          "A consumer-configured sc-invoke job run when a conflict is recorded."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "monty-invoke",
+          "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+        ],
+        [
+          "product code",
+          "The beads-cache implementation, as distinct from consumer-specific agent tooling."
+        ],
+        [
+          "run host function",
+          "A host function through which a consumer's Monty script calls commands named in configuration, using configured argv without a shell."
+        ],
+        [
+          "sc-compose",
+          "The tool the first consumer may use to render an agent message."
+        ],
+        [
+          "sc-cron",
+          "The jobs whose configuration model is also used for the conflict hook."
+        ],
+        [
+          "sc-invoke job",
+          "The configured job model used for the conflict hook and cron."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Consumer notification reacts to a recorded collision after product conflict classification. Generic hooks and external consumer tooling leave issue-ID allocation in the product domain.",
+      "live_comparisons": [
+        {
+          "statement_index": null,
+          "overlap_p": 0.01,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.31,
+            "unrelated": 0.67
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "NFR-BDC-1101",
+      "classification": "none",
+      "evidence": [
+        "`/v0` reads MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+        "`/v0` writes MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+      ],
+      "definitions_reviewed": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Local ID minting precedes deferred bd delivery, so identity creation and local answers need no bd contact. The after-acceptance immutability condition does not delay local success.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.13,
+            "unrelated": 0.84
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.14,
+            "B restricts A": 0.06,
+            "both": 0.03,
+            "compatible": 0.52,
+            "unrelated": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "NFR-BDC-1102",
+      "classification": "none",
+      "evidence": [
+        "After a daemon crash and restart, the local store MUST contain every acknowledged write with its outbox entry in its preserved state.",
+        "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+      ],
+      "definitions_reviewed": [
+        [
+          "REQ-BDC-1109's delivery rules",
+          "The post-restart delivery policy from REQ-BDC-1109: pending entries are delivered under its rules, while refused or conflict entries are not sent again."
+        ],
+        [
+          "acknowledged write",
+          "A write for which a client has received an acknowledgement."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "preserved state",
+          "The state an outbox entry had before the daemon crash."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Crash recovery preserves locally created issues and their outbox states; no ID remapping is authorized by recovery. Failed creates remain conflicts rather than becoming retry-eligible entries.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.01,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.37,
+            "unrelated": 0.6
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.11,
+            "unrelated": 0.89
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "NFR-BDC-1103",
+      "classification": "none",
+      "evidence": [
+        "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+        "Each test MUST pass the same way on every run."
+      ],
+      "definitions_reviewed": [
+        [
+          "controlled inputs",
+          "Inputs explicitly supplied by the test to drive the logic, without dependence on sleeps, real time, races, event-loop ordering or load."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Minting and collision behavior can be exercised with controlled title, description, creator, timestamp, nonce and bd outcomes; the ID rule introduces no timing or scheduling dependence.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.1,
+            "unrelated": 0.88
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.09,
+            "unrelated": 0.88
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1101",
+      "classification": "none",
+      "evidence": [
+        "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+        "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+      ],
+      "definitions_reviewed": [
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "just new",
+          "The command used to generate the workspace from the template."
+        ],
+        [
+          "sc-runtime",
+          "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        ],
+        [
+          "sc-runtime crates",
+          "The sc-runtime framework crates providing the daemon, config, logging, transport and storage."
+        ],
+        [
+          "sc-runtime v0.7.1 template",
+          "The sc-runtime application template at v0.7.1."
+        ],
+        [
+          "workspace",
+          "The beads-cache workspace generated for this phase."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The framework-generated workspace and framework runtime ownership do not assign or change domain issue IDs.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.94
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1102",
+      "classification": "none",
+      "evidence": [
+        "The store schema MUST be taken from bd v1.4.2.",
+        "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+        "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+      ],
+      "definitions_reviewed": [
+        [
+          "--json",
+          "The bd CLI flag that requests JSON output."
+        ],
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "/v0 wire types",
+          "The types generated from bd v1.4.2's openapi.v0.yaml for the /v0 HTTP API."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd v1.4.2",
+          "Release v1.4.2 of the bd issue tracker."
+        ],
+        [
+          "conformance fixtures",
+          "The recorded bd v1.4.2 --json output used as fixtures."
+        ],
+        [
+          "openapi.v0.yaml",
+          "The OpenAPI specification file of bd v1.4.2 named as the generation source for /v0 wire types."
+        ],
+        [
+          "store schema",
+          "The schema used by the beads-cache store; this record takes it from bd v1.4.2."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The pinned bd release supplies schema and wire provenance; the candidate supplies the local identifier algorithm. These concern different contract details.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.1,
+            "unrelated": 0.89
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.07,
+            "unrelated": 0.92
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1103",
+      "classification": "none",
+      "evidence": [
+        "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.",
+        "The store MUST NOT have an is_blocked column.",
+        "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
+      ],
+      "definitions_reviewed": [
+        [
+          "BD-CACHE v3 schema",
+          "The prior version 3 cache schema that is excluded as a migration source."
+        ],
+        [
+          "bd v1.4.2 schema v74",
+          "The table and column layout of bd release v1.4.2 at schema version v74."
+        ],
+        [
+          "is_blocked",
+          "The stored blocked-state column excluded from the cache by decision D-1."
+        ],
+        [
+          "store",
+          "The beads-cache persistence layer holding issues and dependencies."
+        ],
+        [
+          "store-sqlite migrations",
+          "The migrations that establish the beads-cache SQLite store schema."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Matching schema names, excluding materialized is_blocked and excluding old-schema migration leave identifier values and create-collision handling to this candidate.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.05,
+            "unrelated": 0.95
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1104",
+      "classification": "none",
+      "evidence": [
+        "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+        "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+      ],
+      "definitions_reviewed": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "api_version",
+          "The handshake field whose value is v0 in the pinned bd protocol."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd connect",
+          "The stock bd command that connects a bd client to a bd HTTP server."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "handshake",
+          "The client/server handshake governed by the pinned bd OpenAPI document."
+        ],
+        [
+          "internal/httpapi/spec/openapi.v0.yaml",
+          "The OpenAPI document in bd v1.4.2 that defines its /v0 HTTP API."
+        ],
+        [
+          "problem+json",
+          "The JSON problem error-body format required by the pinned bd protocol."
+        ],
+        [
+          "wire_revision",
+          "The handshake field whose value is 2 in the pinned bd protocol."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The bd API and stock-client acceptance requirement is compatible with local creation and deferred delivery; it does not require a new identifier after bd accepts the create.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.96
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.06,
+            "unrelated": 0.93
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1105",
+      "classification": "none",
+      "evidence": [
+        "Each Dolt database MUST be served as one `bd serve` project whose mount root is `/db/<name>`.",
+        "Except for `healthz` and `context`, the daemon MUST refuse a request with bd's problem body containing code `invalid_argument` and reason `project_mismatch` when its `Bd-Project-Id` header is present and names a different project.",
+        "Exactly one daemon process MUST serve all Dolt databases of one bd/Dolt server through one loopback port."
+      ],
+      "definitions_reviewed": [
+        [
+          "Bd-Project-Id",
+          "The request header that names the project addressed by the request."
+        ],
+        [
+          "Dolt database",
+          "A named database of the bd/Dolt server that the daemon serves."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd serve",
+          "The bd HTTP server command."
+        ],
+        [
+          "bd's problem body",
+          "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+        ],
+        [
+          "bd/Dolt server",
+          "One bd server whose Dolt databases are all served by one beads-cache daemon."
+        ],
+        [
+          "context",
+          "The context endpoint of bd's HTTP server, exempt from the Bd-Project-Id check."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "healthz",
+          "The health endpoint of bd's HTTP server, exempt from the Bd-Project-Id check."
+        ],
+        [
+          "invalid_argument",
+          "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
+        ],
+        [
+          "mount root",
+          "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+        ],
+        [
+          "project",
+          "The bd serve project corresponding to a Dolt database at its mount root."
+        ],
+        [
+          "project_mismatch",
+          "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Per-database project mounts and project-header rejection, including healthz/context exemptions and absent-header allowance, are routing/admission duties. The identifier algorithm uses its database prefix after that routing.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.96
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.96
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.16,
+            "unrelated": 0.83
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1106",
+      "classification": "none",
+      "evidence": [
+        "`GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`.",
+        "A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`.",
+        "A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body."
+      ],
+      "definitions_reviewed": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "Bd-Project-Id",
+          "The request header that names the project addressed by the request."
+        ],
+        [
+          "GET /v0/beads/context",
+          "The HTTP request that returns the daemon capability list."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd's 404 problem body",
+          "The HTTP 404 problem response body bd returns for an unimplemented operation."
+        ],
+        [
+          "capabilities",
+          "The capability names listed by GET /v0/beads/context."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "project.enforce",
+          "The capability advertised when the daemon refuses a mismatched Bd-Project-Id, as required by REQ-BDC-1105."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "issues.create is an advertised operation. Unsupported operations return 404 and are not delivered creates; the candidate does not widen the advertised MVP set.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.06,
+            "unrelated": 0.93
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1107",
+      "classification": "none",
+      "evidence": [
+        "`bdc` MUST expose only the `bdc cache` and `bdc daemon` command groups.",
+        "bd verbs, including `bd create`, MUST run through the stock bd CLI connected to the daemon."
+      ],
+      "definitions_reviewed": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd create",
+          "The bd command for creating an issue."
+        ],
+        [
+          "bd verbs",
+          "The operations invoked as commands of the stock bd command-line executable."
+        ],
+        [
+          "bdc",
+          "The beads-cache command-line executable for cache administration and daemon commands."
+        ],
+        [
+          "bdc cache",
+          "The cache command group of the bdc executable."
+        ],
+        [
+          "bdc daemon",
+          "The daemon command group of the bdc executable."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Stock bd create reaches the daemon; the daemon can supply its local ID behavior without adding a bdc issue-command group.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.95
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.03,
+          "relation": {
+            "A restricts B": 0.07,
+            "B restricts A": 0.13,
+            "both": 0.02,
+            "compatible": 0.66,
+            "unrelated": 0.12
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1108",
+      "classification": "none",
+      "evidence": [
+        "Every /v0 write MUST be committed to the local store.",
+        "The daemon MUST answer a /v0 write without contacting bd.",
+        "A /v0 write\u2019s outbox entry MUST be inserted in the same transaction as the write."
+      ],
+      "definitions_reviewed": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "/v0 write",
+          "A request to one of the supported write operations issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.add, issues.claim, issues.release or issues.heartbeat that the daemon accepts after its project check and local validation. A request answered with 400, 404 or 409 is not a write: it commits nothing and enqueues nothing."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "An admitted create is locally committed with its outbox entry before bd is contacted. A later delivery collision is distinct from a locally refused request (400/404/409), which is not an admitted write.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.01,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.01,
+            "compatible": 0.4,
+            "unrelated": 0.56
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.26,
+            "B restricts A": 0.06,
+            "both": 0.06,
+            "compatible": 0.37,
+            "unrelated": 0.25
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.17,
+            "unrelated": 0.82
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1109",
+      "classification": "none",
+      "evidence": [
+        "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+        "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+        "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+      ],
+      "definitions_reviewed": [
+        [
+          "after-edge",
+          "A dependency from one outbox entry to another entry that must be confirmed by bd or in state resolved before the dependent entry is delivered."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "confirmed by bd",
+          "Accepted by bd after delivery."
+        ],
+        [
+          "next push",
+          "The next execution of the pusher that delivers pending outbox entries."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pending",
+          "The outbox state in which an entry remains eligible for a later delivery attempt."
+        ],
+        [
+          "pusher",
+          "The component that delivers outbox entries to bd."
+        ],
+        [
+          "resolved",
+          "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "A create refused because its ID exists becomes a conflict and is never resent as the same failed entry. Resolution can release dependent entries; the candidate does not require retrying the refused create.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.01,
+            "compatible": 0.38,
+            "unrelated": 0.58
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.96
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.01,
+            "compatible": 0.38,
+            "unrelated": 0.58
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1111",
+      "classification": "none",
+      "evidence": [
+        "A pull MUST store every bead matching a configured scope and every bead in its offline read closure.",
+        "The cache MUST exclude a bead that bd no longer returns or that neither matches a configured scope nor belongs to its offline read closure, unless statement 3 retains it.",
+        "The cache MUST retain a bead with a pending outbox entry until bd confirms its write, or with an open conflict until that conflict is resolved, even outside every configured scope and offline read closure."
+      ],
+      "definitions_reviewed": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bead",
+          "A bd issue."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "conflict",
+          "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+        ],
+        [
+          "offline read closure",
+          "The beads needed transitively to answer ready and blocked for a scope member without contacting bd: blockers, ancestors and waits-for gate children."
+        ],
+        [
+          "open conflict",
+          "A recorded conflict that has not been resolved."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pending outbox entry",
+          "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+        ],
+        [
+          "pull",
+          "A traversal that fetches matching issues and their dependency context from bd into the cache."
+        ],
+        [
+          "ready and blocked answers",
+          "The results returned by the ready and blocked read operations."
+        ],
+        [
+          "scope",
+          "A configured filter selecting a subset of bd issues."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The owner D7 retention exception keeps pending creates and open create collisions even outside configured scopes or offline read closure. ID creation neither expands closure nor bypasses retention/pruning rules.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.08,
+            "unrelated": 0.92
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.01,
+            "compatible": 0.15,
+            "unrelated": 0.81
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.04,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.03,
+            "both": 0.01,
+            "compatible": 0.58,
+            "unrelated": 0.37
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1112",
+      "classification": "none",
+      "evidence": [
+        "For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create.",
+        "The cache MUST keep both versions until the conflict is resolved.",
+        "A resolution MUST choose ours, theirs or a merged row."
+      ],
+      "definitions_reviewed": [
+        [
+          "Dolt",
+          "The database backing bd and the model for storing conflict rows as base, ours and theirs."
+        ],
+        [
+          "base",
+          "The common prior issue row used to represent a local/bd conflict."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "both versions",
+          "The local version and the colliding bd version, represented by ours and theirs."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "conflict",
+          "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+        ],
+        [
+          "conflicted create",
+          "A local create refused by bd because bd already holds its id."
+        ],
+        [
+          "merged row",
+          "A resolution row combining the local and bd versions."
+        ],
+        [
+          "ours",
+          "The locally changed issue row in a stored conflict."
+        ],
+        [
+          "theirs",
+          "The bd-side issue row in a stored conflict."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The candidate owns classification of a create whose ID bd already holds. REQ1112 owns storing ours/theirs with base absent, keeping versions until resolution, and choosing ours/theirs/merged. This is compatible refinement, not an ambiguous duplicate owner.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.07,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.04,
+            "both": 0.0,
+            "compatible": 0.89,
+            "unrelated": 0.06
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.02,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.03,
+            "both": 0.01,
+            "compatible": 0.74,
+            "unrelated": 0.2
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.03,
+            "both": 0.01,
+            "compatible": 0.27,
+            "unrelated": 0.67
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1113",
+      "classification": "none",
+      "evidence": [
+        "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs rows.",
+        "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+        "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
+      ],
+      "definitions_reviewed": [
+        [
+          "base",
+          "The common prior issue row used to represent a local/bd conflict."
+        ],
+        [
+          "conflict",
+          "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+        ],
+        [
+          "conflict hook job",
+          "The configured job run when a conflict is recorded."
+        ],
+        [
+          "ours",
+          "The locally changed issue row in a stored conflict."
+        ],
+        [
+          "outbox delivery",
+          "Delivery of stored outbox entries to bd."
+        ],
+        [
+          "theirs",
+          "The bd-side issue row in a stored conflict."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "A create collision is a conflict, so it triggers the configured hook under REQ1113; hook absence/failure does not alter ID stability or collision classification. Absent create base is supplied as absence per REQ1112.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.13,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.9,
+            "unrelated": 0.08
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.03,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.72,
+            "unrelated": 0.27
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.13,
+            "unrelated": 0.86
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1114",
+      "classification": "none",
+      "evidence": [
+        "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+        "The store MUST NOT keep materialized ready or blocked state."
+      ],
+      "definitions_reviewed": [
+        [
+          "dependencies",
+          "The relationships between issues used to compute ready and blocked answers."
+        ],
+        [
+          "issues",
+          "The bd issue rows used to compute ready and blocked answers."
+        ],
+        [
+          "materialized ready or blocked state",
+          "Ready or blocked answer state kept in the store rather than computed for the read."
+        ],
+        [
+          "read time",
+          "When a ready or blocked read is performed."
+        ],
+        [
+          "ready and blocked answers",
+          "The results returned by the ready and blocked read operations."
+        ],
+        [
+          "store",
+          "The beads-cache persistence layer holding issues and dependencies."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Computed ready/blocked reads do not assign identifiers and do not require stored ready state for ID creation.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.08,
+            "unrelated": 0.92
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1115",
+      "classification": "none",
+      "evidence": [
+        "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`.",
+        "The backend trait\u2019s methods MUST be async (tokio) by default.",
+        "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
+      ],
+      "definitions_reviewed": [
+        [
+          "backend trait",
+          "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http."
+        ],
+        [
+          "sc-beads",
+          "The shared crate that defines the backend trait used by beads-cache and btit."
+        ],
+        [
+          "sc-storage",
+          "The storage crate used as the reference for the sync Cargo feature."
+        ],
+        [
+          "sync",
+          "The Cargo feature that gates the blocking variant of the backend trait."
+        ],
+        [
+          "tokio",
+          "The async runtime used by both btit and beads-cache."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The shared async backend API transmits writes and outcomes; the candidate specifies domain identity semantics, not another backend trait.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.04,
+            "unrelated": 0.96
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.03,
+            "unrelated": 0.96
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1116",
+      "classification": "none",
+      "evidence": [
+        "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+        "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+      ],
+      "definitions_reviewed": [
+        [
+          "--json",
+          "The bd CLI flag that requests JSON output."
+        ],
+        [
+          "backend trait",
+          "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "remote bd server URL",
+          "The configured URL of a remote bd server, whose absence selects the CLI transport."
+        ],
+        [
+          "sc-bd-cli",
+          "The crate implementing the shared backend trait by invoking the bd command-line interface."
+        ],
+        [
+          "sc-beads",
+          "The shared crate that defines the backend trait used by beads-cache and btit."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The CLI transport delivers the already created issue identity and can report an existing-ID refusal. Transport selection and --json do not authorize remapping an accepted ID.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.1,
+            "unrelated": 0.89
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.07,
+            "unrelated": 0.93
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1117",
+      "classification": "none",
+      "evidence": [
+        "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+        "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+        "The daemon MUST NOT start or supervise a `bd serve` process."
+      ],
+      "definitions_reviewed": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "backend trait",
+          "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "bd serve",
+          "The bd HTTP server command."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "remote bd server URL",
+          "The configured URL of a remote bd server, whose absence selects the CLI transport."
+        ],
+        [
+          "sc-bd-http",
+          "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+        ],
+        [
+          "sc-beads",
+          "The shared crate that defines the backend trait used by beads-cache and btit."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The remote HTTP transport can report the same create collision; the candidate adds no local server process or remote-selection exception.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.02,
+            "B restricts A": 0.04,
+            "both": 0.0,
+            "compatible": 0.46,
+            "unrelated": 0.48
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.06,
+            "unrelated": 0.94
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.07,
+            "B restricts A": 0.08,
+            "both": 0.03,
+            "compatible": 0.11,
+            "unrelated": 0.71
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1118",
+      "classification": "none",
+      "evidence": [
+        "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+        "The Python package MUST NOT contain cache, store or sync logic."
+      ],
+      "definitions_reviewed": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "Python package",
+          "The beads-cache Python bindings package described by plan section 2 and task E3.2 as a thin HTTP client of the daemon's /v0 API."
+        ],
+        [
+          "cache, store or sync logic",
+          "Code implementing caching, storage or synchronization rather than issuing HTTP client requests to the daemon."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "The Python thin HTTP client requests creation; the daemon owns the local cache/create implementation and ID assignment. No ID minting, cache, storage or sync implementation is required inside Python. The model restriction lead is a subject/ownership false positive.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.02,
+            "both": 0.0,
+            "compatible": 0.43,
+            "unrelated": 0.54
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.61,
+            "B restricts A": 0.18,
+            "both": 0.16,
+            "compatible": 0.02,
+            "unrelated": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1119",
+      "classification": "none",
+      "evidence": [
+        "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+      ],
+      "definitions_reviewed": [
+        [
+          "MCP tool",
+          "A tool exposed by the daemon through its MCP interface."
+        ],
+        [
+          "daemon",
+          "The beads-cache server that serves the bd /v0 HTTP API."
+        ],
+        [
+          "sc-runtime",
+          "The upstream framework supplying daemon, configuration, logging, transport and storage crates."
+        ],
+        [
+          "typed admin operation list",
+          "The list of typed administrative operations registered with sc-runtime."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Generated typed admin MCP tools do not own bd issue identity allocation and do not duplicate issue-creation verbs.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1120",
+      "classification": "none",
+      "evidence": [
+        "Each Dolt database MUST have its own SQLite file in the data directory.",
+        "A Dolt database\u2019s SQLite file MUST be opened on the first request for that database.",
+        "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database.",
+        "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
+      ],
+      "definitions_reviewed": [
+        [
+          "Dolt database",
+          "A named database of the bd/Dolt server that the daemon serves."
+        ],
+        [
+          "SQLite file",
+          "A file containing a SQLite database."
+        ],
+        [
+          "data directory",
+          "The directory denoted by <data> in the plan's <data>/<db>.sqlite file layout."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Per-database SQLite file lifecycle preserves the local issue and its ID across close/reopen; file lifecycle does not permit changing an accepted identifier.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.02,
+            "unrelated": 0.98
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.01,
+            "unrelated": 0.99
+          }
+        },
+        {
+          "statement_index": 4,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.0,
+            "both": 0.0,
+            "compatible": 0.03,
+            "unrelated": 0.97
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1121",
+      "classification": "none",
+      "evidence": [
+        "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+        "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+      ],
+      "definitions_reviewed": [
+        [
+          "/v0",
+          "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+        ],
+        [
+          "/v0 write",
+          "A request to one of the supported write operations issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.add, issues.claim, issues.release or issues.heartbeat that the daemon accepts after its project check and local validation. A request answered with 400, 404 or 409 is not a write: it commits nothing and enqueues nothing."
+        ],
+        [
+          "after-edge",
+          "A dependency from one outbox entry to another entry that must be confirmed by bd or in state resolved before the dependent entry is delivered."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "cache",
+          "The local beads-cache store used to answer operations and synchronize with bd."
+        ],
+        [
+          "conflict",
+          "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+        ],
+        [
+          "locally created issue",
+          "An issue created by a local write before its create is delivered to bd."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pending",
+          "The outbox state in which an entry remains eligible for a later delivery attempt."
+        ],
+        [
+          "pending outbox create",
+          "An outbox entry in pending state for the creation of an issue created locally."
+        ],
+        [
+          "references",
+          "The write names the local issue as a dependency target, in a create parent_id or dependencies field, or as the parent in a child id of the form parent.N."
+        ],
+        [
+          "refused",
+          "The retained outbox state for an entry bd refused."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "After-edges name pending local creates and keep their dependents pending when the target conflicts. The candidate classifies create-ID collisions; the peer owns prerequisite edges, their transaction and blocked delivery.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.3,
+            "unrelated": 0.69
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.03,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.03,
+            "both": 0.01,
+            "compatible": 0.55,
+            "unrelated": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1122",
+      "classification": "none",
+      "evidence": [
+        "Resolving a conflict MUST set its outbox entry to state resolved.",
+        "For each pending guarded outbox entry sent for the issue after resolving a conflict, its expected revision MUST equal theirs' revision if it is the first such entry, or the revision bd confirmed for the preceding guarded entry otherwise."
+      ],
+      "definitions_reviewed": [
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "conflict",
+          "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+        ],
+        [
+          "expected revision",
+          "The revision supplied with delivery as the revision expected at bd."
+        ],
+        [
+          "guarded outbox entry",
+          "An outbox entry for an update, close or reopen write carrying an expected revision. Claim, release, heartbeat, comment and dependency-add entries carry no expected revision and are outside this category."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "pending",
+          "The outbox state in which an entry remains eligible for a later delivery attempt."
+        ],
+        [
+          "resolved",
+          "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+        ],
+        [
+          "theirs' revision",
+          "The revision of the bd-side issue row stored as theirs for the resolved conflict."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "Resolution marks the failed entry resolved and rebases later guarded entries. A create refused as already_exists has not been accepted by bd, so the candidate does not forbid minting a new ID during explicit resolution; after bd accepts a create its ID remains fixed. Guarded-chain rules do not turn the old failed create into a retry.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.73,
+            "unrelated": 0.26
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.01,
+          "relation": {
+            "A restricts B": 0.0,
+            "B restricts A": 0.01,
+            "both": 0.0,
+            "compatible": 0.34,
+            "unrelated": 0.65
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "REQ-BDC-1110",
+      "partner": "REQ-BDC-1123",
+      "classification": "none",
+      "evidence": [
+        "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+        "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`.",
+        "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
+      ],
+      "definitions_reviewed": [
+        [
+          "/v0 write",
+          "A request to one of the supported write operations issues.create, issues.update, issues.close, issues.reopen, issues.addComment, dependencies.add, issues.claim, issues.release or issues.heartbeat that the daemon accepts after its project check and local validation. A request answered with 400, 404 or 409 is not a write: it commits nothing and enqueues nothing."
+        ],
+        [
+          "admitted /v0 claim",
+          "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon\u2019s request validation, including the Bd-Project-Id check of REQ-BDC-1105."
+        ],
+        [
+          "bd",
+          "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+        ],
+        [
+          "conflict",
+          "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+        ],
+        [
+          "local store",
+          "The local database in which beads-cache commits writes before their later delivery to bd."
+        ],
+        [
+          "outbox entry",
+          "A stored record of one local write and its current delivery or resolution state."
+        ],
+        [
+          "resolved",
+          "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+        ]
+      ],
+      "all_imported_sections_read": true,
+      "reason": "A refused offline claim has no create and is resolved without a conflict. This does not conflict with treating an existing-ID create refusal as a conflict; the shared conflict definition distinguishes the cases.",
+      "live_comparisons": [
+        {
+          "statement_index": 1,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.16,
+            "B restricts A": 0.04,
+            "both": 0.04,
+            "compatible": 0.4,
+            "unrelated": 0.36
+          }
+        },
+        {
+          "statement_index": 2,
+          "overlap_p": 0.0,
+          "relation": {
+            "A restricts B": 0.01,
+            "B restricts A": 0.01,
+            "both": 0.01,
+            "compatible": 0.17,
+            "unrelated": 0.8
+          }
+        },
+        {
+          "statement_index": 3,
+          "overlap_p": 0.01,
+          "relation": {
+            "A restricts B": 0.21,
+            "B restricts A": 0.07,
+            "both": 0.07,
+            "compatible": 0.28,
+            "unrelated": 0.37
+          }
+        }
+      ]
+    }
+  ],
+  "model_leads": [
+    {
+      "partner": "REQ-BDC-1118",
+      "statement_index": 2,
+      "lead": "restriction probability sum 0.95",
+      "resolution": "No finding: the daemon creates issues locally and assigns IDs; Python remains a thin HTTP client. Different subjects/ownership; no Python implementation of ID allocation required."
+    }
+  ],
+  "evidence": {
+    "dryrun": ".sc/judge-jev/review/r3/REQ-BDC-1110/crosscheck-dry.json",
+    "live_result": ".sc/judge-jev/review/r3/REQ-BDC-1110/crosscheck.json",
+    "live_result_sha256": "12ceb97d1c1377879a8fdbc08b8a0e43054152c3246c75f2ea6264a4658d4abe",
+    "actual_statement_pairs": 70,
+    "actual_requests": 9,
+    "skipped": [],
+    "all_imported_records_read": true,
+    "definitions_read": ".sc/judge-jev/review/r3/definitions-by-record.json",
+    "candidate": {
+      "id": "REQ-BDC-1110",
+      "title": "Locally minted bd-compatible ids",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "owner": "arch-bdc",
+      "supersedes": null,
+      "superseded_by": null,
+      "requirement_statement": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Each issue created locally MUST receive an id minted with bd's algorithm."
+          },
+          {
+            "modal": "Must",
+            "text": "If bd refuses a create because it already holds that id, the cache MUST record the create as a conflict."
+          },
+          {
+            "modal": "MustNot",
+            "text": "A locally minted id MUST NOT change after bd has accepted its create."
+          }
+        ]
+      },
+      "rationale": "Locally created issues use bd's identifier algorithm. Acceptance of the create fixes the identifier; an identifier already held by bd is handled as a conflict.",
+      "success_criteria": {
+        "text": "",
+        "acceptance_criteria": [
+          {
+            "text": "A locally created issue receives an identifier produced by bd's algorithm.",
+            "checked": false
+          },
+          {
+            "text": "An identifier remains unchanged after bd accepts its create.",
+            "checked": false
+          },
+          {
+            "text": "A create refused because bd already holds its identifier is recorded as a conflict.",
+            "checked": false
+          }
+        ],
+        "test_evidence": []
+      },
+      "dependencies": {
+        "text": "",
+        "requires": [],
+        "related": []
+      },
+      "product_applicability": {
+        "text": "",
+        "applies_to": [],
+        "does_not_apply_to": []
+      },
+      "implementation_notes": {
+        "text": "",
+        "key_considerations": []
+      },
+      "test_strategy": {
+        "text": "",
+        "test_types": []
+      },
+      "related_documents": {
+        "text": "",
+        "requirements": [],
+        "architecture_decisions": [],
+        "design_documents": [],
+        "work_items": [],
+        "external_references": []
+      }
+    }
+  },
+  "edits_during_review": 0
+}
