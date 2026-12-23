@@ -286,8 +286,8 @@ The context handler returns `api_version:"v0"`, `wire_revision:2`, `min_client_w
 Mode lite, width up to 4. Review mode by wave: wave 1 aggressive, wave 2 normal, waves 3 and 4 conservative. Task ids E0.x–E3.x below belong to waves 1–4.
 
 ### Wave 1: scaffold and contracts (serial, 1 dev)
-- E0.1 Generate the workspace fresh at `v0.7.1` into `app/` beside `crates/` (a clean install; the 0.7.0 prototype is reference only), delete the widget example, and pin bd 1.4.2. Commit the generated tree unmodified first, so the template diff stays reviewable.
-- E0.2 `sc-beads`: add the async `Backend`, `Write`, `Applied` and `BackendError`. Generate `v0` types from the vendored `openapi.v0.yaml` and check them in, with a `just v0-regen` diff check. Keep the btit traits unchanged.
+- E0.1 Generate the workspace fresh at `v0.7.1` into `app/` beside `crates/` (a clean install; the 0.7.0 prototype is reference only), delete the widget example, and pin bd 1.4.2. Owns `app/Cargo.toml` path dependencies, the root workspace member for `crates/sc-bd-http` and its empty skeleton (filled by E3.1). Budget 2,800 lines. Commit the generated tree unmodified first, so the template diff stays reviewable.
+- E0.2 `sc-beads`: add the async `Backend`, `Write`, `Applied` and `BackendError`. Generate `v0` types from the vendored `openapi.v0.yaml` and check them in, with a `just v0-regen` diff check. Keep the btit traits unchanged. `Write` is a public enum with `validate()`; `classify_problem` maps a problem body to `BackendError`. Runs after E0.1 (it edits `app/Justfile`). Budget 1,650.
 
 **Worked test (E0.2)**, deterministic, no I/O:
 ```rust
@@ -301,10 +301,10 @@ async fn fake_backend_reports_precondition_with_theirs() {
 ```
 
 ### Wave 2: read path (parallel, 4 devs)
-- E1.1 `store-sqlite`: the v74 tables and cache tables, `StorageRow` impls, and the ready/blocked queries, written from bd 1.4.2's blocked predicate.
-- E1.2 `sc-bd-cli` on tokio: a new bounded runner on `tokio::process` implementing `Backend`, with today's `bounded.rs`, `runner.rs`, `argv.rs` and `cache.rs` as reference only. Contract suite against `FakeBd`.
-- E1.3 Pull (§3.7): entries and exits queries, id sweep, and the blocker closure: every bead that blocks a member transitively, each held issue's parent chain, and the children behind a waits-for gate, marked `why='blocker'`. Today's `bd-cache/src/sync.rs` is reference only.
-- E1.4 `/v0` reads: per-branch mounts (`/db/<db>@<branch>`), context, healthz, ready, blocked, issues list/get, related, dependencies, the problem body, the project-id check, the forwarding fallback and the spec drift test. (bd's query language is not reimplemented; `issues:query` is forwarded.)
+- E1.1 `store-sqlite`: the v74 tables and cache tables, `StorageRow` impls, and the ready/blocked queries, written from bd 1.4.2's blocked predicate. Defines `MountKey` and `Backends`. Budget 1,920.
+- E1.2 `sc-bd-cli` on tokio: a new bounded runner on `tokio::process` implementing `Backend`, with today's `bounded.rs`, `runner.rs`, `argv.rs` and `cache.rs` as reference only. Contract suite against `FakeBd`. New code lives under `sc_bd_cli::v0`; the old modules stay behind the default `sync` feature until E3.4. Budget 1,270.
+- E1.3 Pull (§3.7): entries and exits queries, id sweep, and the blocker closure: every bead that blocks a member transitively, each held issue's parent chain, and the children behind a waits-for gate, marked `why='blocker'`. Today's `bd-cache/src/sync.rs` is reference only. `drain` here is the only drain. Owns `service/src/lib.rs` in wave 2. Budget 805.
+- E1.4 `/v0` reads: per-branch mounts (`/db/<db>@<branch>`), context, healthz, ready, blocked, issues list/get, related, dependencies, the problem body, the project-id check, the forwarding fallback and the spec drift test. (bd's query language is not reimplemented; `issues:query` is forwarded.) Builds the `Backends` map. Budget 2,050.
 
 **Worked test (E1.3)**, blocker closure:
 ```rust
@@ -320,11 +320,11 @@ async fn pull_adds_out_of_scope_blockers_transitively() {
 }
 ```
 
-### Wave 3: write path (parallel, 4 devs)
-- E2.1 `Writes::apply` and the local rules for create, batch create, patch, close, batch close, reopen, comment, dep add/remove, claim, claim-next, release, heartbeat and delete (tombstoned until bd confirms). Local ids (§3.4).
-- E2.2 Outbox and pusher (§3.3), triggered by enqueue and by sc-cron. Strict per-issue order, stop on `Unavailable`.
-- E2.3 Conflicts: `cache_conflicts`, `cache_issue_base`, and admin ops `bdc cache conflicts list|show|resolve --ours|--theirs|--merged <file>`. The conflict hook extension point: `HookConfig`, `run_host`, `on_conflict` (§3.5); no shipped hook script.
-- E2.4 `/v0` writes wired to `Writes`, with bd's 409 vocabulary.
+### Wave 3: write path (order E2.1 → E2.3 → E2.2 → E2.4)
+- E2.1 `Writes::apply` and the local rules for create, batch create, patch, close, batch close, reopen, comment, dep add/remove, claim, claim-next, release, heartbeat and delete (tombstoned until bd confirms). Local ids (§3.4). Owns `service/src/lib.rs` in wave 3. Budget 1,090.
+- E2.2 Outbox and pusher (§3.3), triggered by enqueue and by sc-cron. Strict per-issue order, stop on `Unavailable`. Schedules pull, sweep, drain and idle close. Budget 730.
+- E2.3 Conflicts: `cache_conflicts`, `cache_issue_base`, and admin ops `bdc cache conflicts list|show|resolve --ours|--theirs|--merged <file>`. The conflict hook extension point: `HookConfig`, `run_host`, `on_conflict` (§3.5); no shipped hook script. Budget 555.
+- E2.4 `/v0` writes wired to `Writes`, with bd's 409 vocabulary. Budget 615.
 
 **Worked test (E2.2)**, offline then conflict, keeping both:
 ```rust
@@ -341,11 +341,11 @@ async fn offline_write_is_kept_then_conflict_keeps_both_copies() {
 }
 ```
 
-### Wave 4: remote, clients and cutover (parallel, up to 4 devs)
-- E3.1 `sc-bd-http`: `V0Client` (sync to bd, `bdc` commands, raw `forward`) and `Backend` over `/v0` with the shared types, `expected_version`, 429/`Retry-After`, a token from the environment. Same contract suite as `sc-bd-cli`.
-- E3.2 `bdc` CLI: bd's commands for the agent working set over `V0Client` (REQ-BDC-1125); `bdc cache scopes add <db>@<branch>/<custom> --query … | remove` (drains), `sync|outbox|conflicts`, `bdc daemon`. Python thin client.
+### Wave 4: remote, clients and cutover (order E3.1 → E3.2 → E3.3 → E3.4)
+- E3.1 `sc-bd-http`: `V0Client` (sync to bd, `bdc` commands, raw `forward`) and `Backend` over `/v0` with the shared types, `expected_version`, 429/`Retry-After`, a token from the environment. Same contract suite as `sc-bd-cli`. Budget 1,000.
+- E3.2 `bdc` CLI: bd's commands for the agent working set over `V0Client` (REQ-BDC-1125); `bdc cache scopes add <db>@<branch>/<custom> --query … | remove` (drains), `sync|outbox|conflicts`, `bdc daemon`. Python thin client. Budget 1,970.
 - E3.3 End-to-end, plus `bdc --json` parity with bd's corpus: a real `bd 1.4.2` runs `bd connect` against the daemon and drives the MVP commands. Corpus replay of `create`, `show`, `list`, `ready`, `update`, `close`, `reopen`, `dep_add` and `dep_list` against our `/v0` output (`Issue`, `Dependency`, `Comment` share bd's structs).
-- E3.4 HTTP backend and forwarder selected for remote mounts; MCP turned on. Move `app/` into the root and delete the old crates.
+- E3.4 HTTP backend and forwarder selected for remote mounts; MCP turned on. Move `app/` into the root and delete the old crates, sc-bd-cli's `sync` modules and feature; rewrite the `tools/v0-codegen` paths and move the `v0-regen` recipe. Budget: 150 added lines; at least 40,000 lines deleted.
 
 **Worked test (E3.3)**, fixed inputs, no timing:
 ```rust
