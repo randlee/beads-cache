@@ -1041,8 +1041,8 @@
       "id": "ANC-025",
       "source_type": "ANC",
       "source_ref": null,
-      "statement": "The daemon must serve each Dolt branch of a database as its own bd serve project.",
-      "quote": "2. Dolt branch, not git | This doesn't compute.  Dolt server allows query per branch.  A bd http server must support branch.  bd cli selects working branch in .beads/ on repo",
+      "statement": "The daemon's bd HTTP endpoint must accept a Dolt branch on every request, so each user of one database can work on a different branch.",
+      "quote": "2. Dolt branch, not git | This doesn't compute.  Dolt server allows query per branch.  A bd http server must support branch.  bd cli selects working branch in .beads/ on repo | A multi user database can't be restricted to one branch for all users. So bd cli would pick branch from .beads. The bd http endpoint must accept branch. It is confusing naming bd because cli and http have different api.",
       "kind": "requirement",
       "stated_by": "Rand",
       "stated_at": "2026-12-23",
@@ -1055,7 +1055,7 @@
         "fail": []
       },
       "question_overrides": {},
-      "version": 1,
+      "version": 2,
       "status": "proposed",
       "promoted_to": null,
       "beads": {
@@ -1069,6 +1069,12 @@
           "event": "created",
           "status": "proposed",
           "note": "owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T02:20:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "multi-user: branch per request, not per daemon; owner Rand 2026-12-23"
         }
       ]
     }
