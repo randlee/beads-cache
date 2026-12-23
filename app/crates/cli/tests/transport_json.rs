@@ -201,7 +201,7 @@ fn assert_mapped(error: &TransportError) {
         assert_eq!(body["message"], "the daemon is not running");
         assert_eq!(
             body["suggested_action"],
-            format!("run {APP_NAME} daemon start")
+            format!("run {} daemon start", cli::CLI_NAME)
         );
     } else {
         assert_eq!(body["kind"], "internal");

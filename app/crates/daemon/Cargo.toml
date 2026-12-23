@@ -55,15 +55,18 @@ rmcp = { version = "~3.13", default-features = false, optional = true, features 
 
 serde.workspace = true
 serde_json.workspace = true
+sc-beads = { path = "../../../crates/sc-beads", version = "0.2.0" }
+sc-bd-http = { path = "../../../crates/sc-bd-http", version = "0.2.0" }
 tokio = { workspace = true, features = ["time"] }
 utoipa.workspace = true
 utoipa-axum = "=0.3.0"
 
 [[bin]]
-name = "beads-cache-daemon"
+name = "daemon"
 path = "src/main.rs"
 
 [dev-dependencies]
+sc-beads = { path = "../../../crates/sc-beads", version = "0.2.0", features = ["testing"] }
 tokio = { workspace = true, features = ["process", "io-util", "test-util"] }
 
 tower = { version = "0.5", features = ["util"] }

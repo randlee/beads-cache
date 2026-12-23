@@ -1,0 +1,27 @@
+[package]
+name = "sc-bd-http"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Async bd v0 HTTP implementation of the sc-beads backend contract"
+readme = "README.md"
+
+[dependencies]
+async-trait.workspace = true
+reqwest.workspace = true
+sc-beads.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+thiserror = "2"
+
+[dev-dependencies]
+sc-beads = { workspace = true, features = ["testing"] }
+tokio.workspace = true
+
+[lints]
+workspace = true

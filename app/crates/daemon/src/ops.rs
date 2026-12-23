@@ -87,12 +87,33 @@ fn registrations(
     #[cfg(feature = "cron")] cron: Option<Binding<crate::cron::Scheduler>>,
 ) -> Result<Built<crate::Server>, OpError> {
     let mut ops = Ops::new();
+    register_cache(&mut ops);
     #[cfg(feature = "cron")]
     if let Some(scheduler) = cron {
         register_cron(&mut ops, scheduler);
     }
     let built = ops.build()?;
     Ok(built)
+}
+
+fn register_cache(ops: &mut Ops<crate::Server>) {
+    use api_types::{
+        CACHE_CONFLICTS_LIST, CACHE_CONFLICTS_RESOLVE, CACHE_CONFLICTS_SHOW, CACHE_OUTBOX_LIST,
+        CACHE_SCOPES_ADD, CACHE_SCOPES_LIST, CACHE_SCOPES_REMOVE, CACHE_SYNC_RUN,
+    };
+    use service::admin;
+    ops.add(CACHE_SCOPES_LIST, surfaces(), admin::scopes_list)
+        .add(CACHE_SCOPES_ADD, surfaces(), admin::scopes_add)
+        .add(CACHE_SCOPES_REMOVE, surfaces(), admin::scopes_remove)
+        .add(CACHE_SYNC_RUN, surfaces(), admin::sync_run)
+        .add(CACHE_OUTBOX_LIST, surfaces(), admin::outbox_list)
+        .add(CACHE_CONFLICTS_LIST, surfaces(), admin::conflicts_list)
+        .add(CACHE_CONFLICTS_SHOW, surfaces(), admin::conflicts_show)
+        .add(
+            CACHE_CONFLICTS_RESOLVE,
+            surfaces(),
+            admin::conflicts_resolve,
+        );
 }
 
 #[cfg(feature = "cron")]

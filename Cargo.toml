@@ -12,6 +12,7 @@ members = [
     "crates/bd-cache-store",
     "crates/bd-cache-sync",
     "crates/sc-bd-cli",
+    "crates/sc-bd-http",
     "crates/sc-beads",
     "crates/sc-cron",
     "tools/v0-codegen",
@@ -48,6 +49,9 @@ toml = "1.1"                                               # .beads/bd-cache.tom
 tracing = "0.1"
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time", "sync"] }
 async-trait = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+secrecy = "0.10"
+url = "2"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
 cron = "0.17"
 libc = "0.2"                                               # sc-bd-cli's non-reaping waitid (Unix); its only user; the root entry stays (ADR-SYNC-0008)

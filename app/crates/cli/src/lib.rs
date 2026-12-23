@@ -11,8 +11,13 @@ use sc_command::{Envelope, ErrorKind, OpError};
 use sc_transport::{Client, Endpoint, TransportConfig, TransportError};
 use serde_json::Value;
 
+mod cache;
+
 /// Generated application name. cargo-generate fills this from `--name`.
 pub const APP_NAME: &str = "beads-cache";
+
+/// Public executable and command-line name.
+pub const CLI_NAME: &str = "bdc";
 
 /// Stable code for argv that does not match a command.
 pub const CODE_USAGE: &str = "CLI.USAGE";
@@ -125,7 +130,7 @@ impl ParseError {
 }
 
 #[derive(Parser, Debug)]
-#[command(name = APP_NAME)]
+#[command(name = CLI_NAME)]
 struct CliArgs {
     /// Endpoint override (`uds:<path>` or `tcp:<socket-addr>`).
     #[arg(long, global = true)]
@@ -146,12 +151,11 @@ enum CliCommand {
         #[command(subcommand)]
         action: DaemonAction,
     },
-    /// Cron schedule commands.
-    #[cfg(feature = "cron")]
-    #[command(name = word(api_types::CRON_ADD, true))]
-    Cron {
+    /// Cache administration commands.
+    #[command(name = segment(api_types::CACHE_SCOPES_LIST,0))]
+    Cache {
         #[command(subcommand)]
-        action: CronAction,
+        action: cache::CacheAction,
     },
 }
 
@@ -190,6 +194,10 @@ fn word(name: sc_command::OpName, group: bool) -> &'static str {
         .map_or(name, |(first, rest)| if group { first } else { rest })
 }
 
+fn segment(name: sc_command::OpName, index: usize) -> &'static str {
+    name.as_str().split('.').nth(index).unwrap_or(name.as_str())
+}
+
 /// Builds the CLI command tree without parsing process arguments.
 #[must_use]
 pub fn command() -> clap::Command {
@@ -211,7 +219,7 @@ struct CliConfig {
 /// match a command.
 pub fn parse(args: &[String]) -> Result<Command, ParseError> {
     let parsed =
-        CliArgs::try_parse_from(std::iter::once(APP_NAME.to_owned()).chain(args.iter().cloned()))
+        CliArgs::try_parse_from(std::iter::once(CLI_NAME.to_owned()).chain(args.iter().cloned()))
             .map_err(ParseError::from_clap)?;
     let (op, body) = match parsed.command {
         CliCommand::Daemon {
@@ -219,24 +227,12 @@ pub fn parse(args: &[String]) -> Result<Command, ParseError> {
         } => {
             return Ok(Command::DaemonStart { json: parsed.json });
         }
-        #[cfg(feature = "cron")]
-        CliCommand::Cron { action } => match action {
-            CronAction::Add(request) => (api_types::CRON_ADD, serde_json::to_value(request)),
-            CronAction::List(request) => (api_types::CRON_LIST, serde_json::to_value(request)),
-            CronAction::Remove(request) => (api_types::CRON_REMOVE, serde_json::to_value(request)),
-            CronAction::Enable(request) => (api_types::CRON_ENABLE, serde_json::to_value(request)),
-            CronAction::Disable(request) => {
-                (api_types::CRON_DISABLE, serde_json::to_value(request))
-            }
-            CronAction::Trigger(request) => {
-                (api_types::CRON_TRIGGER, serde_json::to_value(request))
-            }
-        },
+        CliCommand::Cache { action } => action.operation()?,
     };
     Ok(Command::Op(Operation {
         path: sc_command::op_path(op.as_str())
             .ok_or_else(|| ParseError::usage("invalid operation name"))?,
-        body: body.map_err(|error| ParseError::usage(error.to_string()))?,
+        body,
         endpoint: parsed.endpoint,
         json: parsed.json,
     }))
@@ -252,7 +248,7 @@ pub fn map_transport(error: &TransportError) -> OpError {
     let code = error.code();
     let (endpoint, cause) = (error.subject(), error.detail());
     let action = if code == sc_transport::CODE_DAEMON_NOT_RUNNING {
-        Some(format!("run {APP_NAME} daemon start"))
+        Some(format!("run {CLI_NAME} daemon start"))
     } else {
         None
     };
@@ -329,12 +325,12 @@ fn transport_report(error: &TransportError, json: bool) -> (ExitCode, String) {
     (ExitCode::from(1), text)
 }
 
-/// Example choice: the daemon binary is `{app}-daemon` beside this executable.
+/// Locates the sibling daemon executable.
 #[must_use]
 pub fn daemon_binary() -> Option<PathBuf> {
     let current = std::env::current_exe().ok()?;
     let parent = current.parent()?;
-    Some(parent.join(format!("{APP_NAME}-daemon")))
+    Some(parent.join(format!("daemon{}", std::env::consts::EXE_SUFFIX)))
 }
 
 /// Text a failed `daemon start` writes. Stdout is empty unless `--json` is set.
@@ -625,35 +621,29 @@ mod operation_tests {
     #[test]
     fn every_name_constant_has_a_command() {
         let command = command();
-        let names = [
-            #[cfg(feature = "cron")]
-            api_types::CRON_ADD,
-            #[cfg(feature = "cron")]
-            api_types::CRON_LIST,
-            #[cfg(feature = "cron")]
-            api_types::CRON_REMOVE,
-            #[cfg(feature = "cron")]
-            api_types::CRON_ENABLE,
-            #[cfg(feature = "cron")]
-            api_types::CRON_DISABLE,
-            #[cfg(feature = "cron")]
-            api_types::CRON_TRIGGER,
-        ];
-        let actual: std::collections::BTreeSet<_> = command
+        assert_eq!(command.get_name(), "bdc");
+        assert_eq!(APP_NAME, daemon::APP_NAME);
+        let roots: std::collections::BTreeSet<_> = command
             .get_subcommands()
-            .filter(|group| group.get_name() != "daemon")
-            .flat_map(|group| {
-                group
-                    .get_subcommands()
-                    .map(move |leaf| format!("{}.{}", group.get_name(), leaf.get_name()))
-            })
+            .map(clap::Command::get_name)
             .collect();
-        assert_eq!(
-            actual,
-            names
-                .map(|name| name.as_str().to_owned())
-                .into_iter()
-                .collect()
+        assert_eq!(roots, ["cache", "daemon"].into_iter().collect());
+        for op in api_types::ADMIN_OPS {
+            let mut node = &command;
+            for segment in op.as_str().split('.') {
+                node = node
+                    .find_subcommand(segment)
+                    .expect("typed op has CLI command");
+            }
+            assert_eq!(node.get_subcommands().count(), 0);
+        }
+        #[cfg(feature = "cron")]
+        assert!(
+            command
+                .find_subcommand("cache")
+                .unwrap()
+                .find_subcommand("cron")
+                .is_some()
         );
     }
 
@@ -661,6 +651,7 @@ mod operation_tests {
     #[test]
     fn cron_add_parses_json_flags() {
         let args = [
+            "cache",
             "cron",
             "add",
             "--name",
@@ -686,5 +677,110 @@ mod operation_tests {
             serde_json::json!({"secs": 60, "nanos": 0})
         );
         assert_eq!(body["input"], serde_json::json!({}));
+    }
+
+    #[test]
+    fn cache_commands_produce_registered_typed_requests() {
+        for (args, op) in [
+            (
+                vec!["cache", "scopes", "list", "--db", "p"],
+                api_types::CACHE_SCOPES_LIST,
+            ),
+            (
+                vec![
+                    "cache", "scopes", "add", "--db", "p", "--name", "work", "--label", "x",
+                ],
+                api_types::CACHE_SCOPES_ADD,
+            ),
+            (
+                vec!["cache", "scopes", "remove", "--db", "p", "--name", "work"],
+                api_types::CACHE_SCOPES_REMOVE,
+            ),
+            (
+                vec!["cache", "sync", "run", "--db", "p"],
+                api_types::CACHE_SYNC_RUN,
+            ),
+            (
+                vec![
+                    "cache", "outbox", "list", "--db", "p", "--state", "resolved",
+                ],
+                api_types::CACHE_OUTBOX_LIST,
+            ),
+            (
+                vec!["cache", "conflicts", "list", "--db", "p"],
+                api_types::CACHE_CONFLICTS_LIST,
+            ),
+            (
+                vec!["cache", "conflicts", "show", "--db", "p", "--id", "2"],
+                api_types::CACHE_CONFLICTS_SHOW,
+            ),
+            (
+                vec![
+                    "cache",
+                    "conflicts",
+                    "resolve",
+                    "--db",
+                    "p",
+                    "--id",
+                    "2",
+                    "--keep",
+                    "ours",
+                ],
+                api_types::CACHE_CONFLICTS_RESOLVE,
+            ),
+        ] {
+            let parsed = parse(&args.into_iter().map(str::to_owned).collect::<Vec<_>>()).unwrap();
+            let Command::Op(request) = parsed else {
+                panic!("expected operation")
+            };
+            assert_eq!(request.path, sc_command::op_path(op.as_str()).unwrap());
+            assert_eq!(request.body["db"], "p");
+            assert!(request.body.get("row_file").is_none());
+        }
+    }
+
+    #[test]
+    fn merged_row_is_loaded_by_cli_and_only_json_goes_to_daemon() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("row.json");
+        std::fs::write(&path, r#"{"id":"p-a","title":"merged"}"#).unwrap();
+        let args = [
+            "cache",
+            "conflicts",
+            "resolve",
+            "--db",
+            "p",
+            "--id",
+            "2",
+            "--keep",
+            "merged",
+            "--row-file",
+            path.to_str().unwrap(),
+        ];
+        let Command::Op(request) = parse(&args.map(str::to_owned)).unwrap() else {
+            panic!("expected operation")
+        };
+        assert_eq!(
+            request.body["merged"],
+            serde_json::json!({"id":"p-a","title":"merged"})
+        );
+        assert!(request.body.get("row_file").is_none());
+        assert!(
+            parse(
+                &[
+                    "cache",
+                    "conflicts",
+                    "resolve",
+                    "--db",
+                    "p",
+                    "--id",
+                    "2",
+                    "--keep",
+                    "merged"
+                ]
+                .map(str::to_owned)
+            )
+            .is_err()
+        );
     }
 }

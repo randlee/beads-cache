@@ -7,7 +7,7 @@ use super::*;
 #[tokio::test]
 async fn report_only_keeps_an_injected_daemon_down_report() {
     let endpoint = "tcp:127.0.0.1:0";
-    let action = format!("run {APP_NAME} daemon start");
+    let action = format!("run {CLI_NAME} daemon start");
     let operation = OpError::from_transport_strings(
         sc_transport::CODE_DAEMON_NOT_RUNNING,
         endpoint,
@@ -20,6 +20,7 @@ async fn report_only_keeps_an_injected_daemon_down_report() {
         "--json".into(),
         "--endpoint".into(),
         endpoint.into(),
+        "cache".into(),
         "cron".into(),
         "list".into(),
     ];
@@ -68,6 +69,6 @@ async fn report_only_keeps_an_injected_daemon_down_report() {
         binary
             .file_name()
             .and_then(|name| name.to_str())
-            .is_some_and(|name| name == format!("{APP_NAME}-daemon"))
+            .is_some_and(|name| name == format!("daemon{}", std::env::consts::EXE_SUFFIX))
     );
 }

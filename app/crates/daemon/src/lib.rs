@@ -23,6 +23,7 @@ pub mod cron;
 pub mod observability;
 pub mod ops;
 pub mod routes;
+pub mod transport;
 
 use std::path::PathBuf;
 

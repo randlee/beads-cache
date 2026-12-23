@@ -28,6 +28,9 @@ pub struct ListQuery {
     pub all: bool,
 }
 
+/// Prototype compatibility name for the planned paging query.
+pub type PageQuery = ListQuery;
+
 /// One page of issues and an optional next page key.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Page {
@@ -331,7 +334,7 @@ pub trait Backend: Send + Sync {
         p: &ProjectRef,
         ids: &[BeadId],
         d: Deadline,
-    ) -> Result<Vec<v0::DependencyEdge>, BackendError>;
+    ) -> Result<Vec<v0::Dependency>, BackendError>;
     /// Send a local write.
     async fn apply(&self, p: &ProjectRef, w: &Write, d: Deadline) -> Result<Applied, BackendError>;
 }

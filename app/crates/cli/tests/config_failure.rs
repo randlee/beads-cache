@@ -8,10 +8,10 @@ fn malformed_config_is_stderr_and_missing_config_uses_default_transport() {
     std::fs::create_dir(invalid.path().join("config")).expect("config dir");
     std::fs::write(invalid.path().join("config/default.json"), "{").expect("malformed config");
     let run = |cwd: &std::path::Path| {
-        Command::new(env!("CARGO_BIN_EXE_beads-cache"))
+        Command::new(env!("CARGO_BIN_EXE_bdc"))
             .current_dir(cwd)
             .env_clear()
-            .args(["--endpoint", "invalid-endpoint", "cron", "list"])
+            .args(["--endpoint", "invalid-endpoint", "cache", "cron", "list"])
             .output()
             .expect("run CLI")
     };

@@ -216,7 +216,7 @@ impl Backend for FakeBackend {
         _p: &ProjectRef,
         _ids: &[BeadId],
         d: Deadline,
-    ) -> Result<Vec<v0::DependencyEdge>, BackendError> {
+    ) -> Result<Vec<v0::Dependency>, BackendError> {
         self.deadline(d)?;
         Err(BackendError::Unavailable(
             "prototype fake: dependencies not modeled".into(),

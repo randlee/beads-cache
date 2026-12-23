@@ -1,6 +1,57 @@
 {
   "components": {
     "schemas": {
+      "CacheOutput": {
+        "description": "Response document supplied by the cache administration service."
+      },
+      "ConflictRef": {
+        "additionalProperties": false,
+        "description": "Identifies one conflict in a database.",
+        "properties": {
+          "db": {
+            "description": "Database name.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Conflict sequence.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "db",
+          "id"
+        ],
+        "type": "object"
+      },
+      "ConflictResolve": {
+        "additionalProperties": false,
+        "description": "Resolves a conflict with a selected version.",
+        "properties": {
+          "db": {
+            "description": "Database name.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Conflict sequence.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "keep": {
+            "$ref": "#/components/schemas/Keep",
+            "description": "Which version to retain."
+          },
+          "merged": {
+            "description": "Parsed row supplied to the daemon, which never opens client paths."
+          }
+        },
+        "required": [
+          "db",
+          "id",
+          "keep"
+        ],
+        "type": "object"
+      },
       "CronAdd": {
         "additionalProperties": false,
         "description": "Adds a cron schedule.",
@@ -130,6 +181,20 @@
         ],
         "type": "object"
       },
+      "DbArg": {
+        "additionalProperties": false,
+        "description": "Selects a database.",
+        "properties": {
+          "db": {
+            "description": "Configured database name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "db"
+        ],
+        "type": "object"
+      },
       "EnvelopeFailure": {
         "additionalProperties": false,
         "properties": {
@@ -142,6 +207,33 @@
           "ok": {
             "enum": [
               false
+            ],
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "ok",
+          "data",
+          "error"
+        ],
+        "type": "object"
+      },
+      "EnvelopeSuccess_CacheOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "description": "Response document supplied by the cache administration service."
+          },
+          "error": {
+            "type": "null"
+          },
+          "ok": {
+            "enum": [
+              true
             ],
             "type": "boolean"
           },
@@ -375,6 +467,16 @@
         ],
         "type": "object"
       },
+      "Envelope_CacheOutput": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EnvelopeSuccess_CacheOutput"
+          },
+          {
+            "$ref": "#/components/schemas/EnvelopeFailure"
+          }
+        ]
+      },
       "Envelope_CronOutput": {
         "oneOf": [
           {
@@ -435,6 +537,15 @@
         ],
         "type": "string"
       },
+      "Keep": {
+        "description": "Version chosen during conflict resolution.",
+        "enum": [
+          "ours",
+          "theirs",
+          "merged"
+        ],
+        "type": "string"
+      },
       "OpError": {
         "additionalProperties": false,
         "properties": {
@@ -473,6 +584,41 @@
         ],
         "type": "object"
       },
+      "OutboxList": {
+        "additionalProperties": false,
+        "description": "Lists a database's retained outbox entries.",
+        "properties": {
+          "db": {
+            "description": "Database name.",
+            "type": "string"
+          },
+          "state": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutboxState",
+                "description": "Optional state filter."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "db"
+        ],
+        "type": "object"
+      },
+      "OutboxState": {
+        "description": "Outbox state visible to an administrator.",
+        "enum": [
+          "pending",
+          "conflict",
+          "refused",
+          "resolved"
+        ],
+        "type": "string"
+      },
       "ReadyBody": {
         "properties": {
           "status": {
@@ -482,6 +628,93 @@
         },
         "required": [
           "status"
+        ],
+        "type": "object"
+      },
+      "ScopeAdd": {
+        "additionalProperties": false,
+        "description": "Adds a named scope filter.",
+        "properties": {
+          "assignee": {
+            "description": "Required assignee.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "db": {
+            "description": "Database name.",
+            "type": "string"
+          },
+          "issue_type": {
+            "description": "Required issue type.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "labels_all": {
+            "description": "Labels all members must carry.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "labels_any": {
+            "description": "Labels of which a member must carry at least one.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "Scope name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "db",
+          "name"
+        ],
+        "type": "object"
+      },
+      "ScopeRef": {
+        "additionalProperties": false,
+        "description": "Identifies a configured scope.",
+        "properties": {
+          "db": {
+            "description": "Database name.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Scope name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "db",
+          "name"
+        ],
+        "type": "object"
+      },
+      "SyncRun": {
+        "additionalProperties": false,
+        "description": "Runs a pull for one or all scopes.",
+        "properties": {
+          "db": {
+            "description": "Database name.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Scope name, or all scopes when absent.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "db"
         ],
         "type": "object"
       },
@@ -560,6 +793,238 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/ops/cache.conflicts.list": {
+      "post": {
+        "description": "Selects a database.",
+        "operationId": "cache.conflicts.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DbArg"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CacheOutput"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Selects a database."
+      }
+    },
+    "/ops/cache.conflicts.resolve": {
+      "post": {
+        "description": "Resolves a conflict with a selected version.",
+        "operationId": "cache.conflicts.resolve",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConflictResolve"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CacheOutput"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Resolves a conflict with a selected version."
+      }
+    },
+    "/ops/cache.conflicts.show": {
+      "post": {
+        "description": "Identifies one conflict in a database.",
+        "operationId": "cache.conflicts.show",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConflictRef"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CacheOutput"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Identifies one conflict in a database."
+      }
+    },
+    "/ops/cache.outbox.list": {
+      "post": {
+        "description": "Lists a database's retained outbox entries.",
+        "operationId": "cache.outbox.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutboxList"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CacheOutput"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Lists a database's retained outbox entries."
+      }
+    },
+    "/ops/cache.scopes.add": {
+      "post": {
+        "description": "Adds a named scope filter.",
+        "operationId": "cache.scopes.add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScopeAdd"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CacheOutput"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Adds a named scope filter."
+      }
+    },
+    "/ops/cache.scopes.list": {
+      "post": {
+        "description": "Selects a database.",
+        "operationId": "cache.scopes.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DbArg"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CacheOutput"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Selects a database."
+      }
+    },
+    "/ops/cache.scopes.remove": {
+      "post": {
+        "description": "Identifies a configured scope.",
+        "operationId": "cache.scopes.remove",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScopeRef"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CacheOutput"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Identifies a configured scope."
+      }
+    },
+    "/ops/cache.sync.run": {
+      "post": {
+        "description": "Runs a pull for one or all scopes.",
+        "operationId": "cache.sync.run",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncRun"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CacheOutput"
+                }
+              }
+            },
+            "description": "Operation envelope"
+          }
+        },
+        "summary": "Runs a pull for one or all scopes."
+      }
+    },
     "/ops/cron.add": {
       "post": {
         "description": "Adds a cron schedule.",

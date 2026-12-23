@@ -2,6 +2,14 @@
 
 use std::fmt;
 
+mod cache;
+pub use cache::{
+    ADMIN_OPS, CACHE_CONFLICTS_LIST, CACHE_CONFLICTS_RESOLVE, CACHE_CONFLICTS_SHOW,
+    CACHE_OUTBOX_LIST, CACHE_SCOPES_ADD, CACHE_SCOPES_LIST, CACHE_SCOPES_REMOVE, CACHE_SYNC_RUN,
+    CacheOutput, ConflictRef, ConflictResolve, DbArg, Keep, OutboxList, OutboxState, ScopeAdd,
+    ScopeRef, SyncRun,
+};
+
 mod cron;
 pub use cron::{
     CronAdd, CronId, CronInvokeError, CronJob, CronList, CronOutput, CronSchedule, CronScheduleId,
