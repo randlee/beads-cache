@@ -284,7 +284,7 @@
       },
       "question_overrides": {},
       "version": 2,
-      "status": "proposed",
+      "status": "locked",
       "promoted_to": null,
       "beads": {
         "anchor": null,
@@ -308,6 +308,12 @@
           "event": "revised",
           "status": "proposed",
           "note": "forwarding model; owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
         }
       ]
     },
@@ -330,7 +336,7 @@
       },
       "question_overrides": {},
       "version": 2,
-      "status": "proposed",
+      "status": "locked",
       "promoted_to": null,
       "beads": {
         "anchor": null,
@@ -354,6 +360,12 @@
           "event": "revised",
           "status": "proposed",
           "note": "bdc client model; owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
         }
       ]
     },
@@ -951,7 +963,7 @@
       },
       "question_overrides": {},
       "version": 2,
-      "status": "proposed",
+      "status": "locked",
       "promoted_to": null,
       "beads": {
         "anchor": null,
@@ -970,6 +982,12 @@
           "event": "revised",
           "status": "proposed",
           "note": "v2: 'phase' is a registered scope (named query set); owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
         }
       ]
     },
@@ -992,7 +1010,7 @@
       },
       "question_overrides": {},
       "version": 1,
-      "status": "proposed",
+      "status": "locked",
       "promoted_to": null,
       "beads": {
         "anchor": null,
@@ -1005,6 +1023,12 @@
           "event": "created",
           "status": "proposed",
           "note": "owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
         }
       ]
     },
@@ -1027,7 +1051,7 @@
       },
       "question_overrides": {},
       "version": 1,
-      "status": "proposed",
+      "status": "locked",
       "promoted_to": null,
       "beads": {
         "anchor": null,
@@ -1046,6 +1070,12 @@
           "event": "revised",
           "status": "proposed",
           "note": "branch is a Dolt branch; owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
         }
       ]
     },
@@ -1068,7 +1098,7 @@
       },
       "question_overrides": {},
       "version": 2,
-      "status": "proposed",
+      "status": "locked",
       "promoted_to": null,
       "beads": {
         "anchor": null,
@@ -1087,6 +1117,12 @@
           "event": "revised",
           "status": "proposed",
           "note": "multi-user: branch per request, not per daemon; owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
         }
       ]
     }
