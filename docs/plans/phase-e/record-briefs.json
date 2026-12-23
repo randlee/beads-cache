@@ -240,7 +240,9 @@
   "statement_limit": 4,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
-  "architect_notes": "Retention follows ANC-022: a bead a registered scope's queries returned stays stored after the query stops returning it, until the scope is removed. Only a bead bd reports deleted is removed (subject to pending work, ANC-021)."
+  "architect_notes": [
+   "2026-12-23: the offline closure names (a) each held issue's parent chain and (b) the children behind a waits-for gate, because bd's blocked predicate inherits through parents and reads gates (REQ-BDC-1114). Retention follows ANC-022: a bead a registered scope's queries returned stays stored after the query stops returning it, until the scope is removed (REQ-BDC-1124). Only a bead bd reports deleted is removed, subject to pending work (ANC-021)."
+  ]
  },
  {
   "mode": "req",
@@ -754,7 +756,9 @@
   "statement_limit": 3,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
-  "architect_notes": "Removal is the only way a scope's beads leave the cache, apart from deletion in bd. A bead stays while any registered scope holds it, or while it has a pending outbox entry or an open conflict."
+  "architect_notes": [
+   "2026-12-23: removing the scope is the only way its beads leave the cache, apart from deletion in bd. A bead stays while any registered scope holds it, or while it has a pending outbox entry or an open conflict."
+  ]
  },
  {
   "mode": "req",
