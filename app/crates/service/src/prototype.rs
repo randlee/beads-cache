@@ -107,16 +107,18 @@ pub trait ApplyBackend: Send + Sync {
     async fn apply(&self, project: &ProjectRef, write: &Write) -> Result<Applied, BackendError>;
 }
 
+/// Adapter for a real `Backend`, with the caller's deadline supplied explicitly.
+pub struct BackendAdapter<'a, B: Backend + ?Sized> {
+    /// Backend implementation.
+    pub backend: &'a B,
+    /// Deadline provided by the pusher owner.
+    pub deadline: Deadline,
+}
+
 #[async_trait::async_trait]
-impl<T: Backend + ?Sized> ApplyBackend for T {
+impl<B: Backend + ?Sized> ApplyBackend for BackendAdapter<'_, B> {
     async fn apply(&self, project: &ProjectRef, write: &Write) -> Result<Applied, BackendError> {
-        Backend::apply(
-            self,
-            project,
-            write,
-            Deadline::at(std::time::Instant::now()),
-        )
-        .await
+        Backend::apply(self.backend, project, write, self.deadline).await
     }
 }
 
@@ -165,6 +167,51 @@ impl Writes {
     }
 }
 
+/// Local id allocation sketch using the seed fields and nonce count from plan §3.4.
+/// The base36 truncation is not verified against bd's `base36_short`; this is not yet a
+/// compatibility implementation. The plan's adaptive shorter-id policy is also omitted.
+pub fn mint_id(
+    prefix: &str,
+    title: &str,
+    description: &str,
+    creator: &str,
+    unix_nanos: i128,
+    mut taken: impl FnMut(&str) -> bool,
+) -> Result<BeadId, MintError> {
+    use sha2::{Digest, Sha256};
+    for nonce in 0..10 {
+        let seed = format!("{title}|{description}|{creator}|{unix_nanos}|{nonce}");
+        let digest = Sha256::digest(seed.as_bytes());
+        let mut value = digest.to_vec();
+        let mut digits = Vec::with_capacity(50);
+        while value.iter().any(|byte| *byte != 0) {
+            let mut remainder = 0u16;
+            for byte in &mut value {
+                let current = (remainder << 8) | u16::from(*byte);
+                *byte = (current / 36) as u8;
+                remainder = current % 36;
+            }
+            digits.push(b"0123456789abcdefghijklmnopqrstuvwxyz"[usize::from(remainder)]);
+        }
+        digits.reverse();
+        let suffix = String::from_utf8(digits).map_err(|_| MintError::Exhausted)?;
+        let id = format!("{prefix}-{}", &suffix[..8.min(suffix.len())]);
+        if !taken(&id) {
+            return BeadId::new(id).map_err(|_| MintError::InvalidPrefix);
+        }
+    }
+    Err(MintError::Exhausted)
+}
+
+/// Failure to mint a local id.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MintError {
+    /// Prefix cannot form a BeadId.
+    InvalidPrefix,
+    /// All ten deterministic nonce candidates were already held.
+    Exhausted,
+}
+
 /// Delivery counts for one deterministic pusher pass.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct PushReport {
@@ -184,6 +231,20 @@ pub async fn push_once<B: ApplyBackend + ?Sized>(
     backend: &B,
     project: &ProjectRef,
 ) -> PushReport {
+    push_once_with_hook(store, backend, project, |_| Ok::<(), ()>(())).await
+}
+
+/// Pusher core; a post-commit hook failure does not stop later delivery.
+pub async fn push_once_with_hook<B, H, E>(
+    store: &mut MemoryStore,
+    backend: &B,
+    project: &ProjectRef,
+    mut on_conflict: H,
+) -> PushReport
+where
+    B: ApplyBackend + ?Sized,
+    H: FnMut(&Conflict) -> Result<(), E>,
+{
     let mut report = PushReport::default();
     let mut blocked_issues = BTreeSet::new();
     let mut ready: Vec<usize> = (0..store.outbox.len()).collect();
@@ -237,9 +298,11 @@ pub async fn push_once<B: ApplyBackend + ?Sized>(
                     theirs: *theirs,
                     base_revision,
                 });
+                let conflict = store.conflicts.last().expect("just inserted").clone();
                 store.outbox[i].state = EntryState::Conflict;
                 blocked_issues.insert(issue);
                 report.conflicts += 1;
+                let _ = on_conflict(&conflict);
             }
             Err(BackendError::Unavailable(_)) => {
                 report.deferred += 1;
@@ -255,7 +318,8 @@ pub async fn push_once<B: ApplyBackend + ?Sized>(
     report
 }
 
-/// Explicitly resolves a conflict while preserving the local row as the default.
+/// Prototype resolution marker: preserves the local row and updates its base revision.
+/// It does not yet enqueue the follow-up Update required by E2.3's complete Ours resolution.
 pub fn keep_ours(store: &mut MemoryStore, seq: u64) -> bool {
     let Some(conflict) = store
         .conflicts
@@ -293,7 +357,7 @@ mod tests {
     #[derive(Debug)]
     enum BackendResult {
         Offline,
-        Moved(v0::IssueDetails),
+        Moved(Box<v0::IssueDetails>),
     }
     #[derive(Debug)]
     struct PrototypeBackend(BackendResult);
@@ -308,10 +372,13 @@ mod tests {
             };
             match &self.0 {
                 BackendResult::Offline => Err(BackendError::Unavailable("offline".into())),
-                BackendResult::Moved(theirs) => Err(BackendError::Precondition {
-                    id: id.clone(),
-                    theirs: Box::new(theirs.clone()),
-                }),
+                BackendResult::Moved(theirs) if id.as_str() == "bc-a" => {
+                    Err(BackendError::Precondition {
+                        id: id.clone(),
+                        theirs: theirs.clone(),
+                    })
+                }
+                BackendResult::Moved(_) => Ok(Applied::AlreadyDone),
             }
         }
     }
@@ -342,10 +409,53 @@ mod tests {
         assert_eq!(store.outbox[0].state, EntryState::Pending);
     }
 
+    #[test]
+    fn minted_id_is_stable_and_advances_after_collision() {
+        let expected = mint_id("bc", "title", "desc", "me", 42, |_| false).unwrap();
+        let mut calls = 0;
+        let after_collision = mint_id("bc", "title", "desc", "me", 42, |_| {
+            calls += 1;
+            calls == 1
+        })
+        .unwrap();
+        assert_ne!(expected, after_collision);
+        assert_eq!(calls, 2);
+    }
+
+    #[test]
+    fn local_create_reference_records_an_after_edge() {
+        let req: v0::CreateIssueRequest = serde_json::from_value(
+            serde_json::json!({"actor":"me","title":"created","issue_type":"task"}),
+        )
+        .expect("create request");
+        let created = BeadId::new("bc-created").unwrap();
+        let linked = BeadId::new("bc-linked").unwrap();
+        let mut store = MemoryStore::default();
+        Writes::apply(
+            &mut store,
+            created.clone(),
+            AcceptedWrite {
+                row: issue("bc-created", "1"),
+                write: Write::create(req),
+                references: vec![],
+            },
+        );
+        Writes::apply(
+            &mut store,
+            linked,
+            AcceptedWrite {
+                row: issue("bc-linked", "2"),
+                write: close("bc-linked", "1"),
+                references: vec![created],
+            },
+        );
+        assert_eq!(store.outbox[1].after, BTreeSet::from([1]));
+    }
+
     #[tokio::test]
     async fn offline_write_then_revision_conflict_keeps_both_rows() {
         let offline = PrototypeBackend(BackendResult::Offline);
-        let moved = PrototypeBackend(BackendResult::Moved(issue("bc-a", "8")));
+        let moved = PrototypeBackend(BackendResult::Moved(Box::new(issue("bc-a", "8"))));
         let mut store = MemoryStore::default();
         store.issues.insert(
             BeadId::new("bc-a").unwrap(),
@@ -379,5 +489,43 @@ mod tests {
             store.issues[&BeadId::new("bc-a").unwrap()].base_revision,
             Some(Revision("8".into()))
         );
+    }
+
+    #[tokio::test]
+    async fn hook_error_does_not_stop_other_issue_delivery() {
+        let backend = PrototypeBackend(BackendResult::Moved(Box::new(issue("bc-a", "8"))));
+        let mut store = MemoryStore::default();
+        for (id, rev) in [("bc-a", "7"), ("bc-b", "3")] {
+            store.issues.insert(
+                BeadId::new(id).unwrap(),
+                CachedIssue {
+                    row: issue(id, "2"),
+                    base_revision: Some(Revision(rev.into())),
+                },
+            );
+            Writes::apply(
+                &mut store,
+                BeadId::new(id).unwrap(),
+                AcceptedWrite {
+                    row: issue(id, "3"),
+                    write: close(id, rev),
+                    references: vec![],
+                },
+            );
+        }
+        let report = push_once_with_hook(&mut store, &backend, &ProjectRef::local(None), |_| {
+            Err("hook failed")
+        })
+        .await;
+        assert_eq!(
+            report,
+            PushReport {
+                pushed: 1,
+                conflicts: 1,
+                refused: 0,
+                deferred: 0
+            }
+        );
+        assert_eq!(store.outbox[1].state, EntryState::Confirmed);
     }
 }
