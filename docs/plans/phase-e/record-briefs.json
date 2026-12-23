@@ -788,7 +788,7 @@
   "file": "docs/records/REQ-BDC-1126.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Four separate obligations, one statement each. An operation is offered by bd when bd 1.4.2's spec (openapi.v0.yaml) defines it. (1) While bd is reachable, a request for an offered /v0 operation the daemon does not cache is forwarded to bd unchanged and bd's response is returned. (2) While bd is unreachable, such a request receives bd's 503 problem body with code db_unavailable (bd 1.4.2 spec: \"the database is unreachable\"). (3) A request for an operation bd 1.4.2's spec does not define receives bd's 404 problem body, whether or not bd is reachable. (4) A forwarded write is neither committed to the local store nor queued in the outbox. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+   "clause": "Three separate obligations, one statement each. An operation is offered by bd when bd 1.4.2's spec (openapi.v0.yaml) defines it. (1) While bd is reachable, a request for an offered /v0 operation the daemon does not cache is forwarded to bd unchanged and bd's response is returned. (2) While bd is unreachable, such a request receives bd's 503 problem body with code db_unavailable (bd 1.4.2 spec: \"the database is unreachable\"). (3) A request for an operation bd 1.4.2's spec does not define receives bd's 404 problem body, whether or not bd is reachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
   },
   "vars": {
    "id": "REQ-BDC-1126",
@@ -800,7 +800,29 @@
    "owner": "arch-bdc"
   },
   "concern": "Forwarding /v0 operations the daemon does not cache",
-  "statement_limit": 4,
+  "statement_limit": 3,
+  "project": "beads-cache",
+  "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+ },
+ {
+  "mode": "req",
+  "record_id": "REQ-BDC-1127",
+  "file": "docs/records/REQ-BDC-1127.md",
+  "source": {
+   "prd": "docs/plans/phase-e/plan.md",
+   "clause": "Two separate obligations, one statement each. (1) A write forwarded to bd under REQ-BDC-1126 is not committed to the local store. (2) A write forwarded to bd under REQ-BDC-1126 is not queued in the outbox. Its effect reaches the cache through the next pull. (Sources: ANC-007, ANC-022; owner 2026-12-23: uncached routes forwarded to bd while online.)"
+  },
+  "vars": {
+   "id": "REQ-BDC-1127",
+   "title": "Forwarded writes leave no local row or outbox entry",
+   "status": "Approved",
+   "version": "1.0.0",
+   "created": "2026-12-23",
+   "last_updated": "2026-12-23",
+   "owner": "arch-bdc"
+  },
+  "concern": "What a forwarded write leaves in the cache",
+  "statement_limit": 2,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
  }

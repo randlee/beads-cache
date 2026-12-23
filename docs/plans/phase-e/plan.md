@@ -1,7 +1,7 @@
 # Phase E plan: beads-cache as a full sc-runtime 0.7 application
 
 Status: draft for owner review, 2026-12-22. Epic `bdc-49h`. Architect arch-bdc.
-Intent: [intent.md](intent.md). Anchors: [anchors.json](anchors.json) (ANC-001 to ANC-020). Context: `.sc/hexide/context.md`.
+Intent: [intent.md](intent.md). Anchors: [anchors.json](anchors.json) (ANC-001 to ANC-025). Context: `.sc/hexide/context.md`.
 Pins:
 - sc-runtime `v0.7.1`: a clean install (`just new`), not a port of today's crates (owner, 2026-12-22). At planning time 0.7.1 exists as `release-candidate-v0.7.1` (e268652); E0.1 generates from the `v0.7.1` tag once it is published.
 - bd `v1.4.2`, schema v74, `/v0` wire revision 2, `openapi.v0.yaml` info.version 0.1.0
@@ -11,9 +11,9 @@ Records are written after this plan, by req-author from the sc-compose template.
 ## 1. Shape
 
 ```
-clients:   bd (bd connect http://127.0.0.1:<port>/db/<name>)   bdc (admin)   python (thin /v0)
+clients:   bd or bdc (bd's commands, bd's /v0 messages) → http://127.0.0.1:<port>/db/<db>@<branch>   bdc cache/daemon (admin)   python (thin /v0)
              │                                                   │             │
-daemon:    /db/<name>/v0/...  (bd routes, undocumented)     typed ops (bdc cache …, MCP)
+daemon:    /db/<db>@<branch>/v0/...  cached routes answered locally; every other spec route forwarded to bd while online   typed ops (bdc cache …, MCP)
              │                                                   │
 domain:    Scopes · Pull (sync + blocker closure) · Writes → Outbox → Pusher · Conflicts · LocalIds
              │                                   │                     │
@@ -23,6 +23,8 @@ runtime:   sc-runtime 0.7: DaemonBuilder, sc-config, sc-observability, sc-cron, 
 ```
 
 Generated with `just new` at `v0.7.1`, using `{"project_name":"beads-cache","db":"sqlite","mcp":true,"cron":true,"ui":"none","licence":"MIT"}`.
+
+**Model (owner, 2026-12-23).** The cache is a reduced bd client and server speaking bd 1.4.2's `/v0` messages over a small subset of the bd store: the beads registered scopes' queries return on one Dolt branch each, plus their blockers. The agent working set (create, list, show, ready, blocked, claim, update, close, reopen, delete, deps, comments, labels) is answered from the cache, online or offline. Every other operation bd's spec defines is forwarded to bd unchanged while bd is reachable and answers 503 `db_unavailable` while it is not; an operation the spec does not define is 404 (ANC-007, REQ-BDC-1126). `bdc` offers bd's commands for the working set and can speak to the daemon or a bd host (ANC-008, REQ-BDC-1125). A scope is named `<db>@<branch>/<custom>`; its beads stay cached until the scope is removed, then drop once their pending edits are pushed (ANC-022..024, REQ-BDC-1111, REQ-BDC-1124). bd's query language is not reimplemented: `bd query` is forwarded.
 
 ## 2. Module map
 
@@ -239,11 +241,11 @@ pub async fn pull_scope(b: &dyn Backend, s: &Store, scope: &Scope, d: Deadline) 
 ```
 
 1. **Entries:** `filter = scope`, `updated_after = watermark.bound()`, paged to the end with the same filters on every page. List rows carry no revision (`IssueWithCounts`), so the change check uses `updated_at`: a listed id that is unknown locally, or whose `updated_at` differs from the stored one, or that falls in the watermark's boundary second, is fetched with `get_many` (batch get, which carries `revision`); every other listed row is skipped. Only the fetched rows are upserted, with their revision.
-2. **Exits and closes:** current members by `ids` (chunks of 200), `all = true`, no scope filter, same `updated_after`. A member that no longer matches the scope leaves it (and its blocker closure is recomputed); a closed member is updated, because the default listing hides closed rows.
+2. **Retention and closes:** current members by `ids` (chunks of 200), `all = true`, no scope filter, same `updated_after`, so a closed member is updated (the default listing hides closed rows). A member stays while its scope is registered, even after the scope's queries stop returning it (ANC-022); a bead leaves only through the sweep (bd deleted it) or the scope's drain (ANC-023).
 3. **Deletes:** invisible to both queries. A full id sweep (`ids` of every stored row, `all = true`, no `updated_after`) runs on a cron schedule; a stored id bd no longer returns is removed, unless it has an outbox entry or an open conflict.
 4. The watermark advances only after the whole traversal commits, in the same transaction as the rows.
 
-Tests (FakeBackend implements the strict, second-truncated filter exactly as the spec states): an edit in the same second as the watermark is pulled; a label removal moves a member out; a close is seen; a delete is found only by the sweep; an aborted traversal leaves the watermark unchanged.
+Tests (FakeBackend implements the strict, second-truncated filter exactly as the spec states): an edit in the same second as the watermark is pulled; a label removal keeps the member (retention until scope removal); a close is seen; a delete is found only by the sweep; an aborted traversal leaves the watermark unchanged.
 
 ### 3.6 `/v0` surface (ANC-005, E06, E18)
 
@@ -274,7 +276,7 @@ pub fn split_verb(raw: &str) -> (&str, Option<&str>) {
 }
 ```
 
-The context handler returns `api_version:"v0"`, `wire_revision:2`, `min_client_wire_revision:0`, the database's `project_id`, and exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`. `GET /config/issue_prefix` is not served: `bd connect` only prints a note when it fails (`cmd/bd/connect.go:419-433`), and ids are minted by the daemon. Every non-2xx is `application/problem+json` (`status`, `title`, `code`, `request_id`). That also satisfies sc-runtime's rule that 4xx bodies be JSON. A request whose `Bd-Project-Id` does not match gets 400 `project_mismatch`. An unknown query parameter gets 400 `unknown_parameter`.
+The context handler returns `api_version:"v0"`, `wire_revision:2`, `min_client_wire_revision:0`, the database's `project_id`, and the capability tokens of the cached operations, plus each token bd's own context reports while bd is reachable (REQ-BDC-1106). Uncached spec operations are forwarded (E1.4's `forward::fallback`, HTTP forwarder wired by E3.4); 503 `db_unavailable` when bd is unreachable; 404 for operations the spec does not define. `GET /config/issue_prefix` is not served: `bd connect` only prints a note when it fails (`cmd/bd/connect.go:419-433`), and ids are minted by the daemon. Every non-2xx is `application/problem+json` (`status`, `title`, `code`, `request_id`). That also satisfies sc-runtime's rule that 4xx bodies be JSON. A request whose `Bd-Project-Id` does not match gets 400 `project_mismatch`. An unknown query parameter gets 400 `unknown_parameter`.
 
 ## 4. Waves
 
@@ -299,7 +301,7 @@ async fn fake_backend_reports_precondition_with_theirs() {
 - E1.1 `store-sqlite`: the v74 tables and cache tables, `StorageRow` impls, and the ready/blocked queries, written from bd 1.4.2's blocked predicate.
 - E1.2 `sc-bd-cli` on tokio: a new bounded runner on `tokio::process` implementing `Backend`, with today's `bounded.rs`, `runner.rs`, `argv.rs` and `cache.rs` as reference only. Contract suite against `FakeBd`.
 - E1.3 Pull (§3.7): entries and exits queries, id sweep, and the blocker closure: every bead that blocks a member transitively, each held issue's parent chain, and the children behind a waits-for gate, marked `why='blocker'`. Today's `bd-cache/src/sync.rs` is reference only.
-- E1.4 `/v0` reads: mounts, context, healthz, ready, blocked, issues list/query/get, dependencies, the problem body, the project-id check.
+- E1.4 `/v0` reads: per-branch mounts (`/db/<db>@<branch>`), context, healthz, ready, blocked, issues list/get, related, dependencies, the problem body, the project-id check, the forwarding fallback and the spec drift test. (bd's query language is not reimplemented; `issues:query` is forwarded.)
 
 **Worked test (E1.3)**, blocker closure:
 ```rust
@@ -316,7 +318,7 @@ async fn pull_adds_out_of_scope_blockers_transitively() {
 ```
 
 ### Wave 3: write path (parallel, 4 devs)
-- E2.1 `Writes::apply` and the local rules for create, patch, close, reopen, comment, dep add, claim, release and heartbeat. Local ids (§3.4).
+- E2.1 `Writes::apply` and the local rules for create, batch create, patch, close, batch close, reopen, comment, dep add/remove, claim, claim-next, release, heartbeat and delete (tombstoned until bd confirms). Local ids (§3.4).
 - E2.2 Outbox and pusher (§3.3), triggered by enqueue and by sc-cron. Strict per-issue order, stop on `Unavailable`.
 - E2.3 Conflicts: `cache_conflicts`, `cache_issue_base`, and admin ops `bdc cache conflicts list|show|resolve --ours|--theirs|--merged <file>`. The conflict hook extension point: `HookConfig`, `run_host`, `on_conflict` (§3.5); no shipped hook script.
 - E2.4 `/v0` writes wired to `Writes`, with bd's 409 vocabulary.
@@ -337,10 +339,10 @@ async fn offline_write_is_kept_then_conflict_keeps_both_copies() {
 ```
 
 ### Wave 4: remote, clients and cutover (parallel, up to 4 devs)
-- E3.1 `sc-bd-http`: `Backend` over `/v0` with the shared types, `expected_version`, 429/`Retry-After`, a token from the environment. Same contract suite as `sc-bd-cli`.
-- E3.2 `bdc` CLI: `bdc cache scopes|sync|outbox|conflicts`, `bdc daemon`. Python thin client.
-- E3.3 End-to-end: a real `bd 1.4.2` runs `bd connect` against the daemon and drives the MVP commands. Corpus replay of `create`, `show`, `list`, `ready`, `update`, `close`, `reopen`, `dep_add` and `dep_list` against our `/v0` output (`Issue`, `Dependency`, `Comment` share bd's structs).
-- E3.4 MCP turned on. Move `app/` into the root and delete the old crates.
+- E3.1 `sc-bd-http`: `V0Client` (sync to bd, `bdc` commands, raw `forward`) and `Backend` over `/v0` with the shared types, `expected_version`, 429/`Retry-After`, a token from the environment. Same contract suite as `sc-bd-cli`.
+- E3.2 `bdc` CLI: bd's commands for the agent working set over `V0Client` (REQ-BDC-1125); `bdc cache scopes add <db>@<branch>/<custom> --query … | remove` (drains), `sync|outbox|conflicts`, `bdc daemon`. Python thin client.
+- E3.3 End-to-end, plus `bdc --json` parity with bd's corpus: a real `bd 1.4.2` runs `bd connect` against the daemon and drives the MVP commands. Corpus replay of `create`, `show`, `list`, `ready`, `update`, `close`, `reopen`, `dep_add` and `dep_list` against our `/v0` output (`Issue`, `Dependency`, `Comment` share bd's structs).
+- E3.4 HTTP backend and forwarder selected for remote mounts; MCP turned on. Move `app/` into the root and delete the old crates.
 
 **Worked test (E3.3)**, fixed inputs, no timing:
 ```rust
@@ -357,7 +359,7 @@ async fn bd_connect_handshake_accepts_mount() {
 
 ## 5. Records (the complete phase E set)
 
-Process (ANC-019, owner): every record is written by the req-author agent from the sc-compose template, judged with judge-jev (0.12.14+) against Raptor `integration/judge-jev`, and Raptor-compliant. Records are never edited into shape. If a record fails, req-author writes it again. Every pre-phase-E REQ, NFR and ADR is removed in the same PR that adds this set. The earlier draft branch `docs/phase-e-initial-records` is superseded: its ids map to different topics below, and it cites the retired ANC-E ids. Each record cites the locked anchors (ANC-001 to ANC-020), plus the plan section or decision named here, as its source.
+Process (ANC-019, owner): every record is written by the req-author agent from the sc-compose template, judged with judge-jev (0.12.14+) against Raptor `integration/judge-jev`, and Raptor-compliant. Records are never edited into shape. If a record fails, req-author writes it again. Every pre-phase-E REQ, NFR and ADR is removed in the same PR that adds this set. The earlier draft branch `docs/phase-e-initial-records` is superseded: its ids map to different topics below, and it cites the retired ANC-E ids. Each record cites the locked anchors (ANC-001 to ANC-025), plus the plan section or decision named here, as its source.
 
 | Id | Title | Source |
 |---|---|---|
@@ -365,13 +367,13 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | REQ-BDC-1102 | bd 1.4.2 is the pinned bd version | ANC-003 |
 | REQ-BDC-1103 | Store schema matches bd v1.4.2 (v74); no BD-CACHE v3 migration | ANC-004 |
 | REQ-BDC-1104 | Daemon serves bd's /v0 API; stock bd connect accepts it | ANC-005 |
-| REQ-BDC-1105 | One mount root per Dolt database with the Bd-Project-Id check; one daemon per bd/Dolt server | ANC-006, ANC-016 |
-| REQ-BDC-1106 | MVP operation set; unimplemented operations absent from capabilities and answer bd's 404 | ANC-007, §3.6 |
-| REQ-BDC-1107 | bdc holds only bdc cache and bdc daemon commands | ANC-008 |
-| REQ-BDC-1108 | /v0 writes commit locally and return without contacting bd | ANC-012, §3.3 |
+| REQ-BDC-1105 | One mount root per Dolt database and branch with the Bd-Project-Id check; one daemon per bd/Dolt server | ANC-006, ANC-016, ANC-025 |
+| REQ-BDC-1106 | Capabilities: cached operations plus bd's while online | ANC-007, §3.6 |
+| REQ-BDC-1107 | bdc command surface: cache, daemon and bd-compatible client commands | ANC-008 |
+| REQ-BDC-1108 | Cached /v0 writes commit locally and return without contacting bd | ANC-012, §3.3 |
 | REQ-BDC-1109 | Outbox delivery: per-issue order, cross-issue after edges, retry only when unavailable | ANC-012, ANC-014, §3.3 |
 | REQ-BDC-1110 | Locally minted bd-compatible ids, never remapped; a collision is a conflict | §3.4, D-2 |
-| REQ-BDC-1111 | Cache holds scope members plus their blockers (transitive) only | ANC-013, §4 wave 2 |
+| REQ-BDC-1111 | Cache holds registered scopes' beads and their blockers until the scope is removed | ANC-013, ANC-021, ANC-022 |
 | REQ-BDC-1112 | Conflicts stored as base/ours/theirs and resolved by ours, theirs or merged | ANC-014, §3.3 |
 | REQ-BDC-1113 | Recording a conflict runs the configured Monty conflict hook | ANC-015, §3.5 |
 | REQ-BDC-1114 | Ready and blocked computed at read time; no materialized state | ANC-017 |
@@ -384,7 +386,10 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | REQ-BDC-1122 | Outbox entries after a conflict is resolved: state resolved, later entries rebased | ANC-012, ANC-014, §3.3 (cross-record review) |
 | REQ-BDC-1120 | Per-database SQLite file, opened on first use, closed after 1 h idle, reopened on the next request | D-4 (bdc-49h.1, decided) |
 | REQ-BDC-1123 | An offline claim stands locally; bd's later refusal is recorded as refused, not a conflict | D-1 |
-| NFR-BDC-1101 | Reads and writes are answered from the local store without waiting on bd | ANC-012 |
+| NFR-BDC-1101 | Cached reads and writes are answered from the local store without waiting on bd | ANC-012 |
+| REQ-BDC-1124 | Registering and removing a named scope | ANC-022, ANC-023, ANC-024 |
+| REQ-BDC-1125 | bdc client: bd-compatible commands over bd's HTTP messages | ANC-008, ANC-025 |
+| REQ-BDC-1126 | Forwarding uncached /v0 operations to bd | ANC-007 |
 | NFR-BDC-1102 | An acknowledged write survives a daemon crash; after restart its outbox entry is handled under REQ-BDC-1109 for its preserved state | ANC-012, §3.3 |
 | NFR-BDC-1103 | Tests are deterministic: controlled inputs, no sleeps, real time or load | intent.md, user CLAUDE.md |
 | ADR-BDC-1101 | Regenerate on the sc-runtime 0.7 scaffold; current code reference only; phase D abandoned | ANC-001, ANC-002, ANC-020 |
