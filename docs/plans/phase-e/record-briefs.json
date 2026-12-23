@@ -151,7 +151,10 @@
   "concern": "The command surface of the bdc CLI",
   "statement_limit": 4,
   "project": "beads-cache",
-  "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+  "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
+  "architect_notes": [
+   "2026-12-23: every REQ-BDC-1125 command maps onto cached operations of REQ-BDC-1106 (bd 1.4.2 internal/httpclient route trace): label add/remove -> PATCH issues/{id}; label list, comments list -> GET issues/{id} (include_comments); search -> GET issues; so (4) holds on a CLI-only mount and offline. Uncached bd commands are outside 1125's set."
+  ]
  },
  {
   "mode": "req",
