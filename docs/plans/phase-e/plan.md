@@ -45,6 +45,8 @@ Baseline: 67.4k src lines today. Phase E is a rewrite, not a port (ANC-020: curr
 
 ## 3. Seams (Rust)
 
+> **Superseded by the wave designs.** The code in this section is the planning-time sketch. The binding signatures, contracts and tests are the DESIGNED RESULT sections of the dev beads (bdc-49h.waves-wave_1..4). Where this section differs (for example `Write`'s shape, local id length, the `project_mismatch` body, `DbName` vs `MountKey`), the bead wins. Do not copy code from here.
+
 ### 3.1 `sc-beads`: one async backend trait, two implementations
 
 ```rust
