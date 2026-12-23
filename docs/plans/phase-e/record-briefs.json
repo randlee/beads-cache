@@ -743,7 +743,7 @@
    "owner": "arch-bdc"
   },
   "concern": "Claims made while bd is unreachable",
-  "statement_limit": 3,
+  "statement_limit": 4,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
   "architect_notes": [
