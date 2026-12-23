@@ -93,6 +93,10 @@ mod test_support;
 #[doc(inline)]
 pub use backend::{BeadsBackend, CliBackend, CloseSuggestions, DoltOperations};
 #[doc(inline)]
+pub use backend_async::{
+    Applied, Backend, BackendError, Page, PageCursor, PageQuery, Revision, Write, WriteView,
+};
+#[doc(inline)]
 pub use cache::{
     Actor, Assignee, BeadId, BeadsCacheError, BlockedRow, CacheBackend, CheckStep, Edge,
     Fingerprint, Guards, InvalidValue, MetaValue, Patch, Refusal, ScopeFilter, Sha256Hex,

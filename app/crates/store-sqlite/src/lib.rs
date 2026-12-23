@@ -96,3 +96,6 @@ impl Store {
         })
     }
 }
+
+/// Pure blocked-state prototype.
+pub mod blocked;

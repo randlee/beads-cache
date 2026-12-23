@@ -249,3 +249,6 @@ fn redact_authority(authority: &str) -> String {
     redacted.push_str(&authority[at + 1..]);
     redacted
 }
+
+/// bd row types used by the wave 2 prototype.
+pub mod bd;

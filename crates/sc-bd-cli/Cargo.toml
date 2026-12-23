@@ -23,6 +23,9 @@ test-support = ["sc-beads/testing"]
 sc-beads.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
+async-trait.workspace = true
+thiserror = "2"
+tokio = { workspace = true, features = ["process", "io-util"] }
 
 # The non-reaping exit check of a bounded child (`waitid` with `WNOWAIT`, RCR-001).
 [target.'cfg(unix)'.dependencies]

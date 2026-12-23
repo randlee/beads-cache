@@ -56,6 +56,10 @@
 
 #![deny(missing_docs)]
 
+/// Async v0 backend prototype.
+pub mod v0;
+pub use v0::CliBackend;
+
 pub mod argv;
 pub mod backend;
 pub mod bounded;

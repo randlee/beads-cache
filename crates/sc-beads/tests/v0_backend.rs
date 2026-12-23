@@ -6,7 +6,7 @@
     clippy::indexing_slicing,
     reason = "fixture failures should fail the test immediately"
 )]
-use sc_beads::backend_async::{Backend, BackendError, BdInstant, ListQuery, Revision, Write};
+use sc_beads::backend_async::{Backend, BackendError, PageQuery, Revision, Write};
 use sc_beads::testing::{v0::FakeBackend, ManualClock};
 use sc_beads::v0;
 use sc_beads::{BeadId, Deadline, ProjectRef, ScopeFilter};
@@ -20,11 +20,12 @@ fn issue(id: &str, updated: &str, revision: &str) -> v0::IssueDetails {
     }))
     .expect("valid issue fixture")
 }
-fn query(updated_after: Option<&str>) -> ListQuery {
-    ListQuery {
+fn query(updated_after: Option<&str>) -> PageQuery {
+    PageQuery {
         filter: ScopeFilter::All,
         ids: vec![],
-        updated_after: updated_after.map(|v| BdInstant(v.into())),
+        updated_after: updated_after.map(str::to_owned),
+        parent: None,
         all: false,
     }
 }
@@ -153,4 +154,41 @@ fn guarded_write_round_trips_with_one_revision_source() {
     assert_eq!(json["Close"]["expected"], "7");
     assert!(json["Close"]["req"].get("expected_version").is_none());
     assert_eq!(serde_json::from_value::<Write>(json).unwrap(), write);
+}
+
+#[tokio::test]
+async fn stored_dependency_metadata_and_parent_filter_are_available() {
+    let clock = Arc::new(ManualClock::default());
+    let deadline = Deadline::after(clock.as_ref(), Duration::from_secs(30));
+    let dependency: v0::Dependency = serde_json::from_value(serde_json::json!({
+        "issue_id":"bc-child", "depends_on_id":"bc-parent", "type":"parent-child",
+        "created_at":"2026-01-01T00:00:00Z", "metadata":"{\"gate\":\"all-children\"}"
+    }))
+    .unwrap();
+    let backend = FakeBackend::new(clock)
+        .with_issue(issue("bc-parent", "2026-01-01T00:00:01Z", "1"))
+        .with_issue(issue("bc-child", "2026-01-01T00:00:01Z", "2"))
+        .with_dep(dependency);
+    let project = ProjectRef::local(None);
+    let mut q = query(None);
+    q.parent = Some(BeadId::new("bc-parent").unwrap());
+    let page = backend
+        .list_page(&project, &q, None, deadline)
+        .await
+        .unwrap();
+    assert_eq!(
+        page.issues
+            .iter()
+            .map(|item| item.id.as_str())
+            .collect::<Vec<_>>(),
+        ["bc-child"]
+    );
+    let edges = backend
+        .dependencies(&project, &[BeadId::new("bc-child").unwrap()], deadline)
+        .await
+        .unwrap();
+    assert_eq!(
+        edges.first().unwrap().metadata.as_deref(),
+        Some("{\"gate\":\"all-children\"}")
+    );
 }

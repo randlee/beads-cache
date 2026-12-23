@@ -1,6 +1,6 @@
 //! Deterministic, read-only v0 prototype fake. Mutation is not yet modeled.
 use crate::backend_async::{
-    Applied, Backend, BackendError, ListQuery, Page, PageCursor, Write, WriteView,
+    Applied, Backend, BackendError, Page, PageCursor, PageQuery, Write, WriteView,
 };
 use crate::{rfc3339_to_unix, v0, BeadId, Clock, Deadline, ProjectRef, ScopeFilter};
 use std::{collections::BTreeMap, sync::Arc};
@@ -10,6 +10,7 @@ pub struct FakeBackend {
     clock: Arc<dyn Clock>,
     issues: BTreeMap<String, v0::IssueDetails>,
     page_size: usize,
+    deps: Vec<v0::Dependency>,
 }
 
 impl std::fmt::Debug for FakeBackend {
@@ -28,6 +29,7 @@ impl FakeBackend {
             clock,
             issues: BTreeMap::new(),
             page_size: 200,
+            deps: Vec::new(),
         }
     }
     /// Adds an issue to a fixture before sharing it.
@@ -36,11 +38,35 @@ impl FakeBackend {
         self.issues.insert(issue.id.clone(), issue);
         self
     }
+    /// Adds a stored dependency to this fixture.
+    #[must_use]
+    pub fn with_dep(mut self, dep: v0::Dependency) -> Self {
+        self.deps.push(dep);
+        self
+    }
     /// Changes the fixture page size, with a minimum of one.
     #[must_use]
     pub fn with_page_size(mut self, page_size: usize) -> Self {
         self.page_size = page_size.max(1);
         self
+    }
+    fn descends_from(&self, issue: &str, parent: &str) -> bool {
+        let mut pending = vec![issue.to_owned()];
+        let mut seen = std::collections::BTreeSet::new();
+        while let Some(current) = pending.pop() {
+            if !seen.insert(current.clone()) {
+                continue;
+            }
+            for edge in &self.deps {
+                if edge.issue_id == current && edge.type_ == "parent-child" {
+                    if edge.depends_on_id == parent {
+                        return true;
+                    }
+                    pending.push(edge.depends_on_id.clone());
+                }
+            }
+        }
+        false
     }
     fn deadline(&self, d: Deadline) -> Result<(), BackendError> {
         if d.expired(self.clock.as_ref()) {
@@ -104,7 +130,7 @@ impl Backend for FakeBackend {
     async fn list_page(
         &self,
         _p: &ProjectRef,
-        q: &ListQuery,
+        q: &PageQuery,
         cursor: Option<&PageCursor>,
         d: Deadline,
     ) -> Result<Page, BackendError> {
@@ -118,7 +144,7 @@ impl Backend for FakeBackend {
             .updated_after
             .as_ref()
             .map(|value| {
-                rfc3339_to_unix(&value.0).ok_or_else(|| {
+                rfc3339_to_unix(value).ok_or_else(|| {
                     BackendError::Unavailable("prototype fake: invalid timestamp".into())
                 })
             })
@@ -148,6 +174,11 @@ impl Backend for FakeBackend {
         };
         let mut selected = Vec::new();
         for issue in self.issues.values() {
+            if let Some(parent) = &q.parent {
+                if !self.descends_from(&issue.id, parent.as_str()) {
+                    continue;
+                }
+            }
             if !q.ids.is_empty() && !q.ids.iter().any(|id| id.as_str() == issue.id) {
                 continue;
             }
@@ -214,13 +245,16 @@ impl Backend for FakeBackend {
     async fn dependencies(
         &self,
         _p: &ProjectRef,
-        _ids: &[BeadId],
+        ids: &[BeadId],
         d: Deadline,
-    ) -> Result<Vec<v0::DependencyEdge>, BackendError> {
+    ) -> Result<Vec<v0::Dependency>, BackendError> {
         self.deadline(d)?;
-        Err(BackendError::Unavailable(
-            "prototype fake: dependencies not modeled".into(),
-        ))
+        Ok(self
+            .deps
+            .iter()
+            .filter(|edge| ids.iter().any(|id| id.as_str() == edge.issue_id))
+            .cloned()
+            .collect())
     }
     async fn apply(
         &self,

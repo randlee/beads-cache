@@ -11,19 +11,17 @@ pub struct Revision(pub String);
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PageCursor(pub String);
 
-/// A timestamp returned by bd, encoded as RFC 3339.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct BdInstant(pub String);
-
 /// A list query. At most 200 ids may be sent in one query.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ListQuery {
+pub struct PageQuery {
     /// Scope predicates.
     pub filter: ScopeFilter,
     /// Exact ids; empty means no id restriction.
     pub ids: Vec<BeadId>,
     /// Strict lower bound in bd's clock, truncated to whole seconds by bd.
-    pub updated_after: Option<BdInstant>,
+    pub updated_after: Option<String>,
+    /// Restrict to descendants of this parent.
+    pub parent: Option<BeadId>,
     /// Include all issue classes and closed issues.
     pub all: bool,
 }
@@ -314,7 +312,7 @@ pub trait Backend: Send + Sync {
     async fn list_page(
         &self,
         p: &ProjectRef,
-        q: &ListQuery,
+        q: &PageQuery,
         cursor: Option<&PageCursor>,
         d: Deadline,
     ) -> Result<Page, BackendError>;
@@ -331,7 +329,7 @@ pub trait Backend: Send + Sync {
         p: &ProjectRef,
         ids: &[BeadId],
         d: Deadline,
-    ) -> Result<Vec<v0::DependencyEdge>, BackendError>;
+    ) -> Result<Vec<v0::Dependency>, BackendError>;
     /// Send a local write.
     async fn apply(&self, p: &ProjectRef, w: &Write, d: Deadline) -> Result<Applied, BackendError>;
 }
