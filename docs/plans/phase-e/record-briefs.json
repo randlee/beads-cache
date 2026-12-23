@@ -426,7 +426,7 @@
   "file": "docs/records/REQ-BDC-1120.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Four separate obligations, one statement each. (1) Each Dolt database has its own SQLite file in the data directory. (2) A database's file is opened on the first request for that database. (3) A database's file is closed after 1 hour with no request for it. (4) A request for a database whose file was closed reopens the file and is answered from it. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Four separate obligations, one statement each. (1) Each mount (a Dolt database and branch, REQ-BDC-1105) has its own SQLite file in the data directory. (2) A mount's file is opened on the first request to a cached operation (REQ-BDC-1106) for that mount. (3) A mount's file is closed after 1 hour with no request to a cached operation for it. (4) A request to a cached operation for a mount whose file was closed reopens the file and is answered from it. Forwarded requests (REQ-BDC-1126) neither open nor keep open a mount's file. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; ANC-025; locked anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1120",
@@ -434,7 +434,7 @@
    "status": "Approved",
    "version": "1.0.0",
    "created": "2026-12-22",
-   "last_updated": "2026-12-22",
+   "last_updated": "2026-12-23",
    "owner": "arch-bdc"
   },
   "concern": "SQLite file lifecycle per database",
@@ -794,7 +794,7 @@
   "file": "docs/records/REQ-BDC-1126.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Three separate obligations, one statement each. An operation is offered by bd when bd 1.4.2's spec (openapi.v0.yaml) defines it. (1) While bd is reachable, a request for an offered /v0 operation the daemon does not cache is forwarded to bd unchanged and bd's response is returned. (2) While bd is unreachable, such a request receives bd's 503 problem body with code db_unavailable (bd 1.4.2 spec: \"the database is unreachable\"). (3) A request for an operation bd 1.4.2's spec does not define receives bd's 404 problem body, whether or not bd is reachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+   "clause": "Three separate obligations, one statement each. An operation is offered by bd when bd 1.4.2's spec (openapi.v0.yaml) defines it. These rules apply only to a request that has passed the daemon's mount, project (REQ-BDC-1105) and protocol validation; a request refused by that validation gets the refusal, not 404 or 503. (1) While bd is reachable, a request for an offered /v0 operation the daemon does not cache is forwarded to bd unchanged and bd's response is returned. (2) While bd is unreachable, such a request receives bd's 503 problem body with code db_unavailable (bd 1.4.2 spec: \"the database is unreachable\"). (3) A request for an operation bd 1.4.2's spec does not define receives bd's 404 problem body, whether or not bd is reachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
   },
   "vars": {
    "id": "REQ-BDC-1126",
