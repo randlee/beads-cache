@@ -93,19 +93,19 @@
   "file": "docs/records/REQ-BDC-1105.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Three separate obligations, one statement each. (1) Each Dolt database is served as one bd serve project whose mount root is /db/<name>. (2) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml); as in bd's server, an absent header passes and healthz and context are exempt from this check. (3) Exactly one daemon process, on one loopback port, serves every Dolt database of one bd/Dolt server. (Sources: ANC-006, ANC-016; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Four separate obligations, one statement each. (1) Each Dolt branch of each Dolt database is served as one bd serve project whose mount root is /db/<db>@<branch>; the database's default branch is also served at /db/<db>. (2) Each request reads and writes only the Dolt branch its mount root names, so users of one database can each work on a different branch. (3) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml); as in bd's server, an absent header passes and healthz and context are exempt. (4) Exactly one daemon process, on one loopback port, serves every database and branch of one bd/Dolt server. (Sources: ANC-006, ANC-016, ANC-025; anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1105",
-   "title": "One mount root per Dolt database; one daemon per bd/Dolt server",
+   "title": "One mount root per Dolt database and branch; one daemon per bd/Dolt server",
    "status": "Approved",
    "version": "1.0.0",
    "created": "2026-12-22",
-   "last_updated": "2026-12-22",
+   "last_updated": "2026-12-23",
    "owner": "arch-bdc"
   },
-  "concern": "How databases map to mount roots on one daemon",
-  "statement_limit": 3,
+  "concern": "How databases and Dolt branches map to mount roots on one daemon",
+  "statement_limit": 4,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
  },
@@ -225,19 +225,19 @@
   "file": "docs/records/REQ-BDC-1111.md",
   "source": {
    "prd": "docs/plans/phase-e/plan.md",
-   "clause": "Three separate obligations, one statement each. (1) A pull stores every bead that matches a configured scope, and every bead it needs to answer ready and blocked for such a bead offline: its blockers, ancestors and waits-for gate children, transitively. (2) The cache stores no bead that is neither a member of a configured scope nor needed to answer ready and blocked for such a member offline, unless obligation (3) keeps it. Worked case: a (in scope) is blocked by b, b is blocked by c (both out of scope); after a pull the cache holds a, b and c. (3) A bead with a pending outbox entry or an open conflict stays stored until bd confirms the write or the conflict is resolved, even when it is neither a member nor a blocker (owner decision D-7, 2026-12-22: \"keeping everything in the cache until the work is complete\"). (Sources: ANC-013, plan.md 4 wave 2; locked anchors in docs/plans/phase-e/anchors.json.)"
+   "clause": "Four separate obligations, one statement each. (1) A pull stores every bead a registered scope's queries return on that scope's Dolt branch, and every bead it needs to answer ready and blocked for such a bead offline: its blockers, ancestors and waits-for gate children, transitively. (2) A bead stored under (1) stays stored and synced in both directions while its scope is registered, even after the scope's queries stop returning it; worked case: a bead in scope is closed in bd, drops out of the query, and stays stored with its closed state. (3) A bead that bd reports deleted is removed from the cache unless (4) keeps it. (4) A bead with a pending outbox entry or an open conflict stays stored until bd confirms the write or the conflict is resolved (owner decision D-7, 2026-12-22). (Sources: ANC-013, ANC-021, ANC-022; anchors in docs/plans/phase-e/anchors.json.)"
   },
   "vars": {
    "id": "REQ-BDC-1111",
-   "title": "Cache holds scope members plus their blockers",
+   "title": "Cache holds registered scopes' beads and their blockers until the scope is removed",
    "status": "Approved",
    "version": "1.0.0",
    "created": "2026-12-22",
-   "last_updated": "2026-12-22",
+   "last_updated": "2026-12-23",
    "owner": "arch-bdc"
   },
   "concern": "Which beads the cache stores",
-  "statement_limit": 3,
+  "statement_limit": 4,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
   "architect_notes": [
@@ -734,5 +734,55 @@
   "statement_limit": 3,
   "project": "beads-cache",
   "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+ },
+ {
+  "mode": "req",
+  "record_id": "REQ-BDC-1124",
+  "file": "docs/records/REQ-BDC-1124.md",
+  "source": {
+   "prd": "docs/plans/phase-e/plan.md",
+   "clause": "Three separate obligations, one statement each. (1) A scope is registered with a name combining the Dolt database name, the Dolt branch and a custom name (<db>@<branch>/<custom>) and a set of bd queries. (2) A CLI command removes a registered scope. (3) After a scope is removed, the cache drops each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it. (Sources: ANC-022, ANC-023, ANC-024; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+   "id": "REQ-BDC-1124",
+   "title": "Registering and removing a named scope",
+   "status": "Approved",
+   "version": "1.0.0",
+   "created": "2026-12-23",
+   "last_updated": "2026-12-23",
+   "owner": "arch-bdc"
+  },
+  "concern": "Registering and removing a scope",
+  "statement_limit": 3,
+  "project": "beads-cache",
+  "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
+  "architect_notes": [
+   "2026-12-22, for the rewrite after D-7: the blocker closure must name (a) each held issue's parent chain and (b) the children behind a waits-for gate, because bd's blocked predicate inherits through parents and reads gates (REQ-BDC-1114); and (c) a stored issue that bd no longer returns is removed unless it has an outbox entry or open conflict."
+  ]
+ },
+ {
+  "mode": "req",
+  "record_id": "REQ-BDC-1123",
+  "file": "docs/records/REQ-BDC-1123.md",
+  "source": {
+   "prd": "docs/plans/phase-e/plan.md",
+   "clause": "Three separate obligations, one statement each. (1) bdc provides these bd commands with bd's arguments: create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list, label add/remove/list. (2) For each of those commands, bdc sends the same bd 1.4.2 /v0 HTTP messages bd sends, to a configured base URL that may be the daemon or a bd serve host, using the Dolt branch selected in the repository's .beads/ configuration. (3) For each of those commands, bdc's --json output equals bd 1.4.2's for the same state. Owner, 2026-12-23: \"Since we have client and server, our client cli 'bdc' is interchangeable with bd and could speak to host.\" (Sources: ANC-025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+   "id": "REQ-BDC-1123",
+   "title": "bdc client: bd-compatible commands over bd's HTTP messages",
+   "status": "Approved",
+   "version": "1.0.0",
+   "created": "2026-12-23",
+   "last_updated": "2026-12-23",
+   "owner": "arch-bdc"
+  },
+  "concern": "The bdc client's bd-compatible command set",
+  "statement_limit": 3,
+  "project": "beads-cache",
+  "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>",
+  "architect_notes": [
+   "2026-12-22, for the rewrite after D-7: the blocker closure must name (a) each held issue's parent chain and (b) the children behind a waits-for gate, because bd's blocked predicate inherits through parents and reads gates (REQ-BDC-1114); and (c) a stored issue that bd no longer returns is removed unless it has an outbox entry or open conflict."
+  ]
  }
 ]
