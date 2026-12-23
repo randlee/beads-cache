@@ -1,0 +1,38 @@
+{
+  "record_id": "REQ-BDC-1111",
+  "outcome": "source-valid",
+  "source_commit": "1b6fffa",
+  "statement_limit": 4,
+  "statement_count": 4,
+  "concern": "Which beads the cache stores",
+  "source_duties": [
+    {
+      "statement": 1,
+      "text": "A pull MUST store every bead returned by a registered scope\u2019s queries on that scope\u2019s Dolt branch and every bead in its offline read closure.",
+      "within_concern": true
+    },
+    {
+      "statement": 2,
+      "text": "The cache MUST retain a bead stored for a registered scope while that scope remains registered, even after its queries stop returning the bead, unless bd reports the bead deleted.",
+      "within_concern": true
+    },
+    {
+      "statement": 3,
+      "text": "When bd reports a bead deleted, the cache MUST remove that bead unless it has a pending outbox entry or an open conflict.",
+      "within_concern": true
+    },
+    {
+      "statement": 4,
+      "text": "While a bead has a pending outbox entry or an open conflict, the cache MUST retain that bead.",
+      "within_concern": true
+    }
+  ],
+  "source_coverage": {
+    "1": "S1 stores returned set and offline closure on the registered branch",
+    "2": "S2 retains acquired beads through query omission while registered; source3 supplies explicit deletion exception",
+    "3": "S3 removes reported-deleted beads except pending or open conflict",
+    "4": "S4 retention holds while either pending entry (awaiting bd confirmation) or open conflict (unresolved) exists. Completion conditions use the existing exact term definitions, not hidden actions."
+  },
+  "record_edits_after_quality": 0,
+  "render_count": 1
+}

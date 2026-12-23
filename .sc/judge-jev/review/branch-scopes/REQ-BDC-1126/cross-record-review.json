@@ -1,0 +1,1464 @@
+{
+  "candidate": "REQ-BDC-1126",
+  "complete": true,
+  "outcome": "pass",
+  "accepted": false,
+  "acceptance_note": "This completes the cross-record review for the supplied immutable snapshot. Parent owns corpus acceptance and publication.",
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1127"
+  ],
+  "compared_record_ids": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1127"
+  ],
+  "index": ".sc/judge-jev/review/branch-scopes/index-v3.json",
+  "index_sha256": "d4d303699cb076dbd400e9d376e963f55cfbc70bbae01e22c41726b9da32d8a8",
+  "definitions": ".sc/judge-jev/review/branch-scopes/definitions-v3.ttl",
+  "definitions_sha256": "88f87ffb08ca86f9f8f2523010059e5ddf706add7d80cc30a1696d1234ed4659",
+  "definition_export": ".sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json",
+  "definition_export_verified_against_ttl": true,
+  "definition_verification": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/definitions-v3-verification.json",
+  "whole_objects_read": 37,
+  "attached_unique_definitions_read": 153,
+  "attached_record_term_entries_read": 312,
+  "definition_review": "The V3 export was verified exactly against RDF attachment resolution. Both changed records and all attached term bodies were read fresh. The remaining 35 objects and their exact definition bodies (including candidate) were verified equal to V2, carrying forward the full manual review of 34 unchanged peers.",
+  "candidate_snapshot": {
+    "id": "REQ-BDC-1126",
+    "title": "Forwarding uncached /v0 operations to bd",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-23",
+    "last_updated": "2026-12-23",
+    "owner": "arch-bdc",
+    "supersedes": null,
+    "superseded_by": null,
+    "requirement_statement": {
+      "text": "",
+      "statements": [
+        {
+          "modal": "Must",
+          "text": "For a request that has passed the daemon's mount, project and protocol validation, while the mount root's transport is sc-bd-http and bd is reachable, the daemon MUST answer each offered uncached /v0 request with bd's response obtained by forwarding that request unchanged to bd."
+        },
+        {
+          "modal": "Must",
+          "text": "For a request that has passed the daemon's mount, project and protocol validation, while bd is unreachable or the mount root's transport is sc-bd-cli, an offered uncached /v0 request MUST receive bd's 503 problem body with code `db_unavailable`."
+        },
+        {
+          "modal": "Must",
+          "text": "For a request that has passed the daemon's mount, project and protocol validation, a request for an undefined /v0 operation MUST receive bd's 404 problem body whether or not bd is reachable."
+        }
+      ]
+    },
+    "rationale": "Mount, project and protocol validation precedes the proxy response rules, so validation refusals retain their own response. Requests outside the cached operation set use bd's response when their mount uses sc-bd-http and bd is reachable. sc-bd-cli cannot forward requests, so it takes the same unavailable response path as an unreachable bd. A defined operation whose upstream is unavailable is distinguished from an operation that bd does not define.",
+    "success_criteria": {
+      "text": "",
+      "acceptance_criteria": [
+        {
+          "text": "For an offered uncached request that passes mount, project and protocol validation, supply a controlled bd response while the mount root uses sc-bd-http and bd is reachable; observe the unchanged forwarded request and the returned bd response.",
+          "checked": false
+        },
+        {
+          "text": "With bd unreachable or with the mount root using sc-bd-cli even if bd is reachable, an offered uncached request that passes mount, project and protocol validation receives HTTP 503 in bd's problem format with code db_unavailable.",
+          "checked": false
+        },
+        {
+          "text": "An undefined-operation request that passes mount, project and protocol validation receives bd's HTTP 404 problem body with bd reachable and unreachable under both transports. Requests refused by that validation receive the validation refusal instead of these 404 or 503 responses.",
+          "checked": false
+        }
+      ],
+      "test_evidence": []
+    },
+    "dependencies": {
+      "text": "",
+      "requires": [],
+      "related": []
+    },
+    "product_applicability": {
+      "text": "",
+      "applies_to": [],
+      "does_not_apply_to": []
+    },
+    "implementation_notes": {
+      "text": "",
+      "key_considerations": []
+    },
+    "test_strategy": {
+      "text": "",
+      "test_types": []
+    },
+    "related_documents": {
+      "text": "",
+      "requirements": [],
+      "architecture_decisions": [],
+      "design_documents": [],
+      "work_items": [],
+      "external_references": []
+    }
+  },
+  "dry_run": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-delta-v3-dry.json",
+  "live": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-delta-v3-live.json",
+  "actual_live": true,
+  "split_pairs": 87,
+  "requests": 12,
+  "skipped": [],
+  "raw_paths": [
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-dry-v2.json",
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-dry-v2.stderr",
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-live-v2.json",
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-live-v2.stderr",
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-delta-v3-dry.json",
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-delta-v3-dry.stderr",
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-delta-v3-live.json",
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/crosscheck-delta-v3-live.stderr"
+  ],
+  "pair_readings": [
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "ADR-BDC-1101"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Scaffold/platform choice does not conflict with proxy behavior.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "5ebe75a40c470211e9b5a7f0bc37507b72a7a3d60f1e479ca7958435c0dc34cd",
+      "attached_definitions_read": true,
+      "attached_term_count": 5,
+      "split_comparisons": 1,
+      "imported_evidence": {
+        "text": "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "ADR-BDC-1102"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Stock bd protocol on database mounts is refined by 1126 response behavior; not duplicate ownership.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "70b30807e81bc262868b106e15c511d274515381f5bfec517226b6752d456d25",
+      "attached_definitions_read": true,
+      "attached_term_count": 10,
+      "split_comparisons": 1,
+      "imported_evidence": {
+        "text": "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "ADR-BDC-1103"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Explicit cached-operation local source of truth is disjoint from forwarded path; decision expressly names 1126/1127 no-local-commit/outbox.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "3aa8b1b6f5e232c9c079c84ceb1b1f9c770c9382e1088b7496ed2bdf2ef253e5",
+      "attached_definitions_read": true,
+      "attached_term_count": 11,
+      "split_comparisons": 1,
+      "imported_evidence": {
+        "text": "Use the cache as the local source of truth for cached operations (REQ-BDC-1106). Commit each cached write to the local store and its durable outbox in the same transaction; the pusher delivers that write to bd. A write forwarded under REQ-BDC-1126 executes at bd without a local commit or outbox entry, as REQ-BDC-1127 specifies.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "ADR-BDC-1104"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Local conflict preservation applies local writes with conflicts; forwarding does not impose incompatible conflict storage.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "d48f5157bc9f8363f66c0772dbc0205aa72b35438e6df44e03e6b5b8718f66a0",
+      "attached_definitions_read": true,
+      "attached_term_count": 9,
+      "split_comparisons": 1,
+      "imported_evidence": {
+        "text": "Store each conflict as base, ours and theirs, as Dolt does, and keep both versions until resolved. A conflicted create has no base: store its base as absent, never as a fabricated row.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "ADR-BDC-1105"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Owner source a642561 explicitly makes HTTP the only forwarding transport and CLI the MVP. 1126.S1 is HTTP+reachable; S2 is unreachable OR CLI; S3 concerns undefined operations after validation regardless of reachability. These refine the decision and its db_unavailable consequence without restating an independent architectural decision. Undefined means no operation in the pinned spec, rather than an offered uncached operation.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "30a3996b934afbbc9045ac370a47b352ac5c8580ba629695eb22ebca2e2da5b1",
+      "attached_definitions_read": true,
+      "attached_term_count": 14,
+      "split_comparisons": 1,
+      "imported_evidence": {
+        "text": "Use sc-bd-cli as the MVP transport to bd. Use sc-bd-http for a configured remote bd server and as the only transport that forwards uncached /v0 operations under REQ-BDC-1126. The daemon never supervises bd serve.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "ADR-BDC-1106"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Shared backend crates/async publication concern implementation packaging, not response classification.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "603833bd891041359f4237f4febd2c224f7b821dcd9354919fd584f2476b4a60",
+      "attached_definitions_read": true,
+      "attached_term_count": 8,
+      "split_comparisons": 1,
+      "imported_evidence": {
+        "text": "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "ADR-BDC-1107"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Consumer-neutral conflict notification does not constrain offered uncached requests or require notification on proxy errors.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "4c466b29d18ae747078ef267e4464d56979f2dbf800e6a6b38b3065c3925a842",
+      "attached_definitions_read": true,
+      "attached_term_count": 15,
+      "split_comparisons": 1,
+      "imported_evidence": {
+        "text": "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose.",
+        "chosen_approach": "",
+        "key_principles": []
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "NFR-BDC-1101"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Local offline reads/writes are explicitly cached operations. The offered-uncached definition excludes that exact read/write set; no conflict.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "8a683b5fe1c92959df913fa79d1d593efec96fc5ef54b68109944a1b7d9648f4",
+      "attached_definitions_read": true,
+      "attached_term_count": 5,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Requests to cached /v0 read operations MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+          },
+          {
+            "modal": "Must",
+            "text": "Requests to cached /v0 write operations MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "NFR-BDC-1102"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Crash durability is explicitly acknowledged cached writes; forwarded writes do not enter that category. No conflict.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "7abb7422e3d6925a0bc3a560542c46d34beeae81ee668b144f1589f73da9536c",
+      "attached_definitions_read": true,
+      "attached_term_count": 9,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "After a daemon crash and restart, the local store MUST contain every acknowledged cached write with its outbox entry in its preserved state."
+          },
+          {
+            "modal": "Must",
+            "text": "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "NFR-BDC-1103"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Controlled test inputs can exercise reachable/unreachable and undefined routes deterministically; no timing requirement introduced.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "491279f62ce744e55fd6a525145b985c22b0aef88969826056d27599cf8e1cdc",
+      "attached_definitions_read": true,
+      "attached_term_count": 1,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load."
+          },
+          {
+            "modal": "Must",
+            "text": "Each test MUST pass the same way on every run."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1101"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Scaffold/runtime ownership does not constrain the three proxy responses.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "779450ef004752115f55359c05fa7fd3859c98d642efc7990285d3630140b510",
+      "attached_definitions_read": true,
+      "attached_term_count": 6,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`."
+          },
+          {
+            "modal": "Must",
+            "text": "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1102"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Both records use bd 1.4.2 OpenAPI as the protocol and operation-definition authority.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "390e3c41841ef6d0826701adb9b09aa94ed13be1b84f8746ced29e79c974629c",
+      "attached_definitions_read": true,
+      "attached_term_count": 8,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The store schema MUST be taken from bd v1.4.2."
+          },
+          {
+            "modal": "Must",
+            "text": "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`."
+          },
+          {
+            "modal": "Must",
+            "text": "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1103"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Local schema matches bd; forwarding responses imposes no additional stored schema.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "2c8e559c71b06a3a592f07f34bd381dd0f8e57a8353ed606543f8d79e2dabf9b",
+      "attached_definitions_read": true,
+      "attached_term_count": 5,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The store MUST NOT have an is_blocked column."
+          },
+          {
+            "modal": "MustNot",
+            "text": "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1104"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Pinned wire contract and problem+json are compatible refinements; 1126 distinguishes specified-unavailable 503 from unspecified 404.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "829c1eec4769f05b4f0b608f831d83292336fd8dc421fb998bacdd9e59d48653",
+      "attached_definitions_read": true,
+      "attached_term_count": 9,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies."
+          },
+          {
+            "modal": "Must",
+            "text": "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1105"
+      ],
+      "finding": "resolved conflict",
+      "status": "resolved",
+      "reading": "RESOLVED F1126-001. All three 1126 statements explicitly apply only after mount, project and protocol validation. A mismatched present Bd-Project-Id fails 1105.S3 and never enters 1126.S1/S2/S3, so its invalid_argument/project_mismatch refusal is not replaced by forwarding, 503 or 404. Valid requests remain confined to their branch mount.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "07779236a336306111ffa735a6ad4dc4e0d1b76a4d8feb16f6db0cbb7b31281e",
+      "attached_definitions_read": true,
+      "attached_term_count": 14,
+      "split_comparisons": 4,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Each Dolt branch of each Dolt database MUST be served as one bd serve project at its branch mount roots."
+          },
+          {
+            "modal": "Must",
+            "text": "Each request MUST be confined to the Dolt branch named by its mount root."
+          },
+          {
+            "modal": "Must",
+            "text": "Except for healthz and context, the daemon MUST refuse a request whose present Bd-Project-Id names a different project with bd's problem body containing code invalid_argument and reason project_mismatch."
+          },
+          {
+            "modal": "Must",
+            "text": "Exactly one daemon process MUST serve every database and branch of one bd/Dolt server through one loopback port."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1106"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "The 28-token cached baseline now includes supported search/update-claim/list-filter behaviours. Additional forwarded capability tokens are advertised only for reachable HTTP upstream, exactly matching 1126.S1. Unsupported behaviours of cached operations are excluded even when bd reports them; cached-operation membership in 1126 is operation-level and does not turn an unsupported cached argument into an uncached forwarded request. Advertisement remains distinct from forwarding response ownership. Offered means spec-defined, independently of the advertised list. No conflict, overlap or source gap.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "dcde5478b2bdea7293ad975c65a8197830d8306f0a6f0bd468551289486e245e",
+      "attached_definitions_read": true,
+      "attached_term_count": 9,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "GET /v0/beads/context MUST advertise all cached capability tokens."
+          },
+          {
+            "modal": "Must",
+            "text": "While the mount's transport is sc-bd-http and bd is reachable, GET /v0/beads/context MUST advertise every forwarded capability token in bd's context response."
+          },
+          {
+            "modal": "MustNot",
+            "text": "GET /v0/beads/context MUST NOT advertise any unimplemented cached behaviour token, even when bd reports it."
+          }
+        ]
+      },
+      "review_snapshot": "V3 delta",
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context advertises the capability token bd 1.4.2's spec assigns to each of these cached operations that has one: issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related, dependencies list, issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove, issues add comment; plus project.enforce and the behaviour tokens issues.list.search, issues.update.claim and the list-filter tokens for title, id and no-assignee (exact names from bd 1.4.2's vocabulary); issues.list.search is needed because the cached issues list answers bd search's q parameter (bd 1.4.2 spec: title or id contains the text, case-insensitively; an id-shaped text also matches that exact id, an id prefix and the external reference), and bd's client refuses search locally unless the token is advertised (cmd/bd/search.go:64-66). (The context route itself is served but has no token.) (2) While the mount's transport is sc-bd-http and bd is reachable, GET /v0/beads/context also advertises each capability token bd's own context reports for an operation the daemon forwards (REQ-BDC-1126). (3) GET /v0/beads/context MUST NOT advertise a behaviour token of a cached operation that the daemon does not implement, even when bd reports it. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+      }
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1107"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Client command presence and stock bd protocol execution are compatible with transport-conditioned responses. Both clients can send the offered uncached operation; 1126 owns the daemon response, including 503 for a CLI-backed mount. 1107 does not promise every command succeeds irrespective of transport or backend availability.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "59d83ebf5e25efc56d531281e62b1dcd7d5bd951075e2370060d37778d16e308",
+      "attached_definitions_read": true,
+      "attached_term_count": 8,
+      "split_comparisons": 4,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`bdc` MUST expose the `bdc cache` command group."
+          },
+          {
+            "modal": "Must",
+            "text": "`bdc` MUST expose the `bdc daemon` command group."
+          },
+          {
+            "modal": "Must",
+            "text": "`bdc` MUST expose the bd-compatible command set specified by REQ-BDC-1125."
+          },
+          {
+            "modal": "Must",
+            "text": "A stock bd CLI connected to the daemon with `bd connect` MUST execute every command in the bd-compatible command set."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1108"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Admission is explicitly a cached write passing project check and validation. Proxy requests exclude cached operations; local commit/outbox guarantees do not extend to forwarded writes.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "e71299edb87ea30da7bc050adcb635151b5954d59559bcf9ca27d91fe52c10d6",
+      "attached_definitions_read": true,
+      "attached_term_count": 7,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Every admitted cached /v0 write MUST be committed to the local store."
+          },
+          {
+            "modal": "Must",
+            "text": "The daemon MUST answer an admitted cached /v0 write without contacting bd."
+          },
+          {
+            "modal": "Must",
+            "text": "An admitted cached /v0 write's outbox entry MUST be inserted in the same transaction as the write."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1109"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Delivery and retry apply stored outbox entries, not proxy calls, which 1127 forbids queuing.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "e4b4a5f85bccf69cfe43a52bab914f3f43b57e668a253c18ee556d5ea3ca570d",
+      "attached_definitions_read": true,
+      "attached_term_count": 8,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`."
+          },
+          {
+            "modal": "Must",
+            "text": "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1110"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Local identifiers and outbox create collisions concern cached creation, not uncached response forwarding.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "d60b8eddd86a2fbec17720952c17bd8cd4f2b7d2325c00fa8c300b68e272d8b6",
+      "attached_definitions_read": true,
+      "attached_term_count": 6,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Each issue created locally MUST receive an id minted with bd's algorithm."
+          },
+          {
+            "modal": "Must",
+            "text": "If bd refuses a create because it already holds that id, the cache MUST record the create as a conflict."
+          },
+          {
+            "modal": "MustNot",
+            "text": "A locally minted id MUST NOT change after bd has accepted its create."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1111"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Pull storage/retention can later acquire bd state; it does not require proxy calls themselves to update local store.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "bee111385c382b3499b58e1ec64566fa99e5a32e8c1eb1515ab81bca43ddbf04",
+      "attached_definitions_read": true,
+      "attached_term_count": 12,
+      "split_comparisons": 4,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "A pull MUST store every bead returned by a registered scope\u2019s queries on that scope\u2019s Dolt branch and every bead in its offline read closure."
+          },
+          {
+            "modal": "Must",
+            "text": "The cache MUST retain a bead stored for a registered scope while that scope remains registered, even after its queries stop returning the bead, unless bd reports the bead deleted."
+          },
+          {
+            "modal": "Must",
+            "text": "When bd reports a bead deleted, the cache MUST remove that bead unless it has a pending outbox entry or an open conflict."
+          },
+          {
+            "modal": "Must",
+            "text": "While a bead has a pending outbox entry or an open conflict, the cache MUST retain that bead."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1112"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Recorded local/bd conflicts concern expected revision failures of local writes; no requirement to record every forwarded error as a conflict.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "3b3064acd7cae3f2cc6ff0c7df81ab0a76603f476052060c88be558aefe1516c",
+      "attached_definitions_read": true,
+      "attached_term_count": 10,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create."
+          },
+          {
+            "modal": "Must",
+            "text": "The cache MUST keep both versions until the conflict is resolved."
+          },
+          {
+            "modal": "Must",
+            "text": "A resolution MUST choose ours, theirs or a merged row."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1113"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Configured conflict hooks apply recorded conflicts; forwarding adds no hook obligation.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "6ec07e3e4547b70cf50a77dd3efbaafadcda12a66043c02ae25c830c2e9dd263",
+      "attached_definitions_read": true,
+      "attached_term_count": 7,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs, with base = null for a conflicted create."
+          },
+          {
+            "modal": "Must",
+            "text": "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job."
+          },
+          {
+            "modal": "MustNot",
+            "text": "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1114"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Ready/blocked are cached operations computed locally at read time, explicitly excluded from offered-uncached requests.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "cd50cbf247df3de9216758a5d96ed514086cf0537a118b5fa902fa630db5883c",
+      "attached_definitions_read": true,
+      "attached_term_count": 6,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The ready and blocked answers MUST be computed at read time from issues and dependencies."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The store MUST NOT keep materialized ready or blocked state."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1115"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Shared backend trait surface does not prohibit a separate proxy path; no conflicting response obligation.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "71ec6a7d3a36fc3772ee720be3a213c4ec011755c7c87d56ce2f2931e8825544",
+      "attached_definitions_read": true,
+      "attached_term_count": 5,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`."
+          },
+          {
+            "modal": "Must",
+            "text": "The backend trait\u2019s methods MUST be async (tokio) by default."
+          },
+          {
+            "modal": "Must",
+            "text": "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1116"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "CLI remains selected when no remote URL is configured. 1126.S2 now explicitly returns 503/db_unavailable for offered uncached operations on CLI even if bd is reachable; it never requires the CLI adapter to forward an HTTP exchange.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "a2b54f5e36275338dcf6a9dadcff2018a002feaac7b7c34280385d484235fa9a",
+      "attached_definitions_read": true,
+      "attached_term_count": 7,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`."
+          },
+          {
+            "modal": "Must",
+            "text": "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1117"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "HTTP remains restricted to a configured remote URL and never supervises bd serve. 1126.S1 forwarding is conditional on sc-bd-http plus reachable bd, so it imposes no local server supervision or CLI translation.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "8f7387df4354a7410035b1f0482ad77d1d33d7aed2044f466652ec8d97e5d839",
+      "attached_definitions_read": true,
+      "attached_term_count": 8,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API."
+          },
+          {
+            "modal": "Must",
+            "text": "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The daemon MUST NOT start or supervise a `bd serve` process."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1118"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Thin Python client may issue daemon requests; daemon forwarding adds no client cache/store logic.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "3e044ec55b72c1328bcf7a0ee62807ff0a34f5b1a007b5b2539ef7d686cd1491",
+      "attached_definitions_read": true,
+      "attached_term_count": 4,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The Python package MUST act as an HTTP client of the daemon's `/v0` API."
+          },
+          {
+            "modal": "MustNot",
+            "text": "The Python package MUST NOT contain cache, store or sync logic."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1119"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "MCP tool generation concerns administrative operations, not /v0 response classification.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "ec82a56cb573433738f03f6f0dd4afb057bd1d63561282c0b59b1c5140175bd7",
+      "attached_definitions_read": true,
+      "attached_term_count": 4,
+      "split_comparisons": 1,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1120"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Prior lifecycle scope question resolved by the fresh record: all open/idle/reopen triggers expressly require a cached operation, and its attached cached-operation definition excludes forwarded requests. A forwarded request need not open or reopen a SQLite file or extend its idle interval.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "b365986f5dc0061c9252ed0ce54b089fb527d17142bab6768f0027fc4b27ad8a",
+      "attached_definitions_read": true,
+      "attached_term_count": 7,
+      "split_comparisons": 4,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Each mount MUST have its own SQLite file in the data directory."
+          },
+          {
+            "modal": "Must",
+            "text": "A mount's SQLite file MUST be opened on the first request to a cached operation for that mount."
+          },
+          {
+            "modal": "Must",
+            "text": "A mount's SQLite file MUST be closed after 1 hour with no request to a cached operation for that mount."
+          },
+          {
+            "modal": "Must",
+            "text": "A request to a cached operation for a mount whose SQLite file was closed MUST reopen that file."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1121"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Attached /v0 write definition now explicitly means admitted cached writes and excludes forwarded writes. After-edges do not attach to proxy writes.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "662860d5228dbfd7088c299473d3a417c6416f2f069b82b13e6ec9645171a916",
+      "attached_definitions_read": true,
+      "attached_term_count": 12,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write."
+          },
+          {
+            "modal": "Must",
+            "text": "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1122"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Conflict resolution/rebase concerns stored guarded outbox entries, which forwarded writes do not create.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "2cfbccea74b39d5264ab5dc0eb1d2d460273ea8d0f6cae3f475e47b965d4f74b",
+      "attached_definitions_read": true,
+      "attached_term_count": 8,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "Resolving a conflict MUST set its outbox entry to state resolved."
+          },
+          {
+            "modal": "Must",
+            "text": "For each pending guarded outbox entry sent for the issue after resolving a conflict, its expected revision MUST equal theirs' revision if it is the first such entry, or the revision bd confirmed for the preceding guarded entry otherwise."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1123"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Actual probability lead 1123.S1 is false after reading definitions: admitted /v0 claim is an admitted cached /v0 write, while offered uncached /v0 request excludes every cached write. The offline successful local claim and offline uncached 503 therefore have disjoint request sets. Later refusal/deletion duties apply that local claim's outbox entry only.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "b4c2fc8891e973711d0e20393a81e6c6ba6b16c8691463052f3532657cf9ae85",
+      "attached_definitions_read": true,
+      "attached_term_count": 9,
+      "split_comparisons": 4,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store."
+          },
+          {
+            "modal": "Must",
+            "text": "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`."
+          },
+          {
+            "modal": "Must",
+            "text": "When bd refuses an admitted /v0 claim made while bd was unreachable and still holds the issue, the cache MUST replace the local issue row with bd\u2019s current row."
+          },
+          {
+            "modal": "Must",
+            "text": "When bd refuses an admitted /v0 claim made while bd was unreachable with `404 not_found`, the cache MUST remove the local issue row unless the issue has a pending outbox entry or an open conflict."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1124"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Named scope registration/removal and retention apply cached storage, not immediate proxy response ownership.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "5f401251e891ed0ede42ad5a2dcba06242517c1d2694e1a58c769381eb669786",
+      "attached_definitions_read": true,
+      "attached_term_count": 14,
+      "split_comparisons": 3,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "The cache MUST register a scope with a `<db>@<branch>/<custom>` name and a set of bd queries."
+          },
+          {
+            "modal": "Must",
+            "text": "A CLI command MUST remove a registered scope."
+          },
+          {
+            "modal": "Must",
+            "text": "After a scope is removed, the cache MUST drop each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1125"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Client preflight now explicitly refuses capability-dependent arguments absent from target context before the operation request while allowing context discovery. A command refused locally creates no operation request subject to 1126. Supported arguments generate the pinned HTTP messages; an offered uncached operation reaching the daemon receives 1126's transport-conditioned response after validation. Both clients can discover context and issue/refuse the same requests, preserving --json equivalence. No forwarding is required for a cached unsupported behaviour and no daemon error response is mandated for a command the client never sends. No conflict, overlap or source gap.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "9180a18b8c60e6eab393733257ed7a1582da2740842dbc5e810c50c15c57f6f7",
+      "attached_definitions_read": true,
+      "attached_term_count": 12,
+      "split_comparisons": 4,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "Must",
+            "text": "`bdc` MUST provide the bd-compatible command set with bd 1.4.2's arguments."
+          },
+          {
+            "modal": "Must",
+            "text": "For each command in the bd-compatible command set with arguments the target supports, `bdc` MUST send bd 1.4.2's `/v0` HTTP messages to the configured base URL using the selected Dolt branch."
+          },
+          {
+            "modal": "Must",
+            "text": "For an argument requiring a capability token absent from the target context, `bdc` MUST refuse the command with bd 1.4.2's client message before sending the command's operation request."
+          },
+          {
+            "modal": "Must",
+            "text": "For each command in the bd-compatible command set, `bdc`'s `--json` output MUST equal bd 1.4.2's `--json` output for the same state."
+          }
+        ]
+      },
+      "review_snapshot": "V3 delta",
+      "source": {
+        "prd": "docs/plans/phase-e/plan.md",
+        "clause": "Four separate obligations, one statement each. (1) bdc provides these bd commands with bd 1.4.2's arguments: create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list, label add/remove/list. (2) For each of those commands with arguments the target supports, bdc sends the same bd 1.4.2 /v0 HTTP messages bd sends, to a configured base URL that may be the daemon or a bd serve host, using the Dolt branch selected in the repository's .beads/ configuration. (3) For an argument that needs a capability token the target's context does not advertise, bdc refuses the command without sending the command's operation request (the GET /v0/beads/context capability handshake is permitted, as bd 1.4.2's client does it), with the message bd 1.4.2's client gives. (4) For each of those commands, bdc's --json output equals bd 1.4.2's for the same state. Owner, 2026-12-23: \"Since we have client and server, our client cli 'bdc' is interchangeable with bd and could speak to host.\" (Sources: ANC-025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+      }
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1127"
+      ],
+      "finding": "none",
+      "status": "no finding",
+      "reading": "Complementary owner split: 1126 owns three response duties; 1127 owns the two independent persistence prohibitions. Neither duplicates the other, and ordinary pull is explanatory rather than extra proxy duty.",
+      "whole_peer_object_read": true,
+      "peer_object_sha256": "f01b1366ef9a5a8b3e4b03a93b780f5a9c1b41bf1eab042da77126daba504cc8",
+      "attached_definitions_read": true,
+      "attached_term_count": 5,
+      "split_comparisons": 2,
+      "imported_evidence": {
+        "text": "",
+        "statements": [
+          {
+            "modal": "MustNot",
+            "text": "A forwarded write MUST NOT be committed to the local store."
+          },
+          {
+            "modal": "MustNot",
+            "text": "A forwarded write MUST NOT be queued in the durable outbox."
+          }
+        ]
+      },
+      "review_snapshot": "V2 full review carried forward through verified object and attached-context equality"
+    }
+  ],
+  "source_coverage": {
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. An operation is offered by bd when bd 1.4.2's spec (openapi.v0.yaml) defines it. These rules apply only to a request that has passed the daemon's mount, project (REQ-BDC-1105) and protocol validation; a request refused by that validation gets the refusal, not 404 or 503. (1) While the mount's transport is sc-bd-http (a configured remote bd server, ADR-BDC-1105) and bd is reachable, a request for an offered /v0 operation the daemon does not cache is forwarded to bd unchanged and bd's response is returned. (2) While bd is unreachable, or the mount's transport is sc-bd-cli (which cannot forward), such a request receives bd's 503 problem body with code db_unavailable (bd 1.4.2 spec: \"the database is unreachable\"). (3) A request for an operation bd 1.4.2's spec does not define receives bd's 404 problem body, whether or not bd is reachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+    },
+    "source_commit": "a642561",
+    "validation_prerequisite": {
+      "covered_by": [
+        "REQ-BDC-1126.S1",
+        "REQ-BDC-1126.S2",
+        "REQ-BDC-1126.S3"
+      ],
+      "status": "covered; no proxy rule applies to a validation refusal"
+    },
+    "offered_operation_classification": {
+      "term": "offered uncached /v0 request",
+      "status": "Pinned bd 1.4.2 OpenAPI operation, excluding exact shared cached read/write sets; not dynamic capability-list membership."
+    },
+    "clauses": [
+      {
+        "source_obligation": 1,
+        "covered_by": "REQ-BDC-1126.S1",
+        "conditions": "Prior validation + sc-bd-http + reachable bd",
+        "outcome": "Answer from unchanged forwarded exchange",
+        "status": "covered"
+      },
+      {
+        "source_obligation": 2,
+        "covered_by": "REQ-BDC-1126.S2",
+        "conditions": "Prior validation + offered uncached + (unreachable bd OR sc-bd-cli)",
+        "outcome": "bd 503 problem body with db_unavailable",
+        "status": "covered"
+      },
+      {
+        "source_obligation": 3,
+        "covered_by": "REQ-BDC-1126.S3",
+        "conditions": "Prior validation + spec-undefined operation; either transport and either reachability state",
+        "outcome": "bd 404 problem body",
+        "status": "covered"
+      }
+    ],
+    "persistence_split": "REQ-BDC-1127 owns no local commit and no durable outbox for writes actually forwarded under 1126. Cached local writes and ordinary pull remain separate.",
+    "gaps": [],
+    "v3_related_source_review": {
+      "source_commits": [
+        "3ee2a69",
+        "454b920"
+      ],
+      "changed_sources": {
+        "REQ-BDC-1106": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context advertises the capability token bd 1.4.2's spec assigns to each of these cached operations that has one: issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related, dependencies list, issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove, issues add comment; plus project.enforce and the behaviour tokens issues.list.search, issues.update.claim and the list-filter tokens for title, id and no-assignee (exact names from bd 1.4.2's vocabulary); issues.list.search is needed because the cached issues list answers bd search's q parameter (bd 1.4.2 spec: title or id contains the text, case-insensitively; an id-shaped text also matches that exact id, an id prefix and the external reference), and bd's client refuses search locally unless the token is advertised (cmd/bd/search.go:64-66). (The context route itself is served but has no token.) (2) While the mount's transport is sc-bd-http and bd is reachable, GET /v0/beads/context also advertises each capability token bd's own context reports for an operation the daemon forwards (REQ-BDC-1126). (3) GET /v0/beads/context MUST NOT advertise a behaviour token of a cached operation that the daemon does not implement, even when bd reports it. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+        },
+        "REQ-BDC-1125": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Four separate obligations, one statement each. (1) bdc provides these bd commands with bd 1.4.2's arguments: create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list, label add/remove/list. (2) For each of those commands with arguments the target supports, bdc sends the same bd 1.4.2 /v0 HTTP messages bd sends, to a configured base URL that may be the daemon or a bd serve host, using the Dolt branch selected in the repository's .beads/ configuration. (3) For an argument that needs a capability token the target's context does not advertise, bdc refuses the command without sending the command's operation request (the GET /v0/beads/context capability handshake is permitted, as bd 1.4.2's client does it), with the message bd 1.4.2's client gives. (4) For each of those commands, bdc's --json output equals bd 1.4.2's for the same state. Owner, 2026-12-23: \"Since we have client and server, our client cli 'bdc' is interchangeable with bd and could speak to host.\" (Sources: ANC-025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "candidate_source_unchanged": true,
+      "result": "No missing 1126 source duty and no newly conflicting obligation: capability filtering and client refusal are separate from the validated daemon response path."
+    }
+  },
+  "findings": [
+    {
+      "id": "F1126-001",
+      "kind": "conflict",
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1105"
+      ],
+      "shared_concern": "Response precedence for a present mismatched Bd-Project-Id on an uncached or undefined operation",
+      "source": {
+        "proxy": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Three separate obligations, one statement each. An operation is offered by bd when bd 1.4.2's spec (openapi.v0.yaml) defines it. These rules apply only to a request that has passed the daemon's mount, project (REQ-BDC-1105) and protocol validation; a request refused by that validation gets the refusal, not 404 or 503. (1) While the mount's transport is sc-bd-http (a configured remote bd server, ADR-BDC-1105) and bd is reachable, a request for an offered /v0 operation the daemon does not cache is forwarded to bd unchanged and bd's response is returned. (2) While bd is unreachable, or the mount's transport is sc-bd-cli (which cannot forward), such a request receives bd's 503 problem body with code db_unavailable (bd 1.4.2 spec: \"the database is unreachable\"). (3) A request for an operation bd 1.4.2's spec does not define receives bd's 404 problem body, whether or not bd is reachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+        },
+        "project_guard": {
+          "prd": "docs/plans/phase-e/plan.md",
+          "clause": "Four separate obligations, one statement each. (1) Each Dolt branch of each Dolt database is served as one bd serve project whose mount root is /db/<db>@<branch>; the database's default branch is also served at /db/<db>. (2) Each request reads and writes only the Dolt branch its mount root names, so users of one database can each work on a different branch. (3) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml); as in bd's server, an absent header passes and healthz and context are exempt. (4) Exactly one daemon process, on one loopback port, serves every database and branch of one bd/Dolt server. (Sources: ANC-006, ANC-016, ANC-025; anchors in docs/plans/phase-e/anchors.json.)"
+        }
+      },
+      "evidence": [
+        {
+          "record": "REQ-BDC-1126",
+          "clauses": [
+            {
+              "modal": "Must",
+              "text": "While bd is unreachable, an offered uncached /v0 request MUST receive bd's 503 problem body with code `db_unavailable`."
+            },
+            {
+              "modal": "Must",
+              "text": "A request for an undefined /v0 operation MUST receive bd's 404 problem body whether or not bd is reachable."
+            }
+          ]
+        },
+        {
+          "record": "REQ-BDC-1105",
+          "clause": {
+            "modal": "Must",
+            "text": "Except for healthz and context, the daemon MUST refuse a request whose present Bd-Project-Id names a different project with bd's problem body containing code invalid_argument and reason project_mismatch."
+          }
+        },
+        {
+          "definition": "offered uncached /v0 request",
+          "text": "A request for an operation defined in bd 1.4.2's openapi.v0.yaml, other than the cached /v0 read operations and cached /v0 write operations."
+        }
+      ],
+      "counterexample": "A non-exempt offered uncached request with a present Bd-Project-Id naming a different project while bd is unreachable is covered by both 1126.S2 (503/db_unavailable) and 1105.S3 (invalid_argument/project_mismatch). Undefined non-exempt requests with such a header similarly meet both 1126.S3 and 1105.S3. No attached 1126 definition excludes project refusals.",
+      "status": "resolved",
+      "resolution": {
+        "owner_source_commit": "cfdad44",
+        "final_source_commit": "a642561",
+        "text": "Fresh source and candidate require prior mount, project and protocol validation in each rule. The prior counterexample fails the 1105 project check, so it receives the project refusal and none of the proxy response rules applies.",
+        "final_imported_statements": [
+          {
+            "modal": "Must",
+            "text": "For a request that has passed the daemon's mount, project and protocol validation, while the mount root's transport is sc-bd-http and bd is reachable, the daemon MUST answer each offered uncached /v0 request with bd's response obtained by forwarding that request unchanged to bd."
+          },
+          {
+            "modal": "Must",
+            "text": "For a request that has passed the daemon's mount, project and protocol validation, while bd is unreachable or the mount root's transport is sc-bd-cli, an offered uncached /v0 request MUST receive bd's 503 problem body with code `db_unavailable`."
+          },
+          {
+            "modal": "Must",
+            "text": "For a request that has passed the daemon's mount, project and protocol validation, a request for an undefined /v0 operation MUST receive bd's 404 problem body whether or not bd is reachable."
+          }
+        ]
+      },
+      "question": "Does project validation precede proxy response classification, and if so will the owner authorize a source clarification and fresh record rather than assume an unstated exception?"
+    }
+  ],
+  "unresolved_findings": 0,
+  "probability_leads": [
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1123.s1"
+      ],
+      "restriction_sum": 0.84,
+      "overlap_p": 0.0,
+      "status": "dismissed after manual reading",
+      "resolution": "Actual probability lead 1123.S1 is false after reading definitions: admitted /v0 claim is an admitted cached /v0 write, while offered uncached /v0 request excludes every cached write. The offline successful local claim and offline uncached 503 therefore have disjoint request sets. Later refusal/deletion duties apply that local claim's outbox entry only."
+    }
+  ],
+  "owner_ruling_checks": [
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1105"
+      ],
+      "source_commit": "cfdad44",
+      "status": "resolved",
+      "resolution": "RESOLVED F1126-001. All three 1126 statements explicitly apply only after mount, project and protocol validation. A mismatched present Bd-Project-Id fails 1105.S3 and never enters 1126.S1/S2/S3, so its invalid_argument/project_mismatch refusal is not replaced by forwarding, 503 or 404. Valid requests remain confined to their branch mount."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "ADR-BDC-1105"
+      ],
+      "source_commit": "a642561",
+      "status": "resolved",
+      "resolution": "Owner source a642561 explicitly makes HTTP the only forwarding transport and CLI the MVP. 1126.S1 is HTTP+reachable; S2 is unreachable OR CLI; S3 concerns undefined operations after validation regardless of reachability. These refine the decision and its db_unavailable consequence without restating an independent architectural decision. Undefined means no operation in the pinned spec, rather than an offered uncached operation."
+    },
+    {
+      "pair": [
+        "REQ-BDC-1126",
+        "REQ-BDC-1120"
+      ],
+      "status": "resolved",
+      "resolution": "Prior lifecycle scope question resolved by the fresh record: all open/idle/reopen triggers expressly require a cached operation, and its attached cached-operation definition excludes forwarded requests. A forwarded request need not open or reopen a SQLite file or extend its idle interval."
+    }
+  ],
+  "previous_review": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/cross-record-review-v2.json",
+  "record_edits_made": false,
+  "quality_rerun": false,
+  "blocking_question": null,
+  "compared_record_count": 36,
+  "delta_split_pairs": 7,
+  "delta_requests": 1,
+  "requests_note": "11 V2 full-corpus requests plus 1 V3 delta request; final 87-pair coverage retains 80 unchanged-peer V2 comparisons and replaces 5 obsolete changed-peer comparisons with 7 fresh ones.",
+  "lineage": {
+    "previous_review_sha256": "d91a73841fb6ef101ba19e984dc74e65d663749451f89b08fad284c7f69aeed8",
+    "previous_index_sha256": "8c66a4f486fb17b242c5b68edddc0826a0e05f4c92a254003c83d35326922ede",
+    "previous_definitions_sha256": "de0b288f18f833a5ffabdf98a78ac3239246f4898daf25187157a545005f2c6a",
+    "equality_proof": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1126/v2-v3-equality-proof.json",
+    "equality_proof_sha256": "76f640989276232f2a6ef4443a27b2b1eefba2eb55da40eb79b0ba0055a36b70",
+    "retained_peers": [
+      "ADR-BDC-1101",
+      "ADR-BDC-1102",
+      "ADR-BDC-1103",
+      "ADR-BDC-1104",
+      "ADR-BDC-1105",
+      "ADR-BDC-1106",
+      "ADR-BDC-1107",
+      "NFR-BDC-1101",
+      "NFR-BDC-1102",
+      "NFR-BDC-1103",
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104",
+      "REQ-BDC-1105",
+      "REQ-BDC-1107",
+      "REQ-BDC-1108",
+      "REQ-BDC-1109",
+      "REQ-BDC-1110",
+      "REQ-BDC-1111",
+      "REQ-BDC-1112",
+      "REQ-BDC-1113",
+      "REQ-BDC-1114",
+      "REQ-BDC-1115",
+      "REQ-BDC-1116",
+      "REQ-BDC-1117",
+      "REQ-BDC-1118",
+      "REQ-BDC-1119",
+      "REQ-BDC-1120",
+      "REQ-BDC-1121",
+      "REQ-BDC-1122",
+      "REQ-BDC-1123",
+      "REQ-BDC-1124",
+      "REQ-BDC-1127"
+    ],
+    "newly_reviewed_peers": [
+      "REQ-BDC-1106",
+      "REQ-BDC-1125"
+    ],
+    "source_commits": {
+      "REQ-BDC-1106": "3ee2a69",
+      "REQ-BDC-1125": "454b920"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1125",
+  "file": "docs/records/REQ-BDC-1125.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) bdc provides these bd commands with bd's arguments: create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list, label add/remove/list. (2) For each of those commands, bdc sends the same bd 1.4.2 /v0 HTTP messages bd sends, to a configured base URL that may be the daemon or a bd serve host, using the Dolt branch selected in the repository's .beads/ configuration. (3) For each of those commands, bdc's --json output equals bd 1.4.2's for the same state. Owner, 2026-12-23: \"Since we have client and server, our client cli 'bdc' is interchangeable with bd and could speak to host.\" (Sources: ANC-025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1125",
+    "title": "bdc client: bd-compatible commands over bd's HTTP messages",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-23",
+    "last_updated": "2026-12-23",
+    "owner": "arch-bdc"
+  },
+  "concern": "The bdc client's bd-compatible command set",
+  "statement_limit": 3,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev",
+  "architect_notes": [
+    "2026-12-22, for the rewrite after D-7: the blocker closure must name (a) each held issue's parent chain and (b) the children behind a waits-for gate, because bd's blocked predicate inherits through parents and reads gates (REQ-BDC-1114); and (c) a stored issue that bd no longer returns is removed unless it has an outbox entry or open conflict."
+  ],
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes/template-draft.md"
+}

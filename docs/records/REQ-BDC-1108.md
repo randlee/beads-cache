@@ -3,7 +3,7 @@
 **Status:** Approved  
 **Version:** 1.0.0  
 **Created:** 2026-12-22  
-**Last Updated:** 2026-12-22  
+**Last Updated:** 2026-12-23  
 **Owner:** arch-bdc  
 
 ---
@@ -16,18 +16,19 @@
 
 **MUST statements:**
 
-- Every /v0 write MUST be committed to the local store.
-- The daemon MUST answer a /v0 write without contacting bd.
-- A /v0 write’s outbox entry MUST be inserted in the same transaction as the write.
+- Every admitted cached /v0 write MUST be committed to the local store.
+- The daemon MUST answer an admitted cached /v0 write without contacting bd.
+- An admitted cached /v0 write's outbox entry MUST be inserted in the same transaction as the write.
 
 ### Rationale
 
-ANC-012 and plan.md §3.3 require local commitment and an outbox entry without contacting bd when acknowledging a /v0 write. REQ-BDC-1106 identifies the supported write operations.
+Cached writes are acknowledged independently of bd connectivity. Committing each cached write with its outbox entry preserves the work for later delivery. Forwarded writes belong to REQ-BDC-1126 and are outside these cached-write duties.
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] For each accepted /v0 write, inspect the local store for its committed change.
-- [ ] Observe that answering an accepted /v0 write makes no contact with bd.
-- [ ] Inspect transaction evidence to verify that the write and its outbox entry were committed in the same transaction.
+- [ ] An admitted request to a cached write operation leaves its write in the local store.
+- [ ] With bd unavailable or its responses withheld by a controlled adapter, an admitted cached write receives its local answer without a bd call.
+- [ ] The local write and its outbox entry commit together; failure before commit leaves neither committed.
+- [ ] Requests refused with 400, 404 or 409 are outside admission and leave local write and outbox state unchanged.

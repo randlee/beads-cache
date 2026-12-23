@@ -1,0 +1,7 @@
+{
+  "source_commit": "3e49dbc",
+  "vars_match_template": true,
+  "source_obligations_preserved": true,
+  "new_term_source": "record-briefs.json NFR-BDC-1102 clause1; supplied cached-write admission source in REQ-BDC-1108",
+  "initial_sha256": "f3d2fb0e8bfaf5f903ac8ce1a23abbc6021d09e70188842a681091a4881f2dea"
+}

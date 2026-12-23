@@ -3,7 +3,7 @@
 **Status:** Approved  
 **Version:** 1.0.0  
 **Created:** 2026-12-22  
-**Last Updated:** 2026-12-22  
+**Last Updated:** 2026-12-23  
 **Owner:** arch-bdc  
 **Decision Date:** 2026-12-22  
 
@@ -15,58 +15,45 @@
 
 ### Context
 
-The cache needs a transport to bd that works today without managing a local bd server process. The bd CLI works today; bd connect HTTP mode is experimental in 1.4.0.
+The MVP needs a transport to bd that works without starting a server. The bd CLI already works, but each invocation starts a process and is slow. Forwarding uncached /v0 operations requires bd's HTTP messages, which sc-bd-http speaks; a remote bd server is not yet available in every deployment. The transport choice must support the MVP and later remote forwarding without making the daemon supervise bd serve.
 
 ### Decision
 
-Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve.
+Use sc-bd-cli as the MVP transport to bd. Use sc-bd-http for a configured remote bd server and as the only transport that forwards uncached /v0 operations under REQ-BDC-1126. The daemon never supervises bd serve.
 
 ### Rationale
 
-The default transport uses the working bd CLI, while HTTP is reserved for an already configured remote bd server. Monty is reserved for scripted jobs and hooks rather than calling bd. Source: ANC-011 and the owner-approved Phase E transport brief.
+The CLI provides a working MVP without a server to start. Configuring a remote bd server enables sc-bd-http and its /v0 forwarding path. This follows the owner's decision that the bd CLI is for the MVP. Monty is for scripted jobs and hooks, such as the conflict hook and sync rules, rather than calling bd.
 
 ### Consequences
 
 **Positive:**
 
-- The bd CLI transport works today, with no server to start.
-- HTTP is used only where a remote server already exists.
-- The daemon manages no child server process.
+- The MVP needs no bd server.
+- When a remote bd server is configured, sc-bd-http supports forwarding and is covered by the same contract suite as sc-bd-cli.
 
 **Negative:**
 
-- Each bd CLI call spawns a process and is slow. The cache hides this cost from callers, but the pusher still pays it.
-- The two transports must pass one contract suite.
-- A local bd serve, if present, is not used.
+- Each bd CLI call starts a process and is slow. Callers of cached operations do not wait for this cost, but the pusher pays it; callers of forwarded operations wait on bd.
+- Under sc-bd-cli, no operation is forwarded, so uncached operations answer `db_unavailable`.
+- Both transports must pass one contract suite.
 
 ### Alternatives Considered
 
-#### Alternative 1: Supervising a local bd serve
-
-**Description:**
-
-Start and supervise a local bd HTTP server.
+#### Alternative 1: Supervise a local bd serve
 
 **Why Rejected:**
 
-This requires process management outside the scope of sc-invoke.
+It adds process management outside sc-invoke's scope.
 
-#### Alternative 2: HTTP only
-
-**Description:**
-
-Use HTTP as the only transport to bd.
+#### Alternative 2: HTTP only for the MVP
 
 **Why Rejected:**
 
-The bd CLI works today, while bd connect HTTP mode is experimental in 1.4.0.
+A remote bd server is not yet available everywhere the MVP must run.
 
-#### Alternative 3: Calling bd through monty-invoke
-
-**Description:**
-
-Use monty-invoke to call bd.
+#### Alternative 3: Call bd through monty-invoke
 
 **Why Rejected:**
 
-The owner declined this: Monty is for scripted jobs and hooks, not for calling bd.
+The owner declined this: Monty is for scripted jobs and hooks, including the conflict hook and sync rules, rather than calling bd.

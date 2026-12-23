@@ -1,0 +1,162 @@
+{
+  "success": false,
+  "data": {
+    "ok": false,
+    "errors": [
+      {
+        "severity": "error",
+        "code": "QUALITY.TREE",
+        "file": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v2/providers.ttl",
+        "message": "quality tree .sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v2/providers.ttl: the file must define exactly one jj:Tree, it defines 0"
+      }
+    ],
+    "warnings": [
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/0 ('bd-compatible command set') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1125, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/0",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1125"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/1 ('configured base URL') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1125, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/1",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1125"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/definitions.ttl",
+        "message": "definition urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/2 ('selected Dolt branch') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1125, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/2",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1125"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6 ('--json') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1125, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/6",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1125"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/10 ('bd serve') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1125, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:phase-e/shared/10",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1125"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/1 ('bd') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1125, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:phase-e/shared/1",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1125"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/2 ('/v0') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1125, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:phase-e/shared/2",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1125"
+      },
+      {
+        "severity": "warning",
+        "code": "DEFINITION.RECORD_UNKNOWN",
+        "file": ".sc/judge-jev/definitions.ttl",
+        "message": "definition urn:judge-jev:definition:phase-e/shared/4 ('bdc') is attached to urn:raptor:repo:beads-cache#REQ-BDC-1125, which the Raptor index does not hold",
+        "definition": "urn:judge-jev:definition:phase-e/shared/4",
+        "record": "urn:raptor:repo:beads-cache#REQ-BDC-1125"
+      }
+    ],
+    "notes": [],
+    "checked": [
+      {
+        "kind": "Raptor import index",
+        "path": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v2/index.json"
+      },
+      {
+        "kind": "crosscheck questions",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/crosscheck.json"
+      },
+      {
+        "kind": "question set",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/dev.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/diag-adr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/diag-nfr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/diag-req.json"
+      },
+      {
+        "kind": "implements questions",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/implements.json"
+      },
+      {
+        "kind": "question set",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/plan.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/quality-adr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/quality-adr.ttl"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/quality-nfr.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/quality-nfr.ttl"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/quality-req.json"
+      },
+      {
+        "kind": "quality tree",
+        "path": "/Users/randlee/github/beads-cache-worktrees/docs/phase-e-scope-records/.codex/skills/judge-jev/assets/questions/quality-req.ttl"
+      },
+      {
+        "kind": "definitions",
+        "path": ".sc/judge-jev/definitions.ttl"
+      },
+      {
+        "kind": "quality tree",
+        "path": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v2/providers.ttl"
+      },
+      {
+        "kind": "definitions",
+        "path": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v2/definitions.ttl"
+      }
+    ],
+    "counts": {
+      "files": 17,
+      "errors": 1,
+      "warnings": 8
+    }
+  },
+  "error": {
+    "code": "DOCTOR.FAILED",
+    "message": "1 error(s) and 8 warning(s); first: QUALITY.TREE in .sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v2/providers.ttl: quality tree .sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v2/providers.ttl: the file must define exactly one jj:Tree, it defines 0",
+    "recoverable": false,
+    "suggested_action": "Fix each error in data.errors (each names its file and the rule), then rerun doctor."
+  }
+}

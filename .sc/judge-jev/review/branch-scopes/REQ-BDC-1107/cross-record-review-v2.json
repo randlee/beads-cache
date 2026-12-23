@@ -1,0 +1,853 @@
+{
+  "record_id": "REQ-BDC-1107",
+  "snapshot": "branch-scopes-v2",
+  "complete_scope": true,
+  "review_complete_for_frozen_v1": true,
+  "accepted": false,
+  "final_acceptance_pending": true,
+  "review_scope": {
+    "corpus_records": 37,
+    "whole_raptor_objects_read": 37,
+    "attached_definition_contexts_read": 37,
+    "peer_records": 36,
+    "all_36_peers_manually_compared": true,
+    "context_source": "Raptor JSON index and attached definitions; no Markdown used as review context",
+    "final_corpus_records": 37,
+    "final_peer_records": 36,
+    "whole_changed_objects_reread": 6,
+    "changed_contexts_reread": 6,
+    "unchanged_peers_carried_by_equality": 30
+  },
+  "index": ".sc/judge-jev/review/branch-scopes/index-v2.json",
+  "index_sha256": "8c66a4f486fb17b242c5b68edddc0826a0e05f4c92a254003c83d35326922ede",
+  "definitions": ".sc/judge-jev/review/branch-scopes/definitions-v2.ttl",
+  "definitions_sha256": "de0b288f18f833a5ffabdf98a78ac3239246f4898daf25187157a545005f2c6a",
+  "definition_export": ".sc/judge-jev/review/branch-scopes/definitions-by-record-v2.json",
+  "definition_export_sha256": "0a6d960fdcda268655bafa467cea325d2faf04e98b588d52e6d892c49edb9994",
+  "freeze": ".sc/judge-jev/review/branch-scopes/freeze.json",
+  "freeze_sha256": "c356284c000c4702edc8ac2e1cf0bafe7a6bde3740794b46214f99db1742ea52",
+  "candidate_file": "docs/records/REQ-BDC-1107.md",
+  "candidate_sha256": "8ec359eeef27aecb44eda4d34ed6cc13982edf75acaee50712c68a4f875037c5",
+  "candidate_object_sha256": "103105e5987f7ea1b0a2a2c3875dfd3f09ececb1a065e9eb5814b19ced91ade8",
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127"
+  ],
+  "pair_readings": [
+    {
+      "record_id": "ADR-BDC-1101",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "39f5c42f915cb544aecfbdba20c23001c5691571b6c3b89600e5222eeaa61879",
+      "context_sha256": "364531edf10f417e80ff1a3a0035597c97a9b6f107da73c3ff26c243188f0ef2",
+      "relationship": "separate",
+      "reading": "Fresh-scaffold ownership is compatible with the CLI surface and adds no competing command namespace.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/76"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "ADR-BDC-1102",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "d324f743bed95706c2de4ba62d46440ec958f634d10779ef16a472ea25ca09b9",
+      "context_sha256": "8b0dc742f9b1b2d220d43ac8ffaf8210cab2cc44de01c486f0d4bb5a43400e21",
+      "relationship": "compatible",
+      "reading": "The daemon speaks bd /v0 and supports stock bd connect; 1107 adds execution of the bounded client set without requiring the bdc-only admin groups in stock bd.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/77"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "ADR-BDC-1103",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "f3a2b878af0356ed0441fb22ab7d39cc787cdb47b88ab91c26fee529b8bfbee8",
+      "context_sha256": "5029c21dbba7229b73e15b380318ab206e4f921b0a9faf3a0d0c959a42ba160f",
+      "relationship": "compatible",
+      "reading": "Local truth applies to cached operations; uncached requests forward. The CLI surface does not erase that boundary.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/78"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "ADR-BDC-1104",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "2cc6e743fd43e908488d9972a2fb239d5a66cc9342fe1d15174f9bc11da324a3",
+      "context_sha256": "c7668b759bbd2fe0c432dcc001d7c3b50da08749f4b3c83d840054490489ad07",
+      "relationship": "separate",
+      "reading": "Dolt conflict snapshots and absent create bases do not compete with the CLI surface contract.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/79"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "ADR-BDC-1105",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "7fa5945b6655a42253fb0b631585016bf44ce9c8d2e8ccfb58ea33efb75e9ca3",
+      "context_sha256": "5fed0330bf736dc50bad1e0e562080422dfa0779f854cd6c7539fa185f38096d",
+      "relationship": "compatible",
+      "reading": "Owner ruling 01MAGR0QV20W89WF4XXS2AYZA2 and brief note fe3169d establish that every REQ-BDC-1125 command uses a cached operation: label add/remove uses PATCH issues/{id}; label list and comments list use GET issues/{id} (include_comments for comments); search uses GET issues. Thus CLI-only/unreachable upstream forwarding 503 rules do not intersect 1107 S4's set. The stock CLI can execute that entire cached set locally. No assumption of HTTP availability is needed.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/0"
+      ],
+      "review_snapshot": "branch-scopes-v2",
+      "resolution_evidence": [
+        "owner message 01MAGR0QV20W89WF4XXS2AYZA2",
+        "source commit fe3169d",
+        "docs/plans/phase-e/record-briefs.json:156"
+      ]
+    },
+    {
+      "record_id": "ADR-BDC-1106",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "e845a044142962c26ef4c4b9c751ab07ef45b29f06739a0e57af2f13fa64a19f",
+      "context_sha256": "6ec3b579ff8c63d97391dcbcc3e73873d4d9fcf0ca3060cbf6969e300a79cb21",
+      "relationship": "compatible",
+      "reading": "Published shared client crates and async-default API are implementation structure; the CLI command groups and stock bd execution can use that structure.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/81"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "ADR-BDC-1107",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "e95527886c334b7cf70e7b41ad8ff7d466aaded055b49d7036ea4462a873cb78",
+      "context_sha256": "1312fbce35d670da107145397dfdcbb3416c207472f27591ae096065241f9932",
+      "relationship": "compatible",
+      "reading": "Consumer-owned conflict-hook scripts and generic host execution do not add consumer-specific CLI commands or require stock bd to implement bdc cache administration.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/82"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "NFR-BDC-1101",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "6794a2e710fadf00d54dd3b9209a5122141035cd0c25e2c418ed97c2d4078296",
+      "context_sha256": "aad7ffd2ed53d9f3c043a3bfa75886d0c5f6621a5c69872b68ff667b088e07f7",
+      "relationship": "compatible",
+      "reading": "CLI command presence does not change cached-only local responsiveness; forwarded commands remain outside that promise.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/0",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/1"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "NFR-BDC-1102",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "0102d1d1b40e9f0117ada9bdd857a024355969b61aae501ee236fed3966e67ff",
+      "context_sha256": "edccb5cd64e550ede86c8eac7e34bcff9f489c26a5f9894dd9dfba50bcfe127b",
+      "relationship": "separate",
+      "reading": "Crash recovery governs acknowledged cached writes and their outbox; command surface makes no durability promise for forwarded commands.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/2",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/3"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "NFR-BDC-1103",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "3085b652f935ecafe966773e032473940af824964ddb6c93e90850431577a507",
+      "context_sha256": "1595caf4f669adbdc0ac26922593ab86a229d511ac226024a84a6f78bc4b4b02",
+      "relationship": "separate",
+      "reading": "Deterministic test constraints apply to verification without altering which commands exist.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/4",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/5"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1101",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "65dac10cb7f8c02a05d291a0fa435043cae1756f19c55905a650d2068438d4f2",
+      "context_sha256": "5044a1ef1b280c82c6ae6cf936e58b8239214aa65b2851007a69ce1e489b35c0",
+      "relationship": "separate",
+      "reading": "Fresh runtime scaffold and framework ownership do not remove either CLI administration group or the client command set.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/6",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/7"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1102",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "7e40e13f849576431f0766ccb7c78d58ab7283a5a65f98a4958566a8764e98f2",
+      "context_sha256": "e69bb181f4891fc6ebf37653ad856f163ad18fc14b9c2c0397cd6f9691bfd5ff",
+      "relationship": "compatible",
+      "reading": "Pinned bd 1.4.2 types and fixtures provide the protocol basis for the stock-bd comparator; no competing command set is defined.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/8",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/9",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/10"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1103",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "27ba0c3bd1d95008f9a2fcd77a8728064587c0adca1e1f38e1f72ec9b44fe364",
+      "context_sha256": "11f80fbdf9ff51f218aee2a533707785da8e917a544497d5ce3159313e93d478",
+      "relationship": "separate",
+      "reading": "SQLite schema shape and exclusion of stored is_blocked do not constrain the CLI surface.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/11",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/12",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/13"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1104",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "982d274b06fe77884aa0ee769dfc4bb2e002bbeaa9344142d936f76ed79db902",
+      "context_sha256": "c02f0cf703e8c4fd4bbf04346ec05524b8a18ab2fe14f089fce78eb7bb50e68a",
+      "relationship": "compatible refinement",
+      "reading": "1104 requires daemon wire compatibility and stock bd connection; 1107 S4 additionally requires execution of every command in the explicitly shared 1125 set after connection.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/14",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/15"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1105",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "10569ca75d524ac0c49e98a822b297f7063f5176155264ca45df726dc1320ef6",
+      "context_sha256": "926fb09a7151a6f9cbe956faaaeba149f1c7b6c981d11dd6a7903d8f70456edc",
+      "relationship": "compatible",
+      "reading": "Whole object and new attached Dolt-branch meaning preserve branch mount confinement and project validation for requests from either client. Stock bd execution does not bypass these checks or require the bdc-only admin groups.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/1",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/2",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/3",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/4"
+      ],
+      "review_snapshot": "branch-scopes-v2"
+    },
+    {
+      "record_id": "REQ-BDC-1106",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "ac8b771ce2cd450717ff4634cf3caafd394771a6b882f0bd991a0cefa62fcec5",
+      "context_sha256": "b92fde68b966b53ab15e8be691dafcf924143cf59d9eb3bba4436987d8f6bb62",
+      "relationship": "compatible",
+      "reading": "Context capabilities describe cached operations plus bd capabilities while online; command presence in 1107 does not promise offline execution of every command.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/20",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/21"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1108",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "41444fe7375de43460d6da0ff29591d55cf2e0287c4d8149f111c99747e46956",
+      "context_sha256": "d17c4aa6b0ddcaa84b54e4f94d2e72bb9956ee507a3cebed2cf4ea151d31e76e",
+      "relationship": "compatible",
+      "reading": "Only admitted cached writes commit locally and queue. The CLI surface includes commands whose uncached operations may instead be forwarded.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/22",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/23",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/24"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1109",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "a1d3dcc0b67cfef93936eceecab1cb7ca20ce120e5766e5b9d941b7a9a66673d",
+      "context_sha256": "9ecb3ce1413021ed79deb796ae6400e9cf602cea72c6b367388b4cb83b4a82e9",
+      "relationship": "separate",
+      "reading": "Outbox delivery order applies to queued cached writes; 1107 introduces no alternative delivery ordering.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/25",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/26",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/27"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1110",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "a7c3288f1dc21530f90d7c721971c9db7607972337ecca144c1b40b80561f795",
+      "context_sha256": "58848f0e4b20745e50b10dc7f0c1aa7c0669dd96a941f48a36013dd758ac0cbc",
+      "relationship": "compatible",
+      "reading": "Create is in the shared client set; local ID generation and collision handling constrain its implementation without changing its presence.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/28",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/29",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/30"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1111",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "ad2d1821fe0b691bdc809624fbe85eb4efd9739fcf9e5dfc954badbafcf340ae",
+      "context_sha256": "4275fc2785f7819a010bfcc1ed0271794bec4aa252aca96d5b961a9b4a8bac6f",
+      "relationship": "compatible",
+      "reading": "Whole object and clarified Dolt-branch attachment make scope pulls branch-specific. Retaining query-acquired rows, respecting deletion, and retaining pending/conflicted rows do not change the exposed command set.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/5",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/6",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/7",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/8"
+      ],
+      "review_snapshot": "branch-scopes-v2"
+    },
+    {
+      "record_id": "REQ-BDC-1112",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "d6eb7603a925cda7a04be34cca3110c58bce8e758017f1ecd88a1b82e1d63956",
+      "context_sha256": "5d96ba132fd9578af97f5947c7157671eecba383f23fc953c987af0f96181472",
+      "relationship": "separate",
+      "reading": "Stored conflict snapshots and resolution choices do not conflict with exposing cache administration or the bd-compatible commands.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/35",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/36",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/37"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1113",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "24866becb9c6d5c2b06ac5716329ba96d3997740fabc66cf0d8972bd50dbb6bb",
+      "context_sha256": "cad557493d6fcd44e4bb1cc146f9c5b8cd97cb8aeface59812c17f26c763763f",
+      "relationship": "separate",
+      "reading": "Configured conflict-hook execution is independent of CLI surface. It neither mandates an extra stock-bd admin command nor removes a client command.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/38",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/39",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/40"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1114",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "f4e0e3e3409710ac52ebd358709d4008e983c441d031efa4507a37078d43ef52",
+      "context_sha256": "76c6ac8b41c8f21b5aa00f8bc2c8cf6712a53a4a44043872860708e85e6dc461",
+      "relationship": "compatible",
+      "reading": "Ready and blocked are in the shared command set; read-time computation is a compatible implementation constraint.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/41",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/42"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1115",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "fdc95a6816b83451d0d8a094d972012eb9f9e545309763005a41fa9c159a31de",
+      "context_sha256": "b90e0e98189a094a4cc85c90fff44f99dd28e6c1affd3a3f6b5822dea62cb043",
+      "relationship": "separate",
+      "reading": "Shared Backend methods and async/sync feature boundaries concern internal adapters rather than the user command namespace.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/43",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/44",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/45"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1116",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "8a3def6df97ad4ef486df819aec952f2b1b1d1929aedfa59860ba6de4f6f243a",
+      "context_sha256": "49c3ac8390ce66e7e4b5a400a19eeb2c93d0fb476f1690cd6339ff1e992c13a2",
+      "relationship": "compatible",
+      "reading": "The daemon default upstream adapter invokes bd --json. This is distinct from the bdc client sending commands to the daemon.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/46",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/47"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1117",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "7427ac4d9935da9d003d9d6cd51d350d8d70a668545cc97fd2cd636881b10970",
+      "context_sha256": "3147054f1aaf06a0a4a93b16ba94247a5635c71a5cd30962dfadf864a071c8f5",
+      "relationship": "compatible",
+      "reading": "Configured HTTP upstream selection and prohibition on supervising bd serve concern daemon upstream behavior, not whether a stock bd client can connect to the daemon.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/48",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/49",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/50"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1118",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "2a8015ec405885ba5b140b17f790748f736bbc0654fb8c906c6e1f3afc052e03",
+      "context_sha256": "2e8b923aef9f5131daee1bf9351eecadd0b60b97d62e316380df6a89542a49b7",
+      "relationship": "compatible",
+      "reading": "Python HTTP client responsibilities do not transfer cache or synchronization logic to the bdc CLI; exposing commands does not require either transfer.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/51",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/52"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1119",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "d0121ed6d8755ab8e82b908c8402039737f73285668e91873ecb53c3e5e886a1",
+      "context_sha256": "3cc2b0ae6b573fde8f69ce850f1c51cb9d2735ce34c098f11d6b323f5df1f6fe",
+      "relationship": "compatible",
+      "reading": "Generated MCP tools share typed admin operations. CLI administration groups are a separate interface to compatible domain operations.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/53"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1120",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "5e3038aa4b2e5905b06ccd7e49a51156750ba8161e7749620559aa58d44282ab",
+      "context_sha256": "f0b0e5b14e50f8a473f7afff1613a3943d4c215d5da9f484d5866d1f02abd7e9",
+      "relationship": "compatible",
+      "reading": "Distinct database-and-branch mounts have distinct files. Only cached-operation requests drive opening, one-hour idle closure and reopening. The bdc/stock-bd command surface adds no storage side effect to forwarded operations; earlier cached-only lifecycle concern is closed.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/9",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/10",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/11",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/12"
+      ],
+      "review_snapshot": "branch-scopes-v2"
+    },
+    {
+      "record_id": "REQ-BDC-1121",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "ff202c1d5eaaf154cb7c8a5a4dd88d4263a5720ba8857b6e52cbab07f2948452",
+      "context_sha256": "b19d1c3ee0085d5007d7425942112a27c5732048235adcf94c312cf4ab5ab837",
+      "relationship": "compatible",
+      "reading": "The attached /v0 write definition limits after-edges to admitted cached writes and excludes forwarded writes; exposing a command creates no requirement to queue its forwarded operation.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/58",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/59"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1122",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "957efb25b4fc0ceb3e380498ed58fd14798400cff0369637cc768af65c68006f",
+      "context_sha256": "d25d2340d6c1c24af791ab3fb38731faf850eab51be7706504f093722e7e84bf",
+      "relationship": "separate",
+      "reading": "Conflict resolution state and guarded-entry rebasing do not redefine the CLI command set.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/60",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/61"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1123",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "29172a7b26b428195a79979c6837047aeedd1b0c2c35a5fd19d0602a84e982a0",
+      "context_sha256": "da2d27bf4625b42a7cdcf9e9734566408bcd666645378067647cee5e8833418b",
+      "relationship": "compatible",
+      "reading": "Offline admitted claim success is retained. A later refusal resolves the entry; a present upstream row replaces the local row, while 404 removes it only absent other pending work or open conflict. This specializes claim behavior consistently for both clients and closes the missing-row gap without broadening the command set.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/13",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/14",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/15",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/16"
+      ],
+      "review_snapshot": "branch-scopes-v2"
+    },
+    {
+      "record_id": "REQ-BDC-1124",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "f96ea7c1ae54768d039b75f26ff3901b7b3db7dd1feaa96f5572393bd0566ab1",
+      "context_sha256": "d9d9715362e3e85423ad9021c3e32b0a0607be441037fbabaf0af25eaea0144c",
+      "relationship": "compatible refinement",
+      "reading": "Scope registration/removal belong within the bdc-only cache administration group; 1107 S4 is limited to 1125 and does not impose these admin commands on stock bd.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/65",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/66",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/67"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1125",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "51b63d9f92ca292946864a909f79ea2147cb511fb028bfd8a61f4f21ce1e4fee",
+      "context_sha256": "da3053e0454103c62c951c5c96c0524a48974174cc275dfb9b772c78bf647b4a",
+      "relationship": "compatible refinement",
+      "reading": "1107 S3 requires presence of the shared set; 1125 supplies native arguments, wire messages and JSON output behavior. 1107 S4 separately covers stock bd executing that same defined set. Shared term IRI and meaning are identical; admin groups are excluded from the comparator.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/68",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/69",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/70"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    },
+    {
+      "record_id": "REQ-BDC-1126",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "bf22cee26a84b0989e59ad7ed4aad0cc10554af0a040ec45b046b119655c8818",
+      "context_sha256": "15dc490d60d2cf40d98c47c6d7c91bfe69fca8b9bddf4f0561d38a0c8dcfece5",
+      "relationship": "compatible",
+      "reading": "Owner ruling 01MAGR0QV20W89WF4XXS2AYZA2 and brief note fe3169d establish that every REQ-BDC-1125 command uses a cached operation: label add/remove uses PATCH issues/{id}; label list and comments list use GET issues/{id} (include_comments for comments); search uses GET issues. Thus CLI-only/unreachable upstream forwarding 503 rules do not intersect 1107 S4's set. The stock CLI can execute that entire cached set locally. No assumption of HTTP availability is needed.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/17",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/18",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json#/data/entries/19"
+      ],
+      "review_snapshot": "branch-scopes-v2",
+      "resolution_evidence": [
+        "owner message 01MAGR0QV20W89WF4XXS2AYZA2",
+        "source commit fe3169d",
+        "docs/plans/phase-e/record-briefs.json:156"
+      ]
+    },
+    {
+      "record_id": "REQ-BDC-1127",
+      "whole_raptor_object_read": true,
+      "attached_definitions_read": true,
+      "object_sha256": "6225985a8415d5192de89e29a6fe7227999e825d120030c79b79696f7f579a42",
+      "context_sha256": "ca5a4827627041f3968c6797556f17711d6e232aad98d85882f236886801a5ba",
+      "relationship": "compatible",
+      "reading": "Forwarded writes make no local commit or outbox entry; 1107 requires command presence and stock execution, not offline admission or local storage for every command.",
+      "finding": null,
+      "status": "reviewed-no-new-finding",
+      "raw_evidence": [
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/74",
+        ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/75"
+      ],
+      "review_snapshot": "branch-scopes-v1-carried-by-object-and-context-equality"
+    }
+  ],
+  "source_coverage": {
+    "source_input": ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/input.json",
+    "authorization": {
+      "message": "01MAGP2X1FN933HQHV1BNSGW3J",
+      "commit": "ddbd37d"
+    },
+    "source_clause": "Four separate obligations, one statement each. (1) bdc exposes the bdc cache command group. (2) bdc exposes the bdc daemon command group. (3) bdc exposes the bd-compatible client commands of REQ-BDC-1125. (4) A stock bd CLI connected to the daemon with bd connect runs every command of REQ-BDC-1125's set; the admin groups are bdc's alone. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)",
+    "duties": [
+      {
+        "source_duty": 1,
+        "candidate_statement": 1,
+        "coverage": "bdc cache group present; independent admin duty"
+      },
+      {
+        "source_duty": 2,
+        "candidate_statement": 2,
+        "coverage": "bdc daemon group present; independent admin duty"
+      },
+      {
+        "source_duty": 3,
+        "candidate_statement": 3,
+        "coverage": "1125 client command set exposed; exact shared definition attached"
+      },
+      {
+        "source_duty": 4,
+        "candidate_statement": 4,
+        "coverage": "stock bd connected with bd connect executes the 1125 set; bdc-only administration is outside comparator"
+      }
+    ],
+    "mixed_source_or_uncovered_duty": false
+  },
+  "model_leads": [
+    {
+      "partner": "REQ-BDC-1125",
+      "statement_index": 1,
+      "overlap_p": 0.44,
+      "status": "resolved-compatible-refinement",
+      "resolution": "1107 S3 requires presence of the shared set; 1125 supplies native arguments, wire messages and JSON output behavior. 1107 S4 separately covers stock bd executing that same defined set. Shared term IRI and meaning are identical; admin groups are excluded from the comparator.",
+      "evidence": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json#/data/entries/68"
+    }
+  ],
+  "findings": [],
+  "pending_final_delta": {
+    "records": [],
+    "reason": null,
+    "status": "completed"
+  },
+  "quality_ready_manifest": ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/quality-ready.json",
+  "no_quality_reruns_during_review": true,
+  "record_and_shared_context_not_edited_during_review": true,
+  "review_complete_for_frozen_v2": true,
+  "lineage": {
+    "v1_review": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/cross-record-review-v1.json",
+    "v1_review_sha256": "ece6929f3e075ad91cde918ab91b18769d298b7795fd998fe95fe22ab7531af3",
+    "delta_proof": ".sc/judge-jev/review/branch-scopes/v1-v2-delta.json",
+    "delta_proof_sha256": "b28678db2bfaf9c503458fa33618a3d05d26940865ef061eac65d028439addfa",
+    "equality_independently_verified": true,
+    "own_object_and_context_unchanged": true,
+    "equal_objects_and_contexts": [
+      "ADR-BDC-1101",
+      "ADR-BDC-1102",
+      "ADR-BDC-1103",
+      "ADR-BDC-1104",
+      "ADR-BDC-1106",
+      "ADR-BDC-1107",
+      "NFR-BDC-1101",
+      "NFR-BDC-1102",
+      "NFR-BDC-1103",
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104",
+      "REQ-BDC-1106",
+      "REQ-BDC-1107",
+      "REQ-BDC-1108",
+      "REQ-BDC-1109",
+      "REQ-BDC-1110",
+      "REQ-BDC-1112",
+      "REQ-BDC-1113",
+      "REQ-BDC-1114",
+      "REQ-BDC-1115",
+      "REQ-BDC-1116",
+      "REQ-BDC-1117",
+      "REQ-BDC-1118",
+      "REQ-BDC-1119",
+      "REQ-BDC-1121",
+      "REQ-BDC-1122",
+      "REQ-BDC-1124",
+      "REQ-BDC-1125",
+      "REQ-BDC-1127"
+    ],
+    "changed_peer_objects_or_contexts": [
+      "ADR-BDC-1105",
+      "REQ-BDC-1105",
+      "REQ-BDC-1111",
+      "REQ-BDC-1120",
+      "REQ-BDC-1123",
+      "REQ-BDC-1126"
+    ],
+    "changed_peer_count": 6,
+    "unchanged_peer_count": 30,
+    "proof_method": "Direct Python equality of complete Raptor objects and complete per-record exported attached-definition term/meaning lists between V1 and V2; exact changed set matches frozen delta proof."
+  },
+  "live_crosscheck_v1": {
+    "dry_run": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/dry-run.json",
+    "actual": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/crosscheck.json",
+    "success": true,
+    "pairs": 83,
+    "requests": 11,
+    "skipped": [],
+    "model": "jev-1.14.0",
+    "project": "beads-cache",
+    "against_all": true,
+    "split": true,
+    "probabilities_used_only_as_review_leads": true
+  },
+  "live_crosscheck_v2_delta": {
+    "dry_run": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-dry-run.json",
+    "actual": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json",
+    "success": true,
+    "pairs": 20,
+    "requests": 3,
+    "skipped": [],
+    "model": "jev-1.14.0",
+    "project": "beads-cache",
+    "against": [
+      "ADR-BDC-1105",
+      "REQ-BDC-1105",
+      "REQ-BDC-1111",
+      "REQ-BDC-1120",
+      "REQ-BDC-1123",
+      "REQ-BDC-1126"
+    ],
+    "split": true,
+    "probabilities_used_only_as_review_leads": true
+  },
+  "source_correction_resolutions": [
+    {
+      "record_id": "ADR-BDC-1105",
+      "status": "resolved",
+      "resolution": "Owner ruling 01MAGR0QV20W89WF4XXS2AYZA2 and brief note fe3169d establish that every REQ-BDC-1125 command uses a cached operation: label add/remove uses PATCH issues/{id}; label list and comments list use GET issues/{id} (include_comments for comments); search uses GET issues. Thus CLI-only/unreachable upstream forwarding 503 rules do not intersect 1107 S4's set. The stock CLI can execute that entire cached set locally. No assumption of HTTP availability is needed.",
+      "evidence": ".sc/judge-jev/review/branch-scopes/index-v2.json#ADR-BDC-1105",
+      "raw_evidence": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json"
+    },
+    {
+      "record_id": "REQ-BDC-1120",
+      "status": "resolved",
+      "resolution": "Distinct database-and-branch mounts have distinct files. Only cached-operation requests drive opening, one-hour idle closure and reopening. The bdc/stock-bd command surface adds no storage side effect to forwarded operations; earlier cached-only lifecycle concern is closed.",
+      "evidence": ".sc/judge-jev/review/branch-scopes/index-v2.json#REQ-BDC-1120",
+      "raw_evidence": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json"
+    },
+    {
+      "record_id": "REQ-BDC-1123",
+      "status": "resolved",
+      "resolution": "Offline admitted claim success is retained. A later refusal resolves the entry; a present upstream row replaces the local row, while 404 removes it only absent other pending work or open conflict. This specializes claim behavior consistently for both clients and closes the missing-row gap without broadening the command set.",
+      "evidence": ".sc/judge-jev/review/branch-scopes/index-v2.json#REQ-BDC-1123",
+      "raw_evidence": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json"
+    },
+    {
+      "record_id": "REQ-BDC-1126",
+      "status": "resolved",
+      "resolution": "Owner ruling 01MAGR0QV20W89WF4XXS2AYZA2 and brief note fe3169d establish that every REQ-BDC-1125 command uses a cached operation: label add/remove uses PATCH issues/{id}; label list and comments list use GET issues/{id} (include_comments for comments); search uses GET issues. Thus CLI-only/unreachable upstream forwarding 503 rules do not intersect 1107 S4's set. The stock CLI can execute that entire cached set locally. No assumption of HTTP availability is needed.",
+      "evidence": ".sc/judge-jev/review/branch-scopes/index-v2.json#REQ-BDC-1126",
+      "raw_evidence": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1107/delta-v2-crosscheck.json"
+    }
+  ],
+  "unresolved_findings": [],
+  "review_outcome": "complete-no-unresolved-findings; final phase acceptance remains with parent",
+  "complete": true,
+  "acceptance_hold": {
+    "status": "resolved-by-owner-route-ruling",
+    "message_id": "01MAGR0QV20W89WF4XXS2AYZA2",
+    "source_commit": "fe3169d",
+    "resolution": "Every REQ-BDC-1125 command uses a cached REQ-BDC-1106 operation in the pinned bd 1.4.2 httpclient. REQ-BDC-1107 S4 therefore stands for CLI-only and offline mounts; the forwarding 503 rules do not apply to that set. No source obligation or record text changed.",
+    "routing_evidence": {
+      "label_add_remove": "PATCH issues/{id} (cached issues update)",
+      "label_list": "GET issues/{id} (cached issues get)",
+      "comments_list": "GET issues/{id} with include_comments (cached issues get)",
+      "search": "GET issues (cached issues list)"
+    },
+    "source_note": "docs/plans/phase-e/record-briefs.json:156",
+    "pinned_source_trace_verification": "ADR-BDC-1105 reviewer confirmation requested; exact source path/line evidence to be attached when returned."
+  }
+}

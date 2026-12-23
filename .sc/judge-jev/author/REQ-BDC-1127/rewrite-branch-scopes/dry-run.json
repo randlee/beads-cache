@@ -1,0 +1,224 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": true,
+    "results": [
+      {
+        "record": {
+          "id": "REQ-BDC-1127",
+          "kind": "req",
+          "source": {
+            "raptor_index": ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/index.json"
+          }
+        },
+        "tree": {
+          "id": "quality-req",
+          "sha256": "286dbbe508a84b04e12b5302bcce41ad9b19f2e3d115342e7c1a8c53bee9f1be",
+          "source": "shipped",
+          "path": ".codex/skills/judge-jev/assets/questions/quality-req.json"
+        },
+        "definitions": [
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/1",
+            "term": "bd",
+            "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/3",
+            "term": "daemon",
+            "digest": "96da22e952d0b6d5f7655b9a2ec36fec6613e82e40cae52040d9b56cb843b63f"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/7",
+            "term": "durable outbox",
+            "digest": "97a7e1f80f4165d0d6f3c50084d5ec75a77d4ddfc987581fdf3c5abbc6c5b9d8"
+          },
+          {
+            "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write",
+            "term": "forwarded write",
+            "digest": "93c1661a237a23e035f836fa5726b4d18a250b3faaeaac903a1f44e25087afa3"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/6",
+            "term": "local store",
+            "digest": "bf3448ece6e96a87b2402b02fd3d8dcd093afe0e384efdff7ddd6a099075fe93"
+          }
+        ],
+        "wave": {
+          "node": "wave-1",
+          "per": "statement",
+          "requests": [
+            {
+              "statement": {
+                "index": 1,
+                "modal": "MustNot",
+                "text": "A forwarded write MUST NOT be committed to the local store."
+              },
+              "request": {
+                "model": "jev-latest",
+                "state": {
+                  "item": {
+                    "id": "REQ-BDC-1127.s1",
+                    "title": "Forwarded writes leave no local row or outbox entry",
+                    "text": "{\n  \"statement\": {\n    \"index\": 1,\n    \"modal\": \"MustNot\",\n    \"text\": \"A forwarded write MUST NOT be committed to the local store.\"\n  },\n  \"record\": {\n    \"id\": \"REQ-BDC-1127\",\n    \"title\": \"Forwarded writes leave no local row or outbox entry\",\n    \"status\": \"Approved\",\n    \"version\": \"1.0.0\",\n    \"created\": \"2026-12-23\",\n    \"last_updated\": \"2026-12-23\",\n    \"owner\": \"arch-bdc\",\n    \"supersedes\": null,\n    \"superseded_by\": null,\n    \"requirement_statement\": {\n      \"text\": \"\",\n      \"statements\": [\n        {\n          \"modal\": \"MustNot\",\n          \"text\": \"A forwarded write MUST NOT be committed to the local store.\"\n        },\n        {\n          \"modal\": \"MustNot\",\n          \"text\": \"A forwarded write MUST NOT be queued in the durable outbox.\"\n        }\n      ]\n    },\n    \"rationale\": \"A forwarded write is handled by bd rather than the cached-write persistence path. Its effect reaches the cache through the ordinary pull described by REQ-BDC-1111; this explains the path and imposes no separate refresh obligation.\",\n    \"success_criteria\": {\n      \"text\": \"\",\n      \"acceptance_criteria\": [\n        {\n          \"text\": \"Handling a controlled forwarded write does not apply that write to the local store.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"Handling a controlled forwarded write leaves no durable outbox record queuing that write.\",\n          \"checked\": false\n        }\n      ],\n      \"test_evidence\": []\n    },\n    \"dependencies\": {\n      \"text\": \"\",\n      \"requires\": [],\n      \"related\": []\n    },\n    \"product_applicability\": {\n      \"text\": \"\",\n      \"applies_to\": [],\n      \"does_not_apply_to\": []\n    },\n    \"implementation_notes\": {\n      \"text\": \"\",\n      \"key_considerations\": []\n    },\n    \"test_strategy\": {\n      \"text\": \"\",\n      \"test_types\": []\n    },\n    \"related_documents\": {\n      \"text\": \"\",\n      \"requirements\": [],\n      \"architecture_decisions\": [],\n      \"design_documents\": [],\n      \"work_items\": [],\n      \"external_references\": []\n    }\n  }\n}"
+                  },
+                  "definitions": [
+                    {
+                      "term": "bd",
+                      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+                    },
+                    {
+                      "term": "daemon",
+                      "text": "The beads-cache server that serves the bd /v0 HTTP API."
+                    },
+                    {
+                      "term": "durable outbox",
+                      "text": "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction."
+                    },
+                    {
+                      "term": "forwarded write",
+                      "text": "A write request for an operation that the daemon does not cache, forwarded unchanged to bd under REQ-BDC-1126."
+                    },
+                    {
+                      "term": "local store",
+                      "text": "The local database in which beads-cache commits writes before their later delivery to bd."
+                    }
+                  ]
+                },
+                "questions": {
+                  "obligations": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. How many independent obligations does this statement impose? Count distinct duties, not the parts specifying one duty. A duty to emit an output containing several named values is ONE obligation, whether or not a literal output format is given. Its content fields, their source clauses, and conditions specify that duty rather than add duties. For example, printing a name read from stdin, a timestamp and a status is one output duty; printing a value from a named file is one duty. Printing a line and deleting a file are TWO duties, even under one MUST or one concern. Count each separately required action or outcome; a shared source or purpose does not merge separate duties.",
+                    "criteria": {
+                      "1": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                      "2": "Two distinct duties, rather than two parts or properties of one output or action.",
+                      "3": "Three distinct duties, rather than three parts or properties of one output or action.",
+                      "4+": "Four or more distinct duties, rather than parts or properties of one output or action."
+                    }
+                  },
+                  "checkable": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. Can a tester decide whether this statement holds?",
+                    "criteria": {
+                      "yes": "Yes, by a test, a command run, or reading files.",
+                      "needs a measure": "A check exists only once a measure is stated.",
+                      "no": "Nothing could check it."
+                    }
+                  },
+                  "d_term_kind": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What kind of term in this statement is unclear?",
+                    "criteria": {
+                      "none": "Every term is common usage or defined in the record.",
+                      "project term defined in a linked record": "A project term defined in a record this one links. Acceptable.",
+                      "project term defined nowhere": "A project term defined neither here nor in a linked record. Fix: define it or link the record.",
+                      "vague qualifier": "A qualifier such as fast, clear or robust with no measure. Fix: replace it with a measure.",
+                      "undefined acronym": "An acronym that is never expanded or defined. Fix: define the acronym."
+                    }
+                  },
+                  "d_check_method": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What would check this statement?",
+                    "criteria": {
+                      "unit test": "A unit or integration test.",
+                      "CLI run": "Running a command and reading its output or exit code.",
+                      "inspection or grep": "Reading or searching files or output.",
+                      "needs a measure": "A check exists only once a number is given. Fix: add a threshold.",
+                      "none": "Nothing could check it. Fix: rewrite as an outcome."
+                    }
+                  }
+                }
+              },
+              "request_bytes": 6129
+            },
+            {
+              "statement": {
+                "index": 2,
+                "modal": "MustNot",
+                "text": "A forwarded write MUST NOT be queued in the durable outbox."
+              },
+              "request": {
+                "model": "jev-latest",
+                "state": {
+                  "item": {
+                    "id": "REQ-BDC-1127.s2",
+                    "title": "Forwarded writes leave no local row or outbox entry",
+                    "text": "{\n  \"statement\": {\n    \"index\": 2,\n    \"modal\": \"MustNot\",\n    \"text\": \"A forwarded write MUST NOT be queued in the durable outbox.\"\n  },\n  \"record\": {\n    \"id\": \"REQ-BDC-1127\",\n    \"title\": \"Forwarded writes leave no local row or outbox entry\",\n    \"status\": \"Approved\",\n    \"version\": \"1.0.0\",\n    \"created\": \"2026-12-23\",\n    \"last_updated\": \"2026-12-23\",\n    \"owner\": \"arch-bdc\",\n    \"supersedes\": null,\n    \"superseded_by\": null,\n    \"requirement_statement\": {\n      \"text\": \"\",\n      \"statements\": [\n        {\n          \"modal\": \"MustNot\",\n          \"text\": \"A forwarded write MUST NOT be committed to the local store.\"\n        },\n        {\n          \"modal\": \"MustNot\",\n          \"text\": \"A forwarded write MUST NOT be queued in the durable outbox.\"\n        }\n      ]\n    },\n    \"rationale\": \"A forwarded write is handled by bd rather than the cached-write persistence path. Its effect reaches the cache through the ordinary pull described by REQ-BDC-1111; this explains the path and imposes no separate refresh obligation.\",\n    \"success_criteria\": {\n      \"text\": \"\",\n      \"acceptance_criteria\": [\n        {\n          \"text\": \"Handling a controlled forwarded write does not apply that write to the local store.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"Handling a controlled forwarded write leaves no durable outbox record queuing that write.\",\n          \"checked\": false\n        }\n      ],\n      \"test_evidence\": []\n    },\n    \"dependencies\": {\n      \"text\": \"\",\n      \"requires\": [],\n      \"related\": []\n    },\n    \"product_applicability\": {\n      \"text\": \"\",\n      \"applies_to\": [],\n      \"does_not_apply_to\": []\n    },\n    \"implementation_notes\": {\n      \"text\": \"\",\n      \"key_considerations\": []\n    },\n    \"test_strategy\": {\n      \"text\": \"\",\n      \"test_types\": []\n    },\n    \"related_documents\": {\n      \"text\": \"\",\n      \"requirements\": [],\n      \"architecture_decisions\": [],\n      \"design_documents\": [],\n      \"work_items\": [],\n      \"external_references\": []\n    }\n  }\n}"
+                  },
+                  "definitions": [
+                    {
+                      "term": "bd",
+                      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+                    },
+                    {
+                      "term": "daemon",
+                      "text": "The beads-cache server that serves the bd /v0 HTTP API."
+                    },
+                    {
+                      "term": "durable outbox",
+                      "text": "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction."
+                    },
+                    {
+                      "term": "forwarded write",
+                      "text": "A write request for an operation that the daemon does not cache, forwarded unchanged to bd under REQ-BDC-1126."
+                    },
+                    {
+                      "term": "local store",
+                      "text": "The local database in which beads-cache commits writes before their later delivery to bd."
+                    }
+                  ]
+                },
+                "questions": {
+                  "obligations": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. How many independent obligations does this statement impose? Count distinct duties, not the parts specifying one duty. A duty to emit an output containing several named values is ONE obligation, whether or not a literal output format is given. Its content fields, their source clauses, and conditions specify that duty rather than add duties. For example, printing a name read from stdin, a timestamp and a status is one output duty; printing a value from a named file is one duty. Printing a line and deleting a file are TWO duties, even under one MUST or one concern. Count each separately required action or outcome; a shared source or purpose does not merge separate duties.",
+                    "criteria": {
+                      "1": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                      "2": "Two distinct duties, rather than two parts or properties of one output or action.",
+                      "3": "Three distinct duties, rather than three parts or properties of one output or action.",
+                      "4+": "Four or more distinct duties, rather than parts or properties of one output or action."
+                    }
+                  },
+                  "checkable": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. Can a tester decide whether this statement holds?",
+                    "criteria": {
+                      "yes": "Yes, by a test, a command run, or reading files.",
+                      "needs a measure": "A check exists only once a measure is stated.",
+                      "no": "Nothing could check it."
+                    }
+                  },
+                  "d_term_kind": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What kind of term in this statement is unclear?",
+                    "criteria": {
+                      "none": "Every term is common usage or defined in the record.",
+                      "project term defined in a linked record": "A project term defined in a record this one links. Acceptable.",
+                      "project term defined nowhere": "A project term defined neither here nor in a linked record. Fix: define it or link the record.",
+                      "vague qualifier": "A qualifier such as fast, clear or robust with no measure. Fix: replace it with a measure.",
+                      "undefined acronym": "An acronym that is never expanded or defined. Fix: define the acronym."
+                    }
+                  },
+                  "d_check_method": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What would check this statement?",
+                    "criteria": {
+                      "unit test": "A unit or integration test.",
+                      "CLI run": "Running a command and reading its output or exit code.",
+                      "inspection or grep": "Reading or searching files or output.",
+                      "needs a measure": "A check exists only once a number is given. Fix: add a threshold.",
+                      "none": "Nothing could check it. Fix: rewrite as an outcome."
+                    }
+                  }
+                }
+              },
+              "request_bytes": 6129
+            }
+          ],
+          "max_request_bytes": 24000
+        }
+      }
+    ]
+  }
+}

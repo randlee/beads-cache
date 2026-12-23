@@ -1,0 +1,454 @@
+{
+  "record_id": "REQ-BDC-1120",
+  "complete": true,
+  "accepted": false,
+  "comparison_complete": true,
+  "outcome": "no unresolved findings",
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127"
+  ],
+  "index": ".sc/judge-jev/review/branch-scopes/index-v2.json",
+  "index_sha256": "8c66a4f486fb17b242c5b68edddc0826a0e05f4c92a254003c83d35326922ede",
+  "definitions": ".sc/judge-jev/review/branch-scopes/definitions-v2.ttl",
+  "definitions_sha256": "de0b288f18f833a5ffabdf98a78ac3239246f4898daf25187157a545005f2c6a",
+  "whole_records_read": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127"
+  ],
+  "definitions_read": {
+    "unique_term_bodies": 149,
+    "attached_term_bodies": 306,
+    "attachment_export_verified_against_ttl": true,
+    "export": ".sc/judge-jev/review/branch-scopes/definitions-by-record-v2.json"
+  },
+  "live_crosscheck": {
+    "pairs": 84,
+    "requests": 11,
+    "skipped": [],
+    "model": "jev-1.14.0",
+    "raw": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1120/actual.json",
+    "dry_run": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1120/dry-run.json"
+  },
+  "pair_readings": [
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "ADR-BDC-1101",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Regenerated sc-runtime platform can provide the storage services through which mount file lifecycle is implemented; no inherited application design required.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "ADR-BDC-1102",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "One process serving per-database default mounts remains compatible with one logical file for each database-and-branch mount; additional branch mount aliases do not create competing per-process/file counts.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "ADR-BDC-1103",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Local source of truth and durable outbox apply to cached operations. Lazy file opening/idle closing preserves persistent contents; forwarded writes remain external.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "ADR-BDC-1104",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Dolt-shaped conflict rows retained until resolved persist in mount files across handle closure.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "ADR-BDC-1105",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "CLI MVP/HTTP forwarding choice affects upstream calls, while only cached requests drive local file lifecycle; uncached CLI requests return unavailable without opening a file.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "ADR-BDC-1106",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Shared backend crates and async trait publication boundaries concern transport API rather than application-local mount file lifecycle.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "ADR-BDC-1107",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Consumer-neutral configured conflict hooks do not compete with file lifecycle;1120 adds no notification or consumer-specific product behavior.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "NFR-BDC-1101",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Cached answers come from local store without waiting on bd; opening/reopening the mount file supplies that local store and does not wait on bd. The response obligation is owned here, not duplicated by1120.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "NFR-BDC-1102",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Closing a SQLite handle after idle does not delete durable acknowledged writes/outbox states; reopening and restart preserve them.1120 imposes no durability exception.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "NFR-BDC-1103",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "One-hour idle lifecycle is product behavior tested by controlled clock inputs;1120 acceptance explicitly uses controlled time, not sleeps.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1101",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Runtime storage/daemon ownership by sc-runtime is compatible with specifying application file lifecycle behavior through that runtime.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1102",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Pinned schema and protocol provenance do not constrain count or lifecycle of files.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1103",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Each mount file can hold the required v74-shaped schema without is_blocked;1120 changes no schema/migration rule.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1104",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Protocol conformance and stock client acceptance coexist with lazy opening of the local file for cached operations.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1105",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "A logical mount denotes database plus Dolt branch. Distinct such mounts receive distinct files; default-branch URL alias remains the same logical database/branch mount and need not introduce a second file.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1106",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Cached operation boundary used for file triggers comes from the exact cached read/write definitions of1106; online advertisement of extra bd tokens does not turn forwarded operations into cached triggers.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1107",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "CLI groups and stock client command availability impose no competing file-lifecycle rule.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1108",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Cached local writes/outbox atomic transactions can use the mount file opened for the request. Neither record requires contacting bd or queuing a forwarded request.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1109",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Outbox ordering/retry/state rules concern delivery of durable records, not mandatory continuously open handles; idle closing neither confirms nor resolves nor discards entries.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1110",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Local ID minting/create collisions are unaffected by file ownership and idle handle closure.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1111",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Per-scope bead retention survives closing a file handle.1120 does not delete rows or change scope membership/pending-work protection.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1112",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Conflict rows/versions remain persisted when a file handle closes; reopening does not resolve or discard a conflict.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1113",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Configured conflict hook execution and continued delivery are independent of which cached requests trigger local file lifecycle.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1114",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Read-time ready/blocked calculations use persisted issue/dependency rows after file opening; idle closing is not forbidden materialized ready state.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1115",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Async/default and feature-gated backend trait shape does not set local SQLite file ownership/lifecycle.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1116",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "CLI upstream transport for synchronization is separate from local cached-operation file lifecycle.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1117",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "HTTP upstream selection and prohibition on supervising bd serve do not prevent managing a local SQLite file.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1118",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Python package is HTTP-only and contains no store logic.1120 assigns file behavior to the cache, not to that client package; model restriction lead is a component-ownership false positive.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1119",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "MCP tool generation provenance does not constrain file lifecycle, and1120 requires no handwritten tool.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1121",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Atomic after-edges are persisted in the same local transaction as cached writes; idle closure does not drop edges or relax prerequisites.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1122",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Resolved-state changes and guarded-entry rebasing modify stored data independently of file-handle idle closure; no conflicting trigger or retention duty.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1123",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Admitted offline claims use the local cached file; subsequent refusal resolves/replaces/removes rows according to1123 without requiring file destruction or permanent opening.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1124",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Scope register/remove controls retained beads, not deletion of the mount file. A branch mount may hold multiple scopes in its own file.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1125",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Client command messages target configured branch; daemon cached requests select that branch mount file. A direct bd-host URL does not require bdc itself to own a SQLite file.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1126",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Offered uncached requests are forwarded only under HTTP/reachable validation conditions; they do not belong to cached operation trigger set.1120 no longer requires answering all requests from a reopened file. Old universal-response conflict is resolved by source cfdad44/fb25b75.",
+      "whole_peer_object_and_attached_terms_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1120",
+      "peer": "REQ-BDC-1127",
+      "classification": "compatible",
+      "finding": "none",
+      "reason": "Forwarded writes neither commit locally nor queue outbox entries;1120 excludes them as opening/idle/reopening events. Ordinary later pull persistence remains a separate synchronization path.",
+      "whole_peer_object_and_attached_terms_read": true
+    }
+  ],
+  "source_coverage": {
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Four separate obligations, one statement each. (1) Each mount (a Dolt database and branch, REQ-BDC-1105) has its own SQLite file in the data directory. (2) A mount's file is opened on the first request to a cached operation (REQ-BDC-1106) for that mount. (3) A mount's file is closed after 1 hour with no request to a cached operation for it. (4) A request to a cached operation for a mount whose file was closed reopens the file. (Rationale, not an obligation here: the request is then answered from the local store under NFR-BDC-1101.) (Scope note: (2)\u2013(4) count only requests to cached operations; forwarded requests under REQ-BDC-1126 do not.) (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; ANC-025; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "owner_correction": "fb25b75, ATM01MAGQDMDFT445YZMKJJHAW9PF",
+    "clauses": [
+      {
+        "clause": 1,
+        "covered_by": "REQ-BDC-1120.s1",
+        "duty": "Distinct SQLite file per database+branch mount in data directory."
+      },
+      {
+        "clause": 2,
+        "covered_by": "REQ-BDC-1120.s2",
+        "duty": "Open on first cached request."
+      },
+      {
+        "clause": 3,
+        "covered_by": "REQ-BDC-1120.s3",
+        "duty": "Close after1hour without cached requests."
+      },
+      {
+        "clause": 4,
+        "covered_by": "REQ-BDC-1120.s4",
+        "duty": "Reopen closed file on cached request."
+      }
+    ],
+    "scope_note": "cached operation attached definition explicitly excludes forwarded requests from all lifecycle triggering events.",
+    "rationale": "Answering from local store is NFR-BDC-1101 responsibility; expressly nonnormative in1120 source."
+  },
+  "findings": [
+    {
+      "id": "1120-1126-prior-response-conflict",
+      "kind": "conflict",
+      "pair": [
+        "REQ-BDC-1120",
+        "REQ-BDC-1126"
+      ],
+      "source": "Owner cfdad44 and fb25b75 corrected1120 brief; prior1120 universal response-from-file clause conflicted with online forwarding.",
+      "status": "resolved",
+      "resolution": "Final1120.s2-s4 refer only to cached operation requests; response-from-store moved to rationale underNFR1101, forwarded requests do not drive file lifecycle."
+    }
+  ],
+  "probability_leads": [
+    {
+      "pair": [
+        "REQ-BDC-1120",
+        "REQ-BDC-1118.s2"
+      ],
+      "restriction_sum": 0.91,
+      "status": "dismissed",
+      "reason": "Python package is HTTP-only and contains no store logic.1120 assigns file behavior to the cache, not to that client package; model restriction lead is a component-ownership false positive."
+    }
+  ],
+  "raw_evidence_paths": [
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1120/dry-run.json",
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1120/actual.json",
+    ".sc/judge-jev/review/branch-scopes/REQ-BDC-1120/actual.stderr",
+    ".sc/judge-jev/review/branch-scopes/definitions-by-record-v2.json"
+  ],
+  "record_access": "All37 full imported JSON objects and all149 unique attached term bodies manually read; no record Markdown read for review."
+}

@@ -1,0 +1,27 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/6> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1127> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/7> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1127> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1127> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1127> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "forwarded write" ;
+    jj:text "A write request for an operation that the daemon does not cache, forwarded unchanged to bd under REQ-BDC-1126." .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1127> .
+

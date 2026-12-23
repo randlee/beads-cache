@@ -1,0 +1,1669 @@
+[
+  {
+    "record_id": "ADR-BDC-1103",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/ADR-BDC-1103.md",
+    "sha256": "7b590d6c1db9c12a263ae3488664cb3c972c616ad6c4f7d69159bc6e82a5df33",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Decision: the cache is the local source of truth for its cached operations (REQ-BDC-1106); a cached write commits locally and a transactional outbox delivers it. A write the daemon forwards to bd (REQ-BDC-1126) is bd's and is not stored or queued locally (REQ-BDC-1127). Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). Consequences. Positive: reads and writes answer without waiting on bd and keep working when the VPN or Wi-Fi drops; an acknowledged write survives a crash because the outbox row commits with it. Negative: bd sees local writes late, so other bd users read stale data until the pusher delivers; the cache can diverge from bd, which creates conflicts that someone must resolve; the outbox, pusher and conflict tables are code and storage the cache must own and test. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/definitions.ttl",
+      ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.88,
+    "borderline": false,
+    "render_count": 1,
+    "candidate_write_count": 1,
+    "record_edits_after_render": 0,
+    "selected_input_identity_verified_across_three_actual_runs": true,
+    "doctor": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/doctor.json",
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final full-corpus review after all source-authorized candidates are ready."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "cache",
+        "The local beads-cache store used to answer operations and synchronize with bd."
+      ],
+      [
+        "cached /v0 read operations",
+        "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+      ],
+      [
+        "cached /v0 write operations",
+        "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+      ],
+      [
+        "cached operations",
+        "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd."
+      ],
+      [
+        "cached write",
+        "An admitted request to a cached /v0 write operation of REQ-BDC-1106 after the project check and local validation. Requests answered with 400, 404 or 409 are not admitted cached writes."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "durable outbox",
+        "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction."
+      ],
+      [
+        "local store",
+        "The local database in which beads-cache commits writes before their later delivery to bd."
+      ],
+      [
+        "outbox entry",
+        "A stored record of one local write and its current delivery or resolution state."
+      ],
+      [
+        "pusher",
+        "The component that delivers outbox entries to bd."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/index.json"
+  },
+  {
+    "record_id": "ADR-BDC-1105",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/ADR-BDC-1105.md",
+    "sha256": "efc17c20463fb7d0f90ba9b3a4ff2a422f5667f548ba4eafc962e52b93bb56a8",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Decision: sc-bd-cli is the MVP transport to bd; sc-bd-http is the transport to a configured remote bd server, and the only one that can forward uncached /v0 operations (REQ-BDC-1126); the daemon never supervises bd serve. Owner 2026-12-23: \"I thought bd cli was just for mvp\". Forces: the CLI works today with no server to start; forwarding needs bd's /v0 messages, which only sc-bd-http speaks. Rejected: supervising a local bd serve (process management, not in sc-invoke scope); HTTP only for the MVP (no remote server exists yet everywhere); calling bd through monty-invoke (declined by the owner: Monty is for scripted jobs and hooks such as the conflict hook and sync rules, not for calling bd). Consequences. Positive: the MVP needs no server; once a remote bd server is configured, the same contract suite covers sc-bd-http, and forwarding works. Negative: each bd CLI call spawns a process and is slow; callers of cached operations do not see it (the pusher pays it), but callers of forwarded operations wait on bd; under sc-bd-cli no operation is forwarded, so uncached operations answer db_unavailable; two transports must pass one contract suite. (Sources: ANC-011, ANC-007; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/definitions.ttl",
+      ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.96,
+    "borderline": false,
+    "render_count": 1,
+    "candidate_write_count": 1,
+    "record_edits_after_render": 0,
+    "selected_input_identity_verified_across_three_actual_runs": true,
+    "doctor": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/doctor.json",
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final full-corpus review after all source-authorized candidates are ready."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "/v0",
+        "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+      ],
+      [
+        "Monty",
+        "The script runtime used for configured jobs and hooks."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bd serve",
+        "The bd HTTP server command."
+      ],
+      [
+        "cached /v0 read operations",
+        "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+      ],
+      [
+        "cached /v0 write operations",
+        "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+      ],
+      [
+        "cached operations",
+        "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd."
+      ],
+      [
+        "daemon",
+        "The beads-cache server that serves the bd /v0 HTTP API."
+      ],
+      [
+        "db_unavailable",
+        "The bd 1.4.2 error code for an unreachable database."
+      ],
+      [
+        "monty-invoke",
+        "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers."
+      ],
+      [
+        "pusher",
+        "The component that delivers outbox entries to bd."
+      ],
+      [
+        "sc-bd-cli",
+        "The crate implementing the shared backend trait by invoking the bd command-line interface."
+      ],
+      [
+        "sc-bd-http",
+        "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+      ],
+      [
+        "sc-invoke",
+        "The invocation component whose scope excludes process management for a local bd serve."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/ADR-BDC-1105/rewrite-branch-scopes/index.json"
+  },
+  {
+    "record_id": "NFR-BDC-1101",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/NFR-BDC-1101.md",
+    "sha256": "fdf14ecde20620508e95ade55760bb5df7fc8e7c17001f8d38771afde3274a11",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Two separate obligations, one statement each. (1) Requests to cached /v0 read operations (REQ-BDC-1106 (1)) are answered from the local store without waiting on bd, including when bd is unreachable. (2) Requests to cached /v0 write operations are answered from the local store without waiting on bd, including when bd is unreachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/definitions.ttl",
+      ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.89,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "parser_label_normalization": "Supplied empty scaffold filled with parser-supported MUST statements label before quality",
+    "selected_input_identity_verified_across_three_actual_runs": true,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final full-corpus review after all new-model candidates exist."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "/v0",
+        "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "cached /v0 read operations",
+        "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+      ],
+      [
+        "cached /v0 write operations",
+        "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+      ],
+      [
+        "local store",
+        "The local database in which beads-cache commits writes before their later delivery to bd."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/index.json"
+  },
+  {
+    "record_id": "NFR-BDC-1102",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/NFR-BDC-1102.md",
+    "sha256": "f3d2fb0e8bfaf5f903ac8ce1a23abbc6021d09e70188842a681091a4881f2dea",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Two separate obligations, one statement each. (1) After a daemon crash and restart, every cached write (an admitted request to a cached write operation of REQ-BDC-1106) that was acknowledged to a client is still in the local store, with its outbox entry in the state it had before the crash. (2) After restart, outbox entries in state pending are delivered to bd under REQ-BDC-1109's rules; entries in state refused or conflict are not sent again (REQ-BDC-1109). (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/definitions.ttl",
+      ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.98,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "selected_input_identity_verified_across_three_actual_runs": true,
+    "nongating_obligations_medians": {
+      "1": 0.61,
+      "2": 0.97
+    },
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates full corpus after all candidates exist."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "REQ-BDC-1109's delivery rules",
+        "The post-restart delivery policy from REQ-BDC-1109: pending entries are delivered under its rules, while refused or conflict entries are not sent again."
+      ],
+      [
+        "acknowledged cached write",
+        "An admitted cached /v0 write for which a client has received an acknowledgement."
+      ],
+      [
+        "admitted cached /v0 write",
+        "A request to one of the cached /v0 write operations that the daemon accepts after its project check and local validation. A request refused with 400, 404 or 409 is not admitted and changes nothing."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "cached /v0 write operations",
+        "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+      ],
+      [
+        "daemon",
+        "The beads-cache server that serves the bd /v0 HTTP API."
+      ],
+      [
+        "local store",
+        "The local database in which beads-cache commits writes before their later delivery to bd."
+      ],
+      [
+        "outbox entry",
+        "A stored record of one local write and its current delivery or resolution state."
+      ],
+      [
+        "preserved state",
+        "The state an outbox entry had before the daemon crash."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/index.json"
+  },
+  {
+    "record_id": "REQ-BDC-1105",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1105.md",
+    "sha256": "6bc98382f46828b1b01a271ac3ca94ce0d1ee0d4f50a7475ce539963579ef4b5",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Four separate obligations, one statement each. (1) Each Dolt branch of each Dolt database is served as one bd serve project whose mount root is /db/<db>@<branch>; the database's default branch is also served at /db/<db>. (2) Each request reads and writes only the Dolt branch its mount root names, so users of one database can each work on a different branch. (3) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml); as in bd's server, an absent header passes and healthz and context are exempt. (4) Exactly one daemon process, on one loopback port, serves every database and branch of one bd/Dolt server. (Sources: ANC-006, ANC-016, ANC-025; anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/providers.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/definitions.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.82,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "quality_input_identity_verified": true,
+    "doctor": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/doctor.json",
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates combined fresh-corpus review after all candidates exist."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "Bd-Project-Id",
+        "The request header that names the project addressed by the request."
+      ],
+      [
+        "Dolt branch",
+        "A named branch of a Dolt database, selected by its mount root."
+      ],
+      [
+        "Dolt database",
+        "A named database of the bd/Dolt server that the daemon serves."
+      ],
+      [
+        "bd serve",
+        "The bd HTTP server command."
+      ],
+      [
+        "bd's problem body",
+        "The bd response body used to refuse a request whose Bd-Project-Id names a different project."
+      ],
+      [
+        "bd/Dolt server",
+        "One bd server whose Dolt databases are all served by one beads-cache daemon."
+      ],
+      [
+        "branch mount roots",
+        "The mount /db/<db>@<branch>, where db names the Dolt database and branch names its Dolt branch; the database's default branch also has the mount /db/<db>."
+      ],
+      [
+        "context",
+        "The context endpoint of bd's HTTP server, exempt from the Bd-Project-Id check."
+      ],
+      [
+        "daemon",
+        "The beads-cache server that serves the bd /v0 HTTP API."
+      ],
+      [
+        "healthz",
+        "The health endpoint of bd's HTTP server, exempt from the Bd-Project-Id check."
+      ],
+      [
+        "invalid_argument",
+        "The code in bd's problem body for a request whose Bd-Project-Id names a different project."
+      ],
+      [
+        "mount root",
+        "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+      ],
+      [
+        "project",
+        "The bd serve project corresponding to a Dolt database at its mount root."
+      ],
+      [
+        "project_mismatch",
+        "The reason in bd's problem body for a request whose Bd-Project-Id names a different project."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/index.json",
+    "selected_input_identity_verified_across_three_actual_runs": true
+  },
+  {
+    "success": true,
+    "record_id": "REQ-BDC-1106",
+    "outcome": "quality-ready-provisional",
+    "quality_ready": true,
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1106.md",
+    "file_sha256": "2dece3f15cb61dd7ebdecec78cb7ecebb0e7043b82f0b0478f22aa45cde1f6eb",
+    "statement_limit": 3,
+    "source_batch": "3ee2a69 / 01MAGRGBQQWGZB26PH2HFFY2WX",
+    "index": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/index.json",
+    "index_sha256": "f4266b1c3c963bed8a12715ef24ac79d1603b7bdb332a7f101f08adfb2381263",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/providers.ttl"
+    ],
+    "definitions_sha256": "12a09fea4b3f98a4c5acae2661ceba5b72c4227334b6d445a8ec309016be9294",
+    "providers": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/providers.ttl",
+    "providers_sha256": "40acf2f079559c91c416613070326a27f3981976216a7a7bda22d11fff4aa518",
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/r3.json"
+    ],
+    "gate": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/gate.json",
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_median": 0.83,
+    "lowest_answer": {
+      "asked": 3,
+      "borderline": false,
+      "choice": "yes",
+      "confidences": [
+        0.83,
+        0.86,
+        0.83
+      ],
+      "criterion": "Yes, by a test, a command run, or reading files.",
+      "gating": true,
+      "median": 0.83,
+      "question": "checkable",
+      "runner_up": {
+        "choice": "needs a measure",
+        "criterion": "A check exists only once a measure is stated.",
+        "probability": 0.08
+      },
+      "runs": [
+        {
+          "choice": "yes",
+          "confidence": 0.83,
+          "criterion": "Yes, by a test, a command run, or reading files.",
+          "runner_up": {
+            "choice": "needs a measure",
+            "criterion": "A check exists only once a measure is stated.",
+            "probability": 0.08
+          }
+        },
+        {
+          "choice": "yes",
+          "confidence": 0.86,
+          "criterion": "Yes, by a test, a command run, or reading files.",
+          "runner_up": {
+            "choice": "needs a measure",
+            "criterion": "A check exists only once a measure is stated.",
+            "probability": 0.07
+          }
+        },
+        {
+          "choice": "yes",
+          "confidence": 0.83,
+          "criterion": "Yes, by a test, a command run, or reading files.",
+          "runner_up": {
+            "choice": "needs a measure",
+            "criterion": "A check exists only once a measure is stated.",
+            "probability": 0.08
+          }
+        }
+      ],
+      "statement": 3
+    },
+    "borderline": false,
+    "borderline_answers": [],
+    "comparable": true,
+    "gate_answers": [
+      {
+        "asked": 3,
+        "borderline": false,
+        "choice": "yes",
+        "confidences": [
+          0.89,
+          0.89,
+          0.91
+        ],
+        "criterion": "Yes, by a test, a command run, or reading files.",
+        "gating": true,
+        "median": 0.89,
+        "question": "checkable",
+        "runner_up": {
+          "choice": "needs a measure",
+          "criterion": "A check exists only once a measure is stated.",
+          "probability": 0.06
+        },
+        "runs": [
+          {
+            "choice": "yes",
+            "confidence": 0.89,
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.06
+            }
+          },
+          {
+            "choice": "yes",
+            "confidence": 0.89,
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.06
+            }
+          },
+          {
+            "choice": "yes",
+            "confidence": 0.91,
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.05
+            }
+          }
+        ],
+        "statement": 1
+      },
+      {
+        "asked": 3,
+        "borderline": false,
+        "choice": "1",
+        "confidences": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+        "gating": false,
+        "median": 1.0,
+        "question": "obligations",
+        "routing": true,
+        "runner_up": null,
+        "runs": [
+          {
+            "choice": "1",
+            "confidence": 1.0,
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "runner_up": null
+          },
+          {
+            "choice": "1",
+            "confidence": 1.0,
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "runner_up": null
+          },
+          {
+            "choice": "1",
+            "confidence": 1.0,
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "runner_up": null
+          }
+        ],
+        "statement": 1
+      },
+      {
+        "asked": 3,
+        "borderline": false,
+        "choice": "yes",
+        "confidences": [
+          0.98,
+          0.97,
+          0.97
+        ],
+        "criterion": "Yes, by a test, a command run, or reading files.",
+        "gating": true,
+        "median": 0.97,
+        "question": "checkable",
+        "runner_up": {
+          "choice": "needs a measure",
+          "criterion": "A check exists only once a measure is stated.",
+          "probability": 0.02
+        },
+        "runs": [
+          {
+            "choice": "yes",
+            "confidence": 0.98,
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.01
+            }
+          },
+          {
+            "choice": "yes",
+            "confidence": 0.97,
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.02
+            }
+          },
+          {
+            "choice": "yes",
+            "confidence": 0.97,
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.02
+            }
+          }
+        ],
+        "statement": 2
+      },
+      {
+        "asked": 3,
+        "borderline": false,
+        "choice": "1",
+        "confidences": [
+          0.97,
+          0.97,
+          0.97
+        ],
+        "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+        "gating": false,
+        "median": 0.97,
+        "question": "obligations",
+        "routing": true,
+        "runner_up": {
+          "choice": "2",
+          "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+          "probability": 0.01
+        },
+        "runs": [
+          {
+            "choice": "1",
+            "confidence": 0.97,
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "runner_up": {
+              "choice": "2",
+              "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+              "probability": 0.01
+            }
+          },
+          {
+            "choice": "1",
+            "confidence": 0.97,
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "runner_up": {
+              "choice": "2",
+              "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+              "probability": 0.01
+            }
+          },
+          {
+            "choice": "1",
+            "confidence": 0.97,
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "runner_up": {
+              "choice": "2",
+              "criterion": "Two distinct duties, rather than two parts or properties of one output or action.",
+              "probability": 0.01
+            }
+          }
+        ],
+        "statement": 2
+      },
+      {
+        "asked": 3,
+        "borderline": false,
+        "choice": "yes",
+        "confidences": [
+          0.83,
+          0.86,
+          0.83
+        ],
+        "criterion": "Yes, by a test, a command run, or reading files.",
+        "gating": true,
+        "median": 0.83,
+        "question": "checkable",
+        "runner_up": {
+          "choice": "needs a measure",
+          "criterion": "A check exists only once a measure is stated.",
+          "probability": 0.08
+        },
+        "runs": [
+          {
+            "choice": "yes",
+            "confidence": 0.83,
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.08
+            }
+          },
+          {
+            "choice": "yes",
+            "confidence": 0.86,
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.07
+            }
+          },
+          {
+            "choice": "yes",
+            "confidence": 0.83,
+            "criterion": "Yes, by a test, a command run, or reading files.",
+            "runner_up": {
+              "choice": "needs a measure",
+              "criterion": "A check exists only once a measure is stated.",
+              "probability": 0.08
+            }
+          }
+        ],
+        "statement": 3
+      },
+      {
+        "asked": 3,
+        "borderline": false,
+        "choice": "1",
+        "confidences": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+        "gating": false,
+        "median": 1.0,
+        "question": "obligations",
+        "routing": true,
+        "runner_up": null,
+        "runs": [
+          {
+            "choice": "1",
+            "confidence": 1.0,
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "runner_up": null
+          },
+          {
+            "choice": "1",
+            "confidence": 1.0,
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "runner_up": null
+          },
+          {
+            "choice": "1",
+            "confidence": 1.0,
+            "criterion": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+            "runner_up": null
+          }
+        ],
+        "statement": 3
+      }
+    ],
+    "input_identity": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/input-identity.json",
+    "doctor": {
+      "path": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/doctor.json",
+      "errors": 0,
+      "warnings": 0
+    },
+    "fresh_raptor_import": {
+      "records": 37,
+      "files": 37,
+      "issues": 0
+    },
+    "concern_check": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/concern-check.json",
+    "cached_token_count": 28,
+    "source_coverage": {
+      "S1": "All 28 exact pinned cached operation/behaviour tokens, including search, update.claim, title, ids and noAssignee; no context-route token invented.",
+      "S2": "bd-reported forwarded-operation tokens only when mount transport is sc-bd-http and bd is reachable.",
+      "S3": "Explicit MUST NOT for cached behaviour the daemon does not implement, even when bd reports its token.",
+      "q_semantics": "Rationale only, pinned internal/storage/sqlbuild/filter.go:68-77 authority per 01MAGR5J0DBSZJ533G23G21HAJ; no query execution duty added."
+    },
+    "prior_failed_attempt_preserved": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v2/blocked.json",
+    "edits": [],
+    "candidate_rounds": 1,
+    "quality_calls": 3,
+    "diagnostic_calls": 0,
+    "cross_record_review": {
+      "complete": false,
+      "deferred_to": "Parent fresh frozen V3 full corpus review",
+      "previous_V2_review_preserved": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1106/cross-record-review.json"
+    },
+    "frozen_files": {
+      "docs/records/REQ-BDC-1106.md": "2dece3f15cb61dd7ebdecec78cb7ecebb0e7043b82f0b0478f22aa45cde1f6eb",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/index.json": "f4266b1c3c963bed8a12715ef24ac79d1603b7bdb332a7f101f08adfb2381263",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/definitions.ttl": "12a09fea4b3f98a4c5acae2661ceba5b72c4227334b6d445a8ec309016be9294",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/providers.ttl": "40acf2f079559c91c416613070326a27f3981976216a7a7bda22d11fff4aa518",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/r1.json": "406d4d717e34b7e3bae820fe3eaf5086dbbf36760f53d916580089ee7e28c90e",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/r2.json": "e3abfe3315264c3ec3f60d1e278dcbe4cc4ab2f99d23f5090c1ffcd0eeb36268",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/r3.json": "5cdfeb0ad09939a8325f9d04d07120b6e1c6436ee10155e1bb3ee434c0bf5dbc",
+      ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/gate.json": "a50a7338dfaec816d41cdb75ddc326f39cefd986ce4638f0a4bf300b9c9bc3a9"
+    },
+    "sha256": "2dece3f15cb61dd7ebdecec78cb7ecebb0e7043b82f0b0478f22aa45cde1f6eb",
+    "lowest_gating_median": 0.83,
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) GET /v0/beads/context advertises the capability token bd 1.4.2's spec assigns to each of these cached operations that has one: issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related, dependencies list, issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove, issues add comment; plus project.enforce and the behaviour tokens issues.list.search, issues.update.claim and the list-filter tokens for title, id and no-assignee (exact names from bd 1.4.2's vocabulary); issues.list.search is needed because the cached issues list answers bd search's q parameter (bd 1.4.2 spec: title or id contains the text, case-insensitively; an id-shaped text also matches that exact id, an id prefix and the external reference), and bd's client refuses search locally unless the token is advertised (cmd/bd/search.go:64-66). (The context route itself is served but has no token.) (2) While the mount's transport is sc-bd-http and bd is reachable, GET /v0/beads/context also advertises each capability token bd's own context reports for an operation the daemon forwards (REQ-BDC-1126). (3) GET /v0/beads/context MUST NOT advertise a behaviour token of a cached operation that the daemon does not implement, even when bd reports it. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+    },
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/quality-ready.json",
+    "private_context": [
+      [
+        "GET /v0/beads/context",
+        "The HTTP request that returns the daemon capability list."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bd's context response",
+        "The response bd gives to GET /v0/beads/context."
+      ],
+      [
+        "cached capability tokens",
+        "The bd 1.4.2 capability tokens for implemented cached operations and behaviours: issues.list, issues.get, ready.list, ready.count, blocked.list, dependencies.blocking, issues.related, dependencies.list, issues.create, issues.batchCreate, issues.update, issues.claim, issues.claimNext, issues.release, issues.heartbeat, issues.batchClose, issues.close, issues.reopen, issues.delete, dependencies.add, dependencies.remove, issues.addComment, project.enforce, issues.list.search, issues.update.claim, issues.list.title, issues.list.ids, issues.list.noAssignee. The served context route has no capability token."
+      ],
+      [
+        "capability token",
+        "A capability name in the capabilities array of a bd 1.4.2 context response."
+      ],
+      [
+        "forwarded capability token",
+        "A capability token bd reports for an operation the daemon forwards under REQ-BDC-1126; behaviour tokens of cached operations are excluded."
+      ],
+      [
+        "mount's transport",
+        "The bd backend selected for the addressed Dolt database-and-branch mount."
+      ],
+      [
+        "sc-bd-http",
+        "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+      ],
+      [
+        "unimplemented cached behaviour token",
+        "A bd 1.4.2 capability token for behaviour of a cached operation that the daemon does not implement, even when bd reports that token."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/index.json",
+    "selected_input_identity_verified_across_three_actual_runs": true
+  },
+  {
+    "record_id": "REQ-BDC-1107",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1107.md",
+    "sha256": "8ec359eeef27aecb44eda4d34ed6cc13982edf75acaee50712c68a4f875037c5",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Four separate obligations, one statement each. (1) bdc exposes the bdc cache command group. (2) bdc exposes the bdc daemon command group. (3) bdc exposes the bd-compatible client commands of REQ-BDC-1125. (4) A stock bd CLI connected to the daemon with bd connect runs every command of REQ-BDC-1125's set; the admin groups are bdc's alone. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "source_authorization": {
+      "message": "01MAGP2X1FN933HQHV1BNSGW3J",
+      "commit": "ddbd37d"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/index.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/r3.json"
+    ],
+    "gate": ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/gate.json",
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.97,
+    "borderline": false,
+    "comparable": true,
+    "actual_three_runs_input_identical": true,
+    "render_count": 1,
+    "record_edits_after_first_draft": 0,
+    "from_scratch": true,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates the fresh complete final corpus review after all new owner-model candidates exist."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/quality-ready.json",
+    "private_context": [
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bd connect",
+        "The stock bd command that connects a bd client to a bd HTTP server."
+      ],
+      [
+        "bd-compatible command set",
+        "The bd commands create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list and label add/remove/list."
+      ],
+      [
+        "bdc",
+        "The beads-cache command-line executable for cache administration and daemon commands."
+      ],
+      [
+        "bdc cache",
+        "The cache command group of the bdc executable."
+      ],
+      [
+        "bdc daemon",
+        "The daemon command group of the bdc executable."
+      ],
+      [
+        "daemon",
+        "The beads-cache server that serves the bd /v0 HTTP API."
+      ],
+      [
+        "stock bd CLI",
+        "The unmodified bd 1.4.2 command-line executable."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1107/rewrite-branch-scopes-v2/index.json",
+    "selected_input_identity_verified_across_three_actual_runs": true
+  },
+  {
+    "record_id": "REQ-BDC-1108",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1108.md",
+    "sha256": "894e5ab31b1334727c493963cf4d0418220385bc12831521c93b62b7091fe4cc",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) Every admitted request to a cached /v0 write operation (REQ-BDC-1106) is committed to the local store; a request refused with 400, 404 or 409 (project, validation or guard refusal) is not admitted and changes nothing. (2) It is answered without contacting bd. (3) Its outbox entry is inserted in the same transaction as the write. Forwarded writes are REQ-BDC-1126's. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/providers.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/definitions.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.98,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "record_edits_after_judging": 0,
+    "quality_input_identity_verified": true,
+    "doctor": ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/doctor.json",
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates fresh full-corpus cross-review after all branch/scope candidates exist."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "/v0",
+        "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+      ],
+      [
+        "admitted cached /v0 write",
+        "A request to one of the cached /v0 write operations that the daemon accepts after its project check and local validation. A request refused with 400, 404 or 409 is not admitted and changes nothing."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "cached /v0 write operations",
+        "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+      ],
+      [
+        "daemon",
+        "The beads-cache server that serves the bd /v0 HTTP API."
+      ],
+      [
+        "local store",
+        "The local database in which beads-cache commits writes before their later delivery to bd."
+      ],
+      [
+        "outbox entry",
+        "A stored record of one local write and its current delivery or resolution state."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/index.json",
+    "selected_input_identity_verified_across_three_actual_runs": true
+  },
+  {
+    "record_id": "REQ-BDC-1111",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1111.md",
+    "sha256": "52934a846f802bcbe1ade2bffbe278d13954c313dfadf5c806675cb088ff71f5",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Four separate obligations, one statement each. (1) A pull stores every bead a registered scope's queries return on that scope's Dolt branch, and every bead it needs to answer ready and blocked for such a bead offline: its blockers, ancestors and waits-for gate children, transitively. (2) A bead stored under (1) stays stored while its scope is registered, even after the scope's queries stop returning it; worked case: a bead in scope is closed in bd, drops out of the query, and stays stored with its closed state. (3) A bead that bd reports deleted is removed from the cache unless (4) keeps it. (4) A bead with a pending outbox entry or an open conflict stays stored until bd confirms the write or the conflict is resolved (owner decision D-7, 2026-12-22). (Sources: ANC-013, ANC-021, ANC-022; anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "source_commit": "1b6fffa",
+    "index": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.97,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "record_edits_after_quality": 0,
+    "selected_input_identity_verified_across_three_actual_runs": true,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final full-corpus review after all candidates exist."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "Dolt branch",
+        "The Dolt database branch selected for a registered scope\u2019s queries."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bead",
+        "A bd issue."
+      ],
+      [
+        "cache",
+        "The local beads-cache store used to answer operations and synchronize with bd."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "offline read closure",
+        "The beads needed transitively to compute the ready and blocked answers for a bead returned by a registered scope\u2019s queries without contacting bd: blockers, ancestors and waits-for gate children."
+      ],
+      [
+        "open conflict",
+        "A recorded conflict that has not been resolved."
+      ],
+      [
+        "outbox entry",
+        "A stored record of one local write and its current delivery or resolution state."
+      ],
+      [
+        "pending outbox entry",
+        "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+      ],
+      [
+        "pull",
+        "A traversal that fetches matching issues and their dependency context from bd into the cache."
+      ],
+      [
+        "ready and blocked answers",
+        "The results returned by the ready and blocked read operations."
+      ],
+      [
+        "registered scope",
+        "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/index.json"
+  },
+  {
+    "record_id": "REQ-BDC-1120",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1120.md",
+    "sha256": "211b494c74f149dd163e484ccbd48b7f88024da085ec0b44f23fc212bfcdaa36",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Four separate obligations, one statement each. (1) Each mount (a Dolt database and branch, REQ-BDC-1105) has its own SQLite file in the data directory. (2) A mount's file is opened on the first request to a cached operation (REQ-BDC-1106) for that mount. (3) A mount's file is closed after 1 hour with no request to a cached operation for it. (4) A request to a cached operation for a mount whose file was closed reopens the file. (Rationale, not an obligation here: the request is then answered from the local store under NFR-BDC-1101.) (Scope note: (2)\u2013(4) count only requests to cached operations; forwarded requests under REQ-BDC-1126 do not.) (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; ANC-025; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.86,
+    "borderline": false,
+    "actual_three_run_input_identity": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/input-identity.json",
+    "render_count": 1,
+    "edits_after_first_candidate": 0,
+    "private_doctor": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/doctor.json",
+    "provider_dependencies": [
+      "NFR-BDC-1101 cached /v0 read operations",
+      "NFR-BDC-1101 cached /v0 write operations"
+    ],
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final all-candidate full-corpus review."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "Dolt database",
+        "A named database of the bd/Dolt server that the daemon serves."
+      ],
+      [
+        "SQLite file",
+        "A file containing a SQLite database."
+      ],
+      [
+        "cached /v0 read operations",
+        "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+      ],
+      [
+        "cached /v0 write operations",
+        "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+      ],
+      [
+        "cached operation",
+        "One of the cached /v0 read operations or cached /v0 write operations of REQ-BDC-1106. Only requests to these operations count as opening, idle-interval and reopening events; forwarded requests under REQ-BDC-1126 do not."
+      ],
+      [
+        "data directory",
+        "The directory denoted by <data> in the plan's <data>/<db>.sqlite file layout."
+      ],
+      [
+        "mount",
+        "One Dolt database and one branch served at the mount root specified by REQ-BDC-1105."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/index.json",
+    "selected_input_identity_verified_across_three_actual_runs": true
+  },
+  {
+    "record_id": "REQ-BDC-1123",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1123.md",
+    "sha256": "41c44af674a8c7aa5eb77d553bd965f588ae80b1c45d3c6b8d56d914a21d1d2c",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Four separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim and still holds the issue, the cache replaces the local issue row with bd's current row. (4) When bd refuses that claim with 404 not_found (the issue was deleted in bd), the cache removes the local issue row as a bd deletion under REQ-BDC-1111 (3). (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.97,
+    "borderline": false,
+    "actual_three_run_input_identity": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/input-identity.json",
+    "render_count": 1,
+    "edits_after_first_candidate": 0,
+    "private_doctor": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/doctor.json",
+    "provider_dependencies": [
+      "REQ-BDC-1111 pending outbox entry and open conflict retention definitions",
+      "shared canonical admitted /v0 claim and /v0 write"
+    ],
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final all-candidate full-corpus review."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "/v0 write",
+        "An admitted request to a cached write operation in REQ-BDC-1106, after the project check and local validation. Requests answered with 400, 404 or 409 are not writes: they commit nothing and enqueue nothing. Forwarded writes are excluded."
+      ],
+      [
+        "admitted /v0 claim",
+        "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon\u2019s request validation, including the Bd-Project-Id check of REQ-BDC-1105."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "local store",
+        "The local database in which beads-cache commits writes before their later delivery to bd."
+      ],
+      [
+        "open conflict",
+        "A recorded conflict that has not been resolved."
+      ],
+      [
+        "outbox entry",
+        "A stored record of one local write and its current delivery or resolution state."
+      ],
+      [
+        "pending outbox entry",
+        "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+      ],
+      [
+        "resolved",
+        "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/index.json",
+    "selected_input_identity_verified_across_three_actual_runs": true
+  },
+  {
+    "record_id": "REQ-BDC-1124",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1124.md",
+    "sha256": "986451db9647172448086e8ac03ae1340b0dfbf6d976a13f604e19c1361f5ce7",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. (1) A scope is registered with a name combining the Dolt database name, the Dolt branch and a custom name (<db>@<branch>/<custom>) and a set of bd queries. (2) A CLI command removes a registered scope. (3) After a scope is removed, the cache drops each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it. (Sources: ANC-022, ANC-023, ANC-024; anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/providers.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/definitions.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.97,
+    "borderline": false,
+    "comparable": true,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "selected_input_identity_verified_across_three_actual_runs": true,
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates review against final full corpus after all candidates are present."
+    },
+    "doctor": {
+      "file": ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/doctor.json",
+      "errors": 0,
+      "warnings": "Only DEFINITION.RECORD_UNKNOWN on peers temporarily absent during parallel authoring; parent final full-corpus doctor still required."
+    },
+    "anchor_status": "Source-authorized draft; ANC-022..025 were proposed at authoring, not claimed locked.",
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "<db>@<branch>/<custom>",
+        "A scope name whose db is the Dolt database name, branch is the Dolt branch name and custom is the custom scope name."
+      ],
+      [
+        "Dolt branch",
+        "A branch of a Dolt database, rather than a Git branch."
+      ],
+      [
+        "Dolt database",
+        "A named database of the bd/Dolt server that the daemon serves."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bd queries",
+        "The queries associated with a scope to select its beads."
+      ],
+      [
+        "bd/Dolt server",
+        "One bd server whose Dolt databases are all served by one beads-cache daemon."
+      ],
+      [
+        "bead",
+        "A bd issue."
+      ],
+      [
+        "cache",
+        "The local beads-cache store used to answer operations and synchronize with bd."
+      ],
+      [
+        "conflict",
+        "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+      ],
+      [
+        "open conflict",
+        "A recorded conflict that has not been resolved."
+      ],
+      [
+        "outbox entry",
+        "A stored record of one local write and its current delivery or resolution state."
+      ],
+      [
+        "pending outbox entry",
+        "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+      ],
+      [
+        "registered scope",
+        "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache."
+      ],
+      [
+        "scope",
+        "A configured filter selecting a subset of bd issues."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/index.json"
+  },
+  {
+    "record_id": "REQ-BDC-1125",
+    "outcome": "quality-ready",
+    "provisional_only": true,
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1125.md",
+    "sha256": "9f5066c4562de831848a6b2e26e1d1fb4b85502723917e0800dbea78e9373034",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Four separate obligations, one statement each. (1) bdc provides these bd commands with bd 1.4.2's arguments: create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list, label add/remove/list. (2) For each of those commands with arguments the target supports, bdc sends the same bd 1.4.2 /v0 HTTP messages bd sends, to a configured base URL that may be the daemon or a bd serve host, using the Dolt branch selected in the repository's .beads/ configuration. (3) For an argument that needs a capability token the target's context does not advertise, bdc refuses the command without sending the command's operation request (the GET /v0/beads/context capability handshake is permitted, as bd 1.4.2's client does it), with the message bd 1.4.2's client gives. (4) For each of those commands, bdc's --json output equals bd 1.4.2's for the same state. Owner, 2026-12-23: \"Since we have client and server, our client cli 'bdc' is interchangeable with bd and could speak to host.\" (Sources: ANC-025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "owner_clarification": "454b920 / 01MAGRAN9056Y24128VSTE6BZV",
+    "index": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/index.json",
+    "index_sha256": "8492b36bfe35606e01b7a0b9c31da804339673764b847d20cc81faadde371ade",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/providers.ttl"
+    ],
+    "definitions_sha256": {
+      "definitions.ttl": "ef5660a947ed04e031bfe0313fcafa68e5595701fec7ef16559e1d5f049124e9",
+      "providers.ttl": "efe0844fd0454ee2692747f69b3705172c008ba2e8a263b41d1ed8fabcfb2e5f"
+    },
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.91,
+    "borderline": false,
+    "comparable": true,
+    "render_count": 1,
+    "record_edits_after_quality": 0,
+    "input_identity_verified": true,
+    "input_identity_evidence": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input-identity.json",
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final V3 after REQ-BDC-1106 and REQ-BDC-1125 are quality-ready; prior V2 evidence retained."
+    },
+    "blocking_question": null,
+    "doctor": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/doctor.json",
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/quality-ready.json",
+    "private_context": [
+      [
+        "--json",
+        "The bd CLI flag that requests JSON output."
+      ],
+      [
+        "/v0",
+        "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bd serve",
+        "The bd HTTP server command."
+      ],
+      [
+        "bd-compatible command set",
+        "The bd commands create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list and label add/remove/list."
+      ],
+      [
+        "bdc",
+        "The beads-cache command-line executable for cache administration and daemon commands."
+      ],
+      [
+        "capability token",
+        "A capability name in the capabilities array of a bd 1.4.2 context response."
+      ],
+      [
+        "command's operation request",
+        "The /v0 HTTP request that executes the command, excluding the GET /v0/beads/context capability handshake, which is permitted before refusing an unsupported argument."
+      ],
+      [
+        "configured base URL",
+        "The configured destination URL for bd-compatible commands, pointing to the daemon or a bd serve host."
+      ],
+      [
+        "selected Dolt branch",
+        "The Dolt branch selected in the repository's .beads/ configuration."
+      ],
+      [
+        "target",
+        "The destination at the configured base URL, which may be the daemon or a bd serve host."
+      ],
+      [
+        "target context",
+        "The capabilities advertised by the target in its GET /v0/beads/context response."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/index.json",
+    "selected_input_identity_verified_across_three_actual_runs": true
+  },
+  {
+    "record_id": "REQ-BDC-1126",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1126.md",
+    "sha256": "512137e36c15d0ac0a5d24db7a224bb6f0e83222714bb169d7c99d28f4bfc0ae",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Three separate obligations, one statement each. An operation is offered by bd when bd 1.4.2's spec (openapi.v0.yaml) defines it. These rules apply only to a request that has passed the daemon's mount, project (REQ-BDC-1105) and protocol validation; a request refused by that validation gets the refusal, not 404 or 503. (1) While the mount's transport is sc-bd-http (a configured remote bd server, ADR-BDC-1105) and bd is reachable, a request for an offered /v0 operation the daemon does not cache is forwarded to bd unchanged and bd's response is returned. (2) While bd is unreachable, or the mount's transport is sc-bd-cli (which cannot forward), such a request receives bd's 503 problem body with code db_unavailable (bd 1.4.2 spec: \"the database is unreachable\"). (3) A request for an operation bd 1.4.2's spec does not define receives bd's 404 problem body, whether or not bd is reachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/providers.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.98,
+    "borderline": false,
+    "actual_three_run_input_identity": ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/input-identity.json",
+    "render_count": 1,
+    "edits_after_first_candidate": 0,
+    "private_doctor": ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/doctor.json",
+    "provider_dependencies": [
+      "Canonical V1 frozen definitions.ttl; cached read/write operation definitions reused without modification"
+    ],
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final combined-corpus review after all fresh candidates are quality-ready; old review is superseded by the source correction."
+    },
+    "blocking_question": null,
+    "validation_precedence": {
+      "all_three_rules_explicit": true,
+      "source_commit": "a642561",
+      "previous_finding": "F1126-001; final combined-corpus review must verify validation precedence and sc-bd-cli/sc-bd-http transport correction"
+    },
+    "private_index_records": 37,
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/quality-ready.json",
+    "private_context": [
+      [
+        "/v0",
+        "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+      ],
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "bd's 404 problem body",
+        "The HTTP 404 problem response body bd returns for an unimplemented operation."
+      ],
+      [
+        "bd's 503 problem body",
+        "The bd 1.4.2 problem+json response with HTTP status 503 for an unreachable database."
+      ],
+      [
+        "cached /v0 read operations",
+        "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+      ],
+      [
+        "cached /v0 write operations",
+        "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+      ],
+      [
+        "daemon",
+        "The beads-cache server that serves the bd /v0 HTTP API."
+      ],
+      [
+        "db_unavailable",
+        "The bd 1.4.2 error code for an unreachable database."
+      ],
+      [
+        "mount root",
+        "The database-specific URL root under which one Dolt database behaves as one bd serve project."
+      ],
+      [
+        "mount, project and protocol validation",
+        "The daemon's checks of the request's mount, project and protocol before the forwarding response rules apply; the project check is the Bd-Project-Id check of REQ-BDC-1105."
+      ],
+      [
+        "offered uncached /v0 request",
+        "A request for an operation defined in bd 1.4.2's openapi.v0.yaml, other than the cached /v0 read operations and cached /v0 write operations."
+      ],
+      [
+        "problem+json",
+        "The JSON problem error-body format required by the pinned bd protocol."
+      ],
+      [
+        "sc-bd-cli",
+        "The crate implementing the shared backend trait by invoking the bd command-line interface."
+      ],
+      [
+        "sc-bd-http",
+        "The crate implementing the shared backend trait over a configured remote bd HTTP server."
+      ],
+      [
+        "undefined /v0 operation",
+        "An operation that bd 1.4.2's openapi.v0.yaml does not define."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1126/rewrite-branch-scopes-v4/index.json",
+    "selected_input_identity_verified_across_three_actual_runs": true
+  },
+  {
+    "record_id": "REQ-BDC-1127",
+    "outcome": "quality-ready",
+    "accepted": false,
+    "file": "docs/records/REQ-BDC-1127.md",
+    "sha256": "1c465a3fd0859d49327c5e0cc56b2ce2928fdbdd1abe75da02a8495a09013750",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Two separate obligations, one statement each. (1) A write forwarded to bd under REQ-BDC-1126 is not committed to the local store. (2) A write forwarded to bd under REQ-BDC-1126 is not queued in the outbox. Rationale only, not an obligation: the forwarded write's effect reaches the cache through the ordinary pull (REQ-BDC-1111). (Sources: ANC-007, ANC-022; owner 2026-12-23: uncached routes forwarded to bd while online.)"
+    },
+    "index": ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/index.json",
+    "gate": ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/gate.json",
+    "definitions": [
+      ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/providers.definitions.ttl",
+      ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/definitions.ttl"
+    ],
+    "raw_results": [
+      ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/r1.json",
+      ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/r2.json",
+      ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/r3.json"
+    ],
+    "verdicts": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "lowest_gating_median": 0.98,
+    "borderline": false,
+    "render_count": 1,
+    "record_edits_after_render": 0,
+    "record_edits_after_quality": 0,
+    "source_intake_resolution": "Owner explicitly classified ordinary pull as rationale only at abec669 (01MAGPF5YGYT7A39GFT4BC1G2Q).",
+    "input_identity_verified_across_three_actual_runs": true,
+    "doctor": ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/doctor.json",
+    "cross_record_review": {
+      "complete": false,
+      "reason": "Parent coordinates final full-corpus review after all candidates exist."
+    },
+    "blocking_question": null,
+    "raw_author_manifest": ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/quality-ready.json",
+    "private_context": [
+      [
+        "bd",
+        "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+      ],
+      [
+        "daemon",
+        "The beads-cache server that serves the bd /v0 HTTP API."
+      ],
+      [
+        "durable outbox",
+        "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction."
+      ],
+      [
+        "forwarded write",
+        "A write request for an operation that the daemon does not cache, forwarded unchanged to bd under REQ-BDC-1126."
+      ],
+      [
+        "local store",
+        "The local database in which beads-cache commits writes before their later delivery to bd."
+      ]
+    ],
+    "selected_quality_index": ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/index.json",
+    "selected_input_identity_verified_across_three_actual_runs": true
+  }
+]

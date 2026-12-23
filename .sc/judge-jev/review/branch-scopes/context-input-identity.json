@@ -1,0 +1,14 @@
+{
+  "canonical_contexts": [
+    "REQ-BDC-1105",
+    "REQ-BDC-1111"
+  ],
+  "actual_runs": 3,
+  "identical_record_tree_definition_references": true,
+  "context_only1121_final_object_and_term_text_equal_v1": true,
+  "selected1121runs": [
+    "context-r1.json",
+    "context-r2.json",
+    "context-r3.json"
+  ]
+}

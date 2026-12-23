@@ -1,0 +1,43 @@
+{
+  "record_id": "REQ-BDC-1106",
+  "actual_runs": 3,
+  "identical_record_tree_definitions": true,
+  "index": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes/index.json",
+  "selected_request_definition_references": [
+    {
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1106/1",
+      "term": "GET /v0/beads/context",
+      "digest": "0f890800a4a0d440b2923f008d1f2e97c3e01effc229ad35a61fc95b980d57cb"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/1",
+      "term": "bd",
+      "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/2",
+      "term": "bd's context response",
+      "digest": "b187c87fc8935c827753c6a89edd007d55e98daeb6abfe7a077f3b2832f7838a"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/0",
+      "term": "cached capability tokens",
+      "digest": "73bd1651f8d1d87269cf66b8181644f630448bf61fdde8b89d37cabaa0fbe123"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/capabilities",
+      "term": "capabilities",
+      "digest": "9bce1a267fa0f8f386464742778e1445b1cfae3bb102403be83e0d6e87fa1c63"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/1",
+      "term": "capability token",
+      "digest": "6a325a54445756c5b7ad0568550e63fd6e142a8790840e466b9d20ab2fb73177"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/project-enforce",
+      "term": "project.enforce",
+      "digest": "5d5b78b3f679762842b284f7ba7b9845f915bebb912e47a4632a176164effd78"
+    }
+  ]
+}

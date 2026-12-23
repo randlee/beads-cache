@@ -1,0 +1,78 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/own/bd-queries> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/bd-queries> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/own/dolt-branch> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/own/name-format> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/name-format> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/own/registered-scope> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/21> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/22> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/5> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/8> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/REQ-BDC-1105/1> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/9> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/REQ-BDC-1105/7> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1124> .
+
+<urn:judge-jev:definition:beads-cache/branch-scopes/bd-queries> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd queries" ;
+    jj:text "The queries associated with a scope to select its beads." .
+
+<urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "Dolt branch" ;
+    jj:text "A branch of a Dolt database, rather than a Git branch." .
+
+<urn:judge-jev:definition:beads-cache/branch-scopes/name-format> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "<db>@<branch>/<custom>" ;
+    jj:text "A scope name whose db is the Dolt database name, branch is the Dolt branch name and custom is the custom scope name." .
+
+<urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "registered scope" ;
+    jj:text "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache." .
+

@@ -1,0 +1,22 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/capabilities> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "capabilities" ;
+    jj:text "The capability names listed by GET /v0/beads/context." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/project-enforce> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "project.enforce" ;
+    jj:text "The capability advertised when the daemon refuses a mismatched Bd-Project-Id, as required by REQ-BDC-1105." .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1106/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "GET /v0/beads/context" ;
+    jj:text "The HTTP request that returns the daemon capability list." .
+
+<urn:judge-jev:definition:phase-e/shared/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd" ;
+    jj:text "The Beads issue tracker, pinned to release 1.4.2 for this phase." .
+

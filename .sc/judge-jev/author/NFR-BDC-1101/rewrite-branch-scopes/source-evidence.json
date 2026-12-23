@@ -1,0 +1,68 @@
+{
+  "input": {
+    "mode": "nfr",
+    "record_id": "NFR-BDC-1101",
+    "file": "docs/records/NFR-BDC-1101.md",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Two separate obligations, one statement each. (1) Requests to cached /v0 read operations (REQ-BDC-1106 (1)) are answered from the local store without waiting on bd, including when bd is unreachable. (2) Requests to cached /v0 write operations are answered from the local store without waiting on bd, including when bd is unreachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" (offline set) and \"our client cli 'bdc' is interchangeable with bd and could speak to host\". (Sources: ANC-021..025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+    },
+    "vars": {
+      "id": "NFR-BDC-1101",
+      "title": "Answers do not wait on bd",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-23",
+      "owner": "arch-bdc"
+    },
+    "concern": "Responsiveness independent of bd",
+    "statement_limit": 2,
+    "project": "beads-cache",
+    "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev",
+    "template_draft": ".sc/judge-jev/author/NFR-BDC-1101/rewrite-branch-scopes/template-draft.md"
+  },
+  "cached_operations_source": {
+    "mode": "req",
+    "record_id": "REQ-BDC-1106",
+    "file": "docs/records/REQ-BDC-1106.md",
+    "source": {
+      "prd": "docs/plans/phase-e/plan.md",
+      "clause": "Two separate obligations, one statement each. (1) GET /v0/beads/context advertises the capability token bd 1.4.2's spec assigns to each of these cached operations that has one: issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related, dependencies list, issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove, issues add comment; plus project.enforce. (The context route itself is served but has no token.) (2) While bd is reachable, GET /v0/beads/context also advertises each capability token bd's own context reports. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+    },
+    "vars": {
+      "id": "REQ-BDC-1106",
+      "title": "Capabilities: cached operations plus bd's while online",
+      "status": "Approved",
+      "version": "1.0.0",
+      "created": "2026-12-22",
+      "last_updated": "2026-12-23",
+      "owner": "arch-bdc"
+    },
+    "concern": "Which capabilities GET /v0/beads/context advertises",
+    "statement_limit": 2,
+    "project": "beads-cache",
+    "raptor": "<absolute path to a randlee/raptor checkout on integration/judge-jev with .venv>"
+  },
+  "definitions_reused": [
+    {
+      "term": "/v0",
+      "iri": "urn:judge-jev:definition:phase-e/shared/2",
+      "text": "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml."
+    },
+    {
+      "term": "local store",
+      "iri": "urn:judge-jev:definition:phase-e/shared/6",
+      "text": "The local database in which beads-cache commits writes before their later delivery to bd."
+    },
+    {
+      "term": "bd",
+      "iri": "urn:judge-jev:definition:phase-e/shared/1",
+      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+    }
+  ],
+  "fresh_authoring": true,
+  "render_count": 1,
+  "edits_after_quality": 0,
+  "anchor_lock_status": "New source anchors may be pending; no lock assertion"
+}

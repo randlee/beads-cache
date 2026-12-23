@@ -1,0 +1,86 @@
+{
+  "reused": [
+    {
+      "term": "scope",
+      "iri": "urn:judge-jev:definition:phase-e/shared/21",
+      "text": "A configured filter selecting a subset of bd issues.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "term": "bead",
+      "iri": "urn:judge-jev:definition:phase-e/shared/22",
+      "text": "A bd issue.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "term": "cache",
+      "iri": "urn:judge-jev:definition:phase-e/shared/5",
+      "text": "The local beads-cache store used to answer operations and synchronize with bd.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "term": "pending outbox entry",
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+      "text": "An outbox entry in pending state, awaiting delivery and confirmation by bd.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    },
+    {
+      "term": "open conflict",
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+      "text": "A recorded conflict that has not been resolved.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    },
+    {
+      "term": "outbox entry",
+      "iri": "urn:judge-jev:definition:phase-e/shared/8",
+      "text": "A stored record of one local write and its current delivery or resolution state.",
+      "source": ".sc/judge-jev/batches/definition-rulings.json"
+    },
+    {
+      "term": "conflict",
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+      "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    },
+    {
+      "term": "Dolt database",
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+      "text": "A named database of the bd/Dolt server that the daemon serves.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    },
+    {
+      "term": "bd",
+      "iri": "urn:judge-jev:definition:phase-e/shared/1",
+      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+      "source": "docs/plans/phase-e/plan.md"
+    },
+    {
+      "term": "bd/Dolt server",
+      "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/7",
+      "text": "One bd server whose Dolt databases are all served by one beads-cache daemon.",
+      "source": "docs/plans/phase-e/record-briefs.json"
+    }
+  ],
+  "new": [
+    {
+      "term": "registered scope",
+      "text": "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache.",
+      "source": "record-briefs.json source clause1; ANC-022/024 owner quotes (proposed anchors)"
+    },
+    {
+      "term": "Dolt branch",
+      "text": "A branch of a Dolt database, rather than a Git branch.",
+      "source": "record-briefs.json source clause1; ANC-022/024 owner quotes (proposed anchors)"
+    },
+    {
+      "term": "<db>@<branch>/<custom>",
+      "text": "A scope name whose db is the Dolt database name, branch is the Dolt branch name and custom is the custom scope name.",
+      "source": "record-briefs.json source clause1; ANC-022/024 owner quotes (proposed anchors)"
+    },
+    {
+      "term": "bd queries",
+      "text": "The queries associated with a scope to select its beads.",
+      "source": "record-briefs.json source clause1; ANC-022/024 owner quotes (proposed anchors)"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "record_id": "REQ-BDC-1127",
+  "outcome": "blocked",
+  "accepted": false,
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Two separate obligations, one statement each. (1) A write forwarded to bd under REQ-BDC-1126 is not committed to the local store. (2) A write forwarded to bd under REQ-BDC-1126 is not queued in the outbox. Its effect reaches the cache through the next pull. (Sources: ANC-007, ANC-022; owner 2026-12-23: uncached routes forwarded to bd while online.)"
+  },
+  "file": "docs/records/REQ-BDC-1127.md",
+  "gate": null,
+  "index": null,
+  "definitions": [],
+  "raw_results": [],
+  "quality_pass": false,
+  "target_written": false,
+  "live_jev_calls": 0,
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Source intake unresolved before writing."
+  },
+  "blocking_question": "Is the source sentence \"Its effect reaches the cache through the next pull\" descriptive rationale owned by the existing pull requirements, or a new mandatory refresh duty? If rationale, please state that explicitly; if mandatory, give it an owner-designated record because it is independent of the two persistence prohibitions and exceeds the limit of two.",
+  "proposed_division": [
+    {
+      "record_id": "REQ-BDC-1127",
+      "concern": "What a forwarded write leaves in the cache",
+      "duties": [
+        "Do not commit a forwarded write locally.",
+        "Do not queue a forwarded write in the outbox."
+      ]
+    },
+    {
+      "record_id": null,
+      "concern": "Refreshing cached state from bd",
+      "duties": [
+        "A forwarded write\u2019s effect reaches the cache through the next pull, if this sentence is normative."
+      ]
+    }
+  ],
+  "evidence": ".sc/judge-jev/author/REQ-BDC-1127/rewrite-branch-scopes/concern-check.json"
+}

@@ -1,0 +1,41 @@
+{
+  "record_id": "NFR-BDC-1102",
+  "outcome": "quality-ready",
+  "accepted": false,
+  "file": "docs/records/NFR-BDC-1102.md",
+  "sha256": "f3d2fb0e8bfaf5f903ac8ce1a23abbc6021d09e70188842a681091a4881f2dea",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Two separate obligations, one statement each. (1) After a daemon crash and restart, every cached write (an admitted request to a cached write operation of REQ-BDC-1106) that was acknowledged to a client is still in the local store, with its outbox entry in the state it had before the crash. (2) After restart, outbox entries in state pending are delivered to bd under REQ-BDC-1109's rules; entries in state refused or conflict are not sent again (REQ-BDC-1109). (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/index.json",
+  "gate": ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/definitions.ttl",
+    ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/r1.json",
+    ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/r2.json",
+    ".sc/judge-jev/author/NFR-BDC-1102/rewrite-branch-scopes/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.98,
+  "borderline": false,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "selected_input_identity_verified_across_three_actual_runs": true,
+  "nongating_obligations_medians": {
+    "1": 0.61,
+    "2": 0.97
+  },
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent coordinates full corpus after all candidates exist."
+  },
+  "blocking_question": null
+}

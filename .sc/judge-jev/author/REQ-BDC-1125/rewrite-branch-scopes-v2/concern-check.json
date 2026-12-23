@@ -1,0 +1,30 @@
+{
+  "statement_limit": 4,
+  "obligations": [
+    {
+      "statement": 1,
+      "duty": "Provide specified commands and bd arguments",
+      "concern": "The bdc client's bd-compatible command set",
+      "serves_named_concern": true
+    },
+    {
+      "statement": 2,
+      "duty": "Emit target-supported command messages to configured URL and branch",
+      "concern": "The bdc client's bd-compatible command set",
+      "serves_named_concern": true
+    },
+    {
+      "statement": 3,
+      "duty": "Refuse unsupported capability arguments with bd message before operation request",
+      "concern": "The bdc client's bd-compatible command set",
+      "serves_named_concern": true
+    },
+    {
+      "statement": 4,
+      "duty": "Emit equivalent same-state JSON output",
+      "concern": "The bdc client's bd-compatible command set",
+      "serves_named_concern": true
+    }
+  ],
+  "owner_clarification": "454b920 / 01MAGRAN9056Y24128VSTE6BZV: context discovery permitted; unsupported command operation request forbidden"
+}

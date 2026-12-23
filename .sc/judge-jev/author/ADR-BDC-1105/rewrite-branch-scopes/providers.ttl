@@ -1,0 +1,72 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:REQ-BDC-1109/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "pusher" ;
+    jj:text "The component that delivers outbox entries to bd." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached operations" ;
+    jj:text "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1105/owner-design/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-invoke" ;
+    jj:text "The invocation component whose scope excludes process management for a local bd serve." .
+
+<urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached /v0 read operations" ;
+    jj:text "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list." .
+
+<urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached /v0 write operations" ;
+    jj:text "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "db_unavailable" ;
+    jj:text "The bd 1.4.2 error code for an unreachable database." .
+
+<urn:judge-jev:definition:beads-cache/shared/monty-invoke> a jj:Definition ;
+    jj:source ".sc/judge-jev/review/d4-d6/definition-rulings.json" ;
+    jj:term "monty-invoke" ;
+    jj:text "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers." .
+
+<urn:judge-jev:definition:phase-e/shared/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd" ;
+    jj:text "The Beads issue tracker, pinned to release 1.4.2 for this phase." .
+
+<urn:judge-jev:definition:phase-e/shared/10> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd serve" ;
+    jj:text "The bd HTTP server command." .
+
+<urn:judge-jev:definition:phase-e/shared/13> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "sc-bd-cli" ;
+    jj:text "The crate implementing the shared backend trait by invoking the bd command-line interface." .
+
+<urn:judge-jev:definition:phase-e/shared/14> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "sc-bd-http" ;
+    jj:text "The crate implementing the shared backend trait over a configured remote bd HTTP server." .
+
+<urn:judge-jev:definition:phase-e/shared/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "/v0" ;
+    jj:text "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml." .
+
+<urn:judge-jev:definition:phase-e/shared/20> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "Monty" ;
+    jj:text "The script runtime used for configured jobs and hooks." .
+
+<urn:judge-jev:definition:phase-e/shared/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "daemon" ;
+    jj:text "The beads-cache server that serves the bd /v0 HTTP API." .
+

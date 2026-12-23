@@ -1,0 +1,2018 @@
+@prefix e1: <urn:judge-jev:attachment:ADR-BDC-1106/> .
+@prefix e10: <urn:judge-jev:attachment:REQ-BDC-1114/> .
+@prefix e11: <urn:judge-jev:attachment:REQ-BDC-1121/own/> .
+@prefix e12: <urn:judge-jev:attachment:REQ-BDC-1121/provider/> .
+@prefix e2: <urn:judge-jev:attachment:ADR-BDC-1106/shared/> .
+@prefix e20: <urn:judge-jev:attachment:phase-e/ADR-BDC-1102/shared/> .
+@prefix e21: <urn:judge-jev:attachment:phase-e/ADR-BDC-1102/unique/> .
+@prefix e25: <urn:judge-jev:attachment:phase-e/NFR-BDC-1103/> .
+@prefix e27: <urn:judge-jev:attachment:phase-e/REQ-BDC-1102/attempt2/> .
+@prefix e28: <urn:judge-jev:attachment:phase-e/REQ-BDC-1104/> .
+@prefix e31: <urn:judge-jev:attachment:phase-e/REQ-BDC-1110/> .
+@prefix e35: <urn:judge-jev:attachment:phase-e/REQ-BDC-1116/local/> .
+@prefix e36: <urn:judge-jev:attachment:phase-e/REQ-BDC-1116/shared/> .
+@prefix e37: <urn:judge-jev:attachment:phase-e/REQ-BDC-1117/> .
+@prefix e38: <urn:judge-jev:attachment:phase-e/REQ-BDC-1118/> .
+@prefix e39: <urn:judge-jev:attachment:phase-e/REQ-BDC-1119/> .
+@prefix e42: <urn:judge-jev:attachment:phase-e/integrated/v0-write/> .
+@prefix e43: <urn:judge-jev:definition:ADR-BDC-1106/> .
+@prefix e44: <urn:judge-jev:definition:ADR-BDC-1107/expanded/> .
+@prefix e45: <urn:judge-jev:definition:REQ-BDC-1103/> .
+@prefix e46: <urn:judge-jev:definition:REQ-BDC-1107/> .
+@prefix e47: <urn:judge-jev:definition:REQ-BDC-1109/> .
+@prefix e48: <urn:judge-jev:definition:REQ-BDC-1114/> .
+@prefix e49: <urn:judge-jev:definition:REQ-BDC-1121/> .
+@prefix e50: <urn:judge-jev:definition:REQ-BDC-1122/> .
+@prefix e51: <urn:judge-jev:definition:beads-cache/ADR-BDC-1104/> .
+@prefix e52: <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/attempt3/> .
+@prefix e53: <urn:judge-jev:definition:phase-e/ADR-BDC-1101/> .
+@prefix e54: <urn:judge-jev:definition:phase-e/ADR-BDC-1102/> .
+@prefix e55: <urn:judge-jev:definition:phase-e/NFR-BDC-1102/> .
+@prefix e56: <urn:judge-jev:definition:phase-e/NFR-BDC-1103/> .
+@prefix e57: <urn:judge-jev:definition:phase-e/REQ-BDC-1101/> .
+@prefix e58: <urn:judge-jev:definition:phase-e/REQ-BDC-1102/attempt2/> .
+@prefix e59: <urn:judge-jev:definition:phase-e/REQ-BDC-1104/> .
+@prefix e60: <urn:judge-jev:definition:phase-e/REQ-BDC-1105/> .
+@prefix e61: <urn:judge-jev:definition:phase-e/REQ-BDC-1106/> .
+@prefix e62: <urn:judge-jev:definition:phase-e/REQ-BDC-1110/> .
+@prefix e63: <urn:judge-jev:definition:phase-e/REQ-BDC-1113/> .
+@prefix e64: <urn:judge-jev:definition:phase-e/REQ-BDC-1115/> .
+@prefix e65: <urn:judge-jev:definition:phase-e/REQ-BDC-1116/local/> .
+@prefix e66: <urn:judge-jev:definition:phase-e/REQ-BDC-1118/> .
+@prefix e67: <urn:judge-jev:definition:phase-e/REQ-BDC-1119/> .
+@prefix e68: <urn:judge-jev:definition:phase-e/REQ-BDC-1120/local/> .
+@prefix e69: <urn:judge-jev:definition:phase-e/shared/> .
+@prefix e71: <urn:raptor:repo:beads-cache#> .
+@prefix e8: <urn:judge-jev:attachment:REQ-BDC-1109/own/> .
+@prefix e9: <urn:judge-jev:attachment:REQ-BDC-1109/shared/> .
+@prefix jj: <urn:judge-jev:ontology#> .
+
+e2:0 a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:ADR-BDC-1106 .
+
+e2:1 a jj:Attachment ;
+    jj:definition e69:15 ;
+    jj:record e71:ADR-BDC-1106 .
+
+e2:2 a jj:Attachment ;
+    jj:definition e69:12 ;
+    jj:record e71:ADR-BDC-1106 .
+
+e2:3 a jj:Attachment ;
+    jj:definition e69:13 ;
+    jj:record e71:ADR-BDC-1106 .
+
+e2:4 a jj:Attachment ;
+    jj:definition e69:14 ;
+    jj:record e71:ADR-BDC-1106 .
+
+e2:5 a jj:Attachment ;
+    jj:definition e69:backend-trait ;
+    jj:record e71:ADR-BDC-1106 .
+
+e9:1 a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1109 .
+
+e9:2 a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:REQ-BDC-1109 .
+
+e12:0 a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1121 .
+
+e12:1 a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:REQ-BDC-1121 .
+
+e12:2 a jj:Attachment ;
+    jj:definition e69:5 ;
+    jj:record e71:REQ-BDC-1121 .
+
+e12:3 a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:REQ-BDC-1121 .
+
+e12:4 a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1121 .
+
+e12:5 a jj:Attachment ;
+    jj:definition e47:2 ;
+    jj:record e71:REQ-BDC-1121 .
+
+e12:6 a jj:Attachment ;
+    jj:definition e47:3 ;
+    jj:record e71:REQ-BDC-1121 .
+
+e12:7 a jj:Attachment ;
+    jj:definition e47:5 ;
+    jj:record e71:REQ-BDC-1121 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1101/runtime071/0> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:ADR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1101/runtime071/1> a jj:Attachment ;
+    jj:definition e69:11 ;
+    jj:record e71:ADR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1101/runtime071/2> a jj:Attachment ;
+    jj:definition e53:2 ;
+    jj:record e71:ADR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1101/runtime071/3> a jj:Attachment ;
+    jj:definition e53:1 ;
+    jj:record e71:ADR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1101/runtime071/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template> ;
+    jj:record e71:ADR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/own/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0> ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/own/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/1> ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:5 ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:6 ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e69:7 ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition e47:1 ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0> ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> ;
+    jj:record e71:ADR-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/0> a jj:Attachment ;
+    jj:definition e69:5 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/1> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/2> a jj:Attachment ;
+    jj:definition e51:dolt ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/4> a jj:Attachment ;
+    jj:definition e69:17 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/5> a jj:Attachment ;
+    jj:definition e69:18 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/6> a jj:Attachment ;
+    jj:definition e69:19 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/7> a jj:Attachment ;
+    jj:definition e52:1 ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1104/r3/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create> ;
+    jj:record e71:ADR-BDC-1104 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:13 ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/10> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/ADR-BDC-1105/owner-design/1> ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/11> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/3> ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/12> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0> ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/13> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:14 ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition e69:10 ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0> ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition e47:1 ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/shared/monty-invoke> ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1105/branch-scopes/provider/9> a jj:Attachment ;
+    jj:definition e69:20 ;
+    jj:record e71:ADR-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-0> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-1> a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-3> a jj:Attachment ;
+    jj:definition e44:6 ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-4> a jj:Attachment ;
+    jj:definition e44:3 ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-5> a jj:Attachment ;
+    jj:definition e44:4 ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-6> a jj:Attachment ;
+    jj:definition e44:8 ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-7> a jj:Attachment ;
+    jj:definition e44:7 ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/provider-8> a jj:Attachment ;
+    jj:definition e69:20 ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1101/branch-scopes/own/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0> ;
+    jj:record e71:NFR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1101/branch-scopes/own/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> ;
+    jj:record e71:NFR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1101/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:NFR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1101/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:6 ;
+    jj:record e71:NFR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1101/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:NFR-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:NFR-BDC-1102 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:6 ;
+    jj:record e71:NFR-BDC-1102 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:NFR-BDC-1102 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:NFR-BDC-1102 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition e55:crash-state-2 ;
+    jj:record e71:NFR-BDC-1102 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition e55:crash-state-3 ;
+    jj:record e71:NFR-BDC-1102 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1108/branch-scopes/admitted-cached-write> ;
+    jj:record e71:NFR-BDC-1102 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> ;
+    jj:record e71:NFR-BDC-1102 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/runtime071/0> a jj:Attachment ;
+    jj:definition e57:1 ;
+    jj:record e71:REQ-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/runtime071/1> a jj:Attachment ;
+    jj:definition e57:3 ;
+    jj:record e71:REQ-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/runtime071/2> a jj:Attachment ;
+    jj:definition e57:4 ;
+    jj:record e71:REQ-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/runtime071/3> a jj:Attachment ;
+    jj:definition e69:11 ;
+    jj:record e71:REQ-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/runtime071/4> a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1103/owner-design/0> a jj:Attachment ;
+    jj:definition e45:1 ;
+    jj:record e71:REQ-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1103/owner-design/1> a jj:Attachment ;
+    jj:definition e45:2 ;
+    jj:record e71:REQ-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1103/owner-design/2> a jj:Attachment ;
+    jj:definition e45:3 ;
+    jj:record e71:REQ-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1103/owner-design/3> a jj:Attachment ;
+    jj:definition e48:5 ;
+    jj:record e71:REQ-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/own/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch> ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e60:1 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:10 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/10> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1> ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/11> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0> ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e60:3 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e60:4 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition e60:5 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition e60:7 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/0> ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/1> ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/provider/9> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2> ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e61:1 ;
+    jj:record e71:REQ-BDC-1106 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1106 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/capabilities> ;
+    jj:record e71:REQ-BDC-1106 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/project-enforce> ;
+    jj:record e71:REQ-BDC-1106 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1107/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:4 ;
+    jj:record e71:REQ-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1107/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e46:2 ;
+    jj:record e71:REQ-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1107/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e46:3 ;
+    jj:record e71:REQ-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1107/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1107/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition e69:9 ;
+    jj:record e71:REQ-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1107/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1107/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/0> ;
+    jj:record e71:REQ-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1108/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:6 ;
+    jj:record e71:REQ-BDC-1108 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1108/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1108 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1108/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1108 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1108/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:REQ-BDC-1108 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1108/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:REQ-BDC-1108 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1108/branch-scopes/provider/cached-ops> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> ;
+    jj:record e71:REQ-BDC-1108 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope> ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch> ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:22 ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:5 ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition e48:1 ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/0> ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2> ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3> ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/0> a jj:Attachment ;
+    jj:definition e51:dolt ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/1> a jj:Attachment ;
+    jj:definition e52:1 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/2> a jj:Attachment ;
+    jj:definition e52:2 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/4> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/5> a jj:Attachment ;
+    jj:definition e69:17 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/6> a jj:Attachment ;
+    jj:definition e69:18 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/7> a jj:Attachment ;
+    jj:definition e69:19 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/8> a jj:Attachment ;
+    jj:definition e69:5 ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create> ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job> ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/3> a jj:Attachment ;
+    jj:definition e63:outbox-delivery ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/4> a jj:Attachment ;
+    jj:definition e69:17 ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/5> a jj:Attachment ;
+    jj:definition e69:18 ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1113/r3/6> a jj:Attachment ;
+    jj:definition e69:19 ;
+    jj:record e71:REQ-BDC-1113 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1115/list-page/0> a jj:Attachment ;
+    jj:definition e69:12 ;
+    jj:record e71:REQ-BDC-1115 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1115/list-page/1> a jj:Attachment ;
+    jj:definition e69:backend-trait ;
+    jj:record e71:REQ-BDC-1115 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1115/list-page/2> a jj:Attachment ;
+    jj:definition e43:tokio ;
+    jj:record e71:REQ-BDC-1115 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1115/list-page/3> a jj:Attachment ;
+    jj:definition e64:2 ;
+    jj:record e71:REQ-BDC-1115 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e68:1 ;
+    jj:record e71:REQ-BDC-1120 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e68:2 ;
+    jj:record e71:REQ-BDC-1120 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e60:1 ;
+    jj:record e71:REQ-BDC-1120 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0> ;
+    jj:record e71:REQ-BDC-1120 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> ;
+    jj:record e71:REQ-BDC-1120 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/1> a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/2> a jj:Attachment ;
+    jj:definition e47:resolved ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/3> a jj:Attachment ;
+    jj:definition e47:3 ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/4> a jj:Attachment ;
+    jj:definition e50:expected-revision ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/5> a jj:Attachment ;
+    jj:definition e50:theirs-revision ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/6> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1123 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:6 ;
+    jj:record e71:REQ-BDC-1123 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:REQ-BDC-1123 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e47:resolved ;
+    jj:record e71:REQ-BDC-1123 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition e69:v0-write ;
+    jj:record e71:REQ-BDC-1123 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1123 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim> ;
+    jj:record e71:REQ-BDC-1123 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2> ;
+    jj:record e71:REQ-BDC-1123 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3> ;
+    jj:record e71:REQ-BDC-1123 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/own/bd-queries> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/bd-queries> ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/own/dolt-branch> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch> ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/own/name-format> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/name-format> ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/own/registered-scope> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope> ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:21 ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:22 ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:5 ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2> ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3> ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition e69:8 ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition e60:1 ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1124/branch-scopes/provider/9> a jj:Attachment ;
+    jj:definition e60:7 ;
+    jj:record e71:REQ-BDC-1124 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:4 ;
+    jj:record e71:REQ-BDC-1125 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1125 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:REQ-BDC-1125 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e69:10 ;
+    jj:record e71:REQ-BDC-1125 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition e58:6 ;
+    jj:record e71:REQ-BDC-1125 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/0> a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/1> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/10> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/0> ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/11> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/1> ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/12> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/2> ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/13> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/3> ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/2> a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/3> a jj:Attachment ;
+    jj:definition e69:13 ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/4> a jj:Attachment ;
+    jj:definition e69:14 ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/5> a jj:Attachment ;
+    jj:definition e60:3 ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/6> a jj:Attachment ;
+    jj:definition e59:5 ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/7> a jj:Attachment ;
+    jj:definition e61:3 ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0> ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/provider/9> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition e69:6 ;
+    jj:record e71:REQ-BDC-1127 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition e69:7 ;
+    jj:record e71:REQ-BDC-1127 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1127 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1127 .
+
+e20:1 a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:ADR-BDC-1102 .
+
+e20:2 a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:ADR-BDC-1102 .
+
+e20:3 a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:ADR-BDC-1102 .
+
+e20:4 a jj:Attachment ;
+    jj:definition e69:5 ;
+    jj:record e71:ADR-BDC-1102 .
+
+e20:5 a jj:Attachment ;
+    jj:definition e69:9 ;
+    jj:record e71:ADR-BDC-1102 .
+
+e20:6 a jj:Attachment ;
+    jj:definition e69:11 ;
+    jj:record e71:ADR-BDC-1102 .
+
+e27:shared-1 a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1102 .
+
+e27:shared-2 a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:REQ-BDC-1102 .
+
+e28:shared-1 a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1104 .
+
+e28:shared-2 a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:REQ-BDC-1104 .
+
+e28:shared-3 a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1104 .
+
+e28:shared-4 a jj:Attachment ;
+    jj:definition e69:9 ;
+    jj:record e71:REQ-BDC-1104 .
+
+e31:bd a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1110 .
+
+e31:conflict a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record e71:REQ-BDC-1110 .
+
+e36:1 a jj:Attachment ;
+    jj:definition e69:13 ;
+    jj:record e71:REQ-BDC-1116 .
+
+e36:2 a jj:Attachment ;
+    jj:definition e69:12 ;
+    jj:record e71:REQ-BDC-1116 .
+
+e36:3 a jj:Attachment ;
+    jj:definition e69:backend-trait ;
+    jj:record e71:REQ-BDC-1116 .
+
+e36:4 a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1116 .
+
+e36:5 a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1116 .
+
+e37:1 a jj:Attachment ;
+    jj:definition e69:14 ;
+    jj:record e71:REQ-BDC-1117 .
+
+e37:2 a jj:Attachment ;
+    jj:definition e69:12 ;
+    jj:record e71:REQ-BDC-1117 .
+
+e37:3 a jj:Attachment ;
+    jj:definition e69:backend-trait ;
+    jj:record e71:REQ-BDC-1117 .
+
+e37:4 a jj:Attachment ;
+    jj:definition e69:10 ;
+    jj:record e71:REQ-BDC-1117 .
+
+e37:5 a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:REQ-BDC-1117 .
+
+e37:6 a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1117 .
+
+e37:7 a jj:Attachment ;
+    jj:definition e69:1 ;
+    jj:record e71:REQ-BDC-1117 .
+
+e37:8 a jj:Attachment ;
+    jj:definition e65:2 ;
+    jj:record e71:REQ-BDC-1117 .
+
+e38:daemon a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1118 .
+
+e38:v0 a jj:Attachment ;
+    jj:definition e69:2 ;
+    jj:record e71:REQ-BDC-1118 .
+
+e39:daemon a jj:Attachment ;
+    jj:definition e69:3 ;
+    jj:record e71:REQ-BDC-1119 .
+
+e39:sc-runtime a jj:Attachment ;
+    jj:definition e69:11 ;
+    jj:record e71:REQ-BDC-1119 .
+
+e42:REQ-BDC-1121 a jj:Attachment ;
+    jj:definition e69:v0-write ;
+    jj:record e71:REQ-BDC-1121 .
+
+e43:sync a jj:Definition ;
+    jj:attachedTo e1:sync ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "sync feature" ;
+    jj:text "The Cargo feature named sync that accompanies the default async backend trait." .
+
+e47:4 a jj:Definition ;
+    jj:attachedTo e8:4 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "next push" ;
+    jj:text "The next execution of the pusher that delivers pending outbox entries." .
+
+e47:6 a jj:Definition ;
+    jj:attachedTo e8:6 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "confirmed by bd" ;
+    jj:text "Accepted by bd after delivery." .
+
+e48:2 a jj:Definition ;
+    jj:attachedTo e10:2 ;
+    jj:source "docs/plans/phase-e/anchors.json" ;
+    jj:term "read time" ;
+    jj:text "When a ready or blocked read is performed." .
+
+e48:3 a jj:Definition ;
+    jj:attachedTo e10:3 ;
+    jj:source "docs/plans/phase-e/anchors.json" ;
+    jj:term "issues" ;
+    jj:text "The bd issue rows used to compute ready and blocked answers." .
+
+e48:4 a jj:Definition ;
+    jj:attachedTo e10:4 ;
+    jj:source "docs/plans/phase-e/anchors.json" ;
+    jj:term "dependencies" ;
+    jj:text "The relationships between issues used to compute ready and blocked answers." .
+
+e48:6 a jj:Definition ;
+    jj:attachedTo e10:6 ;
+    jj:source "docs/plans/phase-e/anchors.json" ;
+    jj:term "materialized ready or blocked state" ;
+    jj:text "Ready or blocked answer state kept in the store rather than computed for the read." .
+
+e49:0 a jj:Definition ;
+    jj:attachedTo e11:0 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1121/input.json" ;
+    jj:term "pending outbox create" ;
+    jj:text "An outbox entry in pending state for the creation of an issue created locally." .
+
+e49:1 a jj:Definition ;
+    jj:attachedTo e11:1 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1121/input.json" ;
+    jj:term "locally created issue" ;
+    jj:text "An issue created by a local write before its create is delivered to bd." .
+
+e49:2 a jj:Definition ;
+    jj:attachedTo e11:2 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1121/input.json" ;
+    jj:term "references" ;
+    jj:text "The write names the local issue as a dependency target, in a create parent_id or dependencies field, or as the parent in a child id of the form parent.N." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-0> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "conflict hook" ;
+    jj:text "A consumer-configured sc-invoke job run when a conflict is recorded." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-1> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-invoke job" ;
+    jj:text "The configured job model used for the conflict hook and cron." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/2> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-2> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-cron" ;
+    jj:text "The jobs whose configuration model is also used for the conflict hook." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/3> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-3> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "run host function" ;
+    jj:text "A host function through which a consumer's Monty script calls commands named in configuration, using configured argv without a shell." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1107/d6/5> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-5> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-compose" ;
+    jj:text "The tool the first consumer may use to render an agent message." .
+
+<urn:judge-jev:definition:beads-cache/NFR-BDC-1102/branch-scopes/acknowledged-cached-write> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/own/acknowledged-cached-write> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "acknowledged cached write" ;
+    jj:text "An admitted cached /v0 write for which a client has received an acknowledgement." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1103/owner-design/is_blocked> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1103/owner-design/is_blocked> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "is_blocked" ;
+    jj:text "The stored blocked-state column excluded from the cache by decision D-1." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/branch-scopes/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/own/1> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "branch mount roots" ;
+    jj:text "The mount /db/<db>@<branch>, where db names the Dolt database and branch names its Dolt branch; the database's default branch also has the mount /db/<db>." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/own/0> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached capability tokens" ;
+    jj:text "The bd 1.4.2 capability tokens for the cached operations: issues.list, issues.get, ready.list, ready.count, blocked.list, dependencies.blocking, issues.related, dependencies.list, issues.create, issues.batchCreate, issues.update, issues.claim, issues.claimNext, issues.release, issues.heartbeat, issues.batchClose, issues.close, issues.reopen, issues.delete, dependencies.add, dependencies.remove, issues.addComment, project.enforce. The served context route has no capability token." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/own/1> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "capability token" ;
+    jj:text "A capability name in the capabilities array of a bd 1.4.2 context response." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/2> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/own/2> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd's context response" ;
+    jj:text "The response bd gives to GET /v0/beads/context." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1107/branch-scopes/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1107/branch-scopes/own/0> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "stock bd CLI" ;
+    jj:text "The unmodified bd 1.4.2 command-line executable." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/2> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/2> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "offline read closure" ;
+    jj:text "The beads needed transitively to compute the ready and blocked answers for a bead returned by a registered scope’s queries without contacting bd: blockers, ancestors and waits-for gate children." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1115/list-page/sc-storage> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1115/list-page/sc-storage> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-storage" ;
+    jj:text "The storage crate used as the reference for the sync Cargo feature." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1120/branch-scopes/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/branch-scopes/own/0> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "mount" ;
+    jj:text "One Dolt database and one branch served at the mount root specified by REQ-BDC-1105." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1120/branch-scopes/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/branch-scopes/own/1> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached operation" ;
+    jj:text "One of the cached /v0 read operations or cached /v0 write operations of REQ-BDC-1106. Only requests to these operations count as opening, idle-interval and reopening events; forwarded requests under REQ-BDC-1126 do not." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "guarded outbox entry" ;
+    jj:text "An outbox entry for an update, close or reopen write carrying an expected revision. Claim, release, heartbeat, comment and dependency-add entries carry no expected revision and are outside this category." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/own/1> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "configured base URL" ;
+    jj:text "The configured destination URL for bd-compatible commands, pointing to the daemon or a bd serve host." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/2> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/own/2> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "selected Dolt branch" ;
+    jj:text "The Dolt branch selected in the repository's .beads/ configuration." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v4/validation> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/validation> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "mount, project and protocol validation" ;
+    jj:text "The daemon's checks of the request's mount, project and protocol before the forwarding response rules apply; the project check is the Bd-Project-Id check of REQ-BDC-1105." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "forwarded write" ;
+    jj:text "A write request for an operation that the daemon does not cache, forwarded unchanged to bd under REQ-BDC-1126." .
+
+e54:3 a jj:Definition ;
+    jj:attachedTo e21:3 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "BDP" ;
+    jj:text "The experimental protocol available only on bd main and deferred beyond this phase." .
+
+e54:4 a jj:Definition ;
+    jj:attachedTo e21:4 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "split_verb" ;
+    jj:text "The workaround needed for bd routes kept outside sc-runtime’s generated OpenAPI." .
+
+e56:controlled-inputs a jj:Definition ;
+    jj:attachedTo e25:controlled-inputs ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "controlled inputs" ;
+    jj:text "Inputs explicitly supplied by the test to drive the logic, without dependence on sleeps, real time, races, event-loop ordering or load." .
+
+e58:1 a jj:Definition ;
+    jj:attachedTo e27:1 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    jj:term "store schema" ;
+    jj:text "The schema used by the beads-cache store; this record takes it from bd v1.4.2." .
+
+e58:2 a jj:Definition ;
+    jj:attachedTo e27:2 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    jj:term "/v0 wire types" ;
+    jj:text "The types generated from bd v1.4.2's openapi.v0.yaml for the /v0 HTTP API." .
+
+e58:3 a jj:Definition ;
+    jj:attachedTo e27:3 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    jj:term "conformance fixtures" ;
+    jj:text "The recorded bd v1.4.2 --json output used as fixtures." .
+
+e58:4 a jj:Definition ;
+    jj:attachedTo e27:4 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    jj:term "bd v1.4.2" ;
+    jj:text "Release v1.4.2 of the bd issue tracker." .
+
+e58:5 a jj:Definition ;
+    jj:attachedTo e27:5 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1102/input.json" ;
+    jj:term "openapi.v0.yaml" ;
+    jj:text "The OpenAPI specification file of bd v1.4.2 named as the generation source for /v0 wire types." .
+
+e59:1 a jj:Definition ;
+    jj:attachedTo e28:own-1 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "internal/httpapi/spec/openapi.v0.yaml" ;
+    jj:text "The OpenAPI document in bd v1.4.2 that defines its /v0 HTTP API." .
+
+e59:2 a jj:Definition ;
+    jj:attachedTo e28:own-2 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "handshake" ;
+    jj:text "The client/server handshake governed by the pinned bd OpenAPI document." .
+
+e59:3 a jj:Definition ;
+    jj:attachedTo e28:own-3 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "api_version" ;
+    jj:text "The handshake field whose value is v0 in the pinned bd protocol." .
+
+e59:4 a jj:Definition ;
+    jj:attachedTo e28:own-4 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "wire_revision" ;
+    jj:text "The handshake field whose value is 2 in the pinned bd protocol." .
+
+e62:1 a jj:Definition ;
+    jj:attachedTo e31:own-1 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+    jj:term "id" ;
+    jj:text "The identifier assigned to a bd issue." .
+
+e62:2 a jj:Definition ;
+    jj:attachedTo e31:own-2 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+    jj:term "bd's algorithm" ;
+    jj:text "The specified local identifier algorithm: sha256 of title, description, creator, timestamp and nonce, base36, with the database prefix." .
+
+e62:3 a jj:Definition ;
+    jj:attachedTo e31:own-3 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+    jj:term "locally minted id" ;
+    jj:text "An issue identifier minted by beads-cache when the issue is created locally." .
+
+e62:4 a jj:Definition ;
+    jj:attachedTo e31:own-4 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1110/input.json" ;
+    jj:term "create" ;
+    jj:text "The issue-creation operation delivered from beads-cache to bd." .
+
+e66:excluded-logic a jj:Definition ;
+    jj:attachedTo e38:excluded-logic ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cache, store or sync logic" ;
+    jj:text "Code implementing caching, storage or synchronization rather than issuing HTTP client requests to the daemon." .
+
+e66:python-package a jj:Definition ;
+    jj:attachedTo e38:python-package ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "Python package" ;
+    jj:text "The beads-cache Python bindings package described by plan section 2 and task E3.2 as a thin HTTP client of the daemon's /v0 API." .
+
+e67:mcp-tool a jj:Definition ;
+    jj:attachedTo e39:mcp-tool ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "MCP tool" ;
+    jj:text "A tool exposed by the daemon through its MCP interface." .
+
+e67:typed-admin-operation-list a jj:Definition ;
+    jj:attachedTo e39:typed-admin-operation-list ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "typed admin operation list" ;
+    jj:text "The list of typed administrative operations registered with sc-runtime." .
+
+e1:sync a jj:Attachment ;
+    jj:record e71:ADR-BDC-1106 .
+
+e1:tokio a jj:Attachment ;
+    jj:record e71:ADR-BDC-1106 .
+
+e8:1 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1109 .
+
+e8:2 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1109 .
+
+e8:3 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1109 .
+
+e8:4 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1109 .
+
+e8:6 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1109 .
+
+e8:resolved a jj:Attachment ;
+    jj:record e71:REQ-BDC-1109 .
+
+e10:1 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1114 .
+
+e10:2 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1114 .
+
+e10:3 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1114 .
+
+e10:4 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1114 .
+
+e10:5 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1114 .
+
+e10:6 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1114 .
+
+e11:0 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1121 .
+
+e11:1 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1121 .
+
+e11:2 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1121 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-0> a jj:Attachment ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-1> a jj:Attachment ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-2> a jj:Attachment ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-3> a jj:Attachment ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-4> a jj:Attachment ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-5> a jj:Attachment ;
+    jj:record e71:ADR-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/own/acknowledged-cached-write> a jj:Attachment ;
+    jj:record e71:NFR-BDC-1102 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/runtime071/template> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1101 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1103/owner-design/is_blocked> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1103 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1105/branch-scopes/own/1> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1105 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/own/0> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1106 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/own/1> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1106 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes/own/2> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1106 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1107/branch-scopes/own/0> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1107 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1108/branch-scopes/own/admitted-cached-write> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1108 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/2> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1111 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/conflicted-create> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1112 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1115/list-page/sc-storage> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1115 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/branch-scopes/own/0> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1120 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1120/branch-scopes/own/1> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1120 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1122/r3/guarded-outbox-entry> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1122 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/own/0> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1125 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/own/1> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1125 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/own/2> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1125 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1126/branch-scopes-v4/validation> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1126 .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1127/branch-scopes/forwarded-write> a jj:Attachment ;
+    jj:record e71:REQ-BDC-1127 .
+
+e21:1 a jj:Attachment ;
+    jj:record e71:ADR-BDC-1102 .
+
+e21:2 a jj:Attachment ;
+    jj:record e71:ADR-BDC-1102 .
+
+e21:3 a jj:Attachment ;
+    jj:record e71:ADR-BDC-1102 .
+
+e21:4 a jj:Attachment ;
+    jj:record e71:ADR-BDC-1102 .
+
+e25:controlled-inputs a jj:Attachment ;
+    jj:record e71:NFR-BDC-1103 .
+
+e27:1 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1102 .
+
+e27:2 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1102 .
+
+e27:3 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1102 .
+
+e27:4 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1102 .
+
+e27:5 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1102 .
+
+e27:6 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1102 .
+
+e28:own-1 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1104 .
+
+e28:own-2 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1104 .
+
+e28:own-3 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1104 .
+
+e28:own-4 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1104 .
+
+e28:own-5 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1104 .
+
+e31:own-1 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1110 .
+
+e31:own-2 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1110 .
+
+e31:own-3 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1110 .
+
+e31:own-4 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1110 .
+
+e35:1 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1116 .
+
+e35:2 a jj:Attachment ;
+    jj:record e71:REQ-BDC-1116 .
+
+e38:excluded-logic a jj:Attachment ;
+    jj:record e71:REQ-BDC-1118 .
+
+e38:python-package a jj:Attachment ;
+    jj:record e71:REQ-BDC-1118 .
+
+e39:mcp-tool a jj:Attachment ;
+    jj:record e71:REQ-BDC-1119 .
+
+e39:typed-admin-operation-list a jj:Attachment ;
+    jj:record e71:REQ-BDC-1119 .
+
+e43:tokio a jj:Definition ;
+    jj:attachedTo e1:tokio ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "tokio" ;
+    jj:text "The async runtime used by both btit and beads-cache." .
+
+e44:3 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "agent tooling" ;
+    jj:text "Consumer-specific tooling where agent messaging lives outside the product code." .
+
+e44:4 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "agent messaging" ;
+    jj:text "Messaging a consumer uses to notify a person or agent about a recorded conflict." .
+
+e44:6 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "product code" ;
+    jj:text "The beads-cache implementation, as distinct from consumer-specific agent tooling." .
+
+e44:7 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bdc cache conflicts list" ;
+    jj:text "The cache administration command that lists recorded conflicts." .
+
+e44:8 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd hooks" ;
+    jj:text "The hooks provided by bd, considered here as an alternative notification path for cache conflicts." .
+
+e45:1 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "store-sqlite migrations" ;
+    jj:text "The migrations that establish the beads-cache SQLite store schema." .
+
+e45:2 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd v1.4.2 schema v74" ;
+    jj:text "The table and column layout of bd release v1.4.2 at schema version v74." .
+
+e45:3 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "BD-CACHE v3 schema" ;
+    jj:text "The prior version 3 cache schema that is excluded as a migration source." .
+
+e46:2 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bdc cache" ;
+    jj:text "The cache command group of the bdc executable." .
+
+e46:3 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bdc daemon" ;
+    jj:text "The daemon command group of the bdc executable." .
+
+e47:2 a jj:Definition ;
+    jj:attachedTo e8:2 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "after-edge" ;
+    jj:text "A dependency from one outbox entry to another entry that must be confirmed by bd or in state resolved before the dependent entry is delivered." .
+
+e47:5 a jj:Definition ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1109/definitions-3.ttl" ;
+    jj:term "refused" ;
+    jj:text "The retained outbox state for an entry bd refused." .
+
+e48:1 a jj:Definition ;
+    jj:attachedTo e10:1 ;
+    jj:source "docs/plans/phase-e/anchors.json" ;
+    jj:term "ready and blocked answers" ;
+    jj:text "The results returned by the ready and blocked read operations." .
+
+e48:5 a jj:Definition ;
+    jj:attachedTo e10:5 ;
+    jj:source "docs/plans/phase-e/anchors.json" ;
+    jj:term "store" ;
+    jj:text "The beads-cache persistence layer holding issues and dependencies." .
+
+e50:expected-revision a jj:Definition ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1122/input-2.json" ;
+    jj:term "expected revision" ;
+    jj:text "The revision supplied with delivery as the revision expected at bd." .
+
+e50:theirs-revision a jj:Definition ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1122/input-2.json" ;
+    jj:term "theirs' revision" ;
+    jj:text "The revision of the bd-side issue row stored as theirs for the resolved conflict." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached write" ;
+    jj:text "An admitted request to a cached /v0 write operation of REQ-BDC-1106 after the project check and local validation. Requests answered with 400, 404 or 409 are not admitted cached writes." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1105/owner-design/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-invoke" ;
+    jj:text "The invocation component whose scope excludes process management for a local bd serve." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1101/runtime071/template> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1101/runtime071/template> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-runtime v0.7.1 template" ;
+    jj:text "The sc-runtime application template at v0.7.1." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "project_mismatch" ;
+    jj:text "The reason in bd's problem body for a request whose Bd-Project-Id names a different project." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "invalid_argument" ;
+    jj:text "The code in bd's problem body for a request whose Bd-Project-Id names a different project." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/project-mismatch/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd's problem body" ;
+    jj:text "The bd response body used to refuse a request whose Bd-Project-Id names a different project." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "healthz" ;
+    jj:text "The health endpoint of bd's HTTP server, exempt from the Bd-Project-Id check." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1105/r3-v2/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "context" ;
+    jj:text "The context endpoint of bd's HTTP server, exempt from the Bd-Project-Id check." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/capabilities> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "capabilities" ;
+    jj:text "The capability names listed by GET /v0/beads/context." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/project-enforce/project-enforce> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "project.enforce" ;
+    jj:text "The capability advertised when the daemon refuses a mismatched Bd-Project-Id, as required by REQ-BDC-1105." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1108/branch-scopes/admitted-cached-write> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1108/branch-scopes/own/admitted-cached-write> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "admitted cached /v0 write" ;
+    jj:text "A request to one of the cached /v0 write operations that the daemon accepts after its project check and local validation. A request refused with 400, 404 or 409 is not admitted and changes nothing." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "pull" ;
+    jj:text "A traversal that fetches matching issues and their dependency context from bd into the cache." .
+
+e52:2 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "merged row" ;
+    jj:text "A resolution row combining the local and bd versions." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1113/d6/conflict-hook-job> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "conflict hook job" ;
+    jj:text "The configured job run when a conflict is recorded." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "admitted /v0 claim" ;
+    jj:text "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon’s request validation, including the Bd-Project-Id check of REQ-BDC-1105." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1125/branch-scopes/own/0> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd-compatible command set" ;
+    jj:text "The bd commands create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list and label add/remove/list." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "offered uncached /v0 request" ;
+    jj:text "A request for an operation defined in bd 1.4.2's openapi.v0.yaml, other than the cached /v0 read operations and cached /v0 write operations." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "undefined /v0 operation" ;
+    jj:text "An operation that bd 1.4.2's openapi.v0.yaml does not define." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd's 503 problem body" ;
+    jj:text "The bd 1.4.2 problem+json response with HTTP status 503 for an unreachable database." .
+
+<urn:judge-jev:definition:beads-cache/branch-scopes/bd-queries> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd queries" ;
+    jj:text "The queries associated with a scope to select its beads." .
+
+<urn:judge-jev:definition:beads-cache/branch-scopes/name-format> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "<db>@<branch>/<custom>" ;
+    jj:text "A scope name whose db is the Dolt database name, branch is the Dolt branch name and custom is the custom scope name." .
+
+<urn:judge-jev:definition:beads-cache/shared/monty-invoke> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/ADR-BDC-1107/d6/own-4> ;
+    jj:source ".sc/judge-jev/review/d4-d6/definition-rulings.json" ;
+    jj:term "monty-invoke" ;
+    jj:text "monty-invoke: the sc-runtime crate that implements the sc-invoke Invoker for job kind monty; it runs a Python script in-process on Monty, an embedded interpreter written in Rust, with the job input as the global input, and the script can call only the host functions the host registers." .
+
+e53:1 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "phase D" ;
+    jj:text "The abandoned work on integrate/phase-d using a sc-runtime 0.5 scaffold." .
+
+e53:2 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "current crates" ;
+    jj:text "The pre-phase-E beads-cache crates, retained only as references for working module implementations and tests." .
+
+e55:crash-state-2 a jj:Definition ;
+    jj:source ".sc/judge-jev/author/NFR-BDC-1102/input.json" ;
+    jj:term "preserved state" ;
+    jj:text "The state an outbox entry had before the daemon crash." .
+
+e55:crash-state-3 a jj:Definition ;
+    jj:source ".sc/judge-jev/author/NFR-BDC-1102/input.json" ;
+    jj:term "REQ-BDC-1109's delivery rules" ;
+    jj:text "The post-restart delivery policy from REQ-BDC-1109: pending entries are delivered under its rules, while refused or conflict entries are not sent again." .
+
+e57:1 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "workspace" ;
+    jj:text "The beads-cache workspace generated for this phase." .
+
+e57:3 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "just new" ;
+    jj:text "The command used to generate the workspace from the template." .
+
+e57:4 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "sc-runtime crates" ;
+    jj:text "The sc-runtime framework crates providing the daemon, config, logging, transport and storage." .
+
+e58:6 a jj:Definition ;
+    jj:attachedTo e27:6,
+        e35:1 ;
+    jj:source ".sc/judge-jev/batches/definition-rulings.json" ;
+    jj:term "--json" ;
+    jj:text "The bd CLI flag that requests JSON output." .
+
+e59:5 a jj:Definition ;
+    jj:attachedTo e28:own-5 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "problem+json" ;
+    jj:text "The JSON problem error-body format required by the pinned bd protocol." .
+
+e60:4 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "project" ;
+    jj:text "The bd serve project corresponding to a Dolt database at its mount root." .
+
+e60:5 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "Bd-Project-Id" ;
+    jj:text "The request header that names the project addressed by the request." .
+
+e61:1 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "GET /v0/beads/context" ;
+    jj:text "The HTTP request that returns the daemon capability list." .
+
+e61:3 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd's 404 problem body" ;
+    jj:text "The HTTP 404 problem response body bd returns for an unimplemented operation." .
+
+e63:outbox-delivery a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "outbox delivery" ;
+    jj:text "Delivery of stored outbox entries to bd." .
+
+e64:2 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "sync" ;
+    jj:text "The Cargo feature that gates the blocking variant of the backend trait." .
+
+e65:2 a jj:Definition ;
+    jj:attachedTo e35:2 ;
+    jj:source ".sc/judge-jev/author/REQ-BDC-1116/input.json" ;
+    jj:term "remote bd server URL" ;
+    jj:text "The configured URL of a remote bd server, whose absence selects the CLI transport." .
+
+e68:1 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "SQLite file" ;
+    jj:text "A file containing a SQLite database." .
+
+e68:2 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "data directory" ;
+    jj:text "The directory denoted by <data> in the plan's <data>/<db>.sqlite file layout." .
+
+e69:15 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "btit" ;
+    jj:text "The other application sharing the sc-beads backend crates with beads-cache." .
+
+e69:21 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "scope" ;
+    jj:text "A configured filter selecting a subset of bd issues." .
+
+e47:1 a jj:Definition ;
+    jj:attachedTo e8:1 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "pusher" ;
+    jj:text "The component that delivers outbox entries to bd." .
+
+e47:3 a jj:Definition ;
+    jj:attachedTo e8:3 ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "pending" ;
+    jj:text "The outbox state in which an entry remains eligible for a later delivery attempt." .
+
+e47:resolved a jj:Definition ;
+    jj:attachedTo e8:resolved ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "resolved" ;
+    jj:text "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached operations" ;
+    jj:text "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd." .
+
+e51:dolt a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "Dolt" ;
+    jj:text "The database backing bd and the model for storing conflict rows as base, ours and theirs." .
+
+e52:1 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "both versions" ;
+    jj:text "The local version and the colliding bd version, represented by ours and theirs." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1112/r3/conflicted-create> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1112/r3/conflicted-create> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "conflicted create" ;
+    jj:text "A local create refused by bd because bd already holds its id." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "db_unavailable" ;
+    jj:text "The bd 1.4.2 error code for an unreachable database." .
+
+<urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "registered scope" ;
+    jj:text "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache." .
+
+e60:3 a jj:Definition ;
+    jj:attachedTo e21:1 ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "mount root" ;
+    jj:text "The database-specific URL root under which one Dolt database behaves as one bd serve project." .
+
+e60:7 a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd/Dolt server" ;
+    jj:text "One bd server whose Dolt databases are all served by one beads-cache daemon." .
+
+e69:20 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "Monty" ;
+    jj:text "The script runtime used for configured jobs and hooks." .
+
+e69:22 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bead" ;
+    jj:text "A bd issue." .
+
+e69:4 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bdc" ;
+    jj:text "The beads-cache command-line executable for cache administration and daemon commands." .
+
+e69:7 a jj:Definition ;
+    jj:source ".sc/judge-jev/batches/definition-rulings.json" ;
+    jj:term "durable outbox" ;
+    jj:text "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction." .
+
+e69:v0-write a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "/v0 write" ;
+    jj:text "An admitted request to a cached write operation in REQ-BDC-1106, after the project check and local validation. Requests answered with 400, 404 or 409 are not writes: they commit nothing and enqueue nothing. Forwarded writes are excluded." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "pending outbox entry" ;
+    jj:text "An outbox entry in pending state, awaiting delivery and confirmation by bd." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "open conflict" ;
+    jj:text "A recorded conflict that has not been resolved." .
+
+<urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "Dolt branch" ;
+    jj:text "A branch of a Dolt database, rather than a Git branch." .
+
+e60:1 a jj:Definition ;
+    jj:attachedTo e21:2 ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "Dolt database" ;
+    jj:text "A named database of the bd/Dolt server that the daemon serves." .
+
+e69:17 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "base" ;
+    jj:text "The common prior issue row used to represent a local/bd conflict." .
+
+e69:18 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "ours" ;
+    jj:text "The locally changed issue row in a stored conflict." .
+
+e69:19 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "theirs" ;
+    jj:text "The bd-side issue row in a stored conflict." .
+
+e69:9 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd connect" ;
+    jj:text "The stock bd command that connects a bd client to a bd HTTP server." .
+
+e69:10 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd serve" ;
+    jj:text "The bd HTTP server command." .
+
+e69:11 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "sc-runtime" ;
+    jj:text "The upstream framework supplying daemon, configuration, logging, transport and storage crates." .
+
+e69:12 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "sc-beads" ;
+    jj:text "The shared crate that defines the backend trait used by beads-cache and btit." .
+
+e69:13 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "sc-bd-cli" ;
+    jj:text "The crate implementing the shared backend trait by invoking the bd command-line interface." .
+
+e69:14 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "sc-bd-http" ;
+    jj:text "The crate implementing the shared backend trait over a configured remote bd HTTP server." .
+
+e69:backend-trait a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "backend trait" ;
+    jj:text "The backend interface defined by sc-beads and implemented by sc-bd-cli and sc-bd-http." .
+
+<urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached /v0 read operations" ;
+    jj:text "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list." .
+
+e69:6 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "local store" ;
+    jj:text "The local database in which beads-cache commits writes before their later delivery to bd." .
+
+<urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached /v0 write operations" ;
+    jj:text "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment." .
+
+e69:5 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "cache" ;
+    jj:text "The local beads-cache store used to answer operations and synchronize with bd." .
+
+e69:8 a jj:Definition ;
+    jj:source ".sc/judge-jev/batches/definition-rulings.json" ;
+    jj:term "outbox entry" ;
+    jj:text "A stored record of one local write and its current delivery or resolution state." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "conflict" ;
+    jj:text "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict." .
+
+e69:2 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "/v0" ;
+    jj:text "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml." .
+
+e69:3 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "daemon" ;
+    jj:text "The beads-cache server that serves the bd /v0 HTTP API." .
+
+e69:1 a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd" ;
+    jj:text "The Beads issue tracker, pinned to release 1.4.2 for this phase." .
+

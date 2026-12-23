@@ -1,0 +1,23 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1105",
+  "file": "docs/records/REQ-BDC-1105.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Four separate obligations, one statement each. (1) Each Dolt branch of each Dolt database is served as one bd serve project whose mount root is /db/<db>@<branch>; the database's default branch is also served at /db/<db>. (2) Each request reads and writes only the Dolt branch its mount root names, so users of one database can each work on a different branch. (3) A request whose Bd-Project-Id header names a different project is refused with bd's problem body: code invalid_argument with reason project_mismatch (bd 1.4.2 openapi.v0.yaml); as in bd's server, an absent header passes and healthz and context are exempt. (4) Exactly one daemon process, on one loopback port, serves every database and branch of one bd/Dolt server. (Sources: ANC-006, ANC-016, ANC-025; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1105",
+    "title": "One mount root per Dolt database and branch; one daemon per bd/Dolt server",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-23",
+    "owner": "arch-bdc"
+  },
+  "concern": "How databases and Dolt branches map to mount roots on one daemon",
+  "statement_limit": 4,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev",
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1105/rewrite-branch-scopes/template-draft.md"
+}

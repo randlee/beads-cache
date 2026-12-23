@@ -1,0 +1,48 @@
+import hashlib,json
+from pathlib import Path
+root=Path('.sc/judge-jev/review/branch-scopes'); own='REQ-BDC-1106'
+x=json.loads((root/'index.json').read_text()); records=x['requirements']+x['decisions']; defs=json.loads((root/'definitions-by-record.json').read_text())['by_record']; raw=json.loads((root/own/'crosscheck.json').read_text())
+notes={
+'NFR-BDC-1101':'Cached context can advertise the fixed cached token set and already-known online capabilities without requiring a synchronous bd wait; neither record mandates a per-context-call upstream fetch. Advertisement does not add a latency obligation.',
+'NFR-BDC-1102':'Crash preservation concerns acknowledged cached writes and outbox states; advertising a write capability does not alter that persistence contract.',
+'NFR-BDC-1103':'Deterministic controlled-input testing applies to the online/offline capability cases without changing advertised content.',
+'REQ-BDC-1101':'Scaffold and framework provenance do not constrain the capability vocabulary.',
+'REQ-BDC-1102':'Pinned bd 1.4.2 generation aligns with the same pinned token vocabulary; no competing version is introduced.',
+'REQ-BDC-1103':'Schema names and excluded stored is_blocked are separate from capability advertisement; blocked.list remains a computed read.',
+'REQ-BDC-1104':'The protocol and handshake requirement supplies the wire contract; the two advertisement duties specialize its context payload without replacing handshake or error rules.',
+'REQ-BDC-1105':'Mount isolation and project checks remain applicable; project.enforce advertises the specified check, while context is explicitly exempt from the request project check.',
+'REQ-BDC-1107':'Command-group exposure and stock client execution are distinct from the daemon capability payload; both can be satisfied.',
+'REQ-BDC-1108':'Cached admission, commit and enqueue semantics apply behind the advertised cached write tokens. Refused requests do not contradict the existence of a capability.',
+'REQ-BDC-1109':'Delivery ordering and retry policy operate after cached admission; advertising capabilities neither changes nor duplicates delivery rules.',
+'REQ-BDC-1110':'ID creation and collision behavior refine an advertised create operation without changing the token or requiring guaranteed success.',
+'REQ-BDC-1111':'Branch-scoped pull retention and offline read closure supply data for cached reads; capability advertisement does not prescribe retention or freshness.',
+'REQ-BDC-1112':'Conflict representation and resolution refine cached write outcomes, not capability availability.',
+'REQ-BDC-1113':'Configured hook invocation is independent of the context token set; advertising cached write operations does not advertise a hook token.',
+'REQ-BDC-1114':'Read-time ready/blocked computation implements the advertised ready/blocked capabilities consistently without stored is_blocked.',
+'REQ-BDC-1115':'The backend trait provides context among its methods; trait shape and advertisement content are compatible separate obligations.',
+'REQ-BDC-1116':'CLI-default backend transport does not prescribe a different context payload or require an HTTP upstream; no transport mandate is added by advertisement.',
+'REQ-BDC-1117':'Configured remote HTTP backend supports obtaining bd context while preserving transport selection and no server supervision.',
+'REQ-BDC-1118':'Python is a thin daemon HTTP client; its prohibition on cache logic concerns client ownership, not daemon capability advertisement.',
+'REQ-BDC-1119':'MCP administrative tool generation and the bd context capability list are different interfaces; neither duplicates or displaces the other.',
+'REQ-BDC-1120':'The V1 per-database SQLite lifecycle does not change which tokens context advertises. The known cached-only lifecycle correction is pending separately.',
+'REQ-BDC-1121':'After-edges apply to admitted cached writes by attached definition; advertising tokens adds no outbox dependency requirement and does not extend them to forwarding.',
+'REQ-BDC-1122':'Conflict resolution and guarded rebase apply to stored outbox entries; they do not change capability advertisement.',
+'REQ-BDC-1123':'An admitted offline claim can succeed locally and later be refused by bd without contradicting advertised claim capability. The known missing-current-row correction is pending separately.',
+'REQ-BDC-1124':'Scope registration and eviction govern retained rows within a selected branch; no conflict with the context token union.',
+'REQ-BDC-1125':'The bd-compatible CLI command set uses the HTTP API; advertising an operation does not promise every command succeeds offline. Commands may use cached and forwarded operations consistently.',
+'REQ-BDC-1126':'Online uncached forwarding gives behavior to additional bd tokens; offline 503 and undefined-operation 404 do not conflict with the cached baseline or positive online union. The known guard-precedence correction is pending separately.',
+'REQ-BDC-1127':'Forwarded writes bypass local commit/outbox, while cached tokens identify the separate local path. Advertising both does not conflate persistence guarantees.',
+'ADR-BDC-1101':'Fresh generation and legacy-reference limitations do not constrain capability advertisement.',
+'ADR-BDC-1102':'Per-database mounts and stock bd protocol use support context advertisement on each mount; branch refinement and default alias do not change token content.',
+'ADR-BDC-1103':'The cached local-source-of-truth decision and forwarded-write exception preserve the same cached/forwarded distinction; advertisement does not repeat transactional behavior.',
+'ADR-BDC-1104':'Preserving conflict versions and absent create bases is independent of context capability reporting.',
+'ADR-BDC-1105':'CLI-default and configured-remote HTTP transport selection does not contradict the required advertised union; 1106 does not mandate transport or server supervision.',
+'ADR-BDC-1106':'Published shared crates and async/sync trait design do not duplicate or oppose the context response content.',
+'ADR-BDC-1107':'Consumer-neutral configured hooks are separate from bd capability advertisement and require no product hook capability token.'}
+peers=[r['id'] for r in records if r['id']!=own];assert set(peers)==set(notes)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(root/'index.json')=='5f905a2e54ec5add018c65a09b2f54474f6189315b372dccd26eaa044da410d1'
+assert sha(root/'definitions.ttl')=='bb1fc06d696b4c8376eeb80b86e7c7fd59b9d884ca2a5bfc3832fdc3d957de42'
+entries=raw['data']['entries']; assert {e['partner'] for e in entries}==set(peers)
+result={'record':own,'snapshot':'branch-scopes V1','review_complete_for_snapshot':True,'accepted':False,'status':'V1 manual review complete; final snapshot delta required','compared_records':peers,'index_sha256':sha(root/'index.json'),'definitions_sha256':sha(root/'definitions.ttl'),'context_policy':'All 37 full imported objects (statements, rationale, criteria, ADR context/alternatives/consequences) and all 293 attached term bodies, representing 149 unique term/body pairs, read through frozen Raptor export. No record Markdown used for cross-record context.','pair_readings':[{'pair':[own,p],'result':'compatible; no concrete conflict, overlap or source gap','reading':notes[p],'attached_definitions_read':len(defs[p]),'full_object_sha256':hashlib.sha256(json.dumps(next(r for r in records if r['id']==p),sort_keys=True).encode()).hexdigest(),'source':'frozen index.json object and definitions-by-record.json attachment bodies'} for p in peers],'source_coverage':{'source':'.sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes/input.json','source_revision':'b76240f, following 1b6fffa','statement_limit':2,'obligations':[{'source':'cached operation token list plus project.enforce','record':'MUST S1 plus cached capability tokens definition','coverage':'all 23 exact bd 1.4.2 tokens; served context has no token'},{'source':'while bd is reachable, advertise each token bd context reports','record':'MUST S2 plus bd context response and capability token definitions','coverage':'positive online union; no invented exclusivity, per-call upstream fetch or offline removal duty'}],'token_verification':{'repository':'/Users/randlee/github/beads','pinned_commit':'ce62805ad0bad50d7dd811df43b2e604117c28d7','source':'v1.4.2:internal/httpapi/spec/openapi.v0.yaml ContextResponse capabilities description','saved_evidence':'.sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes/spec-capabilities.txt'}},'findings':[],'finding_schema':['kind','pair','source','status','resolution','rawpaths'],'crosscheck':{'success':raw['success'],'pairs':raw['data']['pairs'],'requests':raw['data']['requests'],'skipped':raw['data']['skipped'],'unique_peers':36,'probability_leads':[],'probabilities_policy':'Leads only; all peers manually read regardless of probability.'},'pending_final_snapshot_delta':[{'record':'REQ-BDC-1120','known_change':'cached-file lifecycle'},{'record':'REQ-BDC-1126','known_change':'project/protocol guard precedence'},{'record':'REQ-BDC-1123','known_change':'missing current row after refused offline claim'}],'rawpaths':{'dry_run':str(root/own/'dry-run.json'),'actual_crosscheck':str(root/own/'crosscheck.json'),'index':str(root/'index.json'),'definitions':str(root/'definitions.ttl'),'attached_definition_export':str(root/'definitions-by-record.json'),'freeze':str(root/'freeze.json')}}
+(root/own/'cross-record-review.json').write_text(json.dumps(result,indent=2)+'\n'); print(json.dumps({'manifest':str(root/own/'cross-record-review.json'),'sha256':sha(root/own/'cross-record-review.json'),'peers':len(peers),'findings':0,'accepted':False}))

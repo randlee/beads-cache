@@ -1,0 +1,56 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/own/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/own/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/1> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/5> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/6> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/7> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/8> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:REQ-BDC-1109/1> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:attachment:beads-cache/ADR-BDC-1103/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> ;
+    jj:record <urn:raptor:repo:beads-cache#ADR-BDC-1103> .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached operations" ;
+    jj:text "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd." .
+
+<urn:judge-jev:definition:beads-cache/ADR-BDC-1103/branch-scopes/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached write" ;
+    jj:text "An admitted request to a cached /v0 write operation of REQ-BDC-1106 after the project check and local validation. Requests answered with 400, 404 or 409 are not admitted cached writes." .
+

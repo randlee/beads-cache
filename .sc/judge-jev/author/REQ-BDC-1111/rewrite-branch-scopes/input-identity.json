@@ -1,0 +1,74 @@
+{
+  "identical": true,
+  "actual_runs": 3,
+  "record": {
+    "id": "REQ-BDC-1111",
+    "kind": "req",
+    "source": {
+      "raptor_index": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/index.json"
+    }
+  },
+  "definitions": [
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/1",
+      "term": "Dolt branch",
+      "digest": "a59041bc0c1681c9645cdbbeff9cf29395779484906a555de71a00014ffcc6b3"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/1",
+      "term": "bd",
+      "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/22",
+      "term": "bead",
+      "digest": "00c5566331f8702234e6bdfc3db48f503f60562c0e16afe3cc4658ebc35a0fb4"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/5",
+      "term": "cache",
+      "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+      "term": "conflict",
+      "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/2",
+      "term": "offline read closure",
+      "digest": "f557fe5c2670ec19e118fb85a0f3f19ba4b039d8dc0415e8cf627717e07b9085"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+      "term": "open conflict",
+      "digest": "0ac9fe496e39ebaaad185a033c5da6bbcc91ce248474a0eb2c417fea0badd53c"
+    },
+    {
+      "iri": "urn:judge-jev:definition:phase-e/shared/8",
+      "term": "outbox entry",
+      "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+      "term": "pending outbox entry",
+      "digest": "99f528308c8cd4366e2e83178d9243eec6b4f4032f3168ac5b3b1fabaf00ed6e"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/0",
+      "term": "pull",
+      "digest": "27a83fa03c2b591c8d8215fb668139b0903521112abbb5571305cc59d9d57bde"
+    },
+    {
+      "iri": "urn:judge-jev:definition:REQ-BDC-1114/1",
+      "term": "ready and blocked answers",
+      "digest": "332061ab00caefc63e8a1283b65e26bf2f17abb246834f92ab094546212a845e"
+    },
+    {
+      "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/0",
+      "term": "registered scope",
+      "digest": "af99689d3715b832b38c22eec0ad7d29c2132f72aa981dc7c4f1027346d1fdae"
+    }
+  ],
+  "tree_sha256": "286dbbe508a84b04e12b5302bcce41ad9b19f2e3d115342e7c1a8c53bee9f1be"
+}

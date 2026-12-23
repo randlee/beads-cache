@@ -1,0 +1,114 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": false,
+    "pairs": 7,
+    "requests": 1,
+    "skipped": [],
+    "entries": [
+      {
+        "item": "REQ-BDC-1120",
+        "partner": "REQ-BDC-1106",
+        "statement_index": 1,
+        "statement": "GET /v0/beads/context MUST advertise all cached capability tokens.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.06,
+          "unrelated": 0.94
+        }
+      },
+      {
+        "item": "REQ-BDC-1120",
+        "partner": "REQ-BDC-1106",
+        "statement_index": 2,
+        "statement": "While the mount's transport is sc-bd-http and bd is reachable, GET /v0/beads/context MUST advertise every forwarded capability token in bd's context response.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.0,
+          "unrelated": 1.0
+        }
+      },
+      {
+        "item": "REQ-BDC-1120",
+        "partner": "REQ-BDC-1106",
+        "statement_index": 3,
+        "statement": "GET /v0/beads/context MUST NOT advertise any unimplemented cached behaviour token, even when bd reports it.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.01,
+          "B restricts A": 0.02,
+          "both": 0.0,
+          "compatible": 0.24,
+          "unrelated": 0.73
+        }
+      },
+      {
+        "item": "REQ-BDC-1120",
+        "partner": "REQ-BDC-1125",
+        "statement_index": 1,
+        "statement": "`bdc` MUST provide the bd-compatible command set with bd 1.4.2's arguments.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.02,
+          "unrelated": 0.98
+        }
+      },
+      {
+        "item": "REQ-BDC-1120",
+        "partner": "REQ-BDC-1125",
+        "statement_index": 2,
+        "statement": "For each command in the bd-compatible command set with arguments the target supports, `bdc` MUST send bd 1.4.2's `/v0` HTTP messages to the configured base URL using the selected Dolt branch.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.02,
+          "unrelated": 0.98
+        }
+      },
+      {
+        "item": "REQ-BDC-1120",
+        "partner": "REQ-BDC-1125",
+        "statement_index": 3,
+        "statement": "For an argument requiring a capability token absent from the target context, `bdc` MUST refuse the command with bd 1.4.2's client message before sending the command's operation request.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      },
+      {
+        "item": "REQ-BDC-1120",
+        "partner": "REQ-BDC-1125",
+        "statement_index": 4,
+        "statement": "For each command in the bd-compatible command set, `bdc`'s `--json` output MUST equal bd 1.4.2's `--json` output for the same state.",
+        "overlap_p": 0.0,
+        "relation": {
+          "A restricts B": 0.0,
+          "B restricts A": 0.0,
+          "both": 0.0,
+          "compatible": 0.01,
+          "unrelated": 0.99
+        }
+      }
+    ],
+    "model": "jev-1.14.0",
+    "models": [
+      "jev-1.14.0"
+    ]
+  }
+}

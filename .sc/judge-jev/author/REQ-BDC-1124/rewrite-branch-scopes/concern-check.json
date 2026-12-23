@@ -1,0 +1,31 @@
+{
+  "record_id": "REQ-BDC-1124",
+  "concern": "Registering and removing a scope",
+  "statement_limit": 3,
+  "checks": [
+    {
+      "statement": 1,
+      "duty": "Register a scope carrying its composite name and query set",
+      "source_clause": 1,
+      "same_concern": true
+    },
+    {
+      "statement": 2,
+      "duty": "Remove scope registration through CLI",
+      "source_clause": 2,
+      "same_concern": true
+    },
+    {
+      "statement": 3,
+      "duty": "Drop a removed scope's unshared beads after pending/conflict conditions clear",
+      "source_clause": 3,
+      "same_concern": true
+    }
+  ],
+  "render_count": 1,
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) A scope is registered with a name combining the Dolt database name, the Dolt branch and a custom name (<db>@<branch>/<custom>) and a set of bd queries. (2) A CLI command removes a registered scope. (3) After a scope is removed, the cache drops each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it. (Sources: ANC-022, ANC-023, ANC-024; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "pending_anchor_status": "ANC-022..025 proposed; owner words authorize this draft, not represented as locked"
+}

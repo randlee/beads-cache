@@ -1,0 +1,26 @@
+{
+  "concern": "How databases and Dolt branches map to mount roots on one daemon",
+  "limit": 4,
+  "statements": [
+    {
+      "n": 1,
+      "duty": "Serve one project using its branch-specific mount mapping, including default alias.",
+      "same_concern": true
+    },
+    {
+      "n": 2,
+      "duty": "Confine request access to its addressed branch.",
+      "same_concern": true
+    },
+    {
+      "n": 3,
+      "duty": "Enforce the addressed project check with specified exemptions and refusal body.",
+      "same_concern": true
+    },
+    {
+      "n": 4,
+      "duty": "Serve the database/branch mount set through one daemon process and port.",
+      "same_concern": true
+    }
+  ]
+}

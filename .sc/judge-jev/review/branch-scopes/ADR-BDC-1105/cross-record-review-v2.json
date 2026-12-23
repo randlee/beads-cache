@@ -1,0 +1,305 @@
+{
+  "record_id": "ADR-BDC-1105",
+  "complete": false,
+  "comparison_complete": true,
+  "accepted": false,
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127"
+  ],
+  "index": ".sc/judge-jev/review/branch-scopes/index-v2.json",
+  "index_sha256": "8c66a4f486fb17b242c5b68edddc0826a0e05f4c92a254003c83d35326922ede",
+  "definitions": ".sc/judge-jev/review/branch-scopes/definitions-v2.ttl",
+  "definitions_sha256": "de0b288f18f833a5ffabdf98a78ac3239246f4898daf25187157a545005f2c6a",
+  "dry_run": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1105/dry-run.json",
+  "actual_results": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1105/crosscheck.json",
+  "actual_pairs": 87,
+  "requests": 11,
+  "skipped": [],
+  "model": "jev-1.14.0",
+  "whole_imported_records_read": true,
+  "attached_definitions_read": true,
+  "unique_attached_definition_nodes": 149,
+  "definition_export_verified_against_TTL": true,
+  "definition_read_evidence": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1105/attached-definitions-read.json",
+  "findings": [
+    {
+      "id": "ADR1105-1107-CLI-availability",
+      "kind": "conflict",
+      "records": [
+        "ADR-BDC-1105",
+        "REQ-BDC-1107"
+      ],
+      "shared_concern": "Availability of every advertised client command under the CLI-only MVP transport",
+      "condition": "A valid stock bd labels add command against a daemon mount using a working sc-bd-cli backend; label addition is in1125 command set but not cached operation set.",
+      "source": [
+        "ADR1105 source ac1d460",
+        "REQ1126 source a642561",
+        "REQ1107 S4 and acceptance criterion4 in final imported object"
+      ],
+      "candidate_clause": "Under sc-bd-cli, no operation is forwarded, so uncached operations answer `db_unavailable`.",
+      "peer_clause": "A stock bd CLI connected to the daemon with `bd connect` MUST execute every command in the bd-compatible command set.",
+      "status": "resolved",
+      "resolution": "Rejected reading lead: pinned bd v1.4.2 command names do not denote distinct HTTP operations. All1125commands use cached routes; label add/remove PATCHissue, label/comments reads GETissue, search GETissues?q. Architectruling01MAGR0QV20W89WF4XXS2AYZA2 plus exact pinned source trace prove no CLI forwarding requirement for this set.",
+      "evidence": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1105/bd-1.4.2-command-route-trace.json",
+      "classification": "false-positive scope lead, not behavioral conflict"
+    },
+    {
+      "id": "SEARCH-CAP-1106-1125",
+      "kind": "gap",
+      "records": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1125"
+      ],
+      "shared_concern": "Stock bd search pre-dial capability requirement on the cached listing route",
+      "source": [
+        "Pinnedce62805a cmd/bd/search.go59-66;internal/httpclient/role_reader.go96,121-135;wire/handshake.go166-173",
+        "REQ1125requires search; old1106cachedtokenminimumomitsissues.list.search"
+      ],
+      "status": "unresolved",
+      "resolution": "Owner45474ae authorizes cachedsearch behavior/token source correction; parent preparing fresh1106. Need final1106 imported object/definitioncontext and live delta before final acceptance.",
+      "evidence": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1105/bd-1.4.2-command-route-trace.json"
+    }
+  ],
+  "pair_readings": [
+    {
+      "partner": "ADR-BDC-1101",
+      "result": "no finding",
+      "reason": "Regeneration and framework provenance do not change the outbound bd transport choice; runtime framework transport ownership is distinct from domain bd adapters."
+    },
+    {
+      "partner": "ADR-BDC-1102",
+      "result": "no finding",
+      "reason": "The cache serves bd-compatible inbound mounts, while ADR1105 chooses its outbound bd transport; emulating bd serve projects does not start or supervise bd serve processes."
+    },
+    {
+      "partner": "ADR-BDC-1103",
+      "result": "no finding",
+      "reason": "Cached operations complete locally, so cached callers avoid CLI latency; forwarded operations are a separate HTTP-only bd-owned path and may wait on bd."
+    },
+    {
+      "partner": "ADR-BDC-1104",
+      "result": "no finding",
+      "reason": "The base/ours/theirs model and absent base for creates are independent of whether backend delivery uses CLI or HTTP."
+    },
+    {
+      "partner": "ADR-BDC-1106",
+      "result": "no finding",
+      "reason": "Separate sc-beads/sc-bd-cli/sc-bd-http crates and shared tests refine the transport design; consumer-specific dependency selection remains possible. The shared contract suite ownership is clear."
+    },
+    {
+      "partner": "ADR-BDC-1107",
+      "result": "no finding",
+      "reason": "Monty remains a configured hook/job extension point. Declining monty-invoke for ordinary bd calls does not prohibit Monty scripts reacting to conflicts through configured host commands."
+    },
+    {
+      "partner": "NFR-BDC-1101",
+      "result": "no finding",
+      "reason": "Its no-wait rule applies only to cached read/write operations, exactly matching the newly scoped cached-caller consequence; forwarded operations are excluded."
+    },
+    {
+      "partner": "NFR-BDC-1102",
+      "result": "no finding",
+      "reason": "Durability preserves acknowledged cached writes and outbox delivery state; outbound transport selection does not remove that local guarantee or apply it to forwarded writes."
+    },
+    {
+      "partner": "NFR-BDC-1103",
+      "result": "no finding",
+      "reason": "CLI and HTTP adapters and contract suite tests can use controlled inputs; transport architecture does not require real-time process or network timing in tests."
+    },
+    {
+      "partner": "REQ-BDC-1101",
+      "result": "no finding",
+      "reason": "Framework runtime transport comes from sc-runtime; the bd-domain adapters selected by ADR1105 do not replace that framework transport service."
+    },
+    {
+      "partner": "REQ-BDC-1102",
+      "result": "no finding",
+      "reason": "Both transports share the pinned bd1.4.2 schema/wire/fixture basis; the ADR does not select another protocol release."
+    },
+    {
+      "partner": "REQ-BDC-1103",
+      "result": "no finding",
+      "reason": "Dolt-shaped SQLite tables and exclusions for materialized blocking state/legacy migration impose no conflicting transport selection."
+    },
+    {
+      "partner": "REQ-BDC-1104",
+      "result": "no finding",
+      "reason": "The daemon inbound /v0 and stock bd connect acceptance remain, regardless of its upstream CLI or HTTP adapter. Serving that contract is distinct from supervising bd serve."
+    },
+    {
+      "partner": "REQ-BDC-1105",
+      "result": "no finding",
+      "reason": "Branch mount isolation and one loopback daemon remain independent of upstream transport; a bd serve project view is not a supervised bd serve process."
+    },
+    {
+      "partner": "REQ-BDC-1106",
+      "result": "pending sourcegapdelta",
+      "reason": "Cachedoperationbase tokens alone omit mandatory behavior token issues.list.search used by stockbdsearchpreflight. Owner45474ae authorizes correction; final1106review delta pending."
+    },
+    {
+      "partner": "REQ-BDC-1107",
+      "result": "no finding",
+      "reason": "All1125commands are cached HTTP routes even when their CLI names differ: verified pinned route trace and architectruling01MAGR0QV20W89WF4XXS2AYZA2. ThusCLI-onlyforwarding restriction does not prevent this commandset."
+    },
+    {
+      "partner": "REQ-BDC-1108",
+      "result": "no finding",
+      "reason": "Admitted cached writes commit and answer locally with atomic outbox insertion, which is why callers avoid CLI latency; forwarding is outside those duties."
+    },
+    {
+      "partner": "REQ-BDC-1109",
+      "result": "no finding",
+      "reason": "The pusher can use the selected backend while retaining delivery ordering, unavailable retry and refusal nonresend behavior; no contrary transport-specific retry is added."
+    },
+    {
+      "partner": "REQ-BDC-1110",
+      "result": "no finding",
+      "reason": "Local ID minting, create collision conflicts and accepted ID stability are unaffected by CLI-first/remote-HTTP transport selection."
+    },
+    {
+      "partner": "REQ-BDC-1111",
+      "result": "no finding",
+      "reason": "Registered-scope pulling and protected row retention are independent of transport; configured backend can supply the rows, while response-locality belongs to cached operations."
+    },
+    {
+      "partner": "REQ-BDC-1112",
+      "result": "no finding",
+      "reason": "Stored conflicts and resolution choices are local behavior and coexist with either outbound adapter; no forwarded write is made into a local guarded write."
+    },
+    {
+      "partner": "REQ-BDC-1113",
+      "result": "no finding",
+      "reason": "Monty conflict hooks remain allowed and isolated from delivery; ADR rejects invoking bd through monty-invoke as its backend transport, not configured conflict jobs."
+    },
+    {
+      "partner": "REQ-BDC-1114",
+      "result": "no finding",
+      "reason": "Ready/blocked computation from local issues/dependencies does not require contacting the selected backend for each request."
+    },
+    {
+      "partner": "REQ-BDC-1115",
+      "result": "no finding",
+      "reason": "Both adapters implement the shared async-default trait with optional sync variant; CLI MVP versus remote HTTP does not change its method inventory."
+    },
+    {
+      "partner": "REQ-BDC-1116",
+      "result": "no finding",
+      "reason": "CLI --json implementation and selection when no remote URL is configured are the concrete refinement of the ADR MVP/default decision."
+    },
+    {
+      "partner": "REQ-BDC-1117",
+      "result": "no finding",
+      "reason": "Remote configured HTTP and never starting/supervising bd serve directly refine the ADR. High overlap on1117.S3 is architectural decision versus its implementation requirement with clear ownership, not conflicting duplication."
+    },
+    {
+      "partner": "REQ-BDC-1118",
+      "result": "no finding",
+      "reason": "Python is an inbound HTTP client of the daemon; ADR selects the daemon outbound adapter to bd. Python therefore can remain HTTP-only while the daemon uses CLI to bd."
+    },
+    {
+      "partner": "REQ-BDC-1119",
+      "result": "no finding",
+      "reason": "Generated administrative MCP tools do not prescribe or supervise the outbound bd transport."
+    },
+    {
+      "partner": "REQ-BDC-1120",
+      "result": "no finding",
+      "reason": "Per-mount files open/idle-close/reopen only for cached requests; forwarded operations can use bd HTTP without opening or keeping local files active."
+    },
+    {
+      "partner": "REQ-BDC-1121",
+      "result": "no finding",
+      "reason": "The redefined /v0 write is admitted cached-only, so its atomic after-edges are not imposed on forwarded operations and are independent of CLI/HTTP choice."
+    },
+    {
+      "partner": "REQ-BDC-1122",
+      "result": "no finding",
+      "reason": "Resolved-entry state and guarded revision rebasing govern local outbox delivery, not upstream adapter selection or forwarding."
+    },
+    {
+      "partner": "REQ-BDC-1123",
+      "result": "no finding",
+      "reason": "Offline admitted claims remain successful from the store and later refusal resolves/replaces-or-deletes under retention guards; claim is cached and no forwarding is required."
+    },
+    {
+      "partner": "REQ-BDC-1124",
+      "result": "no finding",
+      "reason": "Named db@branch scope registration/removal and safe cleanup can use either backend and do not change forwarding availability."
+    },
+    {
+      "partner": "REQ-BDC-1125",
+      "result": "no finding",
+      "reason": "bdc sends HTTP messages to its configured daemon or bd host; this is client-to-server traffic, distinct from the daemon-to-bd CLI MVP adapter. Output compatibility and request set remain separate from backend availability."
+    },
+    {
+      "partner": "REQ-BDC-1126",
+      "result": "no finding",
+      "reason": "The corrected v4 explicitly forwards offered uncached requests only under reachable sc-bd-http, returns503 under CLI/unreachable bd, and checks validation first; undefined operations get404. This resolves the earlier reachable-CLI mismatch."
+    },
+    {
+      "partner": "REQ-BDC-1127",
+      "result": "no finding",
+      "reason": "A forwarded write is an uncached write actually sent under1126, so it exists only on the HTTP path and leaves neither local write nor outbox entry, consistent with the ADR."
+    }
+  ],
+  "source_coverage": [
+    {
+      "source": "CLI is MVP transport, HTTP configured remote and only forwarder; daemon never supervises bd serve",
+      "coverage": "Decision all three sentences; concrete refinements1116/1117/1126."
+    },
+    {
+      "source": "CLI works without server, forwarding requires bd HTTP messages, remote server absent in some MVP deployments",
+      "coverage": "Context and rationale name these forces and the transport problem."
+    },
+    {
+      "source": "Reject supervising local bd serve, HTTP-only MVP, bd through monty-invoke",
+      "coverage": "Three named Alternatives Considered with all source rejection reasons."
+    },
+    {
+      "source": "MVP no server; configured HTTP forwarding shares one contract suite",
+      "coverage": "Both positive consequences and final negative shared-suite cost."
+    },
+    {
+      "source": "CLI process cost hidden only from cached callers; forwarded callers wait; CLI uncached unavailable",
+      "coverage": "Negative consequences first two bullets;1126HTTP-only/CLI503 refinement;1107commands usecachedHTTP routes per pinned source trace."
+    }
+  ],
+  "quality_rejudged": false,
+  "record_edits": 0,
+  "command_route_trace": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1105/bd-1.4.2-command-route-trace.json"
+}

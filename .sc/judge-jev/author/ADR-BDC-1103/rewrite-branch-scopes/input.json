@@ -1,0 +1,24 @@
+{
+  "mode": "adr",
+  "record_id": "ADR-BDC-1103",
+  "file": "docs/records/ADR-BDC-1103.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: the cache is the local source of truth for its cached operations (REQ-BDC-1106); a cached write commits locally and a transactional outbox delivers it. A write the daemon forwards to bd (REQ-BDC-1126) is bd's and is not stored or queued locally (REQ-BDC-1127). Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). Consequences. Positive: reads and writes answer without waiting on bd and keep working when the VPN or Wi-Fi drops; an acknowledged write survives a crash because the outbox row commits with it. Negative: bd sees local writes late, so other bd users read stale data until the pusher delivers; the cache can diverge from bd, which creates conflicts that someone must resolve; the outbox, pusher and conflict tables are code and storage the cache must own and test. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "ADR-BDC-1103",
+    "title": "Local source of truth with a transactional outbox",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-22",
+    "owner": "arch-bdc",
+    "decision_date": "2026-12-22"
+  },
+  "concern": "Write path",
+  "statement_limit": 2,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev",
+  "template_draft": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/template-draft.md"
+}

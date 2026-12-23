@@ -1,0 +1,26 @@
+{
+  "mode": "req",
+  "record_id": "REQ-BDC-1111",
+  "file": "docs/records/REQ-BDC-1111.md",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Four separate obligations, one statement each. (1) A pull stores every bead a registered scope's queries return on that scope's Dolt branch, and every bead it needs to answer ready and blocked for such a bead offline: its blockers, ancestors and waits-for gate children, transitively. (2) A bead stored under (1) stays stored while its scope is registered, even after the scope's queries stop returning it; worked case: a bead in scope is closed in bd, drops out of the query, and stays stored with its closed state. (3) A bead that bd reports deleted is removed from the cache unless (4) keeps it. (4) A bead with a pending outbox entry or an open conflict stays stored until bd confirms the write or the conflict is resolved (owner decision D-7, 2026-12-22). (Sources: ANC-013, ANC-021, ANC-022; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "vars": {
+    "id": "REQ-BDC-1111",
+    "title": "Cache holds registered scopes' beads and their blockers until the scope is removed",
+    "status": "Approved",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "last_updated": "2026-12-23",
+    "owner": "arch-bdc"
+  },
+  "concern": "Which beads the cache stores",
+  "statement_limit": 4,
+  "project": "beads-cache",
+  "raptor": "/Users/randlee/github/raptor-worktrees/integration/judge-jev",
+  "architect_notes": [
+    "2026-12-23: the offline closure names (a) each held issue's parent chain and (b) the children behind a waits-for gate, because bd's blocked predicate inherits through parents and reads gates (REQ-BDC-1114). Retention follows ANC-022: a bead a registered scope's queries returned stays stored after the query stops returning it, until the scope is removed (REQ-BDC-1124). Only a bead bd reports deleted is removed, subject to pending work (ANC-021)."
+  ],
+  "template_draft": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/template-draft.md"
+}

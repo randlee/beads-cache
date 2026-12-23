@@ -1,0 +1,37 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:REQ-BDC-1107/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bdc cache" ;
+    jj:text "The cache command group of the bdc executable." .
+
+<urn:judge-jev:definition:REQ-BDC-1107/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bdc daemon" ;
+    jj:text "The daemon command group of the bdc executable." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1125/branch-scopes/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd-compatible command set" ;
+    jj:text "The bd commands create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list and label add/remove/list." .
+
+<urn:judge-jev:definition:phase-e/shared/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd" ;
+    jj:text "The Beads issue tracker, pinned to release 1.4.2 for this phase." .
+
+<urn:judge-jev:definition:phase-e/shared/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "daemon" ;
+    jj:text "The beads-cache server that serves the bd /v0 HTTP API." .
+
+<urn:judge-jev:definition:phase-e/shared/4> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bdc" ;
+    jj:text "The beads-cache command-line executable for cache administration and daemon commands." .
+
+<urn:judge-jev:definition:phase-e/shared/9> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd connect" ;
+    jj:text "The stock bd command that connects a bd client to a bd HTTP server." .
+

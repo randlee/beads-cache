@@ -1,0 +1,26 @@
+{
+  "non_gating_routing_observations": [
+    {
+      "record_id": "NFR-BDC-1102",
+      "question": "obligations",
+      "confidences": [
+        0.63,
+        0.61,
+        0.59
+      ],
+      "median": 0.61,
+      "choice": "1",
+      "status": "Retained unedited. One durability output containing cached write and outbox/state; routing question is not a gating score."
+    },
+    {
+      "record_id": "REQ-BDC-1125",
+      "question": "obligations",
+      "statement": 3,
+      "median": 0.56,
+      "choice": "2",
+      "status": "Retained unedited. Routing enters joined_by; condition+obligation median0.98 is an allowed path. All gating medians >=0.91."
+    }
+  ],
+  "gating_borderline": false,
+  "no_score_selection": true
+}

@@ -3,7 +3,7 @@
 **Status:** Approved  
 **Version:** 1.0.0  
 **Created:** 2026-12-22  
-**Last Updated:** 2026-12-22  
+**Last Updated:** 2026-12-23  
 **Owner:** arch-bdc  
 
 ---
@@ -16,20 +16,20 @@
 
 **MUST statements:**
 
-- Each Dolt database MUST have its own SQLite file in the data directory.
-- A Dolt database’s SQLite file MUST be opened on the first request for that database.
-- A Dolt database’s SQLite file MUST be closed after 1 hour with no request for that database.
-- A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it.
+- Each mount MUST have its own SQLite file in the data directory.
+- A mount's SQLite file MUST be opened on the first request to a cached operation for that mount.
+- A mount's SQLite file MUST be closed after 1 hour with no request to a cached operation for that mount.
+- A request to a cached operation for a mount whose SQLite file was closed MUST reopen that file.
 
 ### Rationale
 
-Decision D-4 sets the SQLite file lifecycle per Dolt database: a separate file, opened on demand, closed after one hour without requests, and reopened to answer the next request. The owner decided this lifecycle on 2026-12-22.
+Only requests to cached operations drive the file lifecycle; forwarded requests under REQ-BDC-1126 do not count as opening, idle-interval or reopening events. Answering a request from the local store is governed by NFR-BDC-1101.
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] Inspect the data directory and confirm each Dolt database has a separate SQLite file.
-- [ ] Drive the first request for a database and observe that its SQLite file opens.
-- [ ] Advance a controlled clock to 1 hour after the database’s last request and observe the file close.
-- [ ] Issue a request after the database’s file has closed and observe that the file reopens and supplies the answer.
+- [ ] For two distinct database-and-branch mounts, observe a distinct SQLite file for each in the data directory.
+- [ ] Deliver the first cached-operation request to a mount and observe its file open. A forwarded request does not trigger opening.
+- [ ] With controlled time, advance one hour after the latest cached-operation request and observe the file close; forwarded requests do not extend this interval.
+- [ ] Deliver a cached-operation request for a mount whose file was closed and observe that same file reopen.

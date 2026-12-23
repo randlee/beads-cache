@@ -1,0 +1,57 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached /v0 read operations" ;
+    jj:text "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list." .
+
+<urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached /v0 write operations" ;
+    jj:text "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/0> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "offered uncached /v0 request" ;
+    jj:text "A request for an operation defined in bd 1.4.2's openapi.v0.yaml, other than the cached /v0 read operations and cached /v0 write operations." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "undefined /v0 operation" ;
+    jj:text "An operation that bd 1.4.2's openapi.v0.yaml does not define." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd's 503 problem body" ;
+    jj:text "The bd 1.4.2 problem+json response with HTTP status 503 for an unreachable database." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1126/branch-scopes-v2/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "db_unavailable" ;
+    jj:text "The bd 1.4.2 error code for an unreachable database." .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1104/5> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "problem+json" ;
+    jj:text "The JSON problem error-body format required by the pinned bd protocol." .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1106/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd's 404 problem body" ;
+    jj:text "The HTTP 404 problem response body bd returns for an unimplemented operation." .
+
+<urn:judge-jev:definition:phase-e/shared/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd" ;
+    jj:text "The Beads issue tracker, pinned to release 1.4.2 for this phase." .
+
+<urn:judge-jev:definition:phase-e/shared/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "/v0" ;
+    jj:text "The HTTP API defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml." .
+
+<urn:judge-jev:definition:phase-e/shared/3> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "daemon" ;
+    jj:text "The beads-cache server that serves the bd /v0 HTTP API." .
+
