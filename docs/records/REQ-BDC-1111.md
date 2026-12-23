@@ -1,14 +1,14 @@
-# Requirement: Cache holds scope members plus their blockers
+# Requirement: Cache holds registered scopes' beads and their blockers until the scope is removed
 
 **Status:** Approved  
 **Version:** 1.0.0  
 **Created:** 2026-12-22  
-**Last Updated:** 2026-12-22  
+**Last Updated:** 2026-12-23  
 **Owner:** arch-bdc  
 
 ---
 
-## REQ-BDC-1111: Cache holds scope members plus their blockers
+## REQ-BDC-1111: Cache holds registered scopes' beads and their blockers until the scope is removed
 
 **Status:** Approved  
 
@@ -16,19 +16,20 @@
 
 **MUST statements:**
 
-- A pull MUST store every bead matching a configured scope and every bead in its offline read closure.
-- The cache MUST exclude a bead that bd no longer returns or that neither matches a configured scope nor belongs to its offline read closure, unless statement 3 retains it.
-- The cache MUST retain a bead with a pending outbox entry until bd confirms its write, or with an open conflict until that conflict is resolved, even outside every configured scope and offline read closure.
-
+- A pull MUST store every bead returned by a registered scope’s queries on that scope’s Dolt branch and every bead in its offline read closure.
+- The cache MUST retain a bead stored for a registered scope while that scope remains registered, even after its queries stop returning the bead, unless bd reports the bead deleted.
+- When bd reports a bead deleted, the cache MUST remove that bead unless it has a pending outbox entry or an open conflict.
+- While a bead has a pending outbox entry or an open conflict, the cache MUST retain that bead.
 
 ### Rationale
 
-Offline ready and blocked answers require the matching beads and their dependency context. Keeping pending work protects local writes and unresolved conflicts until their work is complete.
-
+Registered scopes retain their acquired rows after query membership changes, so closing a bead does not lose it from the cache. Reported deletion and pending work have distinct retention rules.
 
 ### Success Criteria
 
-- [ ] A pull stores a matching bead, its transitive blockers, its parent chain and the children needed to evaluate a waits-for gate.
-- [ ] A bead outside every configured scope and offline read closure is absent unless retained by statement 3.
-- [ ] An id sweep removes a bead bd no longer returns unless it has a pending outbox entry or an open conflict.
-- [ ] An out-of-scope bead with a pending outbox entry stays stored until confirmation; an out-of-scope bead with an open conflict stays stored until resolution.
+**Acceptance Criteria:**
+
+- [ ] A pull on a registered scope’s Dolt branch stores each query-returned bead and its transitive blockers, ancestors and waits-for gate children.
+- [ ] After bd closes a stored bead and the scope’s queries stop returning it, the bead remains stored with its closed state while the scope stays registered.
+- [ ] A bead bd reports deleted is removed when it has no pending outbox entry and no open conflict.
+- [ ] A reported-deleted bead with pending work remains stored until bd confirms its write or its conflict is resolved.

@@ -1,0 +1,34 @@
+{
+  "record_id": "REQ-BDC-1107",
+  "concern": "The command surface of the bdc CLI",
+  "statement_limit": 4,
+  "source_authorization": {
+    "message": "01MAGP2X1FN933HQHV1BNSGW3J",
+    "commit": "ddbd37d"
+  },
+  "duties": [
+    {
+      "statement": 1,
+      "duty": "Expose bdc cache",
+      "same_concern": true
+    },
+    {
+      "statement": 2,
+      "duty": "Expose bdc daemon",
+      "same_concern": true
+    },
+    {
+      "statement": 3,
+      "duty": "Expose REQ1125 client set",
+      "same_concern": true
+    },
+    {
+      "statement": 4,
+      "duty": "Stock bd connected interoperability for that set",
+      "same_concern": true
+    }
+  ],
+  "outcome": "pass",
+  "fresh_draft": true,
+  "prior_failed_draft_not_used": true
+}

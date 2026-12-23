@@ -1,0 +1,8 @@
+{
+  "record_id": "REQ-BDC-1123",
+  "outcome": "blocked",
+  "blocking_question": "Does the owner authorize statement_limit 4 for the four independent duties, or remove the deletion duty from this brief as rationale/coverage already owned by REQ-BDC-1111(3)?",
+  "evidence": ".sc/judge-jev/author/REQ-BDC-1123/rewrite-branch-scopes/concern-check.json",
+  "quality_pass": false,
+  "accepted": false
+}

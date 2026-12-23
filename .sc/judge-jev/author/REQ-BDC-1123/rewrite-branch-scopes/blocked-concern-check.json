@@ -1,0 +1,40 @@
+{
+  "record_id": "REQ-BDC-1123",
+  "concern": "Claims made while bd is unreachable",
+  "statement_limit": 3,
+  "independent_duties": 4,
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each, about a claim made through the cache. (1) An admitted /v0 claim (a claim that is an admitted write as REQ-BDC-1108 defines it, so it has passed the daemon's request validation, including the Bd-Project-Id check of REQ-BDC-1105) made while bd is unreachable is answered as successful from the local store. (2) When bd later refuses that claim, the claim's outbox entry is set to state resolved. (That a refused claim is not a conflict follows from REQ-BDC-1112's definition of a conflict.) (3) When bd refuses that claim and still holds the issue, the cache replaces the local issue row with bd's current row; when bd refuses it with 404 not_found (the issue was deleted in bd), the cache removes the local issue row as a bd deletion under REQ-BDC-1111 (3). (Because the entry is resolved, later entries for the issue are released under REQ-BDC-1109; an entry built on the refused claim then meets bd's newer revision and becomes a conflict under REQ-BDC-1112.) Owner decision D-1, verbatim: \"if claim succeeds offline, we move on.\" (Sources: ANC-012, D-1; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "duties": [
+    {
+      "source_clause": 1,
+      "obligation": "Answer admitted offline claim successfully from local store",
+      "concern_fit": true
+    },
+    {
+      "source_clause": 2,
+      "obligation": "Set later-refused claim outbox entry to resolved",
+      "concern_fit": true
+    },
+    {
+      "source_clause": "3a",
+      "obligation": "If bd still holds issue, replace local row with bd current row",
+      "concern_fit": true
+    },
+    {
+      "source_clause": "3b",
+      "obligation": "If refusal is 404 not_found, remove local row as bd deletion",
+      "concern_fit": true
+    }
+  ],
+  "outcome": "blocked intake",
+  "blocking_question": "Does the owner authorize statement_limit 4 for the four independent duties, or remove the deletion duty from this brief as rationale/coverage already owned by REQ-BDC-1111(3)?",
+  "proposed_division": [
+    "Keep successful offline response, later resolution and current-row replacement in REQ-BDC-1123.",
+    "Deletion already belongs to REQ-BDC-1111(3); owner must explicitly classify the sentence as rationale/coverage only if that is intended. Otherwise authorize four statements."
+  ],
+  "target_written": false,
+  "jev_calls": 0
+}

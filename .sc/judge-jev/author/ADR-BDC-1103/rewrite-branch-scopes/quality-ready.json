@@ -1,0 +1,39 @@
+{
+  "record_id": "ADR-BDC-1103",
+  "outcome": "quality-ready",
+  "accepted": false,
+  "file": "docs/records/ADR-BDC-1103.md",
+  "sha256": "7b590d6c1db9c12a263ae3488664cb3c972c616ad6c4f7d69159bc6e82a5df33",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: the cache is the local source of truth for its cached operations (REQ-BDC-1106); a cached write commits locally and a transactional outbox delivers it. A write the daemon forwards to bd (REQ-BDC-1126) is bd's and is not stored or queued locally (REQ-BDC-1127). Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). Consequences. Positive: reads and writes answer without waiting on bd and keep working when the VPN or Wi-Fi drops; an acknowledged write survives a crash because the outbox row commits with it. Negative: bd sees local writes late, so other bd users read stale data until the pusher delivers; the cache can diverge from bd, which creates conflicts that someone must resolve; the outbox, pusher and conflict tables are code and storage the cache must own and test. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/index.json",
+  "gate": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/definitions.ttl",
+    ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/r1.json",
+    ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/r2.json",
+    ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.88,
+  "borderline": false,
+  "render_count": 1,
+  "candidate_write_count": 1,
+  "record_edits_after_render": 0,
+  "selected_input_identity_verified_across_three_actual_runs": true,
+  "doctor": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/doctor.json",
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent coordinates final full-corpus review after all source-authorized candidates are ready."
+  },
+  "blocking_question": null
+}

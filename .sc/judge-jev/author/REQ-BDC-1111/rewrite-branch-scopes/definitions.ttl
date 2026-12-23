@@ -1,0 +1,65 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/22> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/5> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/8> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:REQ-BDC-1114/1> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/0> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/0> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "registered scope" ;
+    jj:text "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/1> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "Dolt branch" ;
+    jj:text "The Dolt database branch selected for a registered scope’s queries." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1111/branch-scopes/2> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/2> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "offline read closure" ;
+    jj:text "The beads needed transitively to compute the ready and blocked answers for a bead returned by a registered scope’s queries without contacting bd: blockers, ancestors and waits-for gate children." .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/0> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/1> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1111/branch-scopes/own/2> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1111> .
+

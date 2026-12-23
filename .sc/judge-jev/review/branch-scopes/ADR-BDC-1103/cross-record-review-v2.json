@@ -1,0 +1,1035 @@
+{
+  "record_id": "ADR-BDC-1103",
+  "review_version": "frozen-V2-with-V1-lineage",
+  "complete": true,
+  "accepted": true,
+  "scope": "ADR1103 against all36 peers: V1 full37-object/all-attached-term manual reading and full live check; V2 whole6-changed-peer/all-attached-term manual delta and live split check; exact equality carries unchanged A+30 peers. All findings resolved. This is own-record review acceptance, not phase acceptance.",
+  "compared_records": [
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127",
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107"
+  ],
+  "record_count": 37,
+  "peer_count": 36,
+  "index": ".sc/judge-jev/review/branch-scopes/index-v2.json",
+  "index_sha256": "8c66a4f486fb17b242c5b68edddc0826a0e05f4c92a254003c83d35326922ede",
+  "definitions": ".sc/judge-jev/review/branch-scopes/definitions-v2.ttl",
+  "definitions_sha256": "de0b288f18f833a5ffabdf98a78ac3239246f4898daf25187157a545005f2c6a",
+  "definition_export": ".sc/judge-jev/review/branch-scopes/definitions-by-record-v2.json",
+  "definition_export_sha256": "0a6d960fdcda268655bafa467cea325d2faf04e98b588d52e6d892c49edb9994",
+  "freeze": ".sc/judge-jev/review/branch-scopes/freeze.json",
+  "freeze_sha256": "c356284c000c4702edc8ac2e1cf0bafe7a6bde3740794b46214f99db1742ea52",
+  "pair_readings": [
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "NFR-BDC-1101"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "compatible",
+      "manual_reasoning": "Local response/no-wait availability duties are explicitly limited to cached reads and writes, matching the ADR scoped local-truth choice. Forwarded operations are excluded.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.14,
+      "max_conflict_p": 0.11,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "NFR-BDC-1102"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 9,
+      "classification": "compatible",
+      "manual_reasoning": "Acknowledged cached-write preservation and restart delivery refine the ADR transactional durability choice; forwarded writes are explicitly excluded. Not a duplicate: restart-state policy remains in the NFR.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.12,
+      "max_conflict_p": 0.08,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "NFR-BDC-1103"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 1,
+      "classification": "independent",
+      "manual_reasoning": "Deterministic testing constrains how outbox/pusher tests run, without changing persistence or forwarding behavior.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.04,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1101"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 6,
+      "classification": "compatible",
+      "manual_reasoning": "sc-runtime scaffold and service ownership provide the runtime/storage basis; domain outbox/pusher logic can use those crates without replacing framework services.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.06,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1102"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "independent",
+      "manual_reasoning": "Pinned schema, wire types and fixtures choose compatibility sources rather than local-versus-forwarded commit ownership.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.02,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1103"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "compatible",
+      "manual_reasoning": "Schema names and excluded stored is_blocked/v3 migration do not forbid the transactional outbox or local cached truth.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.01,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1104"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 9,
+      "classification": "compatible",
+      "manual_reasoning": "bd wire compatibility permits the local cached and forwarded execution paths selected by the ADR.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.01,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1105"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 14,
+      "classification": "compatible",
+      "manual_reasoning": "Whole object is unchanged; attached Dolt branch body now names a Dolt rather than Git branch. Branch/project confinement remains compatible with ADR cached admission checks and forwarding after validation.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.05,
+      "review_basis": "V2 whole changed object and all attached term bodies + live delta"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1106"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 7,
+      "classification": "compatible",
+      "manual_reasoning": "Its cached capability token set and attached cached operation lists define the scope referenced by the ADR; online additional capabilities are forwarded rather than given local guarantees.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.03,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1107"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "independent",
+      "manual_reasoning": "CLI group and stock-client duties specify entry points, not write persistence ownership.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.09999999999999999,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1108"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 7,
+      "classification": "compatible_architecture_and_requirement",
+      "manual_reasoning": "Local commit, no bd call, and atomic outbox insert implement the ADR choice. Refused 400/404/409 requests are not admitted cached writes in either definition. High Jev overlap is intentional strategy/operational correspondence, not deletion of either record.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.87,
+      "max_conflict_p": 0.29,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1109"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "compatible",
+      "manual_reasoning": "Pending order, after-edges, unavailable retry and refusal/precondition no-resend refine pusher delivery. ADR delivery is the component role and does not promise every refused entry will eventually be accepted.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.02,
+      "max_conflict_p": 0.11,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1110"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 6,
+      "classification": "compatible",
+      "manual_reasoning": "Local minting and collision conflict handling are cached create details; accepted-id stability does not change transactional commit or forwarded exclusion.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.15,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1111"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 12,
+      "classification": "compatible",
+      "manual_reasoning": "Whole object is unchanged; attached Dolt branch body is normalized. Scope acquisition, retained pending work/open conflicts and deleted-row removal remain compatible with cached local truth and eventual pulls of forwarded effects.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.04,
+      "max_conflict_p": 0.14,
+      "review_basis": "V2 whole changed object and all attached term bodies + live delta"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1112"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 10,
+      "classification": "compatible",
+      "manual_reasoning": "Versioned conflicts and absent create base implement the ADR divergence consequence. The shared conflict definition excludes refused unguarded claims, so the ADR does not require a conflict for every refusal.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.01,
+      "max_conflict_p": 0.15,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1113"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 7,
+      "classification": "compatible",
+      "manual_reasoning": "A configured once-only conflict hook with failure isolation is an optional reaction after the ADR conflict storage path, with no change to transaction or forwarding ownership.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.12,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1114"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 6,
+      "classification": "compatible",
+      "manual_reasoning": "Ready/blocked answers computed from local issues/dependencies satisfy the cached-read model; forbidding materialized answer state does not forbid ordinary local issue rows/outbox.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.06,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1115"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "independent",
+      "manual_reasoning": "Backend method set, async default and gated blocking variant specify the transport seam rather than cached transaction guarantees.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.01,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1116"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 7,
+      "classification": "compatible",
+      "manual_reasoning": "Default CLI transport carries pusher and other upstream traffic; it need not be called to acknowledge cached operations.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.02,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1117"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "compatible",
+      "manual_reasoning": "Configured remote HTTP transport/no supervised server can carry upstream delivery while cached operations remain locally answered.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.09,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1118"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 4,
+      "classification": "compatible_model_lead_dismissed",
+      "manual_reasoning": "The Python package is only an HTTP client; the daemon owns local store/outbox/sync. Jev restriction probabilities are a false lead because neither whole record assigns persistence logic to Python.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.8,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1119"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 4,
+      "classification": "independent",
+      "manual_reasoning": "Generated typed admin MCP tools are another interface and do not relocate cached write or forwarding persistence.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1120"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 7,
+      "classification": "compatible_known_finding_resolved",
+      "manual_reasoning": "File lifecycle is now per database-and-branch mount and triggered only by cached operations. Forwarded requests do not open/reopen/reset idle interval, and the prior all-requests-local-answer duty is gone. This preserves ADR local cached truth without adding a forwarded local commit.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.03,
+      "review_basis": "V2 whole changed object and all attached term bodies + live delta"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1121"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 12,
+      "classification": "compatible",
+      "manual_reasoning": "The attached /v0 write definition now means admitted cached writes, explicitly excluding forwarded writes. Atomic after-edges therefore refine the ADR cached transaction without queuing forwarded operations.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.02,
+      "max_conflict_p": 0.13,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1122"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "compatible",
+      "manual_reasoning": "Resolved state and guarded revision rebasing refine retained outbox delivery; unguarded entries are sent unchanged and ADR does not require their failed precondition.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.08,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1123"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 9,
+      "classification": "compatible_known_finding_resolved",
+      "manual_reasoning": "Offline admitted claim still succeeds locally and its refused entry becomes resolved. Replacing bd current row is conditional on bd still holding the issue; 404 removes it unless pending work/open conflict requires retention under1111. This closes the absent-current-row gap without weakening acknowledged local commit/durability.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 4,
+      "max_overlap_p": 0.03,
+      "max_conflict_p": 0.2,
+      "review_basis": "V2 whole changed object and all attached term bodies + live delta"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1124"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 14,
+      "classification": "compatible",
+      "manual_reasoning": "Removing a scope retains pending/open-conflict work until safe to drop; no conflict with locally committed cached writes or forwarded exclusion.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.05,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1125"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "compatible",
+      "manual_reasoning": "bd-compatible client arguments/messages/output can call both cached and forwarded routes; interchangeability does not promise uncached operations offline or locally durable.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.01,
+      "max_conflict_p": 0.22,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1126"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 15,
+      "classification": "compatible_known_finding_resolved",
+      "manual_reasoning": "All proxy responses now follow mount/project/protocol validation, preserving refusals first. Only reachable sc-bd-http forwards uncached requests; sc-bd-cli or unreachable bd gives503. ADR says a write forwarded under1126 is bd-owned, so it neither requires CLI forwarding nor promises uncached offline support. Undefined valid operations remain404.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 3,
+      "max_overlap_p": 0.18,
+      "max_conflict_p": 0.17,
+      "review_basis": "V2 whole changed object and all attached term bodies + live delta"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1127"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "compatible_architecture_and_requirement",
+      "manual_reasoning": "Forwarded writes cause neither local commit nor durable queue in both records. High Jev overlap is deliberate architectural explanation versus precise negative obligations, not a removable duplicate.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 2,
+      "max_overlap_p": 0.85,
+      "max_conflict_p": 0.01,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1101"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 5,
+      "classification": "compatible",
+      "manual_reasoning": "Regeneration on framework services leaves cache-specific outbox/pusher domain code and its tests to implement anew.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1102"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 10,
+      "classification": "compatible",
+      "manual_reasoning": "One daemon/per-database mounts and bd OpenAPI contract can host local cached paths alongside forwarding. It does not require all operations to be local.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1104"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 9,
+      "classification": "compatible",
+      "manual_reasoning": "Dolt-shaped conflicts preserve divergent local/upstream versions, directly supporting the ADR conflict consequence without changing forwarded-write handling.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1105"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 14,
+      "classification": "compatible_source_context_resolved",
+      "manual_reasoning": "Fresh owner-authorized ac1d460 rewrite explicitly says cached callers do not wait for CLI cost but forwarded callers wait on bd. HTTP alone forwards; CLI uncached operations return db_unavailable. The former informational consequence ambiguity is resolved; no MUST contradiction or invented offline promise.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.05,
+      "max_conflict_p": 0.11,
+      "review_basis": "V2 whole changed object and all attached term bodies + live delta"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1106"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 8,
+      "classification": "independent",
+      "manual_reasoning": "Published shared transport/backend crates permit implementation of the pusher and forwarding; versioning/dependency consequences do not alter transactional cached writes.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    },
+    {
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1107"
+      ],
+      "whole_raptor_object_read": true,
+      "all_attached_term_bodies_read": true,
+      "attached_term_count": 15,
+      "classification": "compatible",
+      "manual_reasoning": "Consumer-owned conflict notification extension is compatible with the ADR conflict-storage/code cost and does not place consumer messaging into persistence code.",
+      "duplicate_decision": "none requiring deletion",
+      "crosscheck_entries": 1,
+      "max_overlap_p": 0.0,
+      "max_conflict_p": 0.0,
+      "review_basis": "V1 full manual reading and live full-scope check carried forward by V1-V2 exact object and attached-term equality proof"
+    }
+  ],
+  "source_coverage": {
+    "source_commit": "3e49dbc",
+    "source_input": ".sc/judge-jev/author/ADR-BDC-1103/rewrite-branch-scopes/input.json",
+    "cached_local_truth": "Decision, cached operations definition and REQ1106 operation sets preserve the scoped source.",
+    "transactional_outbox": "Decision commits admitted cached write and durable outbox in one transaction; pusher delivery retained.",
+    "forwarded_exclusion": "Decision explicitly gives forwarded write to bd without local commit or queue, referencing1126/1127.",
+    "forces": "Context retains slow bd and dropping VPN/Wi-Fi.",
+    "alternatives": "Named write-through rejected for waiting on bd; queue outside transaction rejected for crash loss.",
+    "positive_consequences": "Availability and acknowledgement durability explicitly scoped to cached operations/writes; no forwarded offline promise.",
+    "negative_consequences": "Delayed upstream/stale views, divergence/conflict resolution and owned/tested outbox/pusher/conflict code/storage retained from brief.",
+    "omissions": [],
+    "invented_obligations": [],
+    "context_note": "Cached qualification of positive consequences follows explicit 3e49dbc decision and parent authorization, not an invented broad offline forwarding guarantee.",
+    "v2_peer_rulings": {
+      "ADR-BDC-1105": "ac1d460 fresh rewrite expressly scopes caller latency; no silent qualification.",
+      "REQ-BDC-1126": "a642561 validation precedence + HTTP-only forwarding, CLI503.",
+      "REQ-BDC-1120": "Owner cached-operation lifecycle and mount isolation correction reflected.",
+      "REQ-BDC-1123": "Owner absent-current-row correction reflects1111 pending work/open conflict retention."
+    }
+  },
+  "findings": [
+    {
+      "id": "ADR1103-V1-CTX-001",
+      "kind": "source_context_scope",
+      "pair": [
+        "ADR-BDC-1103",
+        "ADR-BDC-1105"
+      ],
+      "source": "3e49dbc cached-only local guarantees; ADR1105 consequences.negative[0]; REQ1126/1127 forwarding",
+      "status": "resolved",
+      "resolution": "ADR1105 fresh ac1d460 authorized rewrite: negative consequence explicitly says cached callers do not wait for CLI cost and forwarded callers wait on bd; HTTP-only forwarding/CLI unavailability is explicit. Verified entire V2 object and definitions; informational source-context issue resolved.",
+      "detail": "ADR1105 says the cache hides every bd CLI call cost from callers. The cached path hides it, while forwarded requests wait on bd. Source qualification/ruling required.",
+      "prior_status": "open_owner_triage",
+      "resolved_against": "index-v2.json / definitions-v2.ttl"
+    },
+    {
+      "id": "ADR1103-V1-KNOWN-1120",
+      "kind": "contradiction_scope",
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1120"
+      ],
+      "source": "V1 REQ1120 S4; ADR1103 forwarded path; owner cached-only lifecycle ruling reported by parent",
+      "status": "resolved",
+      "resolution": "V2 lifecycle opening/idle/reopening is cached-only and per mount; forwarded requests excluded and prior all-requests-local-answer clause removed. Verified whole object/terms and live delta.",
+      "prior_status": "known_pending_final_delta",
+      "resolved_against": "index-v2.json / definitions-v2.ttl"
+    },
+    {
+      "id": "ADR1103-V1-KNOWN-1126",
+      "kind": "validation_precedence",
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1126"
+      ],
+      "source": "V1 REQ1126 S1/S2, REQ1105 project mismatch; parent reported owner correction",
+      "status": "resolved",
+      "resolution": "V2 a642561 proxy responses all require completed mount/project/protocol validation. Reachable sc-bd-http alone forwards; CLI unavailable503 path and undefined404 retain validation precedence. Verified whole object/terms and live delta.",
+      "prior_status": "known_pending_final_delta",
+      "resolved_against": "index-v2.json / definitions-v2.ttl"
+    },
+    {
+      "id": "ADR1103-V1-KNOWN-1123",
+      "kind": "gap_absent_current_row",
+      "pair": [
+        "ADR-BDC-1103",
+        "REQ-BDC-1123"
+      ],
+      "source": "V1 REQ1123 S3; parent reported owner correction for absent bd current row",
+      "status": "resolved",
+      "resolution": "V2 replacement only when bd still holds issue; 404 deletion removes row unless pending entry/open conflict retains it under1111. Verified whole object/terms and live delta.",
+      "prior_status": "known_pending_final_delta",
+      "resolved_against": "index-v2.json / definitions-v2.ttl"
+    }
+  ],
+  "review_dimensions_checked": [
+    "duplicates",
+    "contradictions",
+    "gaps",
+    "unnecessary_restrictions",
+    "source_coverage",
+    "term_body_scope"
+  ],
+  "rawpaths": {
+    "dry": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1103/dry-run.json",
+    "actual": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1103/crosscheck.json",
+    "v1_manifest": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1103/cross-record-review-v1.json",
+    "delta_dry": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1103/delta-v2-dry-run.json",
+    "delta_actual": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1103/delta-v2-crosscheck.json"
+  },
+  "final_delta_required": [],
+  "source_ruling_required": [],
+  "mutations": "Only own review evidence; no record/definition/shared snapshot edits, quality reruns, commits or bead changes.",
+  "unresolved_findings": [],
+  "lineage": {
+    "v1_manifest": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1103/cross-record-review-v1.json",
+    "v1_manifest_sha256": "c4aa12348894e5775488429f32427baebc9209e376640f4f38100aaf819975f2",
+    "v1_index_sha256": "5f905a2e54ec5add018c65a09b2f54474f6189315b372dccd26eaa044da410d1",
+    "v1_definitions_sha256": "bb1fc06d696b4c8376eeb80b86e7c7fd59b9d884ca2a5bfc3832fdc3d957de42",
+    "v1_freeze": ".sc/judge-jev/review/branch-scopes/freeze-v1.json",
+    "delta_proof": ".sc/judge-jev/review/branch-scopes/v1-v2-delta.json",
+    "delta_proof_sha256": "b28678db2bfaf9c503458fa33618a3d05d26940865ef061eac65d028439addfa",
+    "changed_peers": [
+      "ADR-BDC-1105",
+      "REQ-BDC-1105",
+      "REQ-BDC-1111",
+      "REQ-BDC-1120",
+      "REQ-BDC-1123",
+      "REQ-BDC-1126"
+    ],
+    "unchanged_peer_count": 30,
+    "own_object_and_context_unchanged": true,
+    "equality_method": "Structural equality of complete imported Raptor object and complete attached term-pair list, checked for all31 unchanged records; canonical hashes are supplementary evidence.",
+    "equality_proof": [
+      {
+        "record": "NFR-BDC-1101",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "6794a2e710fadf00d54dd3b9209a5122141035cd0c25e2c418ed97c2d4078296",
+        "context_sha256": "aad7ffd2ed53d9f3c043a3bfa75886d0c5f6621a5c69872b68ff667b088e07f7"
+      },
+      {
+        "record": "NFR-BDC-1102",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "0102d1d1b40e9f0117ada9bdd857a024355969b61aae501ee236fed3966e67ff",
+        "context_sha256": "edccb5cd64e550ede86c8eac7e34bcff9f489c26a5f9894dd9dfba50bcfe127b"
+      },
+      {
+        "record": "NFR-BDC-1103",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "3085b652f935ecafe966773e032473940af824964ddb6c93e90850431577a507",
+        "context_sha256": "1595caf4f669adbdc0ac26922593ab86a229d511ac226024a84a6f78bc4b4b02"
+      },
+      {
+        "record": "REQ-BDC-1101",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "65dac10cb7f8c02a05d291a0fa435043cae1756f19c55905a650d2068438d4f2",
+        "context_sha256": "5044a1ef1b280c82c6ae6cf936e58b8239214aa65b2851007a69ce1e489b35c0"
+      },
+      {
+        "record": "REQ-BDC-1102",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "7e40e13f849576431f0766ccb7c78d58ab7283a5a65f98a4958566a8764e98f2",
+        "context_sha256": "e69bb181f4891fc6ebf37653ad856f163ad18fc14b9c2c0397cd6f9691bfd5ff"
+      },
+      {
+        "record": "REQ-BDC-1103",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "27ba0c3bd1d95008f9a2fcd77a8728064587c0adca1e1f38e1f72ec9b44fe364",
+        "context_sha256": "11f80fbdf9ff51f218aee2a533707785da8e917a544497d5ce3159313e93d478"
+      },
+      {
+        "record": "REQ-BDC-1104",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "982d274b06fe77884aa0ee769dfc4bb2e002bbeaa9344142d936f76ed79db902",
+        "context_sha256": "c02f0cf703e8c4fd4bbf04346ec05524b8a18ab2fe14f089fce78eb7bb50e68a"
+      },
+      {
+        "record": "REQ-BDC-1106",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "ac8b771ce2cd450717ff4634cf3caafd394771a6b882f0bd991a0cefa62fcec5",
+        "context_sha256": "b92fde68b966b53ab15e8be691dafcf924143cf59d9eb3bba4436987d8f6bb62"
+      },
+      {
+        "record": "REQ-BDC-1107",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "103105e5987f7ea1b0a2a2c3875dfd3f09ececb1a065e9eb5814b19ced91ade8",
+        "context_sha256": "9378c8af149906d4026aba65f21702dea19fa408815415989dd6da01e2a2330f"
+      },
+      {
+        "record": "REQ-BDC-1108",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "41444fe7375de43460d6da0ff29591d55cf2e0287c4d8149f111c99747e46956",
+        "context_sha256": "d17c4aa6b0ddcaa84b54e4f94d2e72bb9956ee507a3cebed2cf4ea151d31e76e"
+      },
+      {
+        "record": "REQ-BDC-1109",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "04164dc5d94e25af88605f650861f39b61b33f1e77b0b548cfa9042fd32514f3",
+        "context_sha256": "9ecb3ce1413021ed79deb796ae6400e9cf602cea72c6b367388b4cb83b4a82e9"
+      },
+      {
+        "record": "REQ-BDC-1110",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "a7c3288f1dc21530f90d7c721971c9db7607972337ecca144c1b40b80561f795",
+        "context_sha256": "58848f0e4b20745e50b10dc7f0c1aa7c0669dd96a941f48a36013dd758ac0cbc"
+      },
+      {
+        "record": "REQ-BDC-1112",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "d6eb7603a925cda7a04be34cca3110c58bce8e758017f1ecd88a1b82e1d63956",
+        "context_sha256": "5d96ba132fd9578af97f5947c7157671eecba383f23fc953c987af0f96181472"
+      },
+      {
+        "record": "REQ-BDC-1113",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "170fd045a20fb8e569b8a997de7538bf31aa80caae06b123332eca541b3a3522",
+        "context_sha256": "cad557493d6fcd44e4bb1cc146f9c5b8cd97cb8aeface59812c17f26c763763f"
+      },
+      {
+        "record": "REQ-BDC-1114",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "f4e0e3e3409710ac52ebd358709d4008e983c441d031efa4507a37078d43ef52",
+        "context_sha256": "76c6ac8b41c8f21b5aa00f8bc2c8cf6712a53a4a44043872860708e85e6dc461"
+      },
+      {
+        "record": "REQ-BDC-1115",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "ac90940cdc52fd062974856fba63bea635fe56c3b49510ea579078b95f630c5e",
+        "context_sha256": "b90e0e98189a094a4cc85c90fff44f99dd28e6c1affd3a3f6b5822dea62cb043"
+      },
+      {
+        "record": "REQ-BDC-1116",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "b9996e4bb3bf88a3f3a89c62d0e2930f50c0b37cb21665207abef33a28d3e95a",
+        "context_sha256": "49c3ac8390ce66e7e4b5a400a19eeb2c93d0fb476f1690cd6339ff1e992c13a2"
+      },
+      {
+        "record": "REQ-BDC-1117",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "7427ac4d9935da9d003d9d6cd51d350d8d70a668545cc97fd2cd636881b10970",
+        "context_sha256": "3147054f1aaf06a0a4a93b16ba94247a5635c71a5cd30962dfadf864a071c8f5"
+      },
+      {
+        "record": "REQ-BDC-1118",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "9862d336f43c31ba4ee5dea72b3bb08fe2fbffc7a61a33f6499bcd11d0d5faa5",
+        "context_sha256": "2e8b923aef9f5131daee1bf9351eecadd0b60b97d62e316380df6a89542a49b7"
+      },
+      {
+        "record": "REQ-BDC-1119",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "d0121ed6d8755ab8e82b908c8402039737f73285668e91873ecb53c3e5e886a1",
+        "context_sha256": "3cc2b0ae6b573fde8f69ce850f1c51cb9d2735ce34c098f11d6b323f5df1f6fe"
+      },
+      {
+        "record": "REQ-BDC-1121",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "82848a0962b4464634300a68221dd5b735a256ed4f6c3498738c4ce968d38aa7",
+        "context_sha256": "b19d1c3ee0085d5007d7425942112a27c5732048235adcf94c312cf4ab5ab837"
+      },
+      {
+        "record": "REQ-BDC-1122",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "957efb25b4fc0ceb3e380498ed58fd14798400cff0369637cc768af65c68006f",
+        "context_sha256": "d25d2340d6c1c24af791ab3fb38731faf850eab51be7706504f093722e7e84bf"
+      },
+      {
+        "record": "REQ-BDC-1124",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "f96ea7c1ae54768d039b75f26ff3901b7b3db7dd1feaa96f5572393bd0566ab1",
+        "context_sha256": "d9d9715362e3e85423ad9021c3e32b0a0607be441037fbabaf0af25eaea0144c"
+      },
+      {
+        "record": "REQ-BDC-1125",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "51b63d9f92ca292946864a909f79ea2147cb511fb028bfd8a61f4f21ce1e4fee",
+        "context_sha256": "da3053e0454103c62c951c5c96c0524a48974174cc275dfb9b772c78bf647b4a"
+      },
+      {
+        "record": "REQ-BDC-1127",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "6225985a8415d5192de89e29a6fe7227999e825d120030c79b79696f7f579a42",
+        "context_sha256": "ca5a4827627041f3968c6797556f17711d6e232aad98d85882f236886801a5ba"
+      },
+      {
+        "record": "ADR-BDC-1101",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "b672d3730a610ccb3d8ab639c1bce9db8b2e2c22b811f240ffbdc52ff511590a",
+        "context_sha256": "364531edf10f417e80ff1a3a0035597c97a9b6f107da73c3ff26c243188f0ef2"
+      },
+      {
+        "record": "ADR-BDC-1102",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "23fa8afa7ac35333cfa4e7ccc3e9f2455284ef7940916c51ac427d61fee5c98c",
+        "context_sha256": "bdebf3c14ee0df08b6d2d99950e19efae20ab6e10439ab0dfe1d87c55b476f8a"
+      },
+      {
+        "record": "ADR-BDC-1103",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "f3a2b878af0356ed0441fb22ab7d39cc787cdb47b88ab91c26fee529b8bfbee8",
+        "context_sha256": "5029c21dbba7229b73e15b380318ab206e4f921b0a9faf3a0d0c959a42ba160f"
+      },
+      {
+        "record": "ADR-BDC-1104",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "2cc6e743fd43e908488d9972a2fb239d5a66cc9342fe1d15174f9bc11da324a3",
+        "context_sha256": "c7668b759bbd2fe0c432dcc001d7c3b50da08749f4b3c83d840054490489ad07"
+      },
+      {
+        "record": "ADR-BDC-1106",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "e845a044142962c26ef4c4b9c751ab07ef45b29f06739a0e57af2f13fa64a19f",
+        "context_sha256": "6ec3b579ff8c63d97391dcbcc3e73873d4d9fcf0ca3060cbf6969e300a79cb21"
+      },
+      {
+        "record": "ADR-BDC-1107",
+        "object_equal": true,
+        "attached_term_bodies_equal": true,
+        "object_sha256": "e95527886c334b7cf70e7b41ad8ff7d466aaded055b49d7036ea4462a873cb78",
+        "context_sha256": "1312fbce35d670da107145397dfdcbb3416c207472f27591ae096065241f9932"
+      }
+    ],
+    "preserved_full_scope_coverage": 36
+  },
+  "crosscheck_v1": {
+    "dry_success": true,
+    "actual_success": true,
+    "pairs": 86,
+    "requests": 11,
+    "skipped": [],
+    "covered_peer_ids": [
+      "ADR-BDC-1101",
+      "ADR-BDC-1102",
+      "ADR-BDC-1104",
+      "ADR-BDC-1105",
+      "ADR-BDC-1106",
+      "ADR-BDC-1107",
+      "NFR-BDC-1101",
+      "NFR-BDC-1102",
+      "NFR-BDC-1103",
+      "REQ-BDC-1101",
+      "REQ-BDC-1102",
+      "REQ-BDC-1103",
+      "REQ-BDC-1104",
+      "REQ-BDC-1105",
+      "REQ-BDC-1106",
+      "REQ-BDC-1107",
+      "REQ-BDC-1108",
+      "REQ-BDC-1109",
+      "REQ-BDC-1110",
+      "REQ-BDC-1111",
+      "REQ-BDC-1112",
+      "REQ-BDC-1113",
+      "REQ-BDC-1114",
+      "REQ-BDC-1115",
+      "REQ-BDC-1116",
+      "REQ-BDC-1117",
+      "REQ-BDC-1118",
+      "REQ-BDC-1119",
+      "REQ-BDC-1120",
+      "REQ-BDC-1121",
+      "REQ-BDC-1122",
+      "REQ-BDC-1123",
+      "REQ-BDC-1124",
+      "REQ-BDC-1125",
+      "REQ-BDC-1126",
+      "REQ-BDC-1127"
+    ],
+    "model": "jev-1.14.0",
+    "probabilities_are_leads_only": true,
+    "high_overlap_triage": "REQ1108 and1127 overlap is compatible architectural decision/operational requirement.",
+    "restriction_lead_triage": "REQ1118 Python thin-client restriction lead dismissed by whole-record reading; daemon remains persistence owner."
+  },
+  "crosscheck": {
+    "scope": "V2 changed6 peers; remaining30 peer results carried forward by equality",
+    "dry_success": true,
+    "actual_success": true,
+    "pairs": 20,
+    "requests": 3,
+    "skipped": [],
+    "covered_peer_ids": [
+      "ADR-BDC-1105",
+      "REQ-BDC-1105",
+      "REQ-BDC-1111",
+      "REQ-BDC-1120",
+      "REQ-BDC-1123",
+      "REQ-BDC-1126"
+    ],
+    "model": "jev-1.14.0",
+    "probabilities_are_leads_only": true,
+    "manual_triage": "All20 delta entries compared against whole changed objects and attached terms. No concrete duplicate, contradiction, gap, unnecessary restriction or source loss remains for ADR1103."
+  }
+}

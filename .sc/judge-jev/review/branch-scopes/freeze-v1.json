@@ -1,0 +1,32 @@
+{
+  "index": ".sc/judge-jev/review/branch-scopes/index.json",
+  "index_sha256": "5f905a2e54ec5add018c65a09b2f54474f6189315b372dccd26eaa044da410d1",
+  "definitions": ".sc/judge-jev/review/branch-scopes/definitions.ttl",
+  "definitions_sha256": "bb1fc06d696b4c8376eeb80b86e7c7fd59b9d884ca2a5bfc3832fdc3d957de42",
+  "definition_export": ".sc/judge-jev/review/branch-scopes/definitions-by-record.json",
+  "record_count": 37,
+  "normative_object_changes_from_previous_index": [
+    "ADR-BDC-1103",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1111",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127"
+  ],
+  "unchanged_objects": 25,
+  "unchanged_objects_and_contexts": 23,
+  "context_refresh": [
+    "REQ-BDC-1121",
+    "REQ-BDC-1123"
+  ],
+  "held_record": null,
+  "phase_accepted": false,
+  "source_commit": "abec669",
+  "definition_ruling": "01MAGP6EZSRSP62JC6EG05627C / 3e49dbc"
+}

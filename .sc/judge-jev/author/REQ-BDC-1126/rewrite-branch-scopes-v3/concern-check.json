@@ -1,0 +1,29 @@
+{
+  "record_id": "REQ-BDC-1126",
+  "concern": "Forwarding /v0 operations the daemon does not cache",
+  "statement_limit": 3,
+  "independent_duties": 3,
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. An operation is offered by bd when bd 1.4.2's spec (openapi.v0.yaml) defines it. These rules apply only to a request that has passed the daemon's mount, project (REQ-BDC-1105) and protocol validation; a request refused by that validation gets the refusal, not 404 or 503. (1) While bd is reachable, a request for an offered /v0 operation the daemon does not cache is forwarded to bd unchanged and bd's response is returned. (2) While bd is unreachable, such a request receives bd's 503 problem body with code db_unavailable (bd 1.4.2 spec: \"the database is unreachable\"). (3) A request for an operation bd 1.4.2's spec does not define receives bd's 404 problem body, whether or not bd is reachable. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+  },
+  "duties": [
+    {
+      "statement": 1,
+      "concern_fit": true,
+      "obligation": "One answer duty sourced from the unchanged forwarded request/response exchange, conditional on prior validation and reachability."
+    },
+    {
+      "statement": 2,
+      "concern_fit": true,
+      "obligation": "One specified unavailable response duty, conditional on prior validation and unreachability."
+    },
+    {
+      "statement": 3,
+      "concern_fit": true,
+      "obligation": "One specified undefined-operation response duty, conditional on prior validation."
+    }
+  ],
+  "precedence_check": "All three statements explicitly require prior mount, project and protocol validation. Validation refusals therefore fall outside all three response duties. No additional independent validation duty is introduced.",
+  "outcome": "pass intake"
+}

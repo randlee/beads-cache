@@ -1,0 +1,460 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "dry_run": true,
+    "results": [
+      {
+        "record": {
+          "id": "REQ-BDC-1124",
+          "kind": "req",
+          "source": {
+            "raptor_index": ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/index.json"
+          }
+        },
+        "tree": {
+          "id": "quality-req",
+          "sha256": "286dbbe508a84b04e12b5302bcce41ad9b19f2e3d115342e7c1a8c53bee9f1be",
+          "source": "shipped",
+          "path": ".codex/skills/judge-jev/assets/questions/quality-req.json"
+        },
+        "definitions": [
+          {
+            "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/name-format",
+            "term": "<db>@<branch>/<custom>",
+            "digest": "83adbfe6c6ed2c48a0e35e151343969503ca07de0b547a1e9575c66646e4e905"
+          },
+          {
+            "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/dolt-branch",
+            "term": "Dolt branch",
+            "digest": "c29259413ce5c392f5d281cb779fba228d3ccaea8f05928b9b02b9890161f188"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/1",
+            "term": "Dolt database",
+            "digest": "f5834065d181d5884ee6de5b41f537d6fb38ac9e6250da449ef70c5dd749f8ff"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/1",
+            "term": "bd",
+            "digest": "bca14f1d9da9cae780f39031f76892eab90e3da588d8d72b946efb52d965f729"
+          },
+          {
+            "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/bd-queries",
+            "term": "bd queries",
+            "digest": "f76378cd88bf9ceb29a566c2674af47945024914e42e007ba9e45438c6bb2d04"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/REQ-BDC-1105/7",
+            "term": "bd/Dolt server",
+            "digest": "d934b39375a008b0740a9caddf6b038e0c006e142bcd8bcb036cb4e0e64ec534"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/22",
+            "term": "bead",
+            "digest": "00c5566331f8702234e6bdfc3db48f503f60562c0e16afe3cc4658ebc35a0fb4"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/5",
+            "term": "cache",
+            "digest": "74abf99911b7aae47800e59d1a394d9a19bb4aea7547ccb374521602a01bc986"
+          },
+          {
+            "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+            "term": "conflict",
+            "digest": "4894371a062944bde1cc1118afdc13ec5dff881527b047814796db6b29f8dc37"
+          },
+          {
+            "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+            "term": "open conflict",
+            "digest": "0ac9fe496e39ebaaad185a033c5da6bbcc91ce248474a0eb2c417fea0badd53c"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/8",
+            "term": "outbox entry",
+            "digest": "06b806083284d9712510f55faf9aed9fb37c8a13ff16e48162f86c65911aadaa"
+          },
+          {
+            "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+            "term": "pending outbox entry",
+            "digest": "99f528308c8cd4366e2e83178d9243eec6b4f4032f3168ac5b3b1fabaf00ed6e"
+          },
+          {
+            "iri": "urn:judge-jev:definition:beads-cache/branch-scopes/registered-scope",
+            "term": "registered scope",
+            "digest": "af99689d3715b832b38c22eec0ad7d29c2132f72aa981dc7c4f1027346d1fdae"
+          },
+          {
+            "iri": "urn:judge-jev:definition:phase-e/shared/21",
+            "term": "scope",
+            "digest": "8efe417e0d2898106ca7e9e11657bd3d62c31e3a8862a4e70d296ce73680fb53"
+          }
+        ],
+        "wave": {
+          "node": "wave-1",
+          "per": "statement",
+          "requests": [
+            {
+              "statement": {
+                "index": 1,
+                "modal": "Must",
+                "text": "The cache MUST register a scope with a `<db>@<branch>/<custom>` name and a set of bd queries."
+              },
+              "request": {
+                "model": "jev-latest",
+                "state": {
+                  "item": {
+                    "id": "REQ-BDC-1124.s1",
+                    "title": "Registering and removing a named scope",
+                    "text": "{\n  \"statement\": {\n    \"index\": 1,\n    \"modal\": \"Must\",\n    \"text\": \"The cache MUST register a scope with a `<db>@<branch>/<custom>` name and a set of bd queries.\"\n  },\n  \"record\": {\n    \"id\": \"REQ-BDC-1124\",\n    \"title\": \"Registering and removing a named scope\",\n    \"status\": \"Approved\",\n    \"version\": \"1.0.0\",\n    \"created\": \"2026-12-23\",\n    \"last_updated\": \"2026-12-23\",\n    \"owner\": \"arch-bdc\",\n    \"supersedes\": null,\n    \"superseded_by\": null,\n    \"requirement_statement\": {\n      \"text\": \"\",\n      \"statements\": [\n        {\n          \"modal\": \"Must\",\n          \"text\": \"The cache MUST register a scope with a `<db>@<branch>/<custom>` name and a set of bd queries.\"\n        },\n        {\n          \"modal\": \"Must\",\n          \"text\": \"A CLI command MUST remove a registered scope.\"\n        },\n        {\n          \"modal\": \"Must\",\n          \"text\": \"After a scope is removed, the cache MUST drop each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it.\"\n        }\n      ]\n    },\n    \"rationale\": \"A registered scope names its database, branch and query set. Removing the registration releases its beads only after their work is complete and no other registered scope holds them.\",\n    \"success_criteria\": {\n      \"text\": \"\",\n      \"acceptance_criteria\": [\n        {\n          \"text\": \"Register a scope and inspect its database/branch/custom name and its set of bd queries.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"Remove a registered scope through a CLI command and inspect that the registration is absent.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"After removal, a bead held by no other registered scope is dropped once it has neither a pending outbox entry nor an open conflict.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"A bead remains stored while another registered scope holds it or while it has pending work or an open conflict.\",\n          \"checked\": false\n        }\n      ],\n      \"test_evidence\": []\n    },\n    \"dependencies\": {\n      \"text\": \"\",\n      \"requires\": [],\n      \"related\": []\n    },\n    \"product_applicability\": {\n      \"text\": \"\",\n      \"applies_to\": [],\n      \"does_not_apply_to\": []\n    },\n    \"implementation_notes\": {\n      \"text\": \"\",\n      \"key_considerations\": []\n    },\n    \"test_strategy\": {\n      \"text\": \"\",\n      \"test_types\": []\n    },\n    \"related_documents\": {\n      \"text\": \"\",\n      \"requirements\": [],\n      \"architecture_decisions\": [],\n      \"design_documents\": [],\n      \"work_items\": [],\n      \"external_references\": []\n    }\n  }\n}"
+                  },
+                  "definitions": [
+                    {
+                      "term": "<db>@<branch>/<custom>",
+                      "text": "A scope name whose db is the Dolt database name, branch is the Dolt branch name and custom is the custom scope name."
+                    },
+                    {
+                      "term": "Dolt branch",
+                      "text": "A branch of a Dolt database, rather than a Git branch."
+                    },
+                    {
+                      "term": "Dolt database",
+                      "text": "A named database of the bd/Dolt server that the daemon serves."
+                    },
+                    {
+                      "term": "bd",
+                      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+                    },
+                    {
+                      "term": "bd queries",
+                      "text": "The queries associated with a scope to select its beads."
+                    },
+                    {
+                      "term": "bd/Dolt server",
+                      "text": "One bd server whose Dolt databases are all served by one beads-cache daemon."
+                    },
+                    {
+                      "term": "bead",
+                      "text": "A bd issue."
+                    },
+                    {
+                      "term": "cache",
+                      "text": "The local beads-cache store used to answer operations and synchronize with bd."
+                    },
+                    {
+                      "term": "conflict",
+                      "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+                    },
+                    {
+                      "term": "open conflict",
+                      "text": "A recorded conflict that has not been resolved."
+                    },
+                    {
+                      "term": "outbox entry",
+                      "text": "A stored record of one local write and its current delivery or resolution state."
+                    },
+                    {
+                      "term": "pending outbox entry",
+                      "text": "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+                    },
+                    {
+                      "term": "registered scope",
+                      "text": "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache."
+                    },
+                    {
+                      "term": "scope",
+                      "text": "A configured filter selecting a subset of bd issues."
+                    }
+                  ]
+                },
+                "questions": {
+                  "obligations": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. How many independent obligations does this statement impose? Count distinct duties, not the parts specifying one duty. A duty to emit an output containing several named values is ONE obligation, whether or not a literal output format is given. Its content fields, their source clauses, and conditions specify that duty rather than add duties. For example, printing a name read from stdin, a timestamp and a status is one output duty; printing a value from a named file is one duty. Printing a line and deleting a file are TWO duties, even under one MUST or one concern. Count each separately required action or outcome; a shared source or purpose does not merge separate duties.",
+                    "criteria": {
+                      "1": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                      "2": "Two distinct duties, rather than two parts or properties of one output or action.",
+                      "3": "Three distinct duties, rather than three parts or properties of one output or action.",
+                      "4+": "Four or more distinct duties, rather than parts or properties of one output or action."
+                    }
+                  },
+                  "checkable": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. Can a tester decide whether this statement holds?",
+                    "criteria": {
+                      "yes": "Yes, by a test, a command run, or reading files.",
+                      "needs a measure": "A check exists only once a measure is stated.",
+                      "no": "Nothing could check it."
+                    }
+                  },
+                  "d_term_kind": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What kind of term in this statement is unclear?",
+                    "criteria": {
+                      "none": "Every term is common usage or defined in the record.",
+                      "project term defined in a linked record": "A project term defined in a record this one links. Acceptable.",
+                      "project term defined nowhere": "A project term defined neither here nor in a linked record. Fix: define it or link the record.",
+                      "vague qualifier": "A qualifier such as fast, clear or robust with no measure. Fix: replace it with a measure.",
+                      "undefined acronym": "An acronym that is never expanded or defined. Fix: define the acronym."
+                    }
+                  },
+                  "d_check_method": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What would check this statement?",
+                    "criteria": {
+                      "unit test": "A unit or integration test.",
+                      "CLI run": "Running a command and reading its output or exit code.",
+                      "inspection or grep": "Reading or searching files or output.",
+                      "needs a measure": "A check exists only once a number is given. Fix: add a threshold.",
+                      "none": "Nothing could check it. Fix: rewrite as an outcome."
+                    }
+                  }
+                }
+              },
+              "request_bytes": 7824
+            },
+            {
+              "statement": {
+                "index": 2,
+                "modal": "Must",
+                "text": "A CLI command MUST remove a registered scope."
+              },
+              "request": {
+                "model": "jev-latest",
+                "state": {
+                  "item": {
+                    "id": "REQ-BDC-1124.s2",
+                    "title": "Registering and removing a named scope",
+                    "text": "{\n  \"statement\": {\n    \"index\": 2,\n    \"modal\": \"Must\",\n    \"text\": \"A CLI command MUST remove a registered scope.\"\n  },\n  \"record\": {\n    \"id\": \"REQ-BDC-1124\",\n    \"title\": \"Registering and removing a named scope\",\n    \"status\": \"Approved\",\n    \"version\": \"1.0.0\",\n    \"created\": \"2026-12-23\",\n    \"last_updated\": \"2026-12-23\",\n    \"owner\": \"arch-bdc\",\n    \"supersedes\": null,\n    \"superseded_by\": null,\n    \"requirement_statement\": {\n      \"text\": \"\",\n      \"statements\": [\n        {\n          \"modal\": \"Must\",\n          \"text\": \"The cache MUST register a scope with a `<db>@<branch>/<custom>` name and a set of bd queries.\"\n        },\n        {\n          \"modal\": \"Must\",\n          \"text\": \"A CLI command MUST remove a registered scope.\"\n        },\n        {\n          \"modal\": \"Must\",\n          \"text\": \"After a scope is removed, the cache MUST drop each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it.\"\n        }\n      ]\n    },\n    \"rationale\": \"A registered scope names its database, branch and query set. Removing the registration releases its beads only after their work is complete and no other registered scope holds them.\",\n    \"success_criteria\": {\n      \"text\": \"\",\n      \"acceptance_criteria\": [\n        {\n          \"text\": \"Register a scope and inspect its database/branch/custom name and its set of bd queries.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"Remove a registered scope through a CLI command and inspect that the registration is absent.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"After removal, a bead held by no other registered scope is dropped once it has neither a pending outbox entry nor an open conflict.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"A bead remains stored while another registered scope holds it or while it has pending work or an open conflict.\",\n          \"checked\": false\n        }\n      ],\n      \"test_evidence\": []\n    },\n    \"dependencies\": {\n      \"text\": \"\",\n      \"requires\": [],\n      \"related\": []\n    },\n    \"product_applicability\": {\n      \"text\": \"\",\n      \"applies_to\": [],\n      \"does_not_apply_to\": []\n    },\n    \"implementation_notes\": {\n      \"text\": \"\",\n      \"key_considerations\": []\n    },\n    \"test_strategy\": {\n      \"text\": \"\",\n      \"test_types\": []\n    },\n    \"related_documents\": {\n      \"text\": \"\",\n      \"requirements\": [],\n      \"architecture_decisions\": [],\n      \"design_documents\": [],\n      \"work_items\": [],\n      \"external_references\": []\n    }\n  }\n}"
+                  },
+                  "definitions": [
+                    {
+                      "term": "<db>@<branch>/<custom>",
+                      "text": "A scope name whose db is the Dolt database name, branch is the Dolt branch name and custom is the custom scope name."
+                    },
+                    {
+                      "term": "Dolt branch",
+                      "text": "A branch of a Dolt database, rather than a Git branch."
+                    },
+                    {
+                      "term": "Dolt database",
+                      "text": "A named database of the bd/Dolt server that the daemon serves."
+                    },
+                    {
+                      "term": "bd",
+                      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+                    },
+                    {
+                      "term": "bd queries",
+                      "text": "The queries associated with a scope to select its beads."
+                    },
+                    {
+                      "term": "bd/Dolt server",
+                      "text": "One bd server whose Dolt databases are all served by one beads-cache daemon."
+                    },
+                    {
+                      "term": "bead",
+                      "text": "A bd issue."
+                    },
+                    {
+                      "term": "cache",
+                      "text": "The local beads-cache store used to answer operations and synchronize with bd."
+                    },
+                    {
+                      "term": "conflict",
+                      "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+                    },
+                    {
+                      "term": "open conflict",
+                      "text": "A recorded conflict that has not been resolved."
+                    },
+                    {
+                      "term": "outbox entry",
+                      "text": "A stored record of one local write and its current delivery or resolution state."
+                    },
+                    {
+                      "term": "pending outbox entry",
+                      "text": "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+                    },
+                    {
+                      "term": "registered scope",
+                      "text": "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache."
+                    },
+                    {
+                      "term": "scope",
+                      "text": "A configured filter selecting a subset of bd issues."
+                    }
+                  ]
+                },
+                "questions": {
+                  "obligations": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. How many independent obligations does this statement impose? Count distinct duties, not the parts specifying one duty. A duty to emit an output containing several named values is ONE obligation, whether or not a literal output format is given. Its content fields, their source clauses, and conditions specify that duty rather than add duties. For example, printing a name read from stdin, a timestamp and a status is one output duty; printing a value from a named file is one duty. Printing a line and deleting a file are TWO duties, even under one MUST or one concern. Count each separately required action or outcome; a shared source or purpose does not merge separate duties.",
+                    "criteria": {
+                      "1": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                      "2": "Two distinct duties, rather than two parts or properties of one output or action.",
+                      "3": "Three distinct duties, rather than three parts or properties of one output or action.",
+                      "4+": "Four or more distinct duties, rather than parts or properties of one output or action."
+                    }
+                  },
+                  "checkable": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. Can a tester decide whether this statement holds?",
+                    "criteria": {
+                      "yes": "Yes, by a test, a command run, or reading files.",
+                      "needs a measure": "A check exists only once a measure is stated.",
+                      "no": "Nothing could check it."
+                    }
+                  },
+                  "d_term_kind": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What kind of term in this statement is unclear?",
+                    "criteria": {
+                      "none": "Every term is common usage or defined in the record.",
+                      "project term defined in a linked record": "A project term defined in a record this one links. Acceptable.",
+                      "project term defined nowhere": "A project term defined neither here nor in a linked record. Fix: define it or link the record.",
+                      "vague qualifier": "A qualifier such as fast, clear or robust with no measure. Fix: replace it with a measure.",
+                      "undefined acronym": "An acronym that is never expanded or defined. Fix: define the acronym."
+                    }
+                  },
+                  "d_check_method": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What would check this statement?",
+                    "criteria": {
+                      "unit test": "A unit or integration test.",
+                      "CLI run": "Running a command and reading its output or exit code.",
+                      "inspection or grep": "Reading or searching files or output.",
+                      "needs a measure": "A check exists only once a number is given. Fix: add a threshold.",
+                      "none": "Nothing could check it. Fix: rewrite as an outcome."
+                    }
+                  }
+                }
+              },
+              "request_bytes": 7776
+            },
+            {
+              "statement": {
+                "index": 3,
+                "modal": "Must",
+                "text": "After a scope is removed, the cache MUST drop each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it."
+              },
+              "request": {
+                "model": "jev-latest",
+                "state": {
+                  "item": {
+                    "id": "REQ-BDC-1124.s3",
+                    "title": "Registering and removing a named scope",
+                    "text": "{\n  \"statement\": {\n    \"index\": 3,\n    \"modal\": \"Must\",\n    \"text\": \"After a scope is removed, the cache MUST drop each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it.\"\n  },\n  \"record\": {\n    \"id\": \"REQ-BDC-1124\",\n    \"title\": \"Registering and removing a named scope\",\n    \"status\": \"Approved\",\n    \"version\": \"1.0.0\",\n    \"created\": \"2026-12-23\",\n    \"last_updated\": \"2026-12-23\",\n    \"owner\": \"arch-bdc\",\n    \"supersedes\": null,\n    \"superseded_by\": null,\n    \"requirement_statement\": {\n      \"text\": \"\",\n      \"statements\": [\n        {\n          \"modal\": \"Must\",\n          \"text\": \"The cache MUST register a scope with a `<db>@<branch>/<custom>` name and a set of bd queries.\"\n        },\n        {\n          \"modal\": \"Must\",\n          \"text\": \"A CLI command MUST remove a registered scope.\"\n        },\n        {\n          \"modal\": \"Must\",\n          \"text\": \"After a scope is removed, the cache MUST drop each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it.\"\n        }\n      ]\n    },\n    \"rationale\": \"A registered scope names its database, branch and query set. Removing the registration releases its beads only after their work is complete and no other registered scope holds them.\",\n    \"success_criteria\": {\n      \"text\": \"\",\n      \"acceptance_criteria\": [\n        {\n          \"text\": \"Register a scope and inspect its database/branch/custom name and its set of bd queries.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"Remove a registered scope through a CLI command and inspect that the registration is absent.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"After removal, a bead held by no other registered scope is dropped once it has neither a pending outbox entry nor an open conflict.\",\n          \"checked\": false\n        },\n        {\n          \"text\": \"A bead remains stored while another registered scope holds it or while it has pending work or an open conflict.\",\n          \"checked\": false\n        }\n      ],\n      \"test_evidence\": []\n    },\n    \"dependencies\": {\n      \"text\": \"\",\n      \"requires\": [],\n      \"related\": []\n    },\n    \"product_applicability\": {\n      \"text\": \"\",\n      \"applies_to\": [],\n      \"does_not_apply_to\": []\n    },\n    \"implementation_notes\": {\n      \"text\": \"\",\n      \"key_considerations\": []\n    },\n    \"test_strategy\": {\n      \"text\": \"\",\n      \"test_types\": []\n    },\n    \"related_documents\": {\n      \"text\": \"\",\n      \"requirements\": [],\n      \"architecture_decisions\": [],\n      \"design_documents\": [],\n      \"work_items\": [],\n      \"external_references\": []\n    }\n  }\n}"
+                  },
+                  "definitions": [
+                    {
+                      "term": "<db>@<branch>/<custom>",
+                      "text": "A scope name whose db is the Dolt database name, branch is the Dolt branch name and custom is the custom scope name."
+                    },
+                    {
+                      "term": "Dolt branch",
+                      "text": "A branch of a Dolt database, rather than a Git branch."
+                    },
+                    {
+                      "term": "Dolt database",
+                      "text": "A named database of the bd/Dolt server that the daemon serves."
+                    },
+                    {
+                      "term": "bd",
+                      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+                    },
+                    {
+                      "term": "bd queries",
+                      "text": "The queries associated with a scope to select its beads."
+                    },
+                    {
+                      "term": "bd/Dolt server",
+                      "text": "One bd server whose Dolt databases are all served by one beads-cache daemon."
+                    },
+                    {
+                      "term": "bead",
+                      "text": "A bd issue."
+                    },
+                    {
+                      "term": "cache",
+                      "text": "The local beads-cache store used to answer operations and synchronize with bd."
+                    },
+                    {
+                      "term": "conflict",
+                      "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+                    },
+                    {
+                      "term": "open conflict",
+                      "text": "A recorded conflict that has not been resolved."
+                    },
+                    {
+                      "term": "outbox entry",
+                      "text": "A stored record of one local write and its current delivery or resolution state."
+                    },
+                    {
+                      "term": "pending outbox entry",
+                      "text": "An outbox entry in pending state, awaiting delivery and confirmation by bd."
+                    },
+                    {
+                      "term": "registered scope",
+                      "text": "A named set of bd queries for one Dolt database and Dolt branch, registered with the cache."
+                    },
+                    {
+                      "term": "scope",
+                      "text": "A configured filter selecting a subset of bd issues."
+                    }
+                  ]
+                },
+                "questions": {
+                  "obligations": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. How many independent obligations does this statement impose? Count distinct duties, not the parts specifying one duty. A duty to emit an output containing several named values is ONE obligation, whether or not a literal output format is given. Its content fields, their source clauses, and conditions specify that duty rather than add duties. For example, printing a name read from stdin, a timestamp and a status is one output duty; printing a value from a named file is one duty. Printing a line and deleting a file are TWO duties, even under one MUST or one concern. Count each separately required action or outcome; a shared source or purpose does not merge separate duties.",
+                    "criteria": {
+                      "1": "One duty, including the required parts, content, sources and conditions of a single output or action.",
+                      "2": "Two distinct duties, rather than two parts or properties of one output or action.",
+                      "3": "Three distinct duties, rather than three parts or properties of one output or action.",
+                      "4+": "Four or more distinct duties, rather than parts or properties of one output or action."
+                    }
+                  },
+                  "checkable": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. Can a tester decide whether this statement holds?",
+                    "criteria": {
+                      "yes": "Yes, by a test, a command run, or reading files.",
+                      "needs a measure": "A check exists only once a measure is stated.",
+                      "no": "Nothing could check it."
+                    }
+                  },
+                  "d_term_kind": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What kind of term in this statement is unclear?",
+                    "criteria": {
+                      "none": "Every term is common usage or defined in the record.",
+                      "project term defined in a linked record": "A project term defined in a record this one links. Acceptable.",
+                      "project term defined nowhere": "A project term defined neither here nor in a linked record. Fix: define it or link the record.",
+                      "vague qualifier": "A qualifier such as fast, clear or robust with no measure. Fix: replace it with a measure.",
+                      "undefined acronym": "An acronym that is never expanded or defined. Fix: define the acronym."
+                    }
+                  },
+                  "d_check_method": {
+                    "type": "choice",
+                    "instructions": "`item.text` is JSON: `statement` is one MUST or MUST NOT statement of the requirement record in `record`. Judge only `statement`; use `record` as context. What would check this statement?",
+                    "criteria": {
+                      "unit test": "A unit or integration test.",
+                      "CLI run": "Running a command and reading its output or exit code.",
+                      "inspection or grep": "Reading or searching files or output.",
+                      "needs a measure": "A check exists only once a number is given. Fix: add a threshold.",
+                      "none": "Nothing could check it. Fix: rewrite as an outcome."
+                    }
+                  }
+                }
+              },
+              "request_bytes": 7901
+            }
+          ],
+          "max_request_bytes": 24000
+        }
+      }
+    ]
+  }
+}

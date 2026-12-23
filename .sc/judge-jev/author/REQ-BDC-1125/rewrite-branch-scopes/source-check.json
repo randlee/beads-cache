@@ -1,0 +1,36 @@
+{
+  "new_record": "REQ-BDC-1125",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) bdc provides these bd commands with bd's arguments: create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list, label add/remove/list. (2) For each of those commands, bdc sends the same bd 1.4.2 /v0 HTTP messages bd sends, to a configured base URL that may be the daemon or a bd serve host, using the Dolt branch selected in the repository's .beads/ configuration. (3) For each of those commands, bdc's --json output equals bd 1.4.2's for the same state. Owner, 2026-12-23: \"Since we have client and server, our client cli 'bdc' is interchangeable with bd and could speak to host.\" (Sources: ANC-025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "statement_coverage": [
+    {
+      "statement": 1,
+      "concern": "The bdc client's bd-compatible command set",
+      "duty": "Expose the specified compatible command interface",
+      "serves_named_concern": true
+    },
+    {
+      "statement": 2,
+      "concern": "The bdc client's bd-compatible command set",
+      "duty": "Emit the compatible protocol messages with the specified destination and branch",
+      "serves_named_concern": true
+    },
+    {
+      "statement": 3,
+      "concern": "The bdc client's bd-compatible command set",
+      "duty": "Emit the compatible JSON output",
+      "serves_named_concern": true
+    }
+  ],
+  "command_definition": "The bd commands create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list and label add/remove/list.",
+  "reused_terms": [
+    "bdc",
+    "bd",
+    "/v0",
+    "bd serve",
+    "--json"
+  ],
+  "source_note": "Existing bdc provider describes its executable identity/purpose, without an only restriction; no provider wording is changed."
+}

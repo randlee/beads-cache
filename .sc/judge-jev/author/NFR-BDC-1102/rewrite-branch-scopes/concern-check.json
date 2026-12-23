@@ -1,0 +1,24 @@
+{
+  "record_id": "NFR-BDC-1102",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Two separate obligations, one statement each. (1) After a daemon crash and restart, every cached write (an admitted request to a cached write operation of REQ-BDC-1106) that was acknowledged to a client is still in the local store, with its outbox entry in the state it had before the crash. (2) After restart, outbox entries in state pending are delivered to bd under REQ-BDC-1109's rules; entries in state refused or conflict are not sent again (REQ-BDC-1109). (Sources: ANC-012, plan.md 3.3; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "concern": "Durability of acknowledged writes",
+  "statement_limit": 2,
+  "duties": [
+    {
+      "source_clause": 1,
+      "duty": "Preserve every acknowledged cached write with its outbox delivery state through a crash and restart.",
+      "single_obligation": "One durable output invariant over the write and its accompanying entry/state."
+    },
+    {
+      "source_clause": 2,
+      "duty": "Resume each outbox entry under REQ-BDC-1109 delivery rules for the preserved state.",
+      "single_obligation": "One recovery-policy duty; pending/refused/conflict cases are the existing rule inputs."
+    }
+  ],
+  "same_concern": true,
+  "within_limit": true,
+  "omitted_source_obligations": []
+}

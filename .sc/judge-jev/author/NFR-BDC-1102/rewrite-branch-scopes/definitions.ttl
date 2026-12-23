@@ -1,0 +1,43 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/3> ;
+    jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/6> ;
+    jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/8> ;
+    jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+    jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-2> ;
+    jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/NFR-BDC-1102/crash-state-3> ;
+    jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1108/branch-scopes/admitted-cached-write> ;
+    jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1> ;
+    jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+
+<urn:judge-jev:definition:beads-cache/NFR-BDC-1102/branch-scopes/acknowledged-cached-write> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/own/acknowledged-cached-write> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "acknowledged cached write" ;
+    jj:text "An admitted cached /v0 write for which a client has received an acknowledgement." .
+
+<urn:judge-jev:attachment:beads-cache/NFR-BDC-1102/branch-scopes/own/acknowledged-cached-write> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#NFR-BDC-1102> .
+

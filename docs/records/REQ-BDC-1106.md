@@ -1,14 +1,14 @@
-# Requirement: MVP operation set; unimplemented operations answer bd's 404
+# Requirement: Capabilities: cached operations plus bd's while online
 
 **Status:** Approved  
 **Version:** 1.0.0  
 **Created:** 2026-12-22  
-**Last Updated:** 2026-12-22  
+**Last Updated:** 2026-12-23  
 **Owner:** arch-bdc  
 
 ---
 
-## REQ-BDC-1106: MVP operation set; unimplemented operations answer bd's 404
+## REQ-BDC-1106: Capabilities: cached operations plus bd's while online
 
 **Status:** Approved  
 
@@ -16,18 +16,26 @@
 
 **MUST statements:**
 
-- `GET /v0/beads/context` MUST list exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`, `project.enforce`.
-- A `/v0` operation the daemon does not implement MUST be absent from the capabilities listed by `GET /v0/beads/context`.
-- A request to a `/v0` operation the daemon does not implement MUST receive bd's 404 problem body.
+- GET /v0/beads/context MUST advertise all cached capability tokens.
+- While the mount's transport is sc-bd-http and bd is reachable, GET /v0/beads/context MUST advertise every forwarded capability token in bd's context response.
+
+**MUST NOT statements:**
+
+- GET /v0/beads/context MUST NOT advertise any unimplemented cached behaviour token, even when bd reports it.
+
 
 ### Rationale
 
-ANC-007 and plan §3.6 define the advertised capabilities and the response to an unimplemented operation. project.enforce is advertised because the daemon refuses a mismatched Bd-Project-Id under REQ-BDC-1105; it does not add a separate HTTP operation.
+The cached token set lets bd clients discover the operations and argument behaviours the daemon implements. It includes search, combined update-and-claim, and title, id and no-assignee list filters. A client refuses search before dialing when issues.list.search is absent. The pinned bd query builder lowercases q; for id-shaped text it matches the exact id, an id prefix, a title substring or an external-reference substring, and otherwise matches a title substring or an id substring. This explains the search advertisement without adding query execution to this record's concern.
+
+Only a reachable HTTP upstream enables uncached forwarding. Its advertised tokens do not authorize advertising an unimplemented behaviour of a cached operation; those tokens remain excluded even when bd reports them. The served context route has no capability token. REQ-BDC-1126 governs forwarding.
+
 
 ### Success Criteria
 
 **Acceptance Criteria:**
 
-- [ ] GET /v0/beads/context lists exactly the sixteen named capabilities, including project.enforce.
-- [ ] An unimplemented /v0 operation is absent from the returned capability list.
-- [ ] A request to an unimplemented /v0 operation receives bd's 404 problem body.
+- [ ] With bd unreachable, the returned capability list contains all 28 cached capability tokens, including issues.list.search, issues.update.claim, issues.list.title, issues.list.ids and issues.list.noAssignee.
+- [ ] For each behaviour of a cached operation the daemon does not implement, its token is absent from the returned list; this also holds for a cached-operation behaviour token reported by bd while the mount uses sc-bd-http and bd is reachable.
+- [ ] With sc-bd-http selected and bd reachable, the returned list includes each bd-reported token for an operation forwarded under REQ-BDC-1126, together with the cached baseline.
+- [ ] The returned list contains no invented token for the context route.

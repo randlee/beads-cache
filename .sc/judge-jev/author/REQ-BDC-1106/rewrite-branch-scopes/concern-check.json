@@ -1,0 +1,54 @@
+{
+  "record_id": "REQ-BDC-1106",
+  "concern": "Which capabilities GET /v0/beads/context advertises",
+  "statement_limit": 2,
+  "duties": [
+    {
+      "statement": 1,
+      "duty": "Emit the cached capability tokens in the context advertisement",
+      "within_concern": true
+    },
+    {
+      "statement": 2,
+      "duty": "Emit every upstream context capability token while bd is reachable",
+      "within_concern": true
+    }
+  ],
+  "unrelated_duties": [],
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Two separate obligations, one statement each. (1) GET /v0/beads/context advertises the capability token bd 1.4.2's spec assigns to each of these cached operations that has one: issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related, dependencies list, issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove, issues add comment; plus project.enforce. (The context route itself is served but has no token.) (2) While bd is reachable, GET /v0/beads/context also advertises each capability token bd's own context reports. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+  },
+  "token_source": {
+    "repository": "/Users/randlee/github/beads",
+    "commit": "ce62805ad0bad50d7dd811df43b2e604117c28d7",
+    "path": "internal/httpapi/spec/openapi.v0.yaml",
+    "property": "ContextResponse.capabilities.description",
+    "tokens": [
+      "issues.list",
+      "issues.get",
+      "ready.list",
+      "ready.count",
+      "blocked.list",
+      "dependencies.blocking",
+      "issues.related",
+      "dependencies.list",
+      "issues.create",
+      "issues.batchCreate",
+      "issues.update",
+      "issues.claim",
+      "issues.claimNext",
+      "issues.release",
+      "issues.heartbeat",
+      "issues.batchClose",
+      "issues.close",
+      "issues.reopen",
+      "issues.delete",
+      "dependencies.add",
+      "dependencies.remove",
+      "issues.addComment",
+      "project.enforce"
+    ],
+    "context_has_no_token": true
+  }
+}

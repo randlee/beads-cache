@@ -1,0 +1,9 @@
+{
+  "record_id": "REQ-BDC-1120",
+  "outcome": "blocked",
+  "quality_pass": false,
+  "accepted": false,
+  "blocking_question": "May the source move the answer-from-file duty to the cached-operation record that owns response data, or explicitly classify it as rationale rather than a fifth normative duty? Otherwise supply a separate record ID for that duty.",
+  "concern_check": ".sc/judge-jev/author/REQ-BDC-1120/rewrite-branch-scopes/concern-check.json",
+  "reason": "Five independent duties exceed the hard four-statement ceiling; no record authored and no quality calls made."
+}

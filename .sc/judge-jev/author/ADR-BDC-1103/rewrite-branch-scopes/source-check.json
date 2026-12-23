@@ -1,0 +1,73 @@
+{
+  "record_id": "ADR-BDC-1103",
+  "concern": "Write path",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Decision: the cache is the local source of truth for its cached operations (REQ-BDC-1106); a cached write commits locally and a transactional outbox delivers it. A write the daemon forwards to bd (REQ-BDC-1126) is bd's and is not stored or queued locally (REQ-BDC-1127). Forces: bd is slow, VPN and Wi-Fi drop. Rejected: write-through to bd (blocks on bd), queue outside the transaction (loses writes on crash). Consequences. Positive: reads and writes answer without waiting on bd and keep working when the VPN or Wi-Fi drops; an acknowledged write survives a crash because the outbox row commits with it. Negative: bd sees local writes late, so other bd users read stale data until the pusher delivers; the cache can diverge from bd, which creates conflicts that someone must resolve; the outbox, pusher and conflict tables are code and storage the cache must own and test. (Sources: ANC-012; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "source_commit": "3e49dbc",
+  "scope": "Decision and both positive guarantees apply only to cached operations; forwarded writes remain bd-owned.",
+  "alternatives": [
+    "Write-through to bd: blocks on bd",
+    "Queue outside transaction: loses writes on crash"
+  ],
+  "render_count": 1,
+  "record_edits_after_draft": 0,
+  "reused_terms": [
+    {
+      "term": "bd",
+      "definition": "urn:judge-jev:definition:phase-e/shared/1",
+      "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase."
+    },
+    {
+      "term": "cache",
+      "definition": "urn:judge-jev:definition:phase-e/shared/5",
+      "text": "The local beads-cache store used to answer operations and synchronize with bd."
+    },
+    {
+      "term": "local store",
+      "definition": "urn:judge-jev:definition:phase-e/shared/6",
+      "text": "The local database in which beads-cache commits writes before their later delivery to bd."
+    },
+    {
+      "term": "durable outbox",
+      "definition": "urn:judge-jev:definition:phase-e/shared/7",
+      "text": "The database records of locally committed writes and their delivery or resolution states, persisted in the write transaction."
+    },
+    {
+      "term": "outbox entry",
+      "definition": "urn:judge-jev:definition:phase-e/shared/8",
+      "text": "A stored record of one local write and its current delivery or resolution state."
+    },
+    {
+      "term": "pusher",
+      "definition": "urn:judge-jev:definition:REQ-BDC-1109/1",
+      "text": "The component that delivers outbox entries to bd."
+    },
+    {
+      "term": "conflict",
+      "definition": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+      "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict."
+    },
+    {
+      "term": "cached /v0 read operations",
+      "definition": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/0",
+      "text": "The cached read operations of REQ-BDC-1106: context, issues list, issues get, ready list, ready count, blocked list, dependencies blocking, issue related and dependencies list."
+    },
+    {
+      "term": "cached /v0 write operations",
+      "definition": "urn:judge-jev:definition:beads-cache/NFR-BDC-1101/branch-scopes/1",
+      "text": "The cached write operations of REQ-BDC-1106: issues create, issues batch create, issues update (including claim), issues claim, issues claim next, issues release, issues heartbeat, issues batch close, issues close, issues reopen, issues delete, dependencies add, dependencies remove and issues add comment."
+    }
+  ],
+  "new_terms": [
+    {
+      "term": "cached operations",
+      "text": "The cached /v0 read operations and cached /v0 write operations of REQ-BDC-1106, rather than operations forwarded to bd."
+    },
+    {
+      "term": "cached write",
+      "text": "An admitted request to a cached /v0 write operation of REQ-BDC-1106 after the project check and local validation. Requests answered with 400, 404 or 409 are not admitted cached writes."
+    }
+  ]
+}

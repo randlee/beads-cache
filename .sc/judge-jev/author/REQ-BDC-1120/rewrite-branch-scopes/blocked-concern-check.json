@@ -1,0 +1,41 @@
+{
+  "record_id": "REQ-BDC-1120",
+  "concern": "SQLite file lifecycle per database",
+  "statement_limit": 4,
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Four separate obligations, one statement each. (1) Each mount (a Dolt database and branch, REQ-BDC-1105) has its own SQLite file in the data directory. (2) A mount's file is opened on the first request to a cached operation (REQ-BDC-1106) for that mount. (3) A mount's file is closed after 1 hour with no request to a cached operation for it. (4) A request to a cached operation for a mount whose file was closed reopens the file and is answered from it. Forwarded requests (REQ-BDC-1126) neither open nor keep open a mount's file. (Sources: decision D-4, bdc-49h.1, decided by the owner 2026-12-22; ANC-025; locked anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "outcome": "blocked at intake",
+  "independent_duties": [
+    {
+      "source_clause": 1,
+      "duty": "Each mount has a distinct SQLite file in the data directory.",
+      "concern_fit": true
+    },
+    {
+      "source_clause": 2,
+      "duty": "Open the file on the first cached request; forwarded requests do not trigger opening.",
+      "concern_fit": true
+    },
+    {
+      "source_clause": 3,
+      "duty": "Close the file after one hour without cached requests; forwarded requests do not reset this interval.",
+      "concern_fit": true
+    },
+    {
+      "source_clause": 4,
+      "duty": "Reopen the closed file on a subsequent cached request.",
+      "concern_fit": true
+    },
+    {
+      "source_clause": 4,
+      "duty": "Answer that request from that file.",
+      "concern_fit": true
+    }
+  ],
+  "boundary_assessment": "Forwarded requests neither opening nor keeping a file open qualifies the triggering events for the opening/idle-closing duties; it adds no new concern. The final source clause separately commands reopening a resource and answering a request from it. Keeping one statement would join distinct actions.",
+  "blocking_question": "May the source move the answer-from-file duty to the cached-operation record that owns response data, or explicitly classify it as rationale rather than a fifth normative duty? Otherwise supply a separate record ID for that duty.",
+  "draft_written": false,
+  "jev_calls": 0
+}

@@ -1,0 +1,50 @@
+{
+  "changed_objects_or_contexts": [
+    "REQ-BDC-1106",
+    "REQ-BDC-1125"
+  ],
+  "unchanged_objects_and_contexts": [
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127",
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107"
+  ],
+  "canonical_quality_contexts_still_equal_v2": [
+    "REQ-BDC-1105",
+    "REQ-BDC-1111"
+  ],
+  "1121context_still_equal_v1": true,
+  "v2_freeze": "freeze-v2.json",
+  "v3_freeze": "freeze.json"
+}

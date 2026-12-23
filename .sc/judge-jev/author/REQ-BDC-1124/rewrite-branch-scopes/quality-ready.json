@@ -1,0 +1,43 @@
+{
+  "record_id": "REQ-BDC-1124",
+  "outcome": "quality-ready",
+  "accepted": false,
+  "file": "docs/records/REQ-BDC-1124.md",
+  "sha256": "986451db9647172448086e8ac03ae1340b0dfbf6d976a13f604e19c1361f5ce7",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) A scope is registered with a name combining the Dolt database name, the Dolt branch and a custom name (<db>@<branch>/<custom>) and a set of bd queries. (2) A CLI command removes a registered scope. (3) After a scope is removed, the cache drops each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it. (Sources: ANC-022, ANC-023, ANC-024; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "index": ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/index.json",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/providers.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/definitions.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.97,
+  "borderline": false,
+  "comparable": true,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "selected_input_identity_verified_across_three_actual_runs": true,
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent coordinates review against final full corpus after all candidates are present."
+  },
+  "doctor": {
+    "file": ".sc/judge-jev/author/REQ-BDC-1124/rewrite-branch-scopes/doctor.json",
+    "errors": 0,
+    "warnings": "Only DEFINITION.RECORD_UNKNOWN on peers temporarily absent during parallel authoring; parent final full-corpus doctor still required."
+  },
+  "anchor_status": "Source-authorized draft; ANC-022..025 were proposed at authoring, not claimed locked."
+}

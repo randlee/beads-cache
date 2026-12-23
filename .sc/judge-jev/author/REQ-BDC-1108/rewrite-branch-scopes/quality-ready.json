@@ -1,0 +1,39 @@
+{
+  "record_id": "REQ-BDC-1108",
+  "outcome": "quality-ready",
+  "accepted": false,
+  "file": "docs/records/REQ-BDC-1108.md",
+  "sha256": "894e5ab31b1334727c493963cf4d0418220385bc12831521c93b62b7091fe4cc",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Three separate obligations, one statement each. (1) Every admitted request to a cached /v0 write operation (REQ-BDC-1106) is committed to the local store; a request refused with 400, 404 or 409 (project, validation or guard refusal) is not admitted and changes nothing. (2) It is answered without contacting bd. (3) Its outbox entry is inserted in the same transaction as the write. Forwarded writes are REQ-BDC-1126's. Owner, 2026-12-23: \"agents create bd, pour formula, list issue, check 'bd ready', claim, close, delete beads\" and uncached routes forwarded to bd while online. (Sources: ANC-007, ANC-021..025; route trace of bd 1.4.2 internal/httpclient.)"
+  },
+  "index": ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/index.json",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/providers.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/definitions.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.98,
+  "borderline": false,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "record_edits_after_judging": 0,
+  "quality_input_identity_verified": true,
+  "doctor": ".sc/judge-jev/author/REQ-BDC-1108/rewrite-branch-scopes/doctor.json",
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent coordinates fresh full-corpus cross-review after all branch/scope candidates exist."
+  },
+  "blocking_question": null
+}

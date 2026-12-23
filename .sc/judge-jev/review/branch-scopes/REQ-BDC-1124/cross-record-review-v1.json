@@ -1,0 +1,552 @@
+{
+  "record_id": "REQ-BDC-1124",
+  "snapshot": "frozen V1",
+  "complete": true,
+  "accepted": false,
+  "acceptance_eligible": false,
+  "compared_records": [
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107",
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1106",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127"
+  ],
+  "compared_peer_count": 36,
+  "index": ".sc/judge-jev/review/branch-scopes/index-v2.json",
+  "index_sha256": "8c66a4f486fb17b242c5b68edddc0826a0e05f4c92a254003c83d35326922ede",
+  "definitions": ".sc/judge-jev/review/branch-scopes/definitions-v2.ttl",
+  "definitions_sha256": "de0b288f18f833a5ffabdf98a78ac3239246f4898daf25187157a545005f2c6a",
+  "whole_records_read": 37,
+  "attached_definition_contexts_read": 37,
+  "pair_readings": [
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "ADR-BDC-1101",
+      "shared_concern": "platform origin",
+      "peer_imported_clauses": [
+        "Regenerate beads-cache from the sc-runtime v0.7.1 template. Keep the current crates only as references for working module implementations and tests. Abandon phase D, which uses the sc-runtime 0.5 scaffold on integrate/phase-d."
+      ],
+      "finding": "none",
+      "disposition": "The new domain lifecycle is compatible with a fresh sc-runtime scaffold and does not carry old application architecture or phase D into it.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "ADR-BDC-1102",
+      "shared_concern": "mount layout",
+      "peer_imported_clauses": [
+        "Serve bd's `/v0` API on one daemon, with a `/db/<name>` mount for each Dolt database."
+      ],
+      "finding": "none",
+      "disposition": "Database/branch/custom scope names coexist with the per-database mount and one-daemon topology; 1124 introduces no rival HTTP protocol or process-per-scope requirement.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "ADR-BDC-1103",
+      "shared_concern": "local truth and durable outbox",
+      "peer_imported_clauses": [
+        "Use the cache as the local source of truth for cached operations (REQ-BDC-1106). Commit each cached write to the local store and its durable outbox in the same transaction; the pusher delivers that write to bd. A write forwarded under REQ-BDC-1126 executes at bd without a local commit or outbox entry, as REQ-BDC-1127 specifies."
+      ],
+      "finding": "none",
+      "disposition": "The cache remains the source for cached operations while work is held. Removing finished unshared data after registration removal does not forward a cached write or remove its outbox atomicity guarantee.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "ADR-BDC-1104",
+      "shared_concern": "Dolt-shaped conflicts",
+      "peer_imported_clauses": [
+        "Store each conflict as base, ours and theirs, as Dolt does, and keep both versions until resolved. A conflicted create has no base: store its base as absent, never as a fabricated row."
+      ],
+      "finding": "none",
+      "disposition": "Open-conflict cleanup pins preserve both versions until resolution, including absent base for create collisions. No scope action requires fabricated base rows or last-writer-wins resolution.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "ADR-BDC-1105",
+      "shared_concern": "transport decision",
+      "peer_imported_clauses": [
+        "Use sc-bd-cli as the default transport to bd. Use sc-bd-http only for a configured remote bd server. The daemon never supervises bd serve."
+      ],
+      "finding": "none",
+      "disposition": "1124 does not require HTTP-only delivery, starting a local server or calling bd through Monty; default CLI and configured remote HTTP remain possible.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "ADR-BDC-1106",
+      "shared_concern": "shared crates",
+      "peer_imported_clauses": [
+        "Use sc-beads for the backend trait, sc-bd-cli for the CLI implementation and sc-bd-http for the HTTP implementation. Publish all three crates to crates.io for use by both beads-cache and btit. Make the backend trait async by default, with a sync feature."
+      ],
+      "finding": "none",
+      "disposition": "The scope registry is application domain state, not a requirement to merge transport crates, make the backend sync-only or withhold publication from btit.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "ADR-BDC-1107",
+      "shared_concern": "consumer neutrality and notification",
+      "peer_imported_clauses": [
+        "The conflict hook is a consumer extension point, like sc-cron jobs. A consumer configures the hook as an sc-invoke job and names the commands its Monty script may call through a generic run host function, using argv from configuration and never a shell.\n\nThe product ships no hook script, and product code names no consumer. The first consumer's hook remains in its agent tooling outside the product: it sends an agent message through monty-invoke and may render that message with sc-compose."
+      ],
+      "finding": "none",
+      "disposition": "Scope registration/removal introduces no product hook script, consumer-specific command or messaging requirement. Existing configured hooks remain independent of scope cleanup.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "NFR-BDC-1101",
+      "shared_concern": "cached responsiveness",
+      "peer_imported_clauses": [
+        "Requests to cached /v0 read operations MUST be answered from the local store without waiting on bd, including when bd is unreachable.",
+        "Requests to cached /v0 write operations MUST be answered from the local store without waiting on bd, including when bd is unreachable."
+      ],
+      "finding": "none",
+      "disposition": "Registration/removal and guarded cleanup add no obligation to wait on bd before answering a cached request.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "NFR-BDC-1102",
+      "shared_concern": "crash durability and cleanup",
+      "peer_imported_clauses": [
+        "After a daemon crash and restart, the local store MUST contain every acknowledged cached write with its outbox entry in its preserved state.",
+        "After restart, the daemon MUST process each outbox entry under REQ-BDC-1109's delivery rules for its preserved state."
+      ],
+      "finding": "none",
+      "disposition": "1124 drops an unshared bead only after pending/open-conflict pins clear; it does not require deleting outbox write/history records or losing their preserved crash state. Current scope membership and durable write records are distinct.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "NFR-BDC-1103",
+      "shared_concern": "testability",
+      "peer_imported_clauses": [
+        "Tests MUST drive logic with controlled inputs without sleeps, real time, races, event-loop ordering or load.",
+        "Each test MUST pass the same way on every run."
+      ],
+      "finding": "none",
+      "disposition": "Registration and cleanup predicates can be driven by controlled scope, outbox and conflict inputs; 1124 imposes no sleep, wall-clock or event-order dependency.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1101",
+      "shared_concern": "runtime ownership",
+      "peer_imported_clauses": [
+        "The beads-cache workspace MUST be generated from the sc-runtime v0.7.1 template with `just new` and variables `db=sqlite`, `mcp=true`, `cron=true` and `ui=none`.",
+        "The workspace's daemon, config, logging, transport and storage MUST come from sc-runtime crates rather than beads-cache code."
+      ],
+      "finding": "none",
+      "disposition": "Scope lifecycle is application domain behavior; 1124 does not require replacing sc-runtime daemon, config, logging, transport or storage.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1102",
+      "shared_concern": "bd pin and query vocabulary",
+      "peer_imported_clauses": [
+        "The store schema MUST be taken from bd v1.4.2.",
+        "The /v0 wire types MUST be generated from bd v1.4.2's `openapi.v0.yaml`.",
+        "The conformance fixtures MUST be bd v1.4.2's recorded `--json` output."
+      ],
+      "finding": "none",
+      "disposition": "The scope query set operates against pinned bd 1.4.2; registration metadata introduces no competing schema, wire-type or fixture provenance.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1103",
+      "shared_concern": "scope metadata versus bd table schema",
+      "peer_imported_clauses": [
+        "The store-sqlite migrations MUST reproduce the table and column names of bd v1.4.2 schema v74 for issues, dependencies, labels, comments, events, config, metadata and child_counters, except issues.is_blocked.",
+        "The store MUST NOT have an is_blocked column.",
+        "beads-cache MUST NOT ship a migration from the BD-CACHE v3 schema."
+      ],
+      "finding": "none",
+      "disposition": "Registering named scopes does not require changing any pinned bd table/column name or storing is_blocked, and does not introduce a v3 migration.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1104",
+      "shared_concern": "CLI administration versus bd wire API",
+      "peer_imported_clauses": [
+        "The daemon MUST serve `/v0` according to bd v1.4.2's `internal/httpapi/spec/openapi.v0.yaml`, including handshake `api_version` value `v0`, `wire_revision` value `2`, and `problem+json` error bodies.",
+        "Stock bd v1.4.2 `bd connect` MUST accept the daemon."
+      ],
+      "finding": "none",
+      "disposition": "1124 requires a CLI scope-removal command but does not require a new bd /v0 operation; it can coexist with the pinned bd wire API and stock-client handshake.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1105",
+      "shared_concern": "Dolt database/branch identity",
+      "peer_imported_clauses": [
+        "Each Dolt branch of each Dolt database MUST be served as one bd serve project at its branch mount roots.",
+        "Each request MUST be confined to the Dolt branch named by its mount root.",
+        "Except for healthz and context, the daemon MUST refuse a request whose present Bd-Project-Id names a different project with bd's problem body containing code invalid_argument and reason project_mismatch.",
+        "Exactly one daemon process MUST serve every database and branch of one bd/Dolt server through one loopback port."
+      ],
+      "finding": "none",
+      "disposition": "The registration name identifies db and Dolt branch consistently with branch-confined mount routing; default-branch mount aliases do not alter the explicit branch identity in scope names.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1106",
+      "shared_concern": "capabilities versus scope administration",
+      "peer_imported_clauses": [
+        "GET /v0/beads/context MUST advertise all cached capability tokens.",
+        "While bd is reachable, GET /v0/beads/context MUST advertise every capability token reported by bd's context response."
+      ],
+      "finding": "none",
+      "disposition": "The bd /v0 capability set and registry scope metadata are different surfaces; 1124 does not invent a context capability token or alter online upstream capability discovery.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1107",
+      "shared_concern": "CLI groups and scope removal",
+      "peer_imported_clauses": [
+        "`bdc` MUST expose the `bdc cache` command group.",
+        "`bdc` MUST expose the `bdc daemon` command group.",
+        "`bdc` MUST expose the bd-compatible command set specified by REQ-BDC-1125.",
+        "A stock bd CLI connected to the daemon with `bd connect` MUST execute every command in the bd-compatible command set."
+      ],
+      "finding": "none",
+      "disposition": "The bdc cache group provides a compatible location for the required scope-removal command. Removal is not added to the separate stock-bd-compatible command set.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1108",
+      "shared_concern": "cached writes and cleanup pins",
+      "peer_imported_clauses": [
+        "Every admitted cached /v0 write MUST be committed to the local store.",
+        "The daemon MUST answer an admitted cached /v0 write without contacting bd.",
+        "An admitted cached /v0 write's outbox entry MUST be inserted in the same transaction as the write."
+      ],
+      "finding": "none",
+      "disposition": "Cached /v0 writes retain their local commit/outbox atomicity. 1124 waits for pending/open-conflict pins to clear and makes no alternate local-write persistence path.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1109",
+      "shared_concern": "delivery completion and cleanup",
+      "peer_imported_clauses": [
+        "The pusher MUST deliver a pending outbox entry only after each earlier entry for the same issue and each entry it has an after-edge to is either confirmed by bd or in state `resolved`.",
+        "The pusher MUST send an outbox entry again on the next push if its delivery failed because bd was unavailable.",
+        "The pusher MUST NOT send an outbox entry again after bd refuses it or its precondition fails."
+      ],
+      "finding": "none",
+      "disposition": "Scope removal does not bypass ordering or resend terminal entries. A pending entry continues to prevent bead cleanup until the delivery state changes under 1109.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1110",
+      "shared_concern": "issue identifiers",
+      "peer_imported_clauses": [
+        "Each issue created locally MUST receive an id minted with bd's algorithm.",
+        "If bd refuses a create because it already holds that id, the cache MUST record the create as a conflict.",
+        "A locally minted id MUST NOT change after bd has accepted its create."
+      ],
+      "finding": "none",
+      "disposition": "Dropping an unshared finished bead is not remapping its identifier; registration names identify scopes rather than replacing issue IDs.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1111",
+      "shared_concern": "scope acquisition, retention and release",
+      "peer_imported_clauses": [
+        "A pull MUST store every bead returned by a registered scope\u2019s queries on that scope\u2019s Dolt branch and every bead in its offline read closure.",
+        "The cache MUST retain a bead stored for a registered scope while that scope remains registered, even after its queries stop returning the bead, unless bd reports the bead deleted.",
+        "When bd reports a bead deleted, the cache MUST remove that bead unless it has a pending outbox entry or an open conflict.",
+        "While a bead has a pending outbox entry or an open conflict, the cache MUST retain that bead."
+      ],
+      "finding": "none",
+      "disposition": "1111 owns acquired-query/offline-closure retention while registered, bd-deletion handling and pending/open-conflict retention. 1124 owns registration names, CLI removal and release after removal. Both preserve pins; scope-query omission alone does not satisfy removal. The bd-deletion exception belongs to 1111 and is not prohibited by 1124.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1112",
+      "shared_concern": "conflict retention",
+      "peer_imported_clauses": [
+        "For each conflict, the cache MUST store base, ours and theirs, with base absent for a conflicted create.",
+        "The cache MUST keep both versions until the conflict is resolved.",
+        "A resolution MUST choose ours, theirs or a merged row."
+      ],
+      "finding": "none",
+      "disposition": "1124 explicitly prevents cleanup while an open conflict remains. Thus both versions stay available until resolution; post-resolution cleanup of an unshared bead does not contradict until-resolved retention.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1113",
+      "shared_concern": "conflict hooks",
+      "peer_imported_clauses": [
+        "When a conflict hook job is configured, recording a conflict MUST run that job once with the conflict\u2019s database, issue id, base, ours and theirs, with base = null for a conflicted create.",
+        "When no conflict hook job is configured, recording a conflict MUST run no conflict hook job.",
+        "A conflict hook job that fails or times out MUST NOT stop outbox delivery."
+      ],
+      "finding": "none",
+      "disposition": "Scope removal neither records nor resolves a conflict and does not suppress its configured hook. Open-conflict pins preserve the bead while unresolved.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1114",
+      "shared_concern": "offline read inputs versus computed state",
+      "peer_imported_clauses": [
+        "The ready and blocked answers MUST be computed at read time from issues and dependencies.",
+        "The store MUST NOT keep materialized ready or blocked state."
+      ],
+      "finding": "none",
+      "disposition": "Scope metadata and stored issue/dependency inputs are not materialized ready/blocked answers; nothing in registration/removal requires such answer state to be stored.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1115",
+      "shared_concern": "backend contract",
+      "peer_imported_clauses": [
+        "The sc-beads crate MUST define the backend trait with methods `context`, `list_page`, `get_many`, `dependencies` and `apply`.",
+        "The backend trait\u2019s methods MUST be async (tokio) by default.",
+        "A blocking variant of the backend trait MUST exist only when the Cargo feature `sync` is enabled, as in sc-storage."
+      ],
+      "finding": "none",
+      "disposition": "The scope-lifecycle requirements do not redefine the shared backend trait, its async default or sync feature.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1116",
+      "shared_concern": "default CLI transport",
+      "peer_imported_clauses": [
+        "`sc-bd-cli` MUST implement the `sc-beads` backend trait by running the `bd` CLI with `--json`.",
+        "When no remote bd server URL is configured, the daemon MUST use `sc-bd-cli` as its transport to `bd`."
+      ],
+      "finding": "none",
+      "disposition": "Scope queries can use the selected backend transport; a cache administration CLI command is not a requirement to replace the default bd CLI backend.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1117",
+      "shared_concern": "remote transport",
+      "peer_imported_clauses": [
+        "`sc-bd-http` MUST implement the `sc-beads` backend trait over a remote `bd serve` `/v0` API.",
+        "The daemon MUST use `sc-bd-http` only when a remote bd server URL is configured.",
+        "The daemon MUST NOT start or supervise a `bd serve` process."
+      ],
+      "finding": "none",
+      "disposition": "A registered scope does not require an unconfigured HTTP backend or a supervised bd serve process; remote selection constraints remain intact.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1118",
+      "shared_concern": "component ownership",
+      "peer_imported_clauses": [
+        "The Python package MUST act as an HTTP client of the daemon's `/v0` API.",
+        "The Python package MUST NOT contain cache, store or sync logic."
+      ],
+      "finding": "none",
+      "disposition": "1124 assigns registration/storage/cleanup to the cache and requires a CLI command. It does not require the Python package to implement cache, store or sync logic; that package can remain a thin HTTP client.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1119",
+      "shared_concern": "admin operations and MCP derivation",
+      "peer_imported_clauses": [
+        "Every MCP tool exposed by the daemon MUST be generated from the typed admin operation list registered with sc-runtime."
+      ],
+      "finding": "none",
+      "disposition": "Scope administration can be a typed admin operation; if exposed as MCP tools those tools still derive from the registered typed list. 1124 requires no hand-written MCP tool.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1120",
+      "shared_concern": "file handle versus bead lifecycle",
+      "peer_imported_clauses": [
+        "Each Dolt database MUST have its own SQLite file in the data directory.",
+        "A Dolt database\u2019s SQLite file MUST be opened on the first request for that database.",
+        "A Dolt database\u2019s SQLite file MUST be closed after 1 hour with no request for that database.",
+        "A request for a Dolt database whose SQLite file was closed MUST reopen that file and be answered from it."
+      ],
+      "finding": "none",
+      "disposition": "Closing/reopening a per-database SQLite handle does not delete scope registrations or held beads. 1124 concerns membership/data cleanup, not whether a cached request opens a file. Cached-only qualification is a pending peer refresh, not an own-record conflict.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1121",
+      "shared_concern": "pending after-edge dependencies",
+      "peer_imported_clauses": [
+        "For each `/v0` write, the cache MUST record an after-edge from its outbox entry to the pending outbox create of every locally created issue it references, in the same transaction as the write.",
+        "An outbox entry with an after-edge to an entry in state `refused` or `conflict` MUST stay pending."
+      ],
+      "finding": "none",
+      "disposition": "An entry blocked by an after-edge stays pending and therefore pins its bead under 1124. Scope removal does not require removing after-edges or sending an entry early.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1122",
+      "shared_concern": "resolution and subsequent pending work",
+      "peer_imported_clauses": [
+        "Resolving a conflict MUST set its outbox entry to state resolved.",
+        "For each pending guarded outbox entry sent for the issue after resolving a conflict, its expected revision MUST equal theirs' revision if it is the first such entry, or the revision bd confirmed for the preceding guarded entry otherwise."
+      ],
+      "finding": "none",
+      "disposition": "Resolving a conflict clears its conflict state but any later pending guarded entry still prevents cleanup. Revision chaining and eventual unshared-bead cleanup remain separate duties.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1123",
+      "shared_concern": "refused claims and subsequent cleanup",
+      "peer_imported_clauses": [
+        "An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.",
+        "When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim\u2019s outbox entry to state `resolved`.",
+        "When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd\u2019s current row."
+      ],
+      "finding": "none",
+      "disposition": "The refused claim transitions its entry to resolved and refreshes its issue row; once no pending/conflict pin or other scope remains, ordinary scope cleanup may follow. 1124 does not create a conflict for a refused claim or change refusal handling. The absent-upstream-row peer fix is pending a final live delta.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1125",
+      "shared_concern": "client commands and selected branch",
+      "peer_imported_clauses": [
+        "`bdc` MUST provide the bd-compatible command set with bd 1.4.2's arguments.",
+        "For each command in the bd-compatible command set, `bdc` MUST send bd 1.4.2's `/v0` HTTP messages to the configured base URL using the selected Dolt branch.",
+        "For each command in the bd-compatible command set, `bdc`'s `--json` output MUST equal bd 1.4.2's `--json` output for the same state."
+      ],
+      "finding": "none",
+      "disposition": "The bd-compatible command set and its selected .beads/ branch can coexist with custom cache scope administration. A scope registration explicitly identifies its Dolt branch; 1124 does not change bd-compatible HTTP messages or JSON output.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1126",
+      "shared_concern": "proxy routes versus administration",
+      "peer_imported_clauses": [
+        "While bd is reachable, the daemon MUST answer each offered uncached /v0 request with bd's response obtained by forwarding that request unchanged to bd.",
+        "While bd is unreachable, an offered uncached /v0 request MUST receive bd's 503 problem body with code `db_unavailable`.",
+        "A request for an undefined /v0 operation MUST receive bd's 404 problem body whether or not bd is reachable."
+      ],
+      "finding": "none",
+      "disposition": "Scope registration/removal is not required to masquerade as an offered or undefined bd /v0 operation. Nothing in 1124 changes forwarding, offline 503, undefined 404 or validation ordering. The validation-precedence peer fix awaits final live comparison.",
+      "whole_record_and_attached_definitions_read": true
+    },
+    {
+      "candidate": "REQ-BDC-1124",
+      "peer": "REQ-BDC-1127",
+      "shared_concern": "forwarded effects versus scope pulls",
+      "peer_imported_clauses": [
+        "A forwarded write MUST NOT be committed to the local store.",
+        "A forwarded write MUST NOT be queued in the durable outbox."
+      ],
+      "finding": "none",
+      "disposition": "Registry metadata and later pulls are not committing a forwarded write in its handler. Scope lifecycle does not require a forwarded write to enter the local outbox.",
+      "whole_record_and_attached_definitions_read": true
+    }
+  ],
+  "source_coverage": [
+    {
+      "source_clause": 1,
+      "candidate_statement": 1,
+      "evidence": "Three separate obligations, one statement each. (1) A scope is registered with a name combining the Dolt database name, the Dolt branch and a custom name (<db>@<branch>/<custom>) and a set of bd queries. (2) A CLI command removes a registered scope. (3) After a scope is removed, the cache drops each bead it held once that bead has no pending outbox entry and no open conflict, unless another registered scope holds it. (Sources: ANC-022, ANC-023, ANC-024; anchors in docs/plans/phase-e/anchors.json.)",
+      "coverage": "Composite db@branch/custom name and associated bd query set are explicit; name-format definition expands all three fields."
+    },
+    {
+      "source_clause": 2,
+      "candidate_statement": 2,
+      "coverage": "A CLI command removes registered scope metadata; no command spelling absent from the source was invented."
+    },
+    {
+      "source_clause": 3,
+      "candidate_statement": 3,
+      "coverage": "After removal, every formerly held bead becomes eligible for cleanup only after pending/outbox and open-conflict guards clear and no other registered scope holds it."
+    }
+  ],
+  "findings": [],
+  "model_leads": [
+    {
+      "peer": "REQ-BDC-1112.s2",
+      "restriction_probability_sum": 0.53,
+      "disposition": "False restriction lead: open-conflict guard in candidate explicitly prevents removing unresolved conflict versions."
+    },
+    {
+      "peer": "REQ-BDC-1118.s2",
+      "restriction_probability_sum": 0.92,
+      "disposition": "Different subject/component: candidate assigns domain state to cache, not Python package. A thin HTTP Python client satisfies both."
+    }
+  ],
+  "definition_observations": [
+    {
+      "term": "registered scope",
+      "status": "semantically aligned",
+      "observation": "Two provider IRIs carry identical term/text/source; parent notified. No conflicting meaning or behavioral finding is inferred."
+    }
+  ],
+  "raw_paths": {
+    "dry_run": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1124/crosscheck-dry.json",
+    "actual": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1124/crosscheck.json"
+  },
+  "actual_comparisons": {
+    "pairs": 84,
+    "requests": 11,
+    "skipped": [],
+    "model": "jev-1.14.0"
+  },
+  "pending_final_delta_peers": [
+    "REQ-BDC-1120",
+    "REQ-BDC-1126",
+    "REQ-BDC-1123"
+  ],
+  "acceptance_note": "Full V1 review complete with no new findings. Parent will refresh the three owner-authorized peer changes on the final freeze before acceptance. No quality rerun or source edit was made."
+}

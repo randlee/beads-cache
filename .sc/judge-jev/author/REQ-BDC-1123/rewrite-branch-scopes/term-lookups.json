@@ -1,0 +1,56 @@
+[
+  {
+    "term": "bd",
+    "iri": "urn:judge-jev:definition:phase-e/shared/1",
+    "text": "The Beads issue tracker, pinned to release 1.4.2 for this phase.",
+    "source": "docs/plans/phase-e/plan.md"
+  },
+  {
+    "term": "local store",
+    "iri": "urn:judge-jev:definition:phase-e/shared/6",
+    "text": "The local database in which beads-cache commits writes before their later delivery to bd.",
+    "source": "docs/plans/phase-e/plan.md"
+  },
+  {
+    "term": "outbox entry",
+    "iri": "urn:judge-jev:definition:phase-e/shared/8",
+    "text": "A stored record of one local write and its current delivery or resolution state.",
+    "source": ".sc/judge-jev/batches/definition-rulings.json"
+  },
+  {
+    "term": "resolved",
+    "iri": "urn:judge-jev:definition:REQ-BDC-1109/resolved",
+    "text": "The outbox state in which an entry no longer blocks later entries for the same issue or entries with after-edges to it, even without bd confirmation.",
+    "source": "docs/plans/phase-e/plan.md"
+  },
+  {
+    "term": "/v0 write",
+    "iri": "urn:judge-jev:definition:phase-e/shared/v0-write",
+    "text": "An admitted request to a cached write operation in REQ-BDC-1106, after the project check and local validation. Requests answered with 400, 404 or 409 are not writes: they commit nothing and enqueue nothing. Forwarded writes are excluded.",
+    "source": "docs/plans/phase-e/record-briefs.json"
+  },
+  {
+    "term": "conflict",
+    "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
+    "text": "A conflict is bd rejecting a local write because the issue's revision has moved since the write's expected revision, including a create whose id bd already holds under REQ-BDC-1110. Writes that carry no expected revision, such as claims, never fail this precondition, so a refused claim is not a conflict.",
+    "source": "docs/plans/phase-e/record-briefs.json"
+  },
+  {
+    "term": "admitted /v0 claim",
+    "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim",
+    "text": "A claim that is an admitted /v0 write as REQ-BDC-1108 defines it, so it has passed the daemon\u2019s request validation, including the Bd-Project-Id check of REQ-BDC-1105.",
+    "source": "docs/plans/phase-e/record-briefs.json"
+  },
+  {
+    "term": "pending outbox entry",
+    "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2",
+    "text": "An outbox entry in pending state, awaiting delivery and confirmation by bd.",
+    "source": "docs/plans/phase-e/record-briefs.json"
+  },
+  {
+    "term": "open conflict",
+    "iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3",
+    "text": "A recorded conflict that has not been resolved.",
+    "source": "docs/plans/phase-e/record-briefs.json"
+  }
+]

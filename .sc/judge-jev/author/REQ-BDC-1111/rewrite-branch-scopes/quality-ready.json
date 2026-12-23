@@ -1,0 +1,39 @@
+{
+  "record_id": "REQ-BDC-1111",
+  "outcome": "quality-ready",
+  "accepted": false,
+  "file": "docs/records/REQ-BDC-1111.md",
+  "sha256": "52934a846f802bcbe1ade2bffbe278d13954c313dfadf5c806675cb088ff71f5",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Four separate obligations, one statement each. (1) A pull stores every bead a registered scope's queries return on that scope's Dolt branch, and every bead it needs to answer ready and blocked for such a bead offline: its blockers, ancestors and waits-for gate children, transitively. (2) A bead stored under (1) stays stored while its scope is registered, even after the scope's queries stop returning it; worked case: a bead in scope is closed in bd, drops out of the query, and stays stored with its closed state. (3) A bead that bd reports deleted is removed from the cache unless (4) keeps it. (4) A bead with a pending outbox entry or an open conflict stays stored until bd confirms the write or the conflict is resolved (owner decision D-7, 2026-12-22). (Sources: ANC-013, ANC-021, ANC-022; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "source_commit": "1b6fffa",
+  "index": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/index.json",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/providers.ttl"
+  ],
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1111/rewrite-branch-scopes/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.97,
+  "borderline": false,
+  "render_count": 1,
+  "record_edits_after_render": 0,
+  "record_edits_after_quality": 0,
+  "selected_input_identity_verified_across_three_actual_runs": true,
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent coordinates final full-corpus review after all candidates exist."
+  },
+  "blocking_question": null
+}

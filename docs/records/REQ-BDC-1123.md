@@ -18,11 +18,12 @@
 
 - An admitted /v0 claim made while bd is unreachable MUST be answered as successful from the local store.
 - When bd later refuses an admitted /v0 claim made while bd was unreachable, the cache MUST set the claim’s outbox entry to state `resolved`.
-- When bd refuses an admitted /v0 claim made while bd was unreachable, the cache MUST replace the local issue row with bd’s current row.
+- When bd refuses an admitted /v0 claim made while bd was unreachable and still holds the issue, the cache MUST replace the local issue row with bd’s current row.
+- When bd refuses an admitted /v0 claim made while bd was unreachable with `404 not_found`, the cache MUST remove the local issue row unless the issue has a pending outbox entry or an open conflict.
 
 ### Rationale
 
-ANC-012 and owner decision D-1 establish that an admitted offline claim stands locally. The owner’s words are “if claim succeeds offline, we move on.” A later refusal resolves the claim’s entry and replaces the local row with bd’s current row. REQ-BDC-1112 defines why a refused claim is not a conflict. The resolved state releases later entries under REQ-BDC-1109; an entry based on the refused claim can then meet bd’s newer revision and become a conflict under REQ-BDC-1112.
+ANC-012 and owner decision D-1 establish that an admitted offline claim stands locally: “if claim succeeds offline, we move on.” A later refusal resolves the entry. REQ-BDC-1112 explains why that refusal is not a conflict; REQ-BDC-1109 governs release of later entries. A 404 refusal reports a bd deletion, subject to REQ-BDC-1111’s retention rule for pending work and open conflicts.
 
 ### Success Criteria
 
@@ -30,4 +31,5 @@ ANC-012 and owner decision D-1 establish that an admitted offline claim stands l
 
 - [ ] With bd unreachable, an admitted /v0 claim returns success from the local store.
 - [ ] After bd refuses that claim, its outbox entry has state resolved.
-- [ ] When bd refuses that claim, the local issue row equals bd’s current row.
+- [ ] If bd still holds the issue when it refuses the claim, the local issue row equals bd’s current row.
+- [ ] If bd refuses the claim with 404 not_found, the local issue row is removed when there is no remaining pending outbox entry or open conflict; it remains while either retention condition holds.

@@ -1,0 +1,58 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/provider/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/REQ-BDC-1106/1> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1106> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/provider/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1106> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/provider/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/2> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1106> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/14> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1106> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/provider/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/1> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1106> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v2/0> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/own/0> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "cached capability tokens" ;
+    jj:text "The bd 1.4.2 capability tokens for implemented cached operations and behaviours: issues.list, issues.get, ready.list, ready.count, blocked.list, dependencies.blocking, issues.related, dependencies.list, issues.create, issues.batchCreate, issues.update, issues.claim, issues.claimNext, issues.release, issues.heartbeat, issues.batchClose, issues.close, issues.reopen, issues.delete, dependencies.add, dependencies.remove, issues.addComment, project.enforce, issues.list.search, issues.update.claim, issues.list.title, issues.list.ids, issues.list.noAssignee. The served context route has no capability token." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v2/1> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/own/1> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "unimplemented behaviour tokens" ;
+    jj:text "Capability tokens for behaviour the daemon does not implement, including any such behaviour of a cached operation even when bd reports the token." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v2/2> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/own/2> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "mount's transport" ;
+    jj:text "The bd backend selected for the addressed Dolt database-and-branch mount." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes-v2/3> a jj:Definition ;
+    jj:attachedTo <urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/own/3> ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "forwarded capability token" ;
+    jj:text "A capability token bd reports for an operation the daemon forwards under REQ-BDC-1126; behaviour tokens of cached operations are excluded." .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/own/0> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1106> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/own/1> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1106> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/own/2> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1106> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1106/branch-scopes-v2/own/3> a jj:Attachment ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1106> .
+

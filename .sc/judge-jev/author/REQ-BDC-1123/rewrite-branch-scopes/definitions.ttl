@@ -1,0 +1,38 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/0> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/1> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/1> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/6> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/2> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/8> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/3> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:REQ-BDC-1109/resolved> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/4> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:phase-e/shared/v0-write> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/5> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/6> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1123/boundary/admitted-claim> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/7> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/2> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .
+
+<urn:judge-jev:attachment:beads-cache/REQ-BDC-1123/branch-scopes/provider/8> a jj:Attachment ;
+    jj:definition <urn:judge-jev:definition:beads-cache/REQ-BDC-1111/r3/3> ;
+    jj:record <urn:raptor:repo:beads-cache#REQ-BDC-1123> .
+

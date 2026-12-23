@@ -1,0 +1,60 @@
+{
+  "record_id": "REQ-BDC-1111",
+  "outcome": "blocked",
+  "stage": "source-concern-check",
+  "record_written": false,
+  "jev_calls": 0,
+  "concern": "Which beads the cache stores",
+  "statement_limit": 4,
+  "source_duties": [
+    {
+      "source": "(1)",
+      "duty": "Store query-returned beads and their transitive offline read closure",
+      "within_concern": true
+    },
+    {
+      "source": "(2), stays stored",
+      "duty": "Retain a stored bead while its scope is registered even after query omission",
+      "within_concern": true
+    },
+    {
+      "source": "(2), synced in both directions",
+      "duty": "Keep the retained bead synchronized in both directions while its scope is registered",
+      "within_concern": false
+    },
+    {
+      "source": "(3)",
+      "duty": "Remove a bead bd reports deleted unless pending/conflict retention applies",
+      "within_concern": true
+    },
+    {
+      "source": "(4)",
+      "duty": "Retain pending-write or open-conflict beads until write confirmation or conflict resolution",
+      "within_concern": true
+    }
+  ],
+  "proposed_division": [
+    {
+      "record": "REQ-BDC-1111",
+      "concern": "Which beads the cache stores",
+      "source_duties": [
+        "(1)",
+        "(2) retention",
+        "(3)",
+        "(4)"
+      ],
+      "statement_count": 4
+    },
+    {
+      "record": null,
+      "concern": "Ongoing synchronization of retained scope beads",
+      "source_duties": [
+        "(2) bidirectional synchronization"
+      ],
+      "statement_count": 1,
+      "owner_supplies_id_or_identifies_existing_record": true
+    }
+  ],
+  "blocking_question": "May the explicit ongoing bidirectional-sync duty be placed in a separate owner-supplied record or an identified existing synchronization record, leaving REQ-BDC-1111 with the four storage duties?",
+  "reason": "Retaining a row and synchronizing it in both directions are independently required outcomes. The sync duty is outside the named storage-membership concern, and preserving all five duties as separate obligations exceeds the hard limit of four."
+}

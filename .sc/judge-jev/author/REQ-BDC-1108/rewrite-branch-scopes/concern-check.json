@@ -1,0 +1,23 @@
+{
+  "concern": "When a /v0 write is acknowledged",
+  "statement_limit": 3,
+  "source_duties": [
+    {
+      "n": 1,
+      "duty": "Commit each admitted cached write locally.",
+      "same_concern": true
+    },
+    {
+      "n": 2,
+      "duty": "Answer each admitted cached write without contacting bd.",
+      "same_concern": true
+    },
+    {
+      "n": 3,
+      "duty": "Commit the outbox entry in the write transaction.",
+      "same_concern": true
+    }
+  ],
+  "admission": "400/404/409 refusals classify requests outside admitted cached writes; their unchanged state is part of source-defined admission, not another independent duty.",
+  "forwarding": "Owned by REQ-BDC-1126, not omitted from the corpus."
+}

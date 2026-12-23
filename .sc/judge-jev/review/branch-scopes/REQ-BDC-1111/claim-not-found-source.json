@@ -1,0 +1,11 @@
+{
+  "repository": "randlee/beads",
+  "tag": "v1.4.2",
+  "commit": "ce62805ad0bad50d7dd811df43b2e604117c28d7",
+  "path": "internal/httpapi/spec/openapi.v0.yaml",
+  "operation": "POST /v0/beads/issues/{id}:claim",
+  "operationId": "claimIssue",
+  "response_404": {
+    "$ref": "#/components/responses/NotFound"
+  }
+}

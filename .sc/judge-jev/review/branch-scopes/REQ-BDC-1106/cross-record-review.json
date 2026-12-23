@@ -1,0 +1,594 @@
+{
+  "record_id": "REQ-BDC-1106",
+  "record": "REQ-BDC-1106",
+  "snapshot": "branch-scopes final V3",
+  "complete": true,
+  "review_complete_for_snapshot": true,
+  "accepted": false,
+  "status": "Complete V3 cross-record review; zero unresolved findings; parent owns phase acceptance",
+  "compared_records": [
+    "NFR-BDC-1101",
+    "NFR-BDC-1102",
+    "NFR-BDC-1103",
+    "REQ-BDC-1101",
+    "REQ-BDC-1102",
+    "REQ-BDC-1103",
+    "REQ-BDC-1104",
+    "REQ-BDC-1105",
+    "REQ-BDC-1107",
+    "REQ-BDC-1108",
+    "REQ-BDC-1109",
+    "REQ-BDC-1110",
+    "REQ-BDC-1111",
+    "REQ-BDC-1112",
+    "REQ-BDC-1113",
+    "REQ-BDC-1114",
+    "REQ-BDC-1115",
+    "REQ-BDC-1116",
+    "REQ-BDC-1117",
+    "REQ-BDC-1118",
+    "REQ-BDC-1119",
+    "REQ-BDC-1120",
+    "REQ-BDC-1121",
+    "REQ-BDC-1122",
+    "REQ-BDC-1123",
+    "REQ-BDC-1124",
+    "REQ-BDC-1125",
+    "REQ-BDC-1126",
+    "REQ-BDC-1127",
+    "ADR-BDC-1101",
+    "ADR-BDC-1102",
+    "ADR-BDC-1103",
+    "ADR-BDC-1104",
+    "ADR-BDC-1105",
+    "ADR-BDC-1106",
+    "ADR-BDC-1107"
+  ],
+  "index_sha256": "d4d303699cb076dbd400e9d376e963f55cfbc70bbae01e22c41726b9da32d8a8",
+  "definitions_sha256": "88f87ffb08ca86f9f8f2523010059e5ddf706add7d80cc30a1696d1234ed4659",
+  "context_policy": "Fresh review of all 37 whole imported objects, including metadata, statements, rationale, criteria and ADR context/decision/alternatives/consequences. All 312 attached term bodies (153 unique term/body pairs) manually read through frozen Raptor exports. Empty optional JSON fields carry no additional content. No peer Markdown used as context.",
+  "pair_readings": [
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "NFR-BDC-1101"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "The cached context read can return its fixed baseline and previously learned eligible HTTP-upstream tokens without a per-request upstream wait. REQ-1106 imposes no synchronous fetch or freshness bound. The prohibition on unimplemented cached-behaviour tokens is an output constraint and does not require waiting on bd.",
+      "full_object_read": true,
+      "attached_definitions_read": 5,
+      "full_object_sha256": "8a683b5fe1c92959df913fa79d1d593efec96fc5ef54b68109944a1b7d9648f4",
+      "attached_term_bodies_sha256": "c151339797e6b34aa80294ad099beb8890241bcd3355f1125a59101ec9a686a0",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "NFR-BDC-1102"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Crash preservation concerns acknowledged cached writes and outbox states; advertising a write capability does not alter that persistence contract.",
+      "full_object_read": true,
+      "attached_definitions_read": 9,
+      "full_object_sha256": "7abb7422e3d6925a0bc3a560542c46d34beeae81ee668b144f1589f73da9536c",
+      "attached_term_bodies_sha256": "7bcf2c0b738cabe752dffe861d1f9a981973741469197bdb6ab81a53ad45e4dd",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "NFR-BDC-1103"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Deterministic controlled-input testing applies to the online/offline capability cases without changing advertised content.",
+      "full_object_read": true,
+      "attached_definitions_read": 1,
+      "full_object_sha256": "491279f62ce744e55fd6a525145b985c22b0aef88969826056d27599cf8e1cdc",
+      "attached_term_bodies_sha256": "fd77994d66404b143b3a0948eefcb471c217a28d0fcd1fd2b808fff97c46197e",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1101"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Scaffold and framework provenance do not constrain the capability vocabulary.",
+      "full_object_read": true,
+      "attached_definitions_read": 6,
+      "full_object_sha256": "779450ef004752115f55359c05fa7fd3859c98d642efc7990285d3630140b510",
+      "attached_term_bodies_sha256": "6125667fdee57736e4c378ae99f3536f220b5b2103086638901a7f5339b09226",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1102"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "All 28 exact cached operation/behaviour tokens derive from pinned bd 1.4.2; its generated wire types and fixtures use the same version. The rationale query semantics follow the owner-designated pinned code authority rather than adding a query execution duty.",
+      "full_object_read": true,
+      "attached_definitions_read": 8,
+      "full_object_sha256": "390e3c41841ef6d0826701adb9b09aa94ed13be1b84f8746ced29e79c974629c",
+      "attached_term_bodies_sha256": "009b699273f565fdf57d65f73dc5f31b50db94c280e67803de6bc914dba10948",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1103"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Schema names and excluded stored is_blocked are separate from capability advertisement; blocked.list remains a computed read.",
+      "full_object_read": true,
+      "attached_definitions_read": 5,
+      "full_object_sha256": "2c8e559c71b06a3a592f07f34bd381dd0f8e57a8353ed606543f8d79e2dabf9b",
+      "attached_term_bodies_sha256": "af9c8eecb9d95a38e303333a9017754931cb38ae53dbd96785d84a4430e754a5",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1104"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Protocol conformance and accepted stock bd handshake coexist with the specific advertised cached tokens, conditional forwarded tokens and truthful cached-behaviour exclusions. No context-route token is invented.",
+      "full_object_read": true,
+      "attached_definitions_read": 9,
+      "full_object_sha256": "829c1eec4769f05b4f0b608f831d83292336fd8dc421fb998bacdd9e59d48653",
+      "attached_term_bodies_sha256": "5d9d74e03b59adfed981d684e7f809c63616951956ff4f16e6cd75c9790dca3a",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1105"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Context remains exempt from the Bd-Project-Id request guard, while project.enforce truthfully advertises the required check on non-exempt requests. HTTP-upstream selection is for the addressed database-and-branch mount, so the advertisement does not authorize cross-branch access.",
+      "full_object_read": true,
+      "attached_definitions_read": 14,
+      "full_object_sha256": "07779236a336306111ffa735a6ad4dc4e0d1b76a4d8feb16f6db0cbb7b31281e",
+      "attached_term_bodies_sha256": "0f8f6ab4f164aa3d048b4e13f6349972344e201869bf9c5f730517572bb6a4b8",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1107"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "The command set uses the advertised implemented search, update.claim and title/ids/noAssignee behaviours. Capability-dependent unsupported arguments may be refused under REQ-1125, while commands with valid supported arguments execute. No CLI group or stock-client execution obligation duplicates context advertisement.",
+      "full_object_read": true,
+      "attached_definitions_read": 8,
+      "full_object_sha256": "59d83ebf5e25efc56d531281e62b1dcd7d5bd951075e2370060d37778d16e308",
+      "attached_term_bodies_sha256": "c269320786200b3940e906dde01bc7478fe0014b462bee80fe1e58a30e0eef99",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1108"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Cached admission, commit and enqueue semantics apply behind the advertised cached write tokens. Refused requests do not contradict the existence of a capability.",
+      "full_object_read": true,
+      "attached_definitions_read": 7,
+      "full_object_sha256": "e71299edb87ea30da7bc050adcb635151b5954d59559bcf9ca27d91fe52c10d6",
+      "attached_term_bodies_sha256": "5b7c7ad954275a14c0fe49edfd1fe4b522a76f83f93de94aa3d976f042432db9",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1109"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Delivery ordering and retry policy operate after cached admission; advertising capabilities neither changes nor duplicates delivery rules.",
+      "full_object_read": true,
+      "attached_definitions_read": 8,
+      "full_object_sha256": "9784d214a0abe2b232d744477b8d0ed26bbb0eb566d7801109835a3b3c403ab2",
+      "attached_term_bodies_sha256": "f186d784816cf8c56f55e3fdcd5287874e8ee6924445f0b32b7a78fe151f3d0f",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1110"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "ID creation and collision behavior refine an advertised create operation without changing the token or requiring guaranteed success.",
+      "full_object_read": true,
+      "attached_definitions_read": 6,
+      "full_object_sha256": "d60b8eddd86a2fbec17720952c17bd8cd4f2b7d2325c00fa8c300b68e272d8b6",
+      "attached_term_bodies_sha256": "3b835d8ec78b482e13a0905475be51dc758d91c0f44677089218b31cbe372714",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1111"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Branch-specific retained query rows and offline read closure can serve the advertised cached list/search/get/ready/blocked operations. Tokens do not promise that every bd row is retained or prescribe freshness, and unimplemented argument behaviour remains excluded.",
+      "full_object_read": true,
+      "attached_definitions_read": 12,
+      "full_object_sha256": "e00ab7f241e94bce56f082c4da51e90416ccd06ab3b86e17511aa2a3498e7570",
+      "attached_term_bodies_sha256": "7ab3ec2a85ad279fb88463d866fb56f900db78239fe84f125e4f6ff4acfedcdb",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1112"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Conflict representation and resolution refine cached write outcomes, not capability availability.",
+      "full_object_read": true,
+      "attached_definitions_read": 10,
+      "full_object_sha256": "3b3064acd7cae3f2cc6ff0c7df81ab0a76603f476052060c88be558aefe1516c",
+      "attached_term_bodies_sha256": "d565c93cd4bcf6234569a2a14e54d59fcc476006a1a529a4d1e2cd7f09ad6e90",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1113"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Configured hook invocation is independent of the context token set; advertising cached write operations does not advertise a hook token.",
+      "full_object_read": true,
+      "attached_definitions_read": 7,
+      "full_object_sha256": "6c6fe719a3d98793de00c39aa13f179c746d2c787a4403863aa9d8eb7b765cae",
+      "attached_term_bodies_sha256": "bfacee677167d9713f0000a5ca22394a8aeed50e198613f0a5e167eb9a1f70e7",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1114"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Read-time ready/blocked computation implements the advertised ready/blocked capabilities consistently without stored is_blocked.",
+      "full_object_read": true,
+      "attached_definitions_read": 6,
+      "full_object_sha256": "cd50cbf247df3de9216758a5d96ed514086cf0537a118b5fa902fa630db5883c",
+      "attached_term_bodies_sha256": "8447a5a529c356a09d1622bef520d138293a47bd749d4121f7138b32c94cfe94",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1115"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "The backend trait includes context among its methods; the context method surface and the daemon advertised token contents are compatible. No crate or method-layout duty is added by the three advertisement statements.",
+      "full_object_read": true,
+      "attached_definitions_read": 5,
+      "full_object_sha256": "f288f9f28dfd2819eed6da205cc2afe6d12df644de015705701945b3ba4f6f19",
+      "attached_term_bodies_sha256": "dc7c84464cde49e4dd7d6e8ad27b1bf11373196a1520edfaa2000ab53eb6953a",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1116"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "The CLI remains default without a configured remote URL. REQ-1106 S2 requires a reachable sc-bd-http transport, so it does not force CLI to expose forwarded capabilities or forward uncached operations; cached tokens remain advertised.",
+      "full_object_read": true,
+      "attached_definitions_read": 7,
+      "full_object_sha256": "5d6a6b5cb56745d1941f91d7d121daae358edc3b4f7bfd184bd5bbfc68061a1b",
+      "attached_term_bodies_sha256": "66e54a88a7a8f74e29d830d65f91596480ed7063a96466d52bc1cb4984101b79",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1117"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Selecting HTTP only for a configured remote server and never supervising bd serve is consistent with S2 requiring that HTTP backend plus reachability before adding forwarded-operation tokens. No server-process action is implied by advertisement.",
+      "full_object_read": true,
+      "attached_definitions_read": 8,
+      "full_object_sha256": "8f7387df4354a7410035b1f0482ad77d1d33d7aed2044f466652ec8d97e5d839",
+      "attached_term_bodies_sha256": "fada6e8d1bb4b2c1f580dea71cd9b30d8425442d2602285ac4285acc052059f0",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1118"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Python is a thin daemon HTTP client; its prohibition on cache logic concerns client ownership, not daemon capability advertisement.",
+      "full_object_read": true,
+      "attached_definitions_read": 4,
+      "full_object_sha256": "23546d78cc81499f4315adb7f1829ed110dcc4cbc12c977326c4b25d461cb8b2",
+      "attached_term_bodies_sha256": "e8b986a19aaeafdcc96fd318d7ec0ec3383eb79de41abae6968e609301dcc711",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1119"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "MCP administrative tool generation and the bd context capability list are different interfaces; neither duplicates or displaces the other.",
+      "full_object_read": true,
+      "attached_definitions_read": 4,
+      "full_object_sha256": "ec82a56cb573433738f03f6f0dd4afb057bd1d63561282c0b59b1c5140175bd7",
+      "attached_term_bodies_sha256": "7105a23f9c53d0bf0ce6806e6c6c593f7d2ba1926476520b614f555c9fc8bce9",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1120"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Only cached requests drive the per-mount file lifecycle, with context included as a cached read. Context can open/reopen its mount file and advertise the baseline plus eligible upstream tokens; neither advertising nor rejecting an argument makes an uncached operation a file-lifecycle event.",
+      "full_object_read": true,
+      "attached_definitions_read": 7,
+      "full_object_sha256": "b365986f5dc0061c9252ed0ce54b089fb527d17142bab6768f0027fc4b27ad8a",
+      "attached_term_bodies_sha256": "1aec4bc48209ac56c0b16acfb92115bdf48ba60c6406cc62c6f9090aa721e8fb",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1121"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "After-edges apply to admitted cached writes by attached definition; advertising tokens adds no outbox dependency requirement and does not extend them to forwarding.",
+      "full_object_read": true,
+      "attached_definitions_read": 12,
+      "full_object_sha256": "f2c13df7974039e644ca3ab5135ba8a006ac2eee5ec4679e3e3120442ac5ec32",
+      "attached_term_bodies_sha256": "5eecb947d9c2e533e79739a91683bf7d6baefe4480fa10b5d9ecb3ec00a2ddd7",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1122"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Conflict resolution and guarded rebase apply to stored outbox entries; they do not change capability advertisement.",
+      "full_object_read": true,
+      "attached_definitions_read": 8,
+      "full_object_sha256": "2cfbccea74b39d5264ab5dc0eb1d2d460273ea8d0f6cae3f475e47b965d4f74b",
+      "attached_term_bodies_sha256": "70729b3319adc1ea0abd9b18bf2e2b078e9631d54a1967fc3da314316c9e2485",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1123"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Offline cached claims are advertised regardless of upstream reachability. Their later refusal, state resolved, row replacement or guarded deletion are compatible outcomes; a capability token does not guarantee bd acceptance or permanent row retention.",
+      "full_object_read": true,
+      "attached_definitions_read": 9,
+      "full_object_sha256": "8179c8cf7f36a2834f9b175b5132d4a8150875f3b59d9c7b6870c873caf34f5b",
+      "attached_term_bodies_sha256": "bb3dd182a54c15e9a19e92ebf6d33953139c961173a28b2350f6f77c2b757ec5",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1124"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Scope registration and eviction govern retained rows within a selected branch; no conflict with the context token union.",
+      "full_object_read": true,
+      "attached_definitions_read": 14,
+      "full_object_sha256": "5f401251e891ed0ede42ad5a2dcba06242517c1d2694e1a58c769381eb669786",
+      "attached_term_bodies_sha256": "c8fd5ea40af43747180e297bac388c7690ef3efe69e91668c2563318fe225b3e",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1125"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "The updated preflight duty allows GET context discovery before refusing a capability-dependent argument. All 28 implemented cached tokens enable their supported arguments; the explicit unimplemented-cached-behaviour exclusion makes unsupported arguments refuse with bd client text before the operation request. HTTP-forwarded capabilities are advertised only under the stated transport/reachability condition. Target bd serve hosts may advertise more than the daemon, without broadening cached implementation or forcing unsupported operations.",
+      "full_object_read": true,
+      "attached_definitions_read": 12,
+      "full_object_sha256": "9180a18b8c60e6eab393733257ed7a1582da2740842dbc5e810c50c15c57f6f7",
+      "attached_term_bodies_sha256": "0e08f500d3534f4de4095ecf523b858cb772a119744bf5a65567a7c2edc57cb3",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1126"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "The HTTP-reachable forwarding condition agrees exactly with advertisement of bd-reported forwarded-operation tokens. CLI/unreachable 503, undefined-operation 404 and prior mount/project/protocol validation remain response duties distinct from discovery. Cached-operation behaviours are not transformed into forwarding operations by an upstream token; S3 forbids falsely advertising their unsupported behaviours.",
+      "full_object_read": true,
+      "attached_definitions_read": 15,
+      "full_object_sha256": "e13a802c871b8520ac3c709bdf9db18115324fd6e90c69dccc9c650370c9942a",
+      "attached_term_bodies_sha256": "052384e76a0b87266774ff2589ea1a0fddfc8fa8a3d44ceed78b76824eb54c35",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "REQ-BDC-1127"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Conditional advertisement of forwarded writes does not promise local persistence or outbox durability. The no-local-commit/no-outbox forwarded path remains separate from the advertised cached baseline and its local persistence guarantees.",
+      "full_object_read": true,
+      "attached_definitions_read": 5,
+      "full_object_sha256": "f01b1366ef9a5a8b3e4b03a93b780f5a9c1b41bf1eab042da77126daba504cc8",
+      "attached_term_bodies_sha256": "7d79816759562eaa7ce7f5dd2b79c48690548dddd19539af1738f43851ed39e9",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "ADR-BDC-1101"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Fresh generation and legacy-reference limitations do not constrain capability advertisement.",
+      "full_object_read": true,
+      "attached_definitions_read": 5,
+      "full_object_sha256": "20a9ac7839b75ae8ccfbcd20db22ee0476ffca92c9630642b6eddcfe1ac1a883",
+      "attached_term_bodies_sha256": "3afe41cbfab476d12d8e224d0025f82c5b5029d1e9dd8f137c4d64fb07ba8a66",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "ADR-BDC-1102"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Per-database mounts and stock bd protocol use support context advertisement on each mount; branch refinement and default alias do not change token content.",
+      "full_object_read": true,
+      "attached_definitions_read": 10,
+      "full_object_sha256": "4b621de36dec7c60bc83190a7ca2c9fbfb0cdf695eb740d842504c35e9d33fdc",
+      "attached_term_bodies_sha256": "10bf911f95c49e638ff969378d788db2c0030d1764949b0d3ca9e67f71580530",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "ADR-BDC-1103"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "The cached local-source-of-truth decision and forwarded-write exception preserve the same cached/forwarded distinction; advertisement does not repeat transactional behavior.",
+      "full_object_read": true,
+      "attached_definitions_read": 11,
+      "full_object_sha256": "3aa8b1b6f5e232c9c079c84ceb1b1f9c770c9382e1088b7496ed2bdf2ef253e5",
+      "attached_term_bodies_sha256": "14e4cda7990806d2f7245891f98ad23e96dde9aebf7488956a1caed7dbd7bb2d",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "ADR-BDC-1104"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Preserving conflict versions and absent create bases is independent of context capability reporting.",
+      "full_object_read": true,
+      "attached_definitions_read": 9,
+      "full_object_sha256": "d48f5157bc9f8363f66c0772dbc0205aa72b35438e6df44e03e6b5b8718f66a0",
+      "attached_term_bodies_sha256": "60ffe886aaafffe3c48bc03c2c63ee521adbcdbdd793474a264d815cd794bee7",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "ADR-BDC-1105"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "The MVP CLI/default transport and HTTP-only remote forwarding align with S2. CLI can retain cached advertisement without forwarding; HTTP online adds only forwarded-operation tokens, and unsupported cached behaviour remains unadvertised even if upstream reports it. No bd server supervision is required.",
+      "full_object_read": true,
+      "attached_definitions_read": 14,
+      "full_object_sha256": "30a3996b934afbbc9045ac370a47b352ac5c8580ba629695eb22ebca2e2da5b1",
+      "attached_term_bodies_sha256": "bc0eae0262d7e644cc45e6c22bc6d48c3e2faf8a92155e9968cb496080711de6",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "ADR-BDC-1106"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Published shared crates and async/sync trait design do not duplicate or oppose the context response content.",
+      "full_object_read": true,
+      "attached_definitions_read": 8,
+      "full_object_sha256": "603833bd891041359f4237f4febd2c224f7b821dcd9354919fd584f2476b4a60",
+      "attached_term_bodies_sha256": "513f9951dfbfd98ab4143c2f6584b28f85aa8eae4e959155b6f624e5702fd233",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    },
+    {
+      "pair": [
+        "REQ-BDC-1106",
+        "ADR-BDC-1107"
+      ],
+      "result": "compatible; no concrete contradiction, overlap or source gap",
+      "reading": "Consumer-neutral configured hooks are separate from bd capability advertisement and require no product hook capability token.",
+      "full_object_read": true,
+      "attached_definitions_read": 15,
+      "full_object_sha256": "4c466b29d18ae747078ef267e4464d56979f2dbf800e6a6b38b3065c3925a842",
+      "attached_term_bodies_sha256": "d23c3723766b1e0885e9f04ba58a47ec4671e33d1cd187964b82eb7dc9c52228",
+      "source": ".sc/judge-jev/review/branch-scopes/index-v3.json full imported object; .sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json attached term/body list"
+    }
+  ],
+  "source_coverage": {
+    "source_batch": "3ee2a69 / 01MAGRGBQQWGZB26PH2HFFY2WX",
+    "client_preflight_source": "454b920",
+    "source_input": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/input.json",
+    "concern_check": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/concern-check.json",
+    "statement_limit": 3,
+    "obligations": [
+      {
+        "statement": 1,
+        "source": "The pinned bd vocabulary assigned to cached operations plus project.enforce and implemented behaviour tokens",
+        "coverage": "All 28 exact cached tokens, including issues.list.search, issues.update.claim, issues.list.title, issues.list.ids and issues.list.noAssignee. Served context has no capability token."
+      },
+      {
+        "statement": 2,
+        "source": "While mount transport is sc-bd-http and bd reachable, include each bd-reported token of an operation daemon forwards",
+        "coverage": "Both conditions explicit; forwarded capability token definition excludes cached-operation behaviour tokens."
+      },
+      {
+        "statement": 3,
+        "source": "Never advertise an unimplemented cached-operation behaviour, even when bd reports it",
+        "coverage": "Explicit MUST NOT, preserved as its own authorized duty; no source prohibition hidden or removed."
+      }
+    ],
+    "q_semantics": "Rationale only follows pinned sqlbuild/filter.go:68-77 code authority per 01MAGR5J0DBSZJ533G23G21HAJ; no query-execution duty added under advertisement concern.",
+    "client_preflight": "REQ-1125 permits GET context discovery before refusing missing-token arguments; operation request remains forbidden. This is compatible with truthful capability advertisement.",
+    "token_evidence": {
+      "pinned_bd_commit": "ce62805ad0bad50d7dd811df43b2e604117c28d7",
+      "spec_copy": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/openapi.v0.yaml",
+      "query_builder_copy": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/filter.go",
+      "command_route_trace": ".sc/judge-jev/review/branch-scopes/ADR-BDC-1105/bd-1.4.2-command-route-trace.json"
+    },
+    "frozen_A_equals_quality_candidate": true
+  },
+  "findings": [],
+  "unresolved_findings": 0,
+  "probability_leads": [],
+  "crosscheck": {
+    "success": true,
+    "dry_run": false,
+    "pairs": 87,
+    "requests": 11,
+    "skipped": [],
+    "unique_peers": 36,
+    "policy": "Probability leads only; every peer manually reviewed regardless of probability."
+  },
+  "source_fixes_reviewed": [
+    {
+      "record": "REQ-BDC-1125",
+      "status": "resolved in source 454b920; no REQ1106 conflict",
+      "resolution": "GET context discovery is permitted before argument refusal, while the operation request is not."
+    },
+    {
+      "record": "REQ-BDC-1106",
+      "status": "resolved in owner-authorized source 3ee2a69",
+      "resolution": "Three independent same-concern duties; quality yes/yes/yes without subsequent edits; preserved no-runs and diagnostic evidence from former source."
+    }
+  ],
+  "lineage": {
+    "V1": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1106/cross-record-review-v1.json",
+    "V2": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1106/cross-record-review-v2.json",
+    "V2_sha256": "46cfa45f773e696a14b496704592277cd40d5c8f0af33bf9676eada2891bc20e",
+    "V3_review": "Fresh all-peer review required because A changed; no V2 pair conclusions accepted merely by equality."
+  },
+  "quality_ready_manifest": ".sc/judge-jev/author/REQ-BDC-1106/rewrite-branch-scopes-v3/quality-ready.json",
+  "quality_reruns_during_review": 0,
+  "rawpaths": {
+    "dry_run": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1106/dry-run-v3.json",
+    "actual_crosscheck": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1106/crosscheck-v3.json",
+    "index": ".sc/judge-jev/review/branch-scopes/index-v3.json",
+    "definitions": ".sc/judge-jev/review/branch-scopes/definitions-v3.ttl",
+    "attached_definition_export": ".sc/judge-jev/review/branch-scopes/definitions-by-record-v3.json",
+    "freeze": ".sc/judge-jev/review/branch-scopes/freeze.json",
+    "prior_V2": ".sc/judge-jev/review/branch-scopes/REQ-BDC-1106/cross-record-review-v2.json"
+  }
+}

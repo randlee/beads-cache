@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "error": null,
+  "data": {
+    "kind": "index",
+    "path": ".sc/judge-jev/review/branch-scopes/index-v3.json",
+    "sha256": "d4d303699cb076dbd400e9d376e963f55cfbc70bbae01e22c41726b9da32d8a8"
+  }
+}

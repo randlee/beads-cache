@@ -1,0 +1,27 @@
+@prefix jj: <urn:judge-jev:ontology#> .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "capability token" ;
+    jj:text "A capability name in the capabilities array of a bd 1.4.2 context response." .
+
+<urn:judge-jev:definition:beads-cache/REQ-BDC-1106/branch-scopes/2> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "bd's context response" ;
+    jj:text "The response bd gives to GET /v0/beads/context." .
+
+<urn:judge-jev:definition:phase-e/REQ-BDC-1106/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/record-briefs.json" ;
+    jj:term "GET /v0/beads/context" ;
+    jj:text "The HTTP request that returns the daemon capability list." .
+
+<urn:judge-jev:definition:phase-e/shared/1> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "bd" ;
+    jj:text "The Beads issue tracker, pinned to release 1.4.2 for this phase." .
+
+<urn:judge-jev:definition:phase-e/shared/14> a jj:Definition ;
+    jj:source "docs/plans/phase-e/plan.md" ;
+    jj:term "sc-bd-http" ;
+    jj:text "The crate implementing the shared backend trait over a configured remote bd HTTP server." .
+

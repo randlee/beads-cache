@@ -1,0 +1,47 @@
+{
+  "record_id": "REQ-BDC-1125",
+  "outcome": "quality-ready",
+  "provisional_only": true,
+  "accepted": false,
+  "file": "docs/records/REQ-BDC-1125.md",
+  "sha256": "9f5066c4562de831848a6b2e26e1d1fb4b85502723917e0800dbea78e9373034",
+  "source": {
+    "prd": "docs/plans/phase-e/plan.md",
+    "clause": "Four separate obligations, one statement each. (1) bdc provides these bd commands with bd 1.4.2's arguments: create (including --file), show, list, search, ready (including --claim), blocked, update (including --claim), unclaim, heartbeat, close, reopen, delete, dep add/remove/list, comments add/list, label add/remove/list. (2) For each of those commands with arguments the target supports, bdc sends the same bd 1.4.2 /v0 HTTP messages bd sends, to a configured base URL that may be the daemon or a bd serve host, using the Dolt branch selected in the repository's .beads/ configuration. (3) For an argument that needs a capability token the target's context does not advertise, bdc refuses the command without sending the command's operation request (the GET /v0/beads/context capability handshake is permitted, as bd 1.4.2's client does it), with the message bd 1.4.2's client gives. (4) For each of those commands, bdc's --json output equals bd 1.4.2's for the same state. Owner, 2026-12-23: \"Since we have client and server, our client cli 'bdc' is interchangeable with bd and could speak to host.\" (Sources: ANC-025; route trace of bd 1.4.2 internal/httpclient; anchors in docs/plans/phase-e/anchors.json.)"
+  },
+  "owner_clarification": "454b920 / 01MAGRAN9056Y24128VSTE6BZV",
+  "index": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/index.json",
+  "index_sha256": "8492b36bfe35606e01b7a0b9c31da804339673764b847d20cc81faadde371ade",
+  "gate": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/gate.json",
+  "definitions": [
+    ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/definitions.ttl",
+    ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/providers.ttl"
+  ],
+  "definitions_sha256": {
+    "definitions.ttl": "ef5660a947ed04e031bfe0313fcafa68e5595701fec7ef16559e1d5f049124e9",
+    "providers.ttl": "efe0844fd0454ee2692747f69b3705172c008ba2e8a263b41d1ed8fabcfb2e5f"
+  },
+  "raw_results": [
+    ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/r1.json",
+    ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/r2.json",
+    ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/r3.json"
+  ],
+  "verdicts": [
+    "yes",
+    "yes",
+    "yes"
+  ],
+  "lowest_gating_median": 0.91,
+  "borderline": false,
+  "comparable": true,
+  "render_count": 1,
+  "record_edits_after_quality": 0,
+  "input_identity_verified": true,
+  "input_identity_evidence": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/input-identity.json",
+  "cross_record_review": {
+    "complete": false,
+    "reason": "Parent coordinates final V3 after REQ-BDC-1106 and REQ-BDC-1125 are quality-ready; prior V2 evidence retained."
+  },
+  "blocking_question": null,
+  "doctor": ".sc/judge-jev/author/REQ-BDC-1125/rewrite-branch-scopes-v2/doctor.json"
+}

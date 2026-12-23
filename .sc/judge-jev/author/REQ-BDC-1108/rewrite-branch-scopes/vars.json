@@ -1,0 +1,9 @@
+{
+  "id": "REQ-BDC-1108",
+  "title": "/v0 writes commit locally without contacting bd",
+  "status": "Approved",
+  "version": "1.0.0",
+  "created": "2026-12-22",
+  "last_updated": "2026-12-23",
+  "owner": "arch-bdc"
+}
