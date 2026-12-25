@@ -132,6 +132,7 @@ KIT = "sc-publish kit, frozen upstream"
 TRACKER = "tracker data: the issue tracker's records, not product"
 HISTORY = "a historical record (ADR-BDC-0010)"
 GENERATED = "generated"
+PLANNING = "planning provenance: owner discussion and design history, not product"
 
 # The declared out-of-scope list (ADR-BDC-0012 Amendment 2): (pattern, reason).
 # A pattern ending in `/` is a directory prefix, one with `*` an fnmatch glob on
@@ -161,6 +162,9 @@ OUT_OF_SCOPE: tuple[tuple[str, str], ...] = (
     ("docs/consumer-preflight-and-docli.md", KIT),
     ("docs/sprints/fix-homebrew-formula-bundled-paths-tojson.md", KIT),
     (".beads/", TRACKER),
+    # Phase E architect ruling 2026-12-22: planning may preserve verbatim
+    # consumer discussion. Product records under docs/records/ stay scanned.
+    ("docs/plans/", PLANNING),
     ("CHANGELOG.md", HISTORY),
     ("Cargo.lock", GENERATED),
 )

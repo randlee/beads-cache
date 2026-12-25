@@ -685,19 +685,13 @@ mod tests {
 
 #[cfg(all(test, unix))]
 mod unix_tests {
-    #![expect(
-        clippy::unwrap_used,
-        reason = "test code: a failed unwrap is a test failure"
-    )]
-
     use std::os::unix::fs::PermissionsExt as _;
 
     use super::*;
 
     fn interpreter(dir: &Path) -> PathBuf {
         let path = dir.join("python");
-        std::fs::write(&path, "#!/bin/sh\nexit 0\n").unwrap();
-        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+        crate::test_script::write(&path, "#!/bin/sh\nexit 0\n");
         path
     }
 

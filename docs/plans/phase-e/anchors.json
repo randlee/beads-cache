@@ -1,0 +1,1130 @@
+{
+  "schema": "plan-anchoring/anchors/1",
+  "plan": "phase-e",
+  "intent_ref": "docs/plans/phase-e/intent.md",
+  "anchors": [
+    {
+      "id": "ANC-001",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "The beads-cache workspace is generated from the sc-runtime v0.7.1 template with just new; its daemon, config, logging, transport and storage come from sc-runtime crates, not from beads-cache code.",
+      "quote": "I am taking moving to full sc-runtime tokio app. I would generate scaffolding",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:07+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        },
+        {
+          "at": "2026-12-22T23:59:00+00:00",
+          "event": "revised",
+          "status": "locked",
+          "note": "v0.7.0 -> v0.7.1; owner Rand: \"1. yes\" (approve ANC-001 v2)"
+        }
+      ]
+    },
+    {
+      "id": "ANC-002",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "No phase E bead merges integrate/phase-d or carries its sc-runtime 0.5 scaffold into develop; integrate/phase-d is read as reference only.",
+      "quote": "Abandon phase-d",
+      "kind": "prohibition",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:07+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-003",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "beads-cache pins bd 1.4.2: the store schema, the /v0 wire types and the conformance fixtures are taken from bd v1.4.2.",
+      "quote": "Upgrade to 1.4.2 (released today)",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:07+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-004",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "The store-sqlite migrations must reproduce the bd v1.4.2 schema (v74) table and column names; beads-cache must not ship a migration from the BD-CACHE v3 schema.",
+      "quote": "Don't worry about current schema (migration). Current schema is reference only. I would match bd schema.",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:07+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:31:16+00:00",
+          "event": "updated",
+          "fields": [
+            "statement"
+          ],
+          "previous_statement": "The store-sqlite migrations reproduce the bd v1.4.2 schema (v74) table and column names; no migration from the BD-CACHE v3 schema exists."
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-005",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "The daemon must serve bd's /v0 HTTP API as defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml, so that stock bd connect accepts it.",
+      "quote": "Do we could implement the same http Openapi interface?",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:07+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:31:16+00:00",
+          "event": "updated",
+          "fields": [
+            "statement"
+          ],
+          "previous_statement": "The daemon serves bd's /v0 HTTP API as defined by bd v1.4.2 internal/httpapi/spec/openapi.v0.yaml, so stock bd connect works against it."
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-006",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "Each Dolt database is served under its own bd connect mount root /db/<name>, behaving as one bd serve project, including the Bd-Project-Id check.",
+      "quote": "Look at how bd does this (same design)",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:07+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-007",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "A /v0 operation the daemon neither caches nor can forward to bd must answer with bd's 404 problem body.",
+      "quote": "Error for mvp | Owner 2026-12-23: uncached routes forwarded to bd while online.",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:07+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        },
+        {
+          "at": "2026-12-23T03:00:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "forwarding model; owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
+        }
+      ]
+    },
+    {
+      "id": "ANC-008",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "The bdc CLI must offer bd's commands for the agent working set, sending bd's /v0 messages to the daemon or a bd host.",
+      "quote": "revisit the cli and normalize it with bd as much as possible. We will need to support bd create and a few other commands. | Since we have client and server, our client cli 'bdc' is interchangeable with bd and could speak to host. Our server has a 'bd-http' client speaking exact same messages when syncing.",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        },
+        {
+          "at": "2026-12-23T03:00:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "bdc client model; owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
+        }
+      ]
+    },
+    {
+      "id": "ANC-009",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "sc-beads defines the backend trait; sc-bd-cli and sc-bd-http are its two implementations; all three are published to crates.io and used by both beads-cache and btit.",
+      "quote": "A) shared crate on crates.io ... I think we should split sc-beads into cli and http crates (2 implementations of same trait) ... sc-bd-http & sc-bd-cli",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-010",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "The sc-beads backend trait is async (tokio) by default; a blocking variant exists only behind a cargo feature named sync, as in sc-storage.",
+      "quote": "btit will use same crates/api we create. if we support both sync/async in beads trait/calls, these should be feature flagged consistent w/ sc-runtime feature flags. I expect both bdc and btit to use async (tokio) calls.",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-011",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "sc-bd-cli is the default transport to bd; sc-bd-http is used only when a remote bd server URL is configured; the daemon never starts or supervises bd serve.",
+      "quote": "Cli is mvp (works today) http would only be yo remote bd server.",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-012",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "Every /v0 write must commit to the local store and return without contacting bd; the durable outbox written in that transaction delivers it to bd later.",
+      "quote": "No, bd is too slow. We become source of truth locally. Cache allows us to work if server vpn drops or WiFi flakey.",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:31:16+00:00",
+          "event": "updated",
+          "fields": [
+            "statement"
+          ],
+          "previous_statement": "Every /v0 write commits to the local store and returns without contacting bd; a durable outbox in the same transaction delivers it to bd later."
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-013",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "A pull must store the beads a scope's queries return, plus the beads needed to answer ready and blocked for them offline.",
+      "quote": "bdc only works on filtered list + bd blocking, not entire store.",
+      "kind": "prohibition",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 3,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        },
+        {
+          "at": "2026-12-22T23:59:00+00:00",
+          "event": "revised",
+          "status": "locked",
+          "note": "v2: offline closure (ancestors, gate children) and pending-work retention (D-7); owner Rand: \"cache is a local copy/source of truth of bd data. it works when bd not reachable due to network connectivity\"; \"lock\""
+        },
+        {
+          "at": "2026-12-23T01:00:00+00:00",
+          "event": "revised",
+          "status": "locked",
+          "note": "v3: split; retention moved to ANC-021 and ANC-022; owner Rand: \"Lock\""
+        }
+      ]
+    },
+    {
+      "id": "ANC-014",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "When a local write and a bd change collide, the cache must store base, ours and theirs rows as Dolt does and must keep both versions until resolved.",
+      "quote": "conflicts keep both copies (don't throw away conflict). Dolt conflict - yes",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:31:16+00:00",
+          "event": "updated",
+          "fields": [
+            "statement"
+          ],
+          "previous_statement": "When a local write and a bd change collide, the cache stores base, ours and theirs rows as Dolt does and discards neither version until resolved."
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-015",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "Recording a conflict must run the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows.",
+      "quote": "set up hook to fire on conflict to notify agent to resolve conflict.",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:31:16+00:00",
+          "event": "updated",
+          "fields": [
+            "statement"
+          ],
+          "previous_statement": "Recording a conflict runs the configured Monty conflict hook with the conflict's issue id and its base, ours and theirs rows."
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-016",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "Exactly one beads-cache daemon process, on one loopback port, must serve every Dolt database of one bd/Dolt server.",
+      "quote": "One daemon per bd/dolt server (multiple dolt databases)",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:31:16+00:00",
+          "event": "updated",
+          "fields": [
+            "statement"
+          ],
+          "previous_statement": "One beads-cache daemon process on one loopback port serves every Dolt database of one bd/Dolt server."
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-017",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "Ready and blocked answers are computed at read time from issues and dependencies; the store keeps no materialized ready or blocked state.",
+      "quote": "if claim succeeds offline, we move on. bd ready is a calculated number, not saved to db.",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-018",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "The phase E daemon must serve only the /v0 protocol; BDP (gastownhall/bdp) and any /v-bdp mount are out of scope.",
+      "quote": "Defer",
+      "kind": "prohibition",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 3,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:31:16+00:00",
+          "event": "updated",
+          "fields": [
+            "statement"
+          ],
+          "previous_statement": "No phase E bead serves BDP (gastownhall/bdp) or adds a /v-bdp mount."
+        },
+        {
+          "at": "2026-12-22T19:31:19+00:00",
+          "event": "updated",
+          "fields": [
+            "statement"
+          ],
+          "previous_statement": "No phase E bead may serve BDP (gastownhall/bdp) or add a /v-bdp mount to the daemon."
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-019",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "Phase E records are new REQ, NFR and ADR records written by the req-author agent after plan approval; no pre-phase-E record is edited into a phase E record.",
+      "quote": "I would remove and rewrite records. Use req-authoring agent in new judge-jev ... All records raptor compliant ... Make sure plan is written before starting records",
+      "kind": "directive",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:31:08+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:39:25+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"anchors are acceptable\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-020",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "No phase E module boundary, trait, crate layout or data flow may be justified by its existence in the pre-phase-E crates; that code is consulted only for working implementations and tests of individual modules.",
+      "quote": "current design is 'reference only' and is to be used for working implementations and test of specific modules, NOT something we are refactoring. It is important that zero architectural intertial from current code in crates influance architect of what we are building.",
+      "kind": "prohibition",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-22",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-22T19:39:13+00:00",
+          "event": "created",
+          "status": "proposed"
+        },
+        {
+          "at": "2026-12-22T19:40:51+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner: \"lock anc-020\" 2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ANC-021",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "A cached bead with a pending outbox entry or an open conflict stays in the cache until bd confirms the write or the conflict is resolved.",
+      "quote": "aren't we keeping everything in the cache until the work is complete?",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T01:00:00+00:00",
+          "event": "created",
+          "status": "locked",
+          "note": "split from ANC-013 v2; owner Rand: \"Lock\""
+        }
+      ]
+    },
+    {
+      "id": "ANC-022",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "A bead a registered scope's queries returned, and its blockers, must stay cached and synced both ways until that scope is removed.",
+      "quote": "On anc-022 - brads stay in cache until phase is closed.  Cache runs off a set of queries and all results + blockers remain in cache until 'phase' is closed | It could be a named set of queries. I don't know if we need to use the word 'phase', but we need a word to register bead queries[] (on a specified branch) While 'registered' the beads will maintain sync with remote. bd added/removed edited on either side will sync. When phase completes the 'named queries' will be removed by cli command and cache cleared as soon as all pending edits pushed to remote. The 'name' would need to combine dolt db name + custom-name (phase)",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T01:00:00+00:00",
+          "event": "created",
+          "status": "locked",
+          "note": "owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T01:30:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "v2: 'phase' is a registered scope (named query set); owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
+        }
+      ]
+    },
+    {
+      "id": "ANC-023",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "A CLI command must remove a scope, and the cache must drop that scope's beads once all their pending edits are pushed to bd.",
+      "quote": "It could be a named set of queries. I don't know if we need to use the word 'phase', but we need a word to register bead queries[] (on a specified branch) While 'registered' the beads will maintain sync with remote. bd added/removed edited on either side will sync. When phase completes the 'named queries' will be removed by cli command and cache cleared as soon as all pending edits pushed to remote. The 'name' would need to combine dolt db name + custom-name (phase)",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T01:30:00+00:00",
+          "event": "created",
+          "status": "proposed",
+          "note": "owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
+        }
+      ]
+    },
+    {
+      "id": "ANC-024",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "A scope's name must combine the Dolt database name, the Dolt branch and a custom name.",
+      "quote": "It could be a named set of queries. I don't know if we need to use the word 'phase', but we need a word to register bead queries[] (on a specified branch) While 'registered' the beads will maintain sync with remote. bd added/removed edited on either side will sync. When phase completes the 'named queries' will be removed by cli command and cache cleared as soon as all pending edits pushed to remote. The 'name' would need to combine dolt db name + custom-name (phase) | 2. Dolt branch, not git | This doesn't compute.  Dolt server allows query per branch.  A bd http server must support branch.  bd cli selects working branch in .beads/ on repo",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 1,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T01:30:00+00:00",
+          "event": "created",
+          "status": "proposed",
+          "note": "owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T02:00:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "branch is a Dolt branch; owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
+        }
+      ]
+    },
+    {
+      "id": "ANC-025",
+      "source_type": "ANC",
+      "source_ref": null,
+      "statement": "The daemon's bd HTTP endpoint must accept a Dolt branch on every request, so each user of one database can work on a different branch.",
+      "quote": "2. Dolt branch, not git | This doesn't compute.  Dolt server allows query per branch.  A bd http server must support branch.  bd cli selects working branch in .beads/ on repo | A multi user database can't be restricted to one branch for all users. So bd cli would pick branch from .beads. The bd http endpoint must accept branch. It is confusing naming bd because cli and http have different api.",
+      "kind": "requirement",
+      "stated_by": "Rand",
+      "stated_at": "2026-12-23",
+      "context": "planning session",
+      "summary": "",
+      "scope": "",
+      "deterministic_check": "",
+      "fixtures": {
+        "pass": [],
+        "fail": []
+      },
+      "question_overrides": {},
+      "version": 2,
+      "status": "locked",
+      "promoted_to": null,
+      "beads": {
+        "anchor": null,
+        "plan_questions": null,
+        "dev_questions": null
+      },
+      "history": [
+        {
+          "at": "2026-12-23T02:00:00+00:00",
+          "event": "created",
+          "status": "proposed",
+          "note": "owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T02:20:00+00:00",
+          "event": "revised",
+          "status": "proposed",
+          "note": "multi-user: branch per request, not per daemon; owner Rand 2026-12-23"
+        },
+        {
+          "at": "2026-12-23T03:10:00+00:00",
+          "event": "locked",
+          "status": "locked",
+          "note": "owner Rand: \"Lock revised anchors\""
+        }
+      ]
+    }
+  ]
+}

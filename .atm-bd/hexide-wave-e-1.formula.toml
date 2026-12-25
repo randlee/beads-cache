@@ -1,0 +1,65 @@
+formula = "hexide-wave"
+description = "Work for phase e, wave 1."
+version = 1
+type = "workflow"
+
+[[steps]]
+id = "wave_pr"
+title = "Open and link wave PR"
+description = """
+Before opening the PR, ensure wave/phase-e-1 has a commit beyond integrate/phase-e: use the cut commit if it is ahead, otherwise run `git commit --allow-empty -m "wave 1 start"` on wave/phase-e-1.
+Run `git push -u origin wave/phase-e-1` first.
+Open the PR for wave branch wave/phase-e-1, based on parent layer integrate/phase-e at 252ec8e6d2662e9f47fed99faa0bfb653545f688.
+Link the PR into stack 0 on trunk integrate/phase-e with /sc-gh-stack.
+Close only when /sc-gh-stack-view --stack 0 --trunk integrate/phase-e shows this wave PR linked, COHERENT and mergeable.
+"""
+assignee = "bc-lead"
+labels = ["stage:land", "phase-e"]
+[steps.metadata]
+phase = "e"
+wave = "1"
+branch = "wave/phase-e-1"
+parent_branch = "integrate/phase-e"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+trunk = "integrate/phase-e"
+stack = 0
+template = "references/land-assignment.xml.j2"
+
+[[steps]]
+id = "e0_1"
+title = "E0.1 Generate the workspace from the sc-runtime v0.7.0 template into app/"
+description = "Generate the workspace from the sc-runtime v0.7.0 template into app/\n\nMODULE: scaf. Editable paths: app/, justfile, rust-toolchain.toml. Everything else is read-only.\nRECORDS: REQ-BDC-1101, REQ-BDC-1102, ADR-BDC-1101, NFR-BDC-1103. ANCHORS to pass: ANC-001, ANC-002, ANC-003, ANC-020.\nTASKS:\n1. Cherry-pick prototype commit b971dac (scratch/phase-e-wave-1-scaffold): the generated tree, unmodified, vars {project_name: beads-cache, db: sqlite, mcp: true, cron: true, ui: none, licence: MIT}, sc-runtime 23f4e0c.\n2. Second commit: delete the widget example from all six generated crates, schema and tests; keep every sc-runtime seam (ops.rs, composition.rs, routes.rs, mcp.rs, cron.rs) compiling with zero ops.\n3. Pin bd 1.4.2: vendor internal/httpapi/spec/openapi.v0.yaml at bd v1.4.2 to app/vendor/bd/openapi.v0.yaml with its sha256 in app/vendor/bd/PIN.\n4. Template tests that wait on a real process, timer or flush are skipped by name in the justfile test recipe, never edited (decision bdc-49h.15). List them in the report.\nSIGNATURES (new public items):\nNone: the generated tree and its zero-op seams only.\nDESIGNED RESULT:\napp/ builds; `just test` runs every generated test except the named skips; no widget symbol remains (`rg -i widget app/` is empty); app/vendor/bd/PIN holds bd 1.4.2 and the yaml sha256. Not touched: crates/ (the old workspace keeps building).\nSOURCES TO COPY: scratch/phase-e-wave-1-scaffold @ b971dac\nCOMMANDS (must pass): cd app && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test\nLINE BUDGET: -9000 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bct"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr"]
+[steps.metadata]
+line_budget = -9000
+phase = "e"
+wave = "1"
+branch = "wave/phase-e-1"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "scaf"
+paths = "app/, justfile, rust-toolchain.toml"
+commands = "cd app && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test"
+[[steps]]
+id = "e0_2"
+title = "E0.2 sc-beads: async Backend trait, Write, Applied, BackendError, v0 types, FakeBackend"
+description = "sc-beads: async Backend trait, Write, Applied, BackendError, v0 types, FakeBackend\n\nMODULE: beads. Editable paths: crates/sc-beads/. Everything else is read-only.\nRECORDS: REQ-BDC-1115, ADR-BDC-1106, REQ-BDC-1102. ANCHORS to pass: ANC-009, ANC-010, ANC-003.\nTASKS:\n1. Add crates/sc-beads/src/backend_async.rs exactly as SIGNATURES; export from lib.rs.\n2. Generate v0 types (typify) from app/vendor/bd/openapi.v0.yaml into src/v0/generated.rs, checked in; add `just v0-regen` and a test that fails when regeneration differs.\n3. Blocking variant behind cargo feature `sync` (sc-storage's pattern): `sync::Backend` with the same methods, non-async.\n4. FakeBackend in src/testing.rs (feature `testing`): in-memory issues and deps, `offline()`, `with_issue()`, revision bumps on write, Precondition when `expected` differs.\n5. Keep the existing btit traits and the sync BeadsBackend unchanged (D-3).\nSIGNATURES (new public items):\n### 3.1 `sc-beads`: one async backend trait, two implementations\n\n```rust\n// crates/sc-beads/src/backend_async.rs\nuse crate::v0; // generated from bd 1.4.2 openapi.v0.yaml (progenitor/typify, checked in)\n\n/// What the cache needs from a bd store. sc-bd-cli and sc-bd-http implement it.\n/// Every call is bounded by `d`; an expired deadline fails before any I/O.\n#[async_trait::async_trait]\npub trait Backend: Send + Sync {\n    async fn context(&self, p: &ProjectRef, d: Deadline) -> Result<v0::ContextResponse, BackendError>;\n    async fn list_scope(&self, p: &ProjectRef, f: &ScopeFilter, since: Option<&SyncCursor>, d: Deadline)\n        -> Result<Vec<v0::Issue>, BackendError>;\n    async fn get_many(&self, p: &ProjectRef, ids: &[BeadId], d: Deadline) -> Result<Vec<v0::IssueDetails>, BackendError>;\n    async fn dependencies(&self, p: &ProjectRef, ids: &[BeadId], d: Deadline) -> Result<Vec<v0::DependencyEdge>, BackendError>;\n    async fn apply(&self, p: &ProjectRef, w: &Write, d: Deadline) -> Result<Applied, BackendError>;\n}\n\n/// One outbox entry, as sent to bd. `expected` is the bd revision the local edit was based on.\n#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]\npub enum Write {\n    Create  { req: v0::CreateIssueRequest },              // req.id is the locally minted id\n    Update  { id: BeadId, req: v0::UpdateIssueRequest, expected: Revision },\n    Close   { id: BeadId, req: v0::CloseIssueRequest,  expected: Revision },\n    Reopen  { id: BeadId, req: v0::ReopenIssueRequest, expected: Revision },\n    Comment { id: BeadId, req: v0::AddCommentRequest },\n    DepAdd  { req: v0::AddDependenciesRequest },\n    Claim   { id: BeadId, actor: Actor },\n    Release { id: BeadId, req: v0::ReleaseIssueRequest },\n    Heartbeat { id: BeadId, actor: Actor },\n}\n\n#[derive(Debug, Clone, PartialEq)]\npub enum Applied { Ok { revision: Option<Revision> }, AlreadyDone }\n\n#[derive(Debug, thiserror::Error)]\npub enum BackendError {\n    /// bd's revision moved: a conflict. Carries bd's current row.\n    #[error(\"precondition failed on {id}\")]\n    Precondition { id: BeadId, theirs: Box<v0::IssueDetails> },\n    /// bd refused for good (validation, cycle, not_claimable, ...). Never retried.\n    #[error(\"refused: {code}\")]\n    Refused { code: String, problem: Box<v0::Problem> },\n    /// Offline, timeout, server 5xx/429: retry later. Safe because every Write is idempotent or guarded.\n    #[error(\"unavailable: {0}\")]\n    Unavailable(String),\n}\n```\n\n`sc-bd-cli` maps `expected` to its current read-check-write guard (`close_guarded` / `update_guarded`), because bd CLI writes take no revision flag. `sc-bd-http` sends `expected_version` natively, and maps 409 `precondition_failed` to `Precondition`. Today's sync `BeadsBackend` stays for btit, unchanged (D-3).\nDESIGNED RESULT:\nContract: Precondition carries bd's current row; Refused is never retried; Unavailable is the only retryable error. Public items added: Backend, Write, Applied, BackendError, Deadline, ProjectRef, ScopeFilter, SyncCursor, Revision, Actor, v0::*, testing::FakeBackend. Removed: row/generated.rs (replaced by v0). Consumers: sc-bd-cli (E1.2), sc-bd-http (E3.1), service (E1.3, E2.x), btit (review 2026-12-23).\nTests: the worked test below, plus one per BackendError arm, with and without --features sync.\n**Worked test (E0.2)**, deterministic, no I/O:\n```rust\n#[tokio::test]\nasync fn fake_backend_reports_precondition_with_theirs() {\n    let be = FakeBackend::with_issue(issue(\"bc-a1\", \"open\", rev(7)));\n    let w = Write::Close { id: id(\"bc-a1\"), req: close_req(\"me\"), expected: rev(6) };\n    let err = be.apply(&proj(), &w, Deadline::never()).await.unwrap_err();\n    match err { BackendError::Precondition { theirs, .. } => assert_eq!(theirs.revision, \"7\"), e => panic!(\"{e:?}\") }\n}\n```\nSOURCES TO COPY: crates/sc-beads at origin/develop (btit traits, clock, testing fake); prototype branch scratch/phase-e-wave-1-sc-beads when pushed\nCOMMANDS (must pass): cargo fmt --check && cargo clippy -p sc-beads --all-targets -- -D warnings && cargo test -p sc-beads && cargo test -p sc-beads --features sync,testing\nLINE BUDGET: 900 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcl"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr"]
+[steps.metadata]
+line_budget = 900
+phase = "e"
+wave = "1"
+branch = "wave/phase-e-1"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "beads"
+paths = "crates/sc-beads/"
+commands = "cargo fmt --check && cargo clippy -p sc-beads --all-targets -- -D warnings && cargo test -p sc-beads && cargo test -p sc-beads --features sync,testing"

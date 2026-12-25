@@ -1,0 +1,55 @@
+# Phase E plan settings (hexide-bd-planning step 2).
+phase = "e"
+phase-lead = "bc-lead"
+architect = "arch-bdc"
+integration_branch = "integrate/phase-e"
+base = "develop"
+mode = "lite"
+ceiling = "aggressive"
+epic = "bdc-49h"
+
+# Crates whose size this phase must reduce, and the targets. Set firm at the wave cut (plan.md section 7).
+[reduce]
+workspace_src_lines = { baseline = 67421, target = 0, status = "unset: owner Q23, estimate when the design is final" }
+
+# Waves and tracks (plan-skeleton, bdc-49h.5). Lowest layer first. One track per module;
+# Team has 3 devs (bct, bcl, bcs); a 4-track wave runs one dev on two
+# tracks, and the lead rebalances ready beads.
+# owned paths never intersect. A dependency names the item it uses. Design: plan.md section 3, 4.
+[[wave]]
+n = 1
+review = "aggressive"
+tracks = [
+  { id = "E0.1", module = "app", dev = "bct", paths = ["app/", "Cargo.toml", "crates/sc-bd-http/Cargo.toml", "crates/sc-bd-http/src/lib.rs"], records = ["REQ-BDC-1101", "REQ-BDC-1102", "ADR-BDC-1101", "NFR-BDC-1103"], needs = [] },
+  { id = "E0.2", module = "sc-beads", dev = "bcl", paths = ["crates/sc-beads/", "tools/v0-codegen/", "app/crates/daemon/src/bd_v0/defined_ops.rs", "app/Justfile", "Cargo.toml", "Cargo.lock"], records = ["REQ-BDC-1115", "ADR-BDC-1106", "REQ-BDC-1102", "ADR-BDC-1105"], needs = ["E0.1: app workspace, app/Justfile"] },
+]
+
+[[wave]]
+n = 2
+review = "normal"
+tracks = [
+  { id = "E1.1", module = "store-sqlite", dev = "bct", paths = ["app/crates/store-sqlite/", "app/crates/schema/"], records = ["REQ-BDC-1103", "REQ-BDC-1114", "REQ-BDC-1120", "REQ-BDC-1105", "REQ-BDC-1111", "REQ-BDC-1124", "NFR-BDC-1103"], needs = ["E0.1: generated store-sqlite crate"] },
+  { id = "E1.2", module = "sc-bd-cli", dev = "bcl", paths = ["crates/sc-bd-cli/"], records = ["REQ-BDC-1116", "REQ-BDC-1117", "REQ-BDC-1110", "REQ-BDC-1105", "ADR-BDC-1105", "NFR-BDC-1103"], needs = ["E0.2: sc_beads::Backend, Write, BackendError"] },
+  { id = "E1.3", module = "service-pull", dev = "bcl", paths = ["app/crates/service/src/pull/", "app/crates/service/src/lib.rs"], records = ["REQ-BDC-1111", "REQ-BDC-1124", "REQ-BDC-1105", "REQ-BDC-1114", "NFR-BDC-1103"], needs = ["E0.2: sc_beads::Backend", "E1.1: MountKey, Backends, ScopeRow, MemberRow, put_bd_row"] },
+  { id = "E1.4", module = "daemon-v0-read", dev = "bcs", paths = ["app/crates/daemon/src/bd_v0/mod.rs", "app/crates/daemon/src/bd_v0/read/", "app/crates/daemon/src/bd_v0/forward.rs", "app/crates/daemon/src/bd_v0/defined.rs", "app/crates/daemon/src/mounts.rs", "app/crates/daemon/src/transport.rs", "app/crates/daemon/src/composition.rs", "app/crates/daemon/src/lib.rs", "app/crates/daemon/src/config.rs", "app/config/default.json", "app/crates/daemon/Cargo.toml", "app/crates/daemon/tests/spec_drift.rs"], records = ["REQ-BDC-1104", "REQ-BDC-1105", "REQ-BDC-1124", "REQ-BDC-1106", "REQ-BDC-1126", "REQ-BDC-1116", "REQ-BDC-1117", "REQ-BDC-1120", "NFR-BDC-1101", "ADR-BDC-1102", "NFR-BDC-1103"], needs = ["E0.1: generated daemon crate", "E0.2: sc_beads::v0 types, bd_v0/defined_ops.rs", "E1.1: MountKey, Backends, DbFiles, ready/blocked queries", "E1.2: sc_bd_cli::v0::CliBackend"] },
+]
+
+[[wave]]
+n = 3
+review = "conservative"
+tracks = [
+  { id = "E2.1", module = "service-writes", dev = "bct", paths = ["app/crates/service/src/writes/", "app/crates/service/src/ids.rs", "app/crates/service/src/lib.rs", "app/crates/service/Cargo.toml"], records = ["REQ-BDC-1108", "REQ-BDC-1121", "REQ-BDC-1110", "ADR-BDC-1103", "NFR-BDC-1102", "REQ-BDC-1123", "REQ-BDC-1106"], needs = ["E1.1: cache_outbox, cache_outbox_after, cache_tombstones tables, MountKey"] },
+  { id = "E2.2", module = "service-outbox", dev = "bcl", paths = ["app/crates/service/src/outbox/", "app/crates/daemon/src/cron.rs"], records = ["REQ-BDC-1109", "REQ-BDC-1123", "NFR-BDC-1102", "REQ-BDC-1110", "REQ-BDC-1121", "REQ-BDC-1113", "REQ-BDC-1128"], needs = ["E2.1: Writes::apply outbox rows", "E2.3: record_conflict", "E0.2: Backend::apply, Write::{delete, dep_remove}"] },
+  { id = "E2.3", module = "service-conflicts", dev = "bcs", paths = ["app/crates/service/src/conflicts/", "app/crates/daemon/src/hooks.rs"], records = ["REQ-BDC-1112", "REQ-BDC-1122", "REQ-BDC-1113", "ADR-BDC-1104", "ADR-BDC-1107", "REQ-BDC-1128"], needs = ["E1.1: cache_conflicts, cache_issue_base tables, MountKey", "E2.1: Writes, outbox rows"] },
+  { id = "E2.4", module = "daemon-v0-write", dev = "bcs", paths = ["app/crates/daemon/src/bd_v0/write/", "app/crates/daemon/src/bd_v0/mod.rs", "app/crates/daemon/src/composition.rs", "app/crates/daemon/tests/spec_drift.rs", "app/crates/daemon/src/lib.rs", "app/crates/daemon/src/config.rs", "app/config/default.json"], records = ["REQ-BDC-1104", "REQ-BDC-1108", "REQ-BDC-1112", "REQ-BDC-1106", "REQ-BDC-1126", "REQ-BDC-1127", "NFR-BDC-1101", "REQ-BDC-1123", "REQ-BDC-1128"], needs = ["E2.1: Writes, LocalWrite, apply_batch", "E2.2: push_once, EntryState", "E2.3: record_conflict", "E1.4: mount router, problem body, forward::fallback, Mount::project_ref, config module"] },
+]
+
+[[wave]]
+n = 4
+review = "conservative"
+tracks = [
+  { id = "E3.1", module = "sc-bd-http", dev = "bcl", paths = ["crates/sc-bd-http/"], records = ["REQ-BDC-1125", "REQ-BDC-1117", "REQ-BDC-1126", "REQ-BDC-1115", "REQ-BDC-1110", "ADR-BDC-1105", "NFR-BDC-1103"], needs = ["E0.2: sc_beads::Backend, v0 types", "E0.2: testing::v0::contract (Harness, run_contract), FakeBackend builders, Deadline::never"] },
+  { id = "E3.2", parallel_safe = false, after = ["E3.1"], module = "cli-python", dev = "bct", paths = ["app/crates/cli/", "app/crates/api-types/", "app/crates/daemon/src/ops.rs", "app/api/", "app/crates/service/src/admin.rs", "app/crates/service/src/lib.rs", "app/crates/daemon/src/composition.rs", "python/"], records = ["REQ-BDC-1125", "REQ-BDC-1124", "REQ-BDC-1107", "REQ-BDC-1118", "REQ-BDC-1119", "REQ-BDC-1109", "REQ-BDC-1112"], needs = ["E2.3: conflicts admin ops", "E2.2: outbox admin ops, EntryState", "E3.1: V0Client", "E1.3: drain", "E1.1: ScopeName, Backends, DbFiles", "E0.2: ScopeFilter::from_query/to_query", "E1.4: Mount::project_ref"] },
+  { id = "E3.3", parallel_safe = false, after = ["E3.2"], module = "e2e", dev = "bcs", paths = ["app/crates/daemon/tests/corpus_replay.rs", "app/crates/daemon/tests/bdc_parity.rs", "app/crates/daemon/tests/support/in_process.rs", "app/crates/daemon/Cargo.toml", "app/crates/daemon/tests/fixtures/bd-1.4.2-corpus/", "app/crates/daemon/examples/bd_connect_e2e.rs", "app/Justfile"], records = ["REQ-BDC-1125", "REQ-BDC-1104", "REQ-BDC-1106", "REQ-BDC-1102", "REQ-BDC-1107", "REQ-BDC-1108", "NFR-BDC-1103"], needs = ["E2.4: /v0 writes", "E1.4: /v0 reads", "E3.2: cli::bd::run", "E1.2: sc_bd_cli::v0::CliBackend"] },
+  { id = "E3.4", parallel_safe = false, after = ["E3.1", "E3.2", "E3.3"], module = "cutover", dev = "bcs", paths = ["app/", "Cargo.toml", "Cargo.lock", "Justfile", "rust-toolchain.toml", "deny.toml", "crates/bd-cache*", "crates/sc-cron", ".github/workflows/", "release/", "scripts/check_no_backend.py", "scripts/bd-compat/", "tools/v0-codegen/", "crates/sc-beads/", "crates/sc-bd-cli/"], records = ["REQ-BDC-1117", "REQ-BDC-1126", "REQ-BDC-1127", "REQ-BDC-1119", "ADR-BDC-1101", "ADR-BDC-1106"], needs = ["E3.1: HttpBackend, V0Client::forward", "E3.2: typed admin op list", "E3.3: e2e green before old crates are deleted", "E1.4: forward::Forwarder, select_forwarder"] },
+]

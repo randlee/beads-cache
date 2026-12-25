@@ -1,0 +1,103 @@
+formula = "hexide-wave"
+description = "Work for phase e, wave 2."
+version = 1
+type = "workflow"
+
+[[steps]]
+id = "wave_pr"
+title = "Open and link wave PR"
+description = """
+Before opening the PR, ensure wave/phase-e-2 has a commit beyond wave/phase-e-1: use the cut commit if it is ahead, otherwise run `git commit --allow-empty -m "wave 2 start"` on wave/phase-e-2.
+Run `git push -u origin wave/phase-e-2` first.
+Open the PR for wave branch wave/phase-e-2, based on parent layer wave/phase-e-1 at 252ec8e6d2662e9f47fed99faa0bfb653545f688.
+Link the PR into stack 0 on trunk integrate/phase-e with /sc-gh-stack.
+Close only when /sc-gh-stack-view --stack 0 --trunk integrate/phase-e shows this wave PR linked, COHERENT and mergeable.
+"""
+assignee = "bc-lead"
+labels = ["stage:land", "phase-e"]
+[steps.metadata]
+phase = "e"
+wave = "2"
+branch = "wave/phase-e-2"
+parent_branch = "wave/phase-e-1"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+trunk = "integrate/phase-e"
+stack = 0
+template = "references/land-assignment.xml.j2"
+
+[[steps]]
+id = "e1_1"
+title = "E1.1 store-sqlite: bd v74 tables, cache tables, ready/blocked queries, per-database files"
+description = "store-sqlite: bd v74 tables, cache tables, ready/blocked queries, per-database files\n\nMODULE: store. Editable paths: app/crates/store-sqlite/. Everything else is read-only.\nRECORDS: REQ-BDC-1103, REQ-BDC-1114, REQ-BDC-1120. ANCHORS to pass: ANC-004, ANC-017.\nTASKS:\n1. migrations/0001_bd_v74.sql: translate bd v1.4.2 internal/storage/schema/migrations (issues, dependencies, labels, comments, events, config, metadata, child_counters) from MySQL to SQLite, same table and column names, nullability, defaults. No BD-CACHE v3 migration.\n2. migrations/0002_cache.sql exactly as plan 3.2.\n3. StorageRow impls for every table; ready() and blocked() queries computed at read time (rules from crates/bd-cache/src/ready.rs); no materialized ready/blocked column or table.\n4. One SQLite file per database at <data>/<db>.sqlite, opened on first use, closed after 1 h with no request; the idle timer reads an injected Clock.\nSIGNATURES (new public items):\n### 3.2 Store: bd schema plus cache tables\n\n`store-sqlite/migrations/0001_bd_v74.sql` translates the bd v74 core tables `issues`, `dependencies`, `labels`, `comments`, `events`, `config`, `metadata` and `child_counters` from MySQL to SQLite. Column names, nullability and defaults stay as bd has them (ANC-004). The wire `revision` is `issues.current_revision`. `0002_cache.sql`:\n\n```sql\nCREATE TABLE cache_scopes   (db TEXT NOT NULL, name TEXT NOT NULL, filter_json TEXT NOT NULL,\n                             last_ok_at TEXT, PRIMARY KEY (db, name));\nCREATE TABLE cache_members  (db TEXT NOT NULL, scope TEXT NOT NULL, issue_id TEXT NOT NULL,\n                             why TEXT NOT NULL CHECK (why IN ('match','blocker')),\n                             PRIMARY KEY (db, scope, issue_id));\nCREATE TABLE cache_outbox   (seq INTEGER PRIMARY KEY AUTOINCREMENT, db TEXT NOT NULL,\n                             issue_id TEXT NOT NULL, write_json TEXT NOT NULL,\n                             state TEXT NOT NULL CHECK (state IN ('pending','conflict','refused')),\n                             attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, created_at TEXT NOT NULL);\n-- Cross-issue order: an entry that references a locally created issue still pending waits for that Create.\nCREATE TABLE cache_outbox_after(seq INTEGER NOT NULL, after_seq INTEGER NOT NULL,\n                             PRIMARY KEY (seq, after_seq));\n-- Dolt's conflict shape: base / ours / theirs, nothing discarded (ANC-014).\nCREATE TABLE cache_conflicts(db TEXT NOT NULL, issue_id TEXT NOT NULL, outbox_seq INTEGER NOT NULL,\n                             base_json TEXT, ours_json TEXT NOT NULL, theirs_json TEXT NOT NULL,\n                             detected_at TEXT NOT NULL, PRIMARY KEY (db, issue_id, outbox_seq));\nCREATE TABLE cache_issue_base(db TEXT NOT NULL, issue_id TEXT NOT NULL, revision TEXT NOT NULL,\n                             row_json TEXT NOT NULL, PRIMARY KEY (db, issue_id)); -- last bd-confirmed row\n```\n\nEach database gets its own SQLite file (`<data>/<db>.sqlite`). Every row still carries `db`, so the same layout also works with one shared file (D-4).\n```rust\npub struct DbFiles { /* map db -> SharedDb */ }\nimpl DbFiles {\n    pub fn new(data_dir: PathBuf, idle: Duration, clock: Arc<dyn Clock>) -> Self;\n    pub async fn get(&self, db: &DbName) -> Result<SharedDb, StoreError>; // opens on first use\n    pub async fn close_idle(&self) -> usize;                              // called from sc-cron\n}\npub async fn ready(r: &impl Reader, db: &DbName, f: &ReadyFilter) -> Result<Vec<IssueRow>, StoreError>;\npub async fn blocked(r: &impl Reader, db: &DbName, f: &ReadyFilter) -> Result<Vec<BlockedRow>, StoreError>;\n```\nDESIGNED RESULT:\nTests: a schema test compares every table/column name to bd v74's list (fixture extracted from bd's migrations); ready/blocked tests over seeded rows (open blocker hides, closed blocker reveals, transitive chain); close_idle with ManualClock at 59m (kept) and 61m (closed).\nSOURCES TO COPY: crates/bd-cache/src/ready.rs (rules and tests); bd v1.4.2 internal/storage/schema/migrations\nCOMMANDS (must pass): cd app && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test\nLINE BUDGET: 1500 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bct"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr"]
+[steps.metadata]
+line_budget = 1500
+phase = "e"
+wave = "2"
+branch = "wave/phase-e-2"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "store"
+paths = "app/crates/store-sqlite/"
+commands = "cd app && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test"
+[[steps]]
+id = "e1_2"
+title = "E1.2 sc-bd-cli on tokio implementing sc_beads::Backend"
+description = "sc-bd-cli on tokio implementing sc_beads::Backend\n\nMODULE: bdcli. Editable paths: crates/sc-bd-cli/. Everything else is read-only.\nRECORDS: REQ-BDC-1116, ADR-BDC-1105. ANCHORS to pass: ANC-009, ANC-011.\nTASKS:\n1. Port bounded.rs and runner.rs to tokio::process with the same bounds (deadline, output cap, kill on drop).\n2. Implement sc_beads::Backend: argv from argv.rs, `--json` output parsed into v0 types; `expected` mapped to close_guarded/update_guarded (read-check-write).\n3. Error classification: exit/stderr -> Refused{code}, Precondition, or Unavailable (spawn failure, timeout, dolt unreachable).\n4. Contract suite (shared with sc-bd-http, E3.1) in sc-beads::testing::contract, run against FakeBd (scripted argv -> stdout/exit).\nSIGNATURES (new public items):\n```rust\npub struct CliBackend { bd: PathBuf, cwd: PathBuf, runner: Arc<dyn Runner> }\nimpl CliBackend { pub fn new(bd: PathBuf, cwd: PathBuf) -> Self; pub fn with_runner(self, r: Arc<dyn Runner>) -> Self; }\n#[async_trait] impl sc_beads::Backend for CliBackend { /* five methods */ }\n#[async_trait] pub trait Runner: Send + Sync { async fn run(&self, argv: &[OsString], stdin: &[u8], d: Deadline) -> Result<Output, RunError>; }\n```\nDESIGNED RESULT:\nNo daemon or bd serve is ever started (ANC-011). Tests: the contract suite via FakeBd runner, deterministic (no real bd process); argv golden tests per Write variant.\nSOURCES TO COPY: crates/sc-bd-cli/src/{bounded.rs,runner.rs,argv.rs,cache.rs} at origin/develop\nCOMMANDS (must pass): cargo fmt --check && cargo clippy -p sc-bd-cli --all-targets -- -D warnings && cargo test -p sc-bd-cli\nLINE BUDGET: 1800 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcl"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr"]
+[steps.metadata]
+line_budget = 1800
+phase = "e"
+wave = "2"
+branch = "wave/phase-e-2"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "bdcli"
+paths = "crates/sc-bd-cli/"
+commands = "cargo fmt --check && cargo clippy -p sc-bd-cli --all-targets -- -D warnings && cargo test -p sc-bd-cli"
+[[steps]]
+id = "e1_3"
+title = "E1.3 Pull: scope sync plus transitive blocker closure"
+description = "Pull: scope sync plus transitive blocker closure\n\nMODULE: pull. Editable paths: app/crates/service/src/pull/. Everything else is read-only.\nRECORDS: REQ-BDC-1111. ANCHORS to pass: ANC-013.\nTASKS:\n1. pull(): list_scope since cursor, get_many, dependencies; upsert issues, labels, deps; record cache_members why='match'.\n2. Blocker closure: for every member, fetch each bead that blocks it, transitively, mark why='blocker'.\n3. Remove rows that are neither member nor blocker (ANC-013).\n4. Update cache_issue_base with each bd-confirmed row; cursor and fingerprint as crates/bd-cache/src/sync.rs.\nSIGNATURES (new public items):\n```rust\npub async fn pull<S, B>(store: &S, be: &B, db: &DbName, scope: &Scope, clock: &dyn Clock) -> Result<PullReport, PullError>\nwhere S: Transactional, B: sc_beads::Backend + ?Sized;\npub struct PullReport { pub matched: usize, pub blockers: usize, pub removed: usize }\n```\nDESIGNED RESULT:\nTests: the worked test below; a removed-from-scope bead is deleted unless it still blocks a member.\n**Worked test (E1.3)**, blocker closure:\n```rust\n#[tokio::test]\nasync fn pull_adds_out_of_scope_blockers_transitively() {\n    // a (in scope) <-blocks- b (out of scope) <-blocks- c (out of scope)\n    let be = FakeBackend::new()\n        .issue(issue_l(\"bc-a\", &[\"team\"])).issue(issue(\"bc-b\")).issue(issue(\"bc-c\"))\n        .dep(\"bc-a\", \"bc-b\", \"blocks\").dep(\"bc-b\", \"bc-c\", \"blocks\");\n    let store = mem_store().await;\n    pull(&store, &be, &db(\"p\"), &scope(\"team\", labels_all([\"team\"])), &ManualClock::at(T0)).await.unwrap();\n    assert_eq!(members(&store, \"team\").await, vec![(\"bc-a\", Match), (\"bc-b\", Blocker), (\"bc-c\", Blocker)]);\n}\n```\nSOURCES TO COPY: crates/bd-cache/src/sync.rs (cursor, fingerprint, tests)\nCOMMANDS (must pass): cd app && cargo test -p service pull\nLINE BUDGET: 900 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcl"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr", "e1_1"]
+[steps.metadata]
+line_budget = 900
+phase = "e"
+wave = "2"
+branch = "wave/phase-e-2"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "pull"
+paths = "app/crates/service/src/pull/"
+commands = "cd app && cargo test -p service pull"
+[[steps]]
+id = "e1_4"
+title = "E1.4 /v0 reads: mounts, context, healthz, ready, blocked, issues, dependencies, problem body"
+description = "/v0 reads: mounts, context, healthz, ready, blocked, issues, dependencies, problem body\n\nMODULE: v0rd. Editable paths: app/crates/daemon/src/bd_v0/, app/crates/daemon/src/mounts.rs. Everything else is read-only.\nRECORDS: REQ-BDC-1104, REQ-BDC-1105, REQ-BDC-1106, NFR-BDC-1101, ADR-BDC-1102. ANCHORS to pass: ANC-005, ANC-006, ANC-007, ANC-016, ANC-018.\nTASKS:\n1. mount() and split_verb() exactly as SIGNATURES, read routes only (writes are E2.4: register their methods returning bd's 404 until then).\n2. context handler: api_version v0, wire_revision 2, min_client_wire_revision 0, project_id, the capability list (write capabilities added by E2.4).\n3. Bd-Project-Id mismatch -> 400 project_mismatch; unknown query parameter -> 400 unknown_parameter; every non-2xx is application/problem+json.\n4. bd's openapi.v0.yaml served at /db/<name>/v0/openapi.yaml; bd routes stay out of utoipa.\nSIGNATURES (new public items):\n### 3.6 `/v0` surface (ANC-005, E06, E18)\n\n```rust\n// crates/daemon/src/bd_v0/mod.rs\npub fn mount(dbs: &Mounts) -> OpenApiRouter {\n    let mut r = OpenApiRouter::new();\n    for db in dbs.iter() {\n        let base = format!(\"/db/{}\", db.name);\n        r = r.route(&format!(\"{base}/healthz\"), get(healthz))\n             .route(&format!(\"{base}/v0/beads/context\"), get(context))\n             .route(&format!(\"{base}/v0/beads/ready\"), get(ready))\n             .route(&format!(\"{base}/v0/beads/blocked\"), get(blocked))\n             .route(&format!(\"{base}/v0/beads/issues\"), get(list).post(create))\n             .route(&format!(\"{base}/v0/beads/issues:query\"), get(query))\n             // sc-runtime architect seam: one route per method; split `{id}` on its last ':' into id and verb.\n             .route(&format!(\"{base}/v0/beads/issues/{{id}}\"), get(issue_get).patch(issue_patch).post(issue_verb))\n             .route(&format!(\"{base}/v0/beads/issues/{{id}}/comments\"), post(comment))\n             .route(&format!(\"{base}/v0/beads/dependencies\"), get(deps))\n             .route(&format!(\"{base}/v0/beads/dependencies:add\"), post(deps_add))\n                          .layer(Extension(db.clone()));\n    }\n    r // OpenApiRouter::route keeps these out of the utoipa document; bd's spec is served at /v0/openapi.yaml\n}\n\npub fn split_verb(raw: &str) -> (&str, Option<&str>) {\n    match raw.rsplit_once(':') { Some((id, verb)) if !verb.is_empty() => (id, Some(verb)), _ => (raw, None) }\n}\n```\n\nThe context handler returns `api_version:\"v0\"`, `wire_revision:2`, `min_client_wire_revision:0`, the database's `project_id`, and exactly these capabilities: `ready.list`, `blocked.list`, `issues.list`, `issues.query`, `issues.get`, `issues.create`, `issues.update`, `issues.close`, `issues.reopen`, `issues.addComment`, `dependencies.list`, `dependencies.add`, `issues.claim`, `issues.release`, `issues.heartbeat`. `GET /config/issue_prefix` is not served: `bd connect` only prints a note when it fails (`cmd/bd/connect.go:419-433`), and ids are minted by the daemon. Every non-2xx is `application/problem+json` (`status`, `title`, `code`, `request_id`). That also satisfies sc-runtime's rule that 4xx bodies be JSON. A request whose `Bd-Project-Id` does not match gets 400 `project_mismatch`. An unknown query parameter gets 400 `unknown_parameter`.\nDESIGNED RESULT:\nUnimplemented op: absent from capabilities, bd's 404 problem body. Tests: the handshake worked test from plan wave 4 run in-process against reads; one test per problem code.\nSOURCES TO COPY: bd v1.4.2 internal/httpapi (handlers, problem shapes)\nCOMMANDS (must pass): cd app && cargo test -p daemon bd_v0\nLINE BUDGET: 1600 net production lines (tests excluded).\nREPORT (closing notes): commit ids; commands run with their result; net production lines vs line_budget; every place the signatures above did not compile as written and your fix; open questions (each one is an architect planning defect, so name it).\n\nCOMMON HALF: follow .atm-bd/hexide-bd-lite/roles/hexide-bd-dev.md: edit only your module paths; implement the stated signatures exactly; write real, small code; copy working code from the sources named; make tests satisfy the records; request a missing lower-module item from arch-bdc instead of editing it; if another module is mid-edit wait 1 minute and retry, up to 10 tries; close only with proof. Commit with the bead id in the message. Tests are deterministic: controlled inputs, no sleeps, real time, real processes, polling or load (NFR-BDC-1103). Old crates are reference only for implementations and tests (ANC-020); no boundary is justified by them.\nINSTRUCTION (Rand, 2026-12-22): \"I am taking moving to full sc-runtime tokio app\"; \"Current schema is reference only. I would match bd schema\"; \"bd is too slow. We become source of truth locally\".\nPLAN: docs/plans/phase-e/plan.md, plan.toml, intent.md and anchors.json on plan/phase-e. Records: docs/records/<ID>.md (written in bdc-49h.4)."
+assignee = "bcs"
+labels = ["stage:dev", "phase-e"]
+needs = ["wave_pr", "e1_1"]
+[steps.metadata]
+line_budget = 1600
+phase = "e"
+wave = "2"
+branch = "wave/phase-e-2"
+base_commit = "252ec8e6d2662e9f47fed99faa0bfb653545f688"
+template = "references/dev-assignment.xml.j2"
+phase_lead = "bc-lead"
+retry_limit = "10 tries, 1 minute apart"
+module = "v0rd"
+paths = "app/crates/daemon/src/bd_v0/, app/crates/daemon/src/mounts.rs"
+commands = "cd app && cargo test -p daemon bd_v0"
