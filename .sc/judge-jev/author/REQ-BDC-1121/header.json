@@ -1,9 +1,0 @@
-{
-  "id": "REQ-BDC-1121",
-  "title": "Outbox after-edges to pending local creates",
-  "status": "Approved",
-  "version": "1.0.0",
-  "created": "2026-12-22",
-  "last_updated": "2026-12-22",
-  "owner": "arch-bdc"
-}

@@ -1,9 +1,0 @@
-{
-  "id": "REQ-BDC-1127",
-  "title": "Forwarded writes leave no local row or outbox entry",
-  "status": "Approved",
-  "version": "1.0.0",
-  "created": "2026-12-23",
-  "last_updated": "2026-12-23",
-  "owner": "arch-bdc"
-}

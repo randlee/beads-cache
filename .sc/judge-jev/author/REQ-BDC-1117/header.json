@@ -1,9 +1,0 @@
-{
-  "id": "REQ-BDC-1117",
-  "title": "sc-bd-http implements the trait over a remote bd serve",
-  "status": "Approved",
-  "version": "1.0.0",
-  "created": "2026-12-22",
-  "last_updated": "2026-12-22",
-  "owner": "arch-bdc"
-}

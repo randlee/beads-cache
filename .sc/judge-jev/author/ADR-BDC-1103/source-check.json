@@ -1,9 +1,0 @@
-{
-  "record": "ADR-BDC-1103",
-  "source": "input.json source.clause from architect correction252ec8e",
-  "concern": "Write path",
-  "decision_statements": 2,
-  "all_sections_from_source": true,
-  "alternatives_location": "Rationale prose within supplied scaffold",
-  "full_corpus_review": "pending"
-}

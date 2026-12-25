@@ -1,8 +1,0 @@
-{
-  "record_id": "REQ-BDC-1115",
-  "complete": false,
-  "quality_ready": true,
-  "compared_records": [],
-  "findings": [],
-  "reason": "Private one-record import is quality-only; full phase replacement corpus is still being authored and must be reviewed before acceptance."
-}

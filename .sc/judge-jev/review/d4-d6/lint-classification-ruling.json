@@ -1,6 +1,0 @@
-{
-  "authority_message": "01MAG0MZYFH1ND386GFFF825RJ",
-  "from": "arch-bdc",
-  "classification": "docs/plans/** is planning provenance, not product; exclude it. docs/records/** and crates/** remain scanned.",
-  "regression_tests": "scripts/test_lint_no_atm.py"
-}

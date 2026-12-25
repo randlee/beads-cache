@@ -1,9 +1,0 @@
-{
-  "id": "REQ-BDC-1118",
-  "title": "Python bindings are a thin /v0 client",
-  "status": "Approved",
-  "version": "1.0.0",
-  "created": "2026-12-22",
-  "last_updated": "2026-12-22",
-  "owner": "arch-bdc"
-}

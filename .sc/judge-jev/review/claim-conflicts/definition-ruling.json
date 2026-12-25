@@ -1,7 +1,0 @@
-{
-  "message_id": "01MAH1V235WCZV9F51J16GJG9E",
-  "definition_iri": "urn:judge-jev:definition:beads-cache/REQ-BDC-1112/boundary/conflict",
-  "term": "conflict",
-  "text": "Conflict: a queued /v0 write that bd refused because the bead changed after the cached base. That is a failed revision precondition, a create that collides with an existing bead, or a queued claim that bd refuses while the issue still exists in bd. A claim refused because bd deleted the issue is not a conflict.",
-  "recheck_unchanged_consumers_authorized": true
-}

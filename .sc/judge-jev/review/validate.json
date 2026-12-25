@@ -1,9 +1,0 @@
-{
-  "success": true,
-  "error": null,
-  "data": {
-    "kind": "index",
-    "path": ".sc/judge-jev/review/full-index.json",
-    "sha256": "bac928da0a36130822a44341731de65beedb4500e88394364f543c33b8394226"
-  }
-}

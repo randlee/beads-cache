@@ -1,9 +1,0 @@
-{
-  "id": "REQ-BDC-1123",
-  "title": "Offline claims stand locally; a later refusal is a claim conflict",
-  "status": "Approved",
-  "version": "1.0.0",
-  "created": "2026-12-22",
-  "last_updated": "2026-12-23",
-  "owner": "arch-bdc"
-}

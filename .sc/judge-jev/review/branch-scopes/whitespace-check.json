@@ -1,6 +1,0 @@
-{
-  "standard_diff_check": "Reports existing template Markdown hard-break spaces and serialized TTL blank EOF lines, preserved byte-for-byte as quality/freeze evidence.",
-  "other_whitespace_errors": 0,
-  "checked_with": "git -c core.whitespace=-blank-at-eol,-blank-at-eof diff --cached --check",
-  "artifact_bytes_preserved": true
-}

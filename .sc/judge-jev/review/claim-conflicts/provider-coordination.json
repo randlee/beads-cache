@@ -1,7 +1,0 @@
-{
-  "generic_conflict": "Exact owner-authorized shared definition remains unchanged.",
-  "claim_conflict": "Use REQ1128 author existing judged body/IRI as single final provider. Parent late unattached fragment was removed unused.",
-  "REQ1123": "Keep passed initial candidate and identical provider snapshot; generic conflict under1128 is source-compatible.",
-  "record_or_judged_context_changes": false,
-  "extra_quality_calls_required": false
-}

@@ -1,6 +1,0 @@
-schema_version = "1.0.0"
-
-[[sources]]
-root = "docs/records"
-include = ["ADR-BDC-1104.md"]
-exclude = []

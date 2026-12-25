@@ -1,9 +1,0 @@
-{
-  "record_id": "ADR-BDC-1105",
-  "concern": "Transport to bd",
-  "kind": "adr",
-  "one_decision": "Transport to bd",
-  "all_sections_from_supplied_clause": true,
-  "new_obligations": false,
-  "render_count": 1
-}

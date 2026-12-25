@@ -1,4 +1,0 @@
-REQ-BDC-1108 FAILED final admitted-write context quality (record text unchanged); no/no/no. Target deleted; previous source/private pass and failed finalcontext preserved. No edits or extra calls.
-S1 joined_by=and-list in all3 confidence0.59/0.59/0.73; criterion: A list of items joined by and or commas. Fix: split into one statement per item.
-Runnerups: r1 condition+obligation P.16; r2 none P.17; r3 condition+obligation P.12. Exact runnercriteria, allprobabilities, andd_* in attachment. Confidenceborderline doesnotrescue3no verdicts.
-Need corrected brief/matching statement ceiling preserving localcommit, same-transaction outbox and response/no-bd duties. Original1108 is not accepted under current finalcontext; no guessing or recordpolish.
