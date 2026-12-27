@@ -2,7 +2,7 @@
 
 Read this before any phase E work. It is to this phase what `CLAUDE.md` is to the repository: why the phase exists, what it builds, and how to decide when the plan is silent. The owner's words, and the testable statements made from them, live in [anchors.json](anchors.json). The plan is judged against those statements. Waves, seams and code are in [plan.md](plan.md). The repository's layers and consumers are in `.sc/hexide/context.md`.
 
-Epic `bdc-49h`. Architect arch-bdc. Phase lead bc-lead. Integration branch `integrate/phase-e`, cut from develop. Mode: hexide-bd lite.
+Epic `bdc-phase-e`. Architect arch-bdc. Phase lead bc-lead. Integration branch `integrate/phase-e`, cut from develop. Mode: hexide-bd lite.
 
 ## Why this phase exists
 
@@ -65,4 +65,4 @@ The code in `crates/` today, and on `integrate/phase-d`, is **reference only**. 
 ## Open as of 2026-12-22
 
 - **btit architect:** the shared crate API is agreed with them before any bead touching `sc-beads`, `sc-bd-cli` or `sc-bd-http` is cut.
-- **Decision beads:** `bdc-49h.1` (idle-close period), `bdc-49h.2` (keep the consumer-neutral rule, ADR-BDC-0010), `bdc-49h.3` (btit architect), `bdc-49h.16` (D-7: local writes outside every scope).
+- **Decision beads:** `bdc-phase-e.1` (idle-close period), `bdc-phase-e.2` (keep the consumer-neutral rule, ADR-BDC-0010), `bdc-phase-e.3` (btit architect), `bdc-phase-e.16` (D-7: local writes outside every scope).

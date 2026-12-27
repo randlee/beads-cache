@@ -2,7 +2,7 @@
 phase = "e"
 team = "beads-cache"
 phase-lead = "bc-lead"
-root = "bdc-49h"
+root = "bdc-phase-e"
 plan = "plans/phase-e/phase-e.jsonl"
 integration_branch = "integrate/phase-e"
 
