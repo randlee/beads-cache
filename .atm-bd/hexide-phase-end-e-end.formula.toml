@@ -12,7 +12,7 @@ labels = ["stage:land", "phase-e"]
 phase = "e"
 template = "references/land-assignment.xml.j2"
 branch = "integrate/phase-e"
-final_wave_beads = ["bdc-49h.waves-wave_4.end-hexide_wave_report", "bdc-49h.waves-wave_4.end-hexide_wave_review_1", "bdc-49h.waves-wave_4.end-hexide_wave_triage", "bdc-49h.waves-wave_4.end-quality_wave_review", "bdc-49h.waves-wave_4.wave-e3_1", "bdc-49h.waves-wave_4.wave-e3_2", "bdc-49h.waves-wave_4.wave-e3_3", "bdc-49h.waves-wave_4.wave-e3_4"]
+final_wave_beads = ["bdc-phase-e.waves-wave_4.end-hexide_wave_report", "bdc-phase-e.waves-wave_4.end-hexide_wave_review_1", "bdc-phase-e.waves-wave_4.end-hexide_wave_triage", "bdc-phase-e.waves-wave_4.end-quality_wave_review", "bdc-phase-e.waves-wave_4.wave-e3_1", "bdc-phase-e.waves-wave_4.wave-e3_2", "bdc-phase-e.waves-wave_4.wave-e3_3", "bdc-phase-e.waves-wave_4.wave-e3_4"]
 
 [[steps]]
 id = "create_pr"

@@ -356,18 +356,18 @@ Each entry gives the question as the architect put it, the owner's verbatim answ
 - **D-3, btit's sync trait, `dolt.rs` and `locks.rs`.** Owner: "btit will use same crates/ape we create.  if we support both sync/async in beads trait/calls, these should be feature flagged consistent w/ sc-runtime feature flags.  I expect both bdc and btit to use async (tokio) calls."
 - **D-4, SQLite files.** Owner: "hmm, I think one per database would offer best write performance.  I do not expect a lot of writes to be occurring.  thoughts?  we may be supporting 30-50 remote dolt db (single server), however generally no more than 5-10 are active over any 1-hour timeline".
   - The architect agreed and added: "open each file on first use and close it after an idle period, say 1 hour … Do you agree with closing idle files after an hour?"
-  - **The owner never confirmed the idle close** (decision bead bdc-49h.1).
+  - **The owner never confirmed the idle close** (decision bead bdc-phase-e.1).
 - **D-5, phase shape.** Owner: "4 waves is acceptable 1-4.  what is wave-0?  scratch work done before we start?"
   - The architect answered that wave 0 is optional build work alongside planning, and recommended not using it.
   - Later, owner 19:49: "you can split off scratch work w/ bct/bcl/background agents where necessary."
 - **D-6, keep ADR-BDC-0010 (no-ATM rule).** Owner, 19:28: "d-6 what is no-ATM rule?" The architect explained it and recommended (a), keep.
-  - **The owner gave no explicit decision.** Decision bead bdc-49h.2 is still open.
+  - **The owner gave no explicit decision.** Decision bead bdc-phase-e.2 is still open.
   - The records were written to recommendation (a) anyway: ADR-BDC-1107 carries the rule forward.
 - **D-7, a `/v0` write that creates or moves an issue outside every scope and blocker closure.**
-  - Filed at 20:18 as bdc-49h.16. Recommended (a): a bead with a pending outbox entry or an open conflict counts as a member until confirmed.
+  - Filed at 20:18 as bdc-phase-e.16. Recommended (a): a bead with a pending outbox entry or an open conflict counts as a member until confirmed.
   - The other options were (b) 422 rejection and (c) drop the local row once delivered.
   - **No owner answer yet.** REQ-BDC-1111 is held.
-- **Q13, the btit architect.** Owner: "btit tomorrow". Still open (bdc-49h.3). The btit review of REQ-1115–1117 and ADR-1106 was planned for 2026-12-23.
+- **Q13, the btit architect.** Owner: "btit tomorrow". Still open (bdc-phase-e.3). The btit review of REQ-1115–1117 and ADR-1106 was planned for 2026-12-23.
 
 **Anchors**
 
@@ -399,7 +399,7 @@ Each entry gives the question as the architect put it, the owner's verbatim answ
   - Architect ruling: add the `cache_outbox_after` table.
   - "Rejected: reinterpreting not_found as Unavailable, because it would hide real refusals."
 - **01MAFH6AHR5QAF1P5X05XN5MTW** (18:46): "I ruled for bcs on REQ-BDC-1105: E13 'retry until accepted' applies to unavailable writes; refused/precondition writes are kept per ANC-E16 and §3.3, not retried." The architect tightened the anchor statement to match.
-- **01MAFMK7TXNM4WR83M7AJMTRJE** (about 19:45, relayed by bcs): "hold batches bdc-49h.4.x and legacy removal". The owner limited it: "ONLY on records bcs has".
+- **01MAFMK7TXNM4WR83M7AJMTRJE** (about 19:45, relayed by bcs): "hold batches bdc-phase-e.4.x and legacy removal". The owner limited it: "ONLY on records bcs has".
 
 ### 2.3 pyr@run (sc-runtime architect)
 
@@ -440,7 +440,7 @@ The architect replied (01MAED182AJX7S9752Y4MGAQG3) that bd's `events:watch` is `
 
 ### 2.5 Architect rulings, made under the role, during record writing (to bcs and bct)
 
-- **E0.1 template tests** (decision bead bdc-49h.15):
+- **E0.1 template tests** (decision bead bdc-phase-e.15):
   - Generate without `just test`.
   - The bounded-queue saturation test may run if it neither spins nor sleeps.
   - `--skip` the process, timer and flush tests; never edit the template tests.
@@ -708,7 +708,7 @@ Source: the "Map current crates to plan" agent. Line counts are src including in
   - Commit history: d9243c5 (plan), 02fcaf0 (briefs), e5fa06f (skeleton), 05954f2 (rendered formulas), 0db05b4 (context.md fix).
   - Records are on PR #145, branch `docs/phase-e-records`, commit 03b28a3. bcs's earlier drafts are PR #144 (branch `docs/phase-e-initial-records`, 6467113).
 - **Beads:**
-  - epic bdc-49h;
+  - epic bdc-phase-e;
   - decision beads .1 (D-4 idle close), .2 (D-6), .3 (Q13), .15 (template tests), .16 (D-7);
   - .4 and .4.1–.4.5 record batches;
   - .5–.14 hand-made plan steps;
@@ -777,7 +777,7 @@ Source: the "Map current crates to plan" agent. Line counts are src including in
 
 1. **The architect was to keep planning while bcs wrote records.**
    - Owner: "I want you coordinating the planning so we can start the phase.  there is a lot of work to do." (19:42), and later "I specifically had you route records to bcs at a point you had ideal context to build the plan" (21:56).
-   - What happened: from 19:57 to 21:23 the architect spent the session correcting record briefs one at a time. The wave-design beads bdc-49h.10–.13 stayed open, and there were no prototypes for waves 2–4. The architect admitted it at 21:56.
+   - What happened: from 19:57 to 21:23 the architect spent the session correcting record briefs one at a time. The wave-design beads bdc-phase-e.10–.13 stayed open, and there were no prototypes for waves 2–4. The architect admitted it at 21:56.
    - Plan holes were found during record writing instead of during planning: REQ-1121, REQ-1122, the `resolved` state, D-7 and the `/v0` write definition.
 
 2. **The plan was to be finished before records started.**
@@ -803,7 +803,7 @@ Source: the "Map current crates to plan" agent. Line counts are src including in
    - What happened: ANC-004 and the store copy bd v74 columns, including the materialized `is_blocked` (migration 0046). The records pass flags REQ-BDC-1114 as contradicting the stored `is_blocked`.
 
 6. **D-4: the owner asked "thoughts?" and confirmed only "one per database".**
-   - The architect's 1-hour idle close was never confirmed (bdc-49h.1 is still open).
+   - The architect's 1-hour idle close was never confirmed (bdc-phase-e.1 is still open).
    - It was nevertheless written into REQ-BDC-1120 as an obligation ("closed after 1 h idle").
 
 7. **D-6 was never decided.**
@@ -832,7 +832,7 @@ Source: the "Map current crates to plan" agent. Line counts are src including in
     - E3.3 also uses a real bd process and socket, which contradicts the deterministic-test rule (NFR-BDC-1103) and the global "Flaky tests are prohibited" instruction.
 
 12. **The deterministic-test rule** (the user's global CLAUDE.md: a flaky test "must be re-designed to be deterministic").
-    - The sc-runtime template's timing and process tests are kept in the tree and skipped by name ("Never edit the template tests", bdc-49h.15), awaiting upstream run-eztf.
+    - The sc-runtime template's timing and process tests are kept in the tree and skipped by name ("Never edit the template tests", bdc-phase-e.15), awaiting upstream run-eztf.
     - They are not redesigned. The records pass flags this as contradicting NFR-BDC-1103.
 
 13. **"Size estimate when design finalized"** (Q23).
@@ -855,7 +855,7 @@ Source: the "Map current crates to plan" agent. Line counts are src including in
 
 ### 5.1 Section 0 merged items checked against the current plan
 
-Checked at `plan/phase-e` **8e3e47f** ("records pass 1 fixes"). Sources were `docs/plans/phase-e/plan.md`, `plan.toml` and `record-briefs.json`, plus the 69 beads under `bdc-49h` from `bd list --all`. That commit landed after the items above were written, so some section 5 items are partly fixed:
+Checked at `plan/phase-e` **8e3e47f** ("records pass 1 fixes"). Sources were `docs/plans/phase-e/plan.md`, `plan.toml` and `record-briefs.json`, plus the 69 beads under `bdc-phase-e` from `bd list --all`. That commit landed after the items above were written, so some section 5 items are partly fixed:
 - transport selection is now in E1.4 and E3.4;
 - the loopback topology is in E1.4;
 - the plan no longer names `integrate/phase-d` as the reference (plan.md:40).
@@ -863,17 +863,17 @@ Checked at `plan/phase-e` **8e3e47f** ("records pass 1 fixes"). Sources were `do
 Every merged item not listed below is reflected in plan.md and in the beads.
 
 **Flagged:**
-1. **0.5 #4 / D-4, the idle close.** The owner never confirmed it, yet it is written as a requirement: plan.md:348, plan.md:388 and REQ-BDC-1120. Decision bead bdc-49h.1 is still open.
-2. **D-7 is not in the plan.** It is missing from plan.md §9 (no "D-7" anywhere in plan.md). It exists only as bead bdc-49h.16 (open), in record-briefs.json and in batch bead bdc-49h.4.2. REQ-BDC-1111 stays held, and the plan's prune step (E1.3) still conflicts with local creates.
+1. **0.5 #4 / D-4, the idle close.** The owner never confirmed it, yet it is written as a requirement: plan.md:348, plan.md:388 and REQ-BDC-1120. Decision bead bdc-phase-e.1 is still open.
+2. **D-7 is not in the plan.** It is missing from plan.md §9 (no "D-7" anywhere in plan.md). It exists only as bead bdc-phase-e.16 (open), in record-briefs.json and in batch bead bdc-phase-e.4.2. REQ-BDC-1111 stays held, and the plan's prune step (E1.3) still conflicts with local creates.
 3. **0.2 #2 and ANC-020, reference only.** The plan still frames the work as ports:
    - plan.md:31-35 has the module map "port of `crates/sc-beads`", "port of `crates/sc-bd-cli`" and "port of `bd-cache` … domain";
    - plan.md:42 says "About 24k are worth porting".
    This is the architectural inertia the owner prohibited.
 4. **0.5 #3 / D-3.** plan.md:32 leaves `dolt.rs` and `locks.rs` to "btit's call", so the trait shape is not yet settled. Q13 is still open: the btit architect has not reviewed REQ-1115–1117 or ADR-1106.
-5. **0.2 #16-17, the conflict hook.** The owner's "(Monty hook send atm message.  This is example in sc-runtime)" became a generic notify host (plan.md:201-209). This rests on D-6, which is still open (bdc-49h.2; plan.md:389). The sc-runtime example does not send messages.
+5. **0.2 #16-17, the conflict hook.** The owner's "(Monty hook send atm message.  This is example in sc-runtime)" became a generic notify host (plan.md:201-209). This rests on D-6, which is still open (bdc-phase-e.2; plan.md:389). The sc-runtime example does not send messages.
 6. **0.1 #8 / 0.2 #12, Monty for bd calls.** The owner's request was declined. The benchmark the architect promised at 07:59 does not exist: there is no "benchmark" anywhere in the plan files or beads.
-7. **0.2 #21, upstream first.** plan.md §6 lists U-1 and the settled items. There is no upstream bead for the local notify host, and the beads carry no pointer to the three accepted sc-runtime template requests (run-eztf, run-fmph, run-l5es); they appear only in bdc-49h.15. The template's nondeterministic tests are skipped, not redesigned.
-8. **0.2 #23, size.** plan.toml:13 sets `target = 38000` (preliminary) although the owner said "Size estimate when design finalized". The design is not final: wave-design beads bdc-49h.10–.13 are open.
+7. **0.2 #21, upstream first.** plan.md §6 lists U-1 and the settled items. There is no upstream bead for the local notify host, and the beads carry no pointer to the three accepted sc-runtime template requests (run-eztf, run-fmph, run-l5es); they appear only in bdc-phase-e.15. The template's nondeterministic tests are skipped, not redesigned.
+8. **0.2 #23, size.** plan.toml:13 sets `target = 38000` (preliminary) although the owner said "Size estimate when design finalized". The design is not final: wave-design beads bdc-phase-e.10–.13 are open.
 9. **0.2 #4, pin 1.4.2.** No bead or plan step upgrades the bd on this host (1.3.4), which E3.3 needs. The owner has not answered the question.
 10. **0.2 #18, one daemon per bd/Dolt server.** plan.md never states the one-process, one-loopback-port rule: "loopback" does not appear in plan.md. Only bead E1.4 mentions loopback.
 11. **0.5 #1, ready is never stored.** plan.md:99 copies bd v74 columns unchanged, so `is_blocked` is still stored. E1.1 mentions `is_blocked`, but verify that the bead text forbids reading it.

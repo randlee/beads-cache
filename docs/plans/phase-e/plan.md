@@ -1,6 +1,6 @@
 # Phase E plan: beads-cache as a full sc-runtime 0.7 application
 
-Status: draft for owner review, 2026-12-22. Epic `bdc-49h`. Architect arch-bdc.
+Status: draft for owner review, 2026-12-22. Epic `bdc-phase-e`. Architect arch-bdc.
 Intent: [intent.md](intent.md). Anchors: [anchors.json](anchors.json) (ANC-001 to ANC-025). Context: `.sc/hexide/context.md`.
 Pins:
 - sc-runtime `v0.7.1`: a clean install (`just new`), not a port of today's crates (owner, 2026-12-22). At planning time 0.7.1 exists as `release-candidate-v0.7.1` (e268652); E0.1 generates from the `v0.7.1` tag once it is published.
@@ -45,7 +45,7 @@ Baseline: 67.4k src lines today. Phase E is a rewrite, not a port (ANC-020: curr
 
 ## 3. Seams (Rust)
 
-> **Superseded by the wave designs.** The code in this section is the planning-time sketch. The binding signatures, contracts and tests are the DESIGNED RESULT sections of the dev beads (bdc-49h.waves-wave_1..4). Where this section differs (for example `Write`'s shape, local id length, the `project_mismatch` body, `DbName` vs `MountKey`), the bead wins. Do not copy code from here.
+> **Superseded by the wave designs.** The code in this section is the planning-time sketch. The binding signatures, contracts and tests are the DESIGNED RESULT sections of the dev beads (bdc-phase-e.waves-wave_1..4). Where this section differs (for example `Write`'s shape, local id length, the `project_mismatch` body, `DbName` vs `MountKey`), the bead wins. Do not copy code from here.
 
 ### 3.1 `sc-beads`: one async backend trait, two implementations
 
@@ -387,7 +387,7 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | REQ-BDC-1119 | MCP tools generated from the typed admin operation list | task E3.4 |
 | REQ-BDC-1121 | Outbox after-edges to pending local creates, recorded in the write's transaction | ANC-012, §3.3 (gap found in the cross-record review) |
 | REQ-BDC-1122 | Outbox entries after a conflict is resolved: state resolved, later entries rebased | ANC-012, ANC-014, §3.3 (cross-record review) |
-| REQ-BDC-1120 | Per-database SQLite file, opened on first use, closed after 1 h idle, reopened on the next request | D-4 (bdc-49h.1, decided) |
+| REQ-BDC-1120 | Per-database SQLite file, opened on first use, closed after 1 h idle, reopened on the next request | D-4 (bdc-phase-e.1, decided) |
 | REQ-BDC-1123 | An offline claim stands locally; bd's later refusal is a claim conflict (REQ-BDC-1128) | D-1, owner 2026-12-23 |
 | REQ-BDC-1128 | A refused claim is a conflict (base, ours, theirs); the local claim stays and the conflict hook runs | ANC-012, ANC-014, owner 2026-12-23 |
 | NFR-BDC-1101 | Cached reads and writes are answered from the local store without waiting on bd | ANC-012 |
@@ -403,7 +403,7 @@ Process (ANC-019, owner): every record is written by the req-author agent from t
 | ADR-BDC-1104 | Dolt-shaped conflicts | ANC-014 |
 | ADR-BDC-1105 | CLI transport first, HTTP only for a remote server, never supervise bd serve | ANC-011 |
 | ADR-BDC-1106 | Three published backend crates shared with btit; async with a `sync` feature | ANC-009, ANC-010 |
-| ADR-BDC-1107 | Conflict hook as a consumer extension point (like cron); the product ships no hook and names no consumer | ANC-015, carries ADR-BDC-0010 forward (D-6, bdc-49h.2, decided 2026-12-22) |
+| ADR-BDC-1107 | Conflict hook as a consumer extension point (like cron); the product ships no hook and names no consumer | ANC-015, carries ADR-BDC-0010 forward (D-6, bdc-phase-e.2, decided 2026-12-22) |
 
 REQ-1115 to 1117 and ADR-1106 are written now. btit's architect reviews them on 2026-12-23, and any change is a req-author rewrite. D-4 and D-6 are decided; REQ-BDC-1113, REQ-BDC-1120 and ADR-BDC-1107 are rewritten from the new briefs.
 
@@ -435,6 +435,6 @@ REQ-1115 to 1117 and ADR-1106 are written now. btit's architect reviews them on 
 - **D-3 One crate API for btit and bdc.** "btit will use same crates/api we create. if we support both sync/async in beads trait/calls, these should be feature flagged consistent w/ sc-runtime feature flags. I expect both bdc and btit to use async (tokio) calls." The default is the async `Backend`. A blocking variant exists only behind a `sync` feature, named and shaped as sc-storage's `sync` feature is (sc-runtime 0.5 renamed `blocking` to `sync`). The legacy sync `BeadsBackend` is folded into that variant, not kept as a second API. `dolt.rs`/`locks.rs` stay only if btit's async use needs them, decided with btit.
 - **D-4 SQLite files.** One file per Dolt database, opened on first use and closed after an idle period. Of 30–50 databases, only the 5–10 active ones hold a writer thread and reader lanes. The daemon's own state (sc-cron schedules, mount registry) lives in a separate `daemon.sqlite`. Decided 2026-12-22: close after 1 h idle; the next request reopens it (an open is a file open plus migration check, milliseconds).
 - **D-6 Messaging in the product** (decided 2026-12-22): the conflict hook is a consumer extension point like cron (§3.5). The product ships no hook and keeps ADR-BDC-0010; the first consumer's hook calls atm-send through monty-invoke, and may call sc-compose.
-- **D-7 /v0 write outside every scope** (decided 2026-12-22, option (a): "aren't we keeping everything in the cache until the work is complete?"; bead bdc-49h.16) | (a) a bead with a pending outbox entry or an open conflict counts as a member until confirmed | (a); (b) 422 reject; (c) drop the local row once delivered. REQ-BDC-1111 is held until answered; E1.3 implements (a) unless the owner rules otherwise.
+- **D-7 /v0 write outside every scope** (decided 2026-12-22, option (a): "aren't we keeping everything in the cache until the work is complete?"; bead bdc-phase-e.16) | (a) a bead with a pending outbox entry or an open conflict counts as a member until confirmed | (a); (b) 422 reject; (c) drop the local row once delivered. REQ-BDC-1111 is held until answered; E1.3 implements (a) unless the owner rules otherwise.
 - **Q13 btit architect** (open) | owner names them 2026-12-23
 - **D-5 Phase length.** "4 waves is acceptable 1-4." Waves are numbered 1–4.
